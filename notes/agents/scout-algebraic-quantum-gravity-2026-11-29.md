@@ -63,6 +63,12 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
   - AQG0′: the corner pairs are cited from App. A (A.12, A.16), not App. B, and the combined pair
     (K(y), λ − γ) of (A.28) is stated, consistent with §1.
   - §1: the symplectic-area bound runs to (D.55).
+- **Seventh version:** a further check against the paper. Corrections:
+  - AQG3: the C*-algebra contains the corner observables as unitaries (relative boosts, Weyl
+    unitaries of corner variables). The unbounded K = A/8πG_N is not an element of 𝒜.
+  - §1: M_A = B(K_A) cites App. C.3, the section, not equation (C.3).
+  - §1, rigour: the acknowledgements say several of the calculations and proofs, not all, were
+    developed with an AI system.
 
 ## 1. What the paper does
 
@@ -117,7 +123,7 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
   variables act by unitaries V_ji(t), which cancel at internal cuts (C.1–C.3).
 - **Representations (§4.2).**
   - At fixed corner area A, a Gaussian state |Ω_A⟩ for each canonical pair (4.7) gives a Fock space
-    K_A (4.10). The incoming fixed-area subalgebra generates M_A = B(K_A) (4.11, C.3).
+    K_A (4.10). The incoming fixed-area subalgebra generates M_A = B(K_A) (4.11; App. C.3).
   - Conjugation by the corner boost e^{iηÂ/8πG_Nℏ} gives boosted insertions α_η(a) (4.12a, 5.22).
     An insertion of definite boost frequency k shifts the area, Â a|i⟩ = (A_i + 8πG_Nℏk) a|i⟩
     (4.12b), and smearing over η selects an area interval in norm (4.13–4.14). These are statements
@@ -222,7 +228,8 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
   - the one-loop finiteness check (App. D.3).
 - The finiteness argument itself is non-perturbative in structure (cycles, positivity, invariance
   under closing a cut), but it needs these perturbative estimates as input.
-- The acknowledgements state that calculations and proofs were developed with an AI system.
+- The acknowledgements state that several of the calculations and proofs were developed in
+  collaboration with an AI system.
 - So treat the results as claims to be checked, not established theorems.
 
 ## 2. The AQG axioms, revised
@@ -289,8 +296,10 @@ Linking axioms connect the last two.
   the incoming characteristic data and the corner", a null analogue of the time-slice axiom, is my
   proposal.
 - **AQG3, corner algebra and boost grading.**
-  - 𝒜(D) contains the corner algebra (the area/boost generator K = A/8πG_N, the boost-charge
-    density, the angular identification).
+  - 𝒜(D) contains the corner observables as unitaries: relative boosts at S, and Weyl unitaries of
+    the independent corner variables (§4.2). The boost generator K = A/8πG_N, the boost-charge
+    density and the angular identification are unbounded, so they are not elements of the
+    C*-algebra; in a representation they are self-adjoint operators (Â in (4.12)).
   - **Gauge:** simultaneous boosts and angular reparametrizations at an internal corner have zero
     charge.
   - **Grading (my extrapolation):** in the paper, conjugation by the corner boost gives boosted
