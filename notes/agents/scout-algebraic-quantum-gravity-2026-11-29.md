@@ -56,6 +56,13 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
     stated in AQG8.
   - AQG6: lists reality, adjoints, disjoint unions and pairings from E.1.
   - Finiteness: the JT counterexample is JT gravity coupled to a matter field.
+- **Sixth version:** a further check against the paper. Corrections:
+  - AQG0: the paper chooses the cover separately for each solution (3.31). Reading descent as a
+    sheaf or stack on a fixed site of regions is marked as my extrapolation, and open point 1 now
+    notes that the site itself needs a definition.
+  - AQG0′: the corner pairs are cited from App. A (A.12, A.16), not App. B, and the combined pair
+    (K(y), λ − γ) of (A.28) is stated, consistent with §1.
+  - §1: the symplectic-area bound runs to (D.55).
 
 ## 1. What the paper does
 
@@ -189,7 +196,7 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
 - **D.3, an independent one-loop check of finiteness:**
   - focusing at fixed corner area bounds the number of graviton states (D.38–D.46);
   - the second Rényi ratio of the diamond trace is positive, R(2) > 0 (D.47–D.49);
-  - shear confined to a small area cannot enclose symplectic area ℏ (D.50–D.54).
+  - shear confined to a small area cannot enclose symplectic area ℏ (D.50–D.55).
 
 **Amplitude axioms (App. E)**
 - **E.1, five conditions on closed-configuration amplitudes ζ_L:**
@@ -240,13 +247,20 @@ Linking axioms connect the last two.
     - **spatial**, along a corner (3.64–3.66), a monoidal-type product with corner data matched
       and the relative boost kept;
     - **overlap**, on O_ij (3.30), with Lorentz cocycles L_ij L_jk = L_ik.
-  - Covers of a region by diamonds satisfy **descent** (3.31): the assignment D ↦ P(D) behaves like
-    a sheaf or stack of symplectic phase spaces on a site of null-bounded regions, and different
-    covers give the same glued data.
+  - **Descent, in the paper** (3.31): for a globally hyperbolic vacuum spacetime the cover by
+    diamonds is chosen **separately for each solution** (before (3.31), footnote 10), since the
+    diamonds' embedded images depend on the metric. P(M) is a quotient of the disjoint union over
+    covers of cocycle data (z_i, L_ij), and the quotient identifies descriptions from different
+    covers.
+  - **Descent as a sheaf or stack (my extrapolation):** reading D ↦ P(D) as a sheaf or stack of
+    symplectic phase spaces on a site of null-bounded regions. The paper has no fixed site: its
+    covers are solution-dependent, so such a site would have to be built from cobordism types with
+    dynamical embeddings, not from regions of a fixed manifold.
   - Revision: AQG0 is now a cobordism-plus-descent structure, not just a category of inclusions.
 - **AQG0′, intrinsic relational structure.**
   - Each object carries its clock functional ū* (3.27) and corner variables: the canonical pairs
-    (K(y), λ) and (Y^i, p_i) (App. B). K(y) is a charge density; Y^i is the angular identification
+    (K(y), λ) and (Y^i, p_i) (A.12, A.16; App. A). On the two intersecting null cones the two corner
+    boost terms combine into the single pair (K(y), λ − γ) (A.28). K(y) is a charge density; Y^i is the angular identification
     of the two copies of S (3.62), conjugate to p_i, not a charge.
   - Region "size" is not part of the kinematics. It enters only through the clock (AQG4).
 
@@ -383,8 +397,9 @@ Linking axioms connect the last two.
 ## 4. Open points for the formulation
 
 1. **Intrinsic causal order.** (4.2e) uses the order within one cobordism. A global intrinsic order
-   on the site of AQG0 (overlapping diamonds, different covers) needs a definition. The descent
-   property (3.31) suggests it can be inherited cover by cover.
+   on the proposed site of AQG0 (overlapping diamonds, different covers) needs a definition, as
+   does the site itself, since the paper's covers are chosen per solution. The descent property
+   (3.31) suggests the order can be inherited cover by cover.
 2. **State independence.** Unitary equivalence of the representations from different pure
    extensions (footnote 20). This decides whether AQG10 needs a selection criterion, an analogue of
    the Hadamard or spectrum condition.
