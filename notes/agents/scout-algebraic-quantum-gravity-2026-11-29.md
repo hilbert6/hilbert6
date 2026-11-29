@@ -69,6 +69,13 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
   - §1: M_A = B(K_A) cites App. C.3, the section, not equation (C.3).
   - §1, rigour: the acknowledgements say several of the calculations and proofs, not all, were
     developed with an AI system.
+- **Eighth version:** a further check against the paper. Corrections:
+  - AQG0: the cobordism of a diamond is fixed in the introduction to §3, before §3.1.
+  - §3 table: amplitudes form a separate layer from which cut Hilbert spaces and traces are
+    recovered (App. E). They are not "primary"; the paper defines the algebra first (§4.1).
+  - §3, what survives: the paper chooses a Gaussian reference state with free centre and width.
+    Treating Gaussian extensions as a regularity class like Hadamard states is marked as my
+    proposal.
 
 ## 1. What the paper does
 
@@ -246,7 +253,7 @@ Linking axioms connect the last two.
 - **AQG0, boundary configurations and their gluing.**
   - **Objects:** null-bounded cobordisms D : Σ₀ → Σ₁: a fixed smooth cobordism (a manifold with
     corners, with spacelike caps Σ₀, Σ₁ and truncated null cones H_p, H_q meeting transversely at
-    the corner S; §3.1) carrying a **dynamical** metric. No background metric is fixed. The
+    the corner S; §3, before §3.1) carrying a **dynamical** metric. No background metric is fixed. The
     embedding X and local Lorentz frame e_Σ of each boundary component into the spacetime M are
     dynamical edge modes, not fixed data.
   - **Morphisms:** three kinds of gluing:
@@ -393,12 +400,14 @@ Linking axioms connect the last two.
 | Locality | commutation at spacelike separation | same | same | causal factorization of S-matrices relative to intrinsic order; entangling-product gluing |
 | Local algebra type | III₁ | III₁ (typically) | III₁ (typically) | type I (pure-state reps); diamonds finite-dimensional in 4D (model property) |
 | Thermal structure | Bisognano–Wichmann (theorem or hypothesis) | KMS for Killing flows (models) | — | corner-boost weight e^{−A/4G_Nℏ} built into gluing |
-| Amplitudes | not part of the framework | not part | not part | primary: Lorentzian Segal-type axioms (App. E) |
+| Amplitudes | not part of the framework | not part | not part | a separate layer: Lorentzian Segal-type axioms (App. E), from which cut Hilbert spaces and traces are recovered; the algebra is defined first (§4.1) |
 | Topology change | — | — | — | allowed in fillings; differences are null states |
 
 **What survives:**
 - From AQFT: algebras before states, locality as relations, states as positive functionals.
-- From AQFT in curved spacetime: no preferred vacuum, with Gaussian states as regularity.
+- From AQFT in curved spacetime: no preferred vacuum. The paper chooses a Gaussian reference state
+  for each canonical pair, with free centre and width (§4.2). Using Gaussian extensions as a
+  regularity class, an analogue of Hadamard states, is my proposal.
 - From LCQFT: functoriality and the time-slice idea, over intrinsic dressed regions.
 - From the AQFT perturbative programme: Buchholz–Fredenhagen dynamics, relative S-matrices and
   Schwinger–Dyson equations.
