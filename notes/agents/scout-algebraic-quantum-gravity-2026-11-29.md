@@ -45,6 +45,17 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
     my extrapolation.
   - AQG11: the paper shows one-loop agreement with constrained GR (DeWitt [80]). The LCQFT limit is
     marked as a proposal.
+- **Fifth version:** a further check against the paper. Corrections:
+  - AQG1 and §1: U_M ∈ 𝒜 holds when I₀ + V_M is an admissible deformation; the condition is now
+    stated.
+  - AQG3 and §1: the paper's area grading is a statement on boundary states (4.12–4.14). The
+    automorphism grading of 𝒜 is marked as my extrapolation.
+  - AQG8 and §1 (E.2): the equivalence with [36], and so the type I structure with integer weights,
+    does not need a finite cylinder trace. A finite cylinder trace is needed only to close the
+    cylinder without an energy restriction. The conditions for two-boundary factorization are now
+    stated in AQG8.
+  - AQG6: lists reality, adjoints, disjoint unions and pairings from E.1.
+  - Finiteness: the JT counterexample is JT gravity coupled to a matter field.
 
 ## 1. What the paper does
 
@@ -91,16 +102,19 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
 
   The universal C*-completion is 𝒜, defined before any state.
 - **Dynamics as elements of the algebra.** U_M = S_{I₀}(V_M), with V_M = −∫ H_c dt (4.4), and
-  U_{M₂ ∘ M₁} = U_{M₂} U_{M₁} from causal factorization. Time evolution is a unitary in 𝒜, not an
-  external automorphism.
+  U_{M₂ ∘ M₁} = U_{M₂} U_{M₁} from causal factorization (§4.4). When I₀ + V_M defines an action on
+  the same reduced phase space as I₀, with its boundary terms and the constraints S = T = 0, U_M is a
+  unitary in 𝒜 (before (4.18)), not an external automorphism.
 - **Relative S-matrices and changes of reference action.** R_V(F) = S_I(V)⁻¹ S_I(V + F) (4.3)
   identifies the algebras for I and I + V, by an isomorphism β_{I,V} (C.4–C.6). Changes of boundary
   variables act by unitaries V_ji(t), which cancel at internal cuts (C.1–C.3).
 - **Representations (§4.2).**
   - At fixed corner area A, a Gaussian state |Ω_A⟩ for each canonical pair (4.7) gives a Fock space
     K_A (4.10). The incoming fixed-area subalgebra generates M_A = B(K_A) (4.11, C.3).
-  - The corner boost e^{iηA/8πG_Nℏ} grades the algebra: an insertion of boost frequency k shifts the
-    area, Â a|i⟩ = (A_i + 8πG_Nℏk) a|i⟩ (4.12).
+  - Conjugation by the corner boost e^{iηÂ/8πG_Nℏ} gives boosted insertions α_η(a) (4.12a, 5.22).
+    An insertion of definite boost frequency k shifts the area, Â a|i⟩ = (A_i + 8πG_Nℏk) a|i⟩
+    (4.12b), and smearing over η selects an area interval in norm (4.13–4.14). These are statements
+    on boundary states, not a grading defined on 𝒜 itself.
   - A Kadison–Singer **pure extension** ω of the Gaussian state to 𝒜 gives the GNS space H_ω, an
     irreducible representation, π_ω(𝒜)″ = B(H_ω) (4.16–4.17). The type I factor is therefore
     automatic once a pure state is chosen.
@@ -187,8 +201,10 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
      bounded below (E.4–E.5). Here (t, E) is time and energy, or rapidity and boost charge at a
      corner.
 - **E.2.** A Hilbert algebra, giving a faithful normal semifinite trace (E.6–E.7). Equivalent to the
-  Euclidean axioms of [36] (type I sums with positive integer weights) when the cylinder has finite
-  trace (E.8–E.14).
+  Euclidean axioms of [36] (type I sums with positive integer weights) (E.8–E.14). The isometry
+  identifies the traces "including for infinite trace" (E.14c). A finite cylinder trace is needed
+  only to close the Euclidean cylinder without an energy restriction (after (E.9)), as at a
+  reflecting AdS boundary (5.45).
 - **E.3.** In first-order gravity the amplitudes are traces over H_D or H_∂ (E.15–E.18).
 
 **Rigour.**
@@ -244,8 +260,9 @@ Linking axioms connect the last two.
     - (4.2e), causal factorization relative to the intrinsic order of the cobordism (the later
       source acts on the state prepared by the earlier one).
   - It is the universal C*-completion.
-  - **Dynamics is internal:** for each cobordism M, U_M = S_{I₀}(V_M) ∈ 𝒜, and composition gives
-    U_{M₂ ∘ M₁} = U_{M₂} U_{M₁}.
+  - **Dynamics is internal:** for each cobordism M whose deformation V_M is admissible (I₀ + V_M an
+    action on the same reduced phase space, with S = T = 0), U_M = S_{I₀}(V_M) ∈ 𝒜, and composition
+    gives U_{M₂ ∘ M₁} = U_{M₂} U_{M₁}.
   - **Independence of the reference action:** β_{I,V} : 𝒜_{I+V} ≅ 𝒜_I via relative S-matrices.
   - **Boundary-variable changes** act by unitaries that cancel at internal cuts.
 
@@ -262,9 +279,12 @@ Linking axioms connect the last two.
     density, the angular identification).
   - **Gauge:** simultaneous boosts and angular reparametrizations at an internal corner have zero
     charge.
-  - **Grading:** the corner boost acts by automorphisms α_η and grades 𝒜 by area change (4.12). The
-    fixed-area incoming subalgebra is a Fock-type algebra (B(K_A) in the Gaussian representation),
-    and the full algebra connects different areas.
+  - **Grading (my extrapolation):** in the paper, conjugation by the corner boost gives boosted
+    insertions α_η(a), and an insertion of boost frequency k shifts the area by 8πG_Nℏk on boundary
+    states (4.12–4.14). Promoting this to an automorphism group α_η of 𝒜 that grades 𝒜 by area
+    change (a spectral decomposition in the sense of Arveson) is my proposal. The fixed-area
+    incoming subalgebra generates B(K_A) in the Gaussian representation (4.11), and insertions
+    outside it connect different areas.
   - Revision: this grading is new, and it is the structural replacement for a spacetime symmetry
     group.
 - **AQG4, regions of bounded size as clock projections.**
@@ -288,7 +308,7 @@ Linking axioms connect the last two.
 
 - **AQG6, Lorentzian amplitude axioms.** The five conditions of App. E.1 for ζ_L on closed
   configurations of AQG0: invariance under diffeomorphisms and changes of cut, associativity of
-  gluing; Lorentzian reflection positivity;
+  gluing, adjoints, disjoint unions and all pairings; reality and Lorentzian reflection positivity;
   factorization; continuous unitary boundary evolution in time or corner rapidity; spectrum and
   finiteness.
 - **AQG7, corner-boost (modular) weight.**
@@ -304,10 +324,12 @@ Linking axioms connect the last two.
   - Hilbert spaces on cuts, boundary algebras and their faithful normal semifinite trace are derived
     from the amplitudes (E.6–E.7), after quotienting by **null states**.
   - Different fillings, including different spatial topologies, may differ by null states (§5.4).
-    So topology is not a superselection label, and multi-boundary spaces factorize,
-    K_Σ ≅ H_Σ ⊗ H_Σ*.
-  - With a finite cylinder trace, the boundary algebras are type I sums with positive integer
-    weights (via [36]).
+    So topology is not a superselection label. Two-boundary spaces factorize, K_Σ ≅ H_Σ ⊗ H_Σ*
+    (5.74), when boundary sources generate B(H_Σ) and, at an AdS boundary, with boundary energies
+    restricted to bounded intervals.
+  - Through the equivalence with the Euclidean axioms of [36] (E.8–E.14), the boundary algebras are
+    sums of type I factors with positive integer weights in the trace. This does not require a
+    finite cylinder trace.
 
 ### Linking axioms
 
@@ -332,8 +354,8 @@ Linking axioms connect the last two.
 ### Properties of models, not axioms
 
 - **Finiteness of bounded regions.** dim H_D < ∞, with a discrete area spectrum, for 4D vacuum
-  gravity (5.39c). It relies on the shear–clock coupling. **It fails in JT gravity**, where the
-  diamond algebra is type I∞ with Tr W = ∞ (2.17b). So finiteness must stay a model property.
+  gravity (5.39c). It relies on the shear–clock coupling. **It fails in JT gravity coupled to a
+  matter field** (§2), where the diamond algebra B(H_D) is type I∞ with Tr W = ∞ (2.17b). So finiteness must stay a model property.
 - **Entropy:** S = ⟨A⟩/4G_Nℏ + log Z with the Sen correction. The finite AdS thermal trace and the
   Hartle–Hawking state being KMS on B(H_∂).
 
@@ -343,7 +365,7 @@ Linking axioms connect the last two.
 |---|---|---|---|---|
 | Index | regions of fixed Minkowski space | regions of fixed (M, g) | category of globally hyperbolic spacetimes | null-bounded cobordisms; temporal, spatial and overlap gluing; descent with Lorentz cocycles |
 | What is a "region" | index object | index object | index object (spacetime) | kinematic object; bounded size = spectral projection of the clock operator |
-| Symmetry | Poincaré covariance | isometries, if any | covariance under embeddings | diffeomorphisms and simultaneous boosts are gauge; relative corner boost grades the algebra |
+| Symmetry | Poincaré covariance | isometries, if any | covariance under embeddings | diffeomorphisms and simultaneous boosts are gauge; relative corner boost shifts area (grading of 𝒜 proposed) |
 | Dynamics | time-slice axiom; automorphisms | time-slice axiom | time-slice axiom | null time-slice (proposed); time evolution operators are elements U_M of 𝒜 |
 | Locality | commutation at spacelike separation | same | same | causal factorization of S-matrices relative to intrinsic order; entangling-product gluing |
 | Local algebra type | III₁ | III₁ (typically) | III₁ (typically) | type I (pure-state reps); diamonds finite-dimensional in 4D (model property) |
