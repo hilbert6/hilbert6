@@ -76,6 +76,11 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
   - §3, what survives: the paper chooses a Gaussian reference state with free centre and width.
     Treating Gaussian extensions as a regularity class like Hadamard states is marked as my
     proposal.
+- **Ninth version:** a further check against the paper. Corrections:
+  - §1, entropy: the marginally trapped condition (5.51) is imposed on S to identify the area term
+    with the Bekenstein–Hawking entropy. It does not define the diamond.
+  - §1, gluing: caustics are handled with a second, overlapping diamond in Figs. 10 and 12. Fig. 8
+    shows the cap cut, not a caustic, and is no longer cited.
 
 ## 1. What the paper does
 
@@ -109,7 +114,7 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
   - **Globally** (3.31): P(M) ≅ (⊔ over covers {D_i} of {(z_i, L_ij) : e_i = L_ij e_j,
     L_ij L_jk = L_ik})/∼. This is a **descent (Čech) description** of the phase space of a globally
     hyperbolic vacuum spacetime by causal diamonds with Lorentz cocycles, independent of the cover.
-    Caustics are handled by passing to a second diamond (Figs. 8, 10, 12).
+    Caustics are handled by passing to a second, overlapping diamond (Figs. 10, 12).
 - **Hamiltonian** (§3.4, App. B). On the constraint surface the Hamiltonian is a surface charge
   (3.47, 3.54). The lapse depends on the shear through the same integral as the clock (3.55). The
   canonical form is (3.53).
@@ -178,7 +183,8 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
   - The boundary algebra is B(H_∂) (5.47–5.48), and the Hartle–Hawking state is KMS on it (5.49).
 - **Entropy (§5.3).**
   - S(ρ_D) = ⟨A⟩/4G_Nℏ + log Z_{D,1} (5.50).
-  - The diamond is defined by a marginally trapped corner (5.51).
+  - To identify the area term with the Bekenstein–Hawking entropy, the corner S is taken to be
+    marginally trapped (5.51), as a local notion of a black hole that does not depend on the exterior.
   - The log correction has two parts:
     - **from the clock statistics,** a coefficient q/(2(1 − q)) (5.56–5.65);
     - **from one loop, q itself** (5.66–5.68). This uses the logarithmic heat-kernel term
