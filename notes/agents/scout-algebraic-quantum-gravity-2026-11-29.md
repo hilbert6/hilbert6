@@ -81,6 +81,12 @@ Colafranceschi–Dong–Marolf–Wang, JHEP 10 (2024) 063, arXiv:2310.02189.
     with the Bekenstein–Hawking entropy. It does not define the diamond.
   - §1, gluing: caustics are handled with a second, overlapping diamond in Figs. 10 and 12. Fig. 8
     shows the cap cut, not a caustic, and is no longer cited.
+- **Tenth version:** a further check against the paper. Corrections:
+  - Open point 4 asked whether the corner boost is the modular flow of the fixed-area algebra.
+    That was the wrong question: Â is constant at fixed area, so the flow is trivial there. On
+    B(H_D) the modular group of ρ_D = e^{−Â/4G_Nℏ}/Z_{D,1} is the corner boost at η = −2πt, by
+    (5.39a) and (5.22). AQG7 now states this as my elementary observation, and open point 4 now
+    lists what remains open.
 
 ## 1. What the paper does
 
@@ -350,10 +356,12 @@ Linking axioms connect the last two.
 - **AQG7, corner-boost (modular) weight.**
   - Gluing the future half of a diamond to its time reflection, with the corner boost continued to
     imaginary rapidity iπ, gives C_D† C_D = P_D e^{−A/4G_Nℏ} P_D.
-  - So closed amplitudes assign weight e^{−A/4G_Nℏ}. My interpretation, not the paper's statement:
-    the paper proves the weight and states KMS only for the AdS Hartle–Hawking state (5.49). The
-    trace weights are a corner "KMS" structure
-    for the boost generator K = A/8πG_N at β = 2π.
+  - So closed amplitudes assign weight e^{−A/4G_Nℏ}. The paper states KMS only for the AdS
+    Hartle–Hawking state (5.49).
+  - My observation, not stated in the paper: on the finite-dimensional H_D, with
+    ρ_D = e^{−Â/4G_Nℏ}/Z_{D,1} (5.39a) and Â commuting with P_D, the modular group of ρ_D on B(H_D)
+    is Ad ρ_D^{it} = Ad e^{−2πitK̂/ℏ}, the corner boost α_η of (5.22) at η = −2πt. So ρ_D is KMS
+    for the corner boost at β = 2π. This is elementary once (5.39a) holds.
   - Revision: this is new. It is the AQG counterpart of the Bisognano–Wichmann / KMS identification
     explored in the library's scout memos, here **at the corner** and by construction.
 - **AQG8, derived Hilbert spaces, traces and null states.**
@@ -430,9 +438,13 @@ Linking axioms connect the last two.
 3. **C*- versus von Neumann level.** The entangling-product reduction (AQG5) and clock projections
    (AQG4) are von Neumann-level operations. Whether AQG should be stated for W*-algebras, as the
    amplitude layer naturally is.
-4. **Corner modular structure.** AQG7's weight looks like a KMS condition for K at β = 2π on the
-   corner algebra. It should be compared precisely with Tomita–Takesaki: is the corner boost the
-   modular flow of the fixed-area algebra in the state P_D e^{−A/4G_Nℏ}?
+4. **Corner modular structure.** On B(H_D) the corner boost is the modular flow of ρ_D (AQG7).
+   On a fixed-area subspace Â is constant, so that flow is trivial there; the modular content lies
+   in how the full diamond algebra connects different areas. What remains open:
+   - the infinite-dimensional cases, such as JT gravity coupled to matter, where Tr W = ∞ (2.17b)
+     and ρ_D is a weight, not a normal state;
+   - whether, in a semiclassical limit, this flow reduces to a Bisognano–Wichmann-type geometric
+     boost of the graviton algebra.
 5. **Rigour.** The finiteness proof's one-loop inputs and the existence-of-states estimate would have
    to become hypotheses or theorems before any formalization.
 6. **Matter, other dimensions, Λ ≠ 0.** The paper is 4D vacuum, with Λ entering only mildly. JT shows
