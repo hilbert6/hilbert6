@@ -101,6 +101,70 @@ block_component +directive contributeCards where
     }
     return html%{ <div class="feature-grid contribute-grid">{cards}</div> }
 
+/-- The caption of the causal-diamond diagram, on the landing page and the Papers page. -/
+def diamondCaption : String :=
+  "Algebraic quantum field theory's axiom 3 in one picture: the diamonds B₁ and B₂ are spacelike separated inside B, so their observables commute."
+
+/--
+The causal-diamond diagram of the landing page, with its caption, set beside the page title, to its
+right; the contents of the directive are the introduction under the title, beside the diagram. The
+directive is placed first on the page.
+-/
+block_component +directive titleFigure where
+  toHtml _ _ _ goB contents := do
+    return html%{
+      <figure class="page-title-figure">
+        {diamondDiagram}
+        <figcaption>{diamondCaption}</figcaption>
+      </figure>
+      <div class="page-title-intro">{← contents.mapM goB}</div>
+    }
+
+/--
+A paper of the Papers page: its title, its link (relative to the root of the website, or `none`
+when the paper is not yet available), its authors and its status: the year, or "In preparation".
+-/
+structure Paper where
+  title : String
+  url : Option String
+  authors : Array String
+  info : String
+
+/-- The papers of the Papers page, in order. -/
+def paperList : Array Paper := #[
+  { title := "h6: A Lean 4 formalisation of axiomatic physical theories",
+    url := some (papersPath ++ "hilbert6.pdf"), authors := #["Kelly J Davis"], info := "2026" },
+  { title := "h6: A Lean 4 formalisation of Haag–Kastler axioms in Minkowski and curved-spacetime",
+    url := none, authors := #["Kelly J Davis"], info := "In preparation" },
+  { title := "h6: A Lean 4 formalisation of bounded and unbounded spectral theorems",
+    url := none, authors := #["Kelly J Davis"], info := "In preparation" },
+  { title := "h6: A Lean 4 formalisation of Tomita–Takesaki theory",
+    url := none, authors := #["Kelly J Davis"], info := "In preparation" }
+]
+
+/--
+The list of papers: the title of each, linking to the paper when it is available, then its
+authors and its status.
+-/
+block_component +directive papers where
+  toHtml _ _ _ _ _ := do
+    let items : Array Html := paperList.map fun p =>
+      let title : Html := match p.url with
+        | some u => html%{ <a class="publication-title" href={u}>{p.title}</a> }
+        | none => html%{ <span class="publication-title">{p.title}</span> }
+      let authors : Array Html := p.authors.map fun (a : String) => html%{ <li>{a}</li> }
+      let status : Html :=
+        if p.url.isSome then html%{ <span class="publication-info">{p.info}</span> }
+        else html%{ <span class="publication-info publication-pending">{p.info}</span> }
+      html%{
+        <li class="publication">
+          {title}
+          <ol class="publication-authors">{authors}</ol>
+          {status}
+        </li>
+      }
+    return html%{ <ul class="publications">{items}</ul> }
+
 /-- A coloured band with a heading, the contents of the directive and a button. -/
 block_component +directive callout (heading : String) (label : String) (url : String) where
   toHtml _ _ _ goB contents := do
@@ -133,9 +197,7 @@ block_component +directive hero where
         </div>
         <figure class="landing-hero-figure">
           {diamondDiagram}
-          <figcaption>
-            {"Algebraic quantum field theory's axiom 3 in one picture: the diamonds B₁ and B₂ are spacelike separated inside B, so their observables commute."}
-          </figcaption>
+          <figcaption>{diamondCaption}</figcaption>
         </figure>
       </section>
     }
