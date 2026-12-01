@@ -6,3 +6,4 @@ import Site.FrontPage
 import Site.About
 import Site.Roadmap
 import Site.GetInvolved
+import Site.Papers

@@ -11,7 +11,7 @@ Three documents written with [Verso](https://github.com/leanprover/verso):
 
 All three share one look: the verso-web-components design tokens with a deep-teal accent, and the
 same header with the "hilbert6" wordmark and the navigation About, Tutorial, Roadmap, Get involved,
-Reference manual, Blueprint, API docs.
+Reference manual, Blueprint, API docs, Papers.
 
 This directory is a Lake package of its own. It requires hilbert6 from `..`, so the Lean
 examples on the page are elaborated against the library itself.
@@ -26,14 +26,16 @@ examples on the page are elaborated against the library itself.
   The header, the design tokens and the stylesheet are also used by the books.
 - `Site/Components.lean`: the page directives (hero, sections, code gallery, the feature cards in
   grouped rails, `pageToc`,
-  `anchoredHeading`, and the Get Involved page's `sideFigure`, `contributeSteps`, `contributeCards` and
-  `callout`),
+  `anchoredHeading`, the Get Involved page's `sideFigure`, `contributeSteps`, `contributeCards` and
+  `callout`, and the Papers page's `titleFigure` and `papers`),
   built on verso-web-components.
 - `Site/Diagram.lean`: the causal-diamond diagram, as inline SVG.
 - `Site/CardArt.lean`: the illustrations of the feature cards (generated; see `static_files/`).
 - `Site/FrontPage.lean`: the landing page.
-- `Site/About.lean`, `Site/Roadmap.lean`, `Site/GetInvolved.lean`: the About, Roadmap and Get Involved
-  pages, at `about/`, `roadmap/` and `get-involved/`.
+- `Site/About.lean`, `Site/Roadmap.lean`, `Site/GetInvolved.lean`, `Site/Papers.lean`: the About,
+  Roadmap, Get Involved and Papers pages, at `about/`, `roadmap/`, `get-involved/` and `papers/`. The
+  papers listed on the Papers page are `paperList` in `Site/Components.lean`; their PDFs are in
+  `static_files/papers/` and are published at `papers/`.
 - `Book/Theme.lean`: what the two books share: their stylesheet (the website's, plus `bookCss`, which
   restyles the manual genre), their HTML configuration `Book.config` and `Book.replaceHeader`,
   which puts the website header on every page.

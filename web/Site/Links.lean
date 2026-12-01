@@ -68,6 +68,9 @@ def roadmapPath : String := "roadmap/"
 /-- The Get Involved page, relative to the root of the website. -/
 def getInvolvedPath : String := "get-involved/"
 
+/-- The Papers page, relative to the root of the website. -/
+def papersPath : String := "papers/"
+
 /-- The documentation links of the footer, given the roots of the tutorial and the reference manual. -/
 def docLinksFrom (tutorialRoot manualRoot : String) : Array (String × String) := #[
   ("Tutorial", tutorialRoot),
@@ -88,7 +91,8 @@ def navLinksFrom (siteRoot tutorialRoot manualRoot : String) : Array (String × 
   ("Get involved", siteRoot ++ getInvolvedPath),
   ("Reference manual", manualRoot),
   ("Blueprint", blueprintUrl),
-  ("API docs", docsUrl)
+  ("API docs", docsUrl),
+  ("Papers", siteRoot ++ papersPath)
 ]
 
 /-- The navigation links of the website. -/
