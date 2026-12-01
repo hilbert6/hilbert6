@@ -61,6 +61,13 @@ The first release, 1.0, is in preparation.
   `Hilbert6/AQFT/PositiveEnergyHalfPlane.lean`), and the reference manual has a chapter on it.
 
 - The website has About, Roadmap and Get Involved pages, and the header on every page links to them.
+- The website has a Papers page, at `papers/`, linked from the header of every page (website, books,
+  blueprint, API docs and 404 page) after API docs. An introduction under its title stands beside
+  the landing page's causal-diamond diagram and its caption, to the right. It lists "h6: A Lean 4
+  formalisation of axiomatic physical theories" (2026), whose PDF is published at
+  `papers/hilbert6.pdf`, and three papers in preparation: on the Haag–Kastler axioms in Minkowski
+  and curved spacetime, on the bounded and unbounded spectral theorems, and on Tomita–Takesaki
+  theory.
 
 - The home page's "What is currently formalised" section has eleven illustrated cards in four
   horizontally scrolling rails (operator algebra and spectral theory, spacetime and axioms, modular
