@@ -85,8 +85,9 @@ examples on the page are elaborated against the library itself.
   standalone copies of the card illustrations. These, and `Site/CardArt.lean` (the card
   illustrations as inline SVG, in `currentColor` with the accent colours `--card-accent-1` and
   `--card-accent-2`), are written by `scripts/gen_hero_background.py`: run it from the repository
-  root after changing a drawing. `axiom3-spin-light.svg` and `axiom3-spin-dark.svg` are the hero's
-  turning picture of axiom 3 in 2+1 dimensions (SMIL-animated, shown by theme), written by
+  root after changing a drawing. `axiom3-spin-light.svg` and `axiom3-spin-dark.svg` are the turning
+  picture of axiom 3 in 2+1 dimensions of the hero and of the repository's `README.md`
+  (SMIL-animated, shown by theme), written by
   `scripts/gen_axiom3_spin.py`, which needs fontTools and TeX Live's fonts.
 - `redirects/`: static pages copied over the root of the published site, with the same paths as
   there, so that links to these addresses keep working. `guide.html`, `axioms.html`, the eight

@@ -65,7 +65,9 @@ The first release, 1.0, is in preparation.
   B, B₁ and B₂ are translucent double cones, B₁'s light cones are dashed, and the picture and its
   t, x and y axes turn about the time axis of B. It is an SVG animation in the colours of the light
   and dark themes (`web/static_files/axiom3-spin-light.svg`, `axiom3-spin-dark.svg`), written by
-  `scripts/gen_axiom3_spin.py`; the caption is unchanged.
+  `scripts/gen_axiom3_spin.py`; the caption is unchanged. The repository's
+  `README.md` shows the same picture, and the flat copies `axiom3-diagram-light.svg` and
+  `axiom3-diagram-dark.svg` it showed are removed.
 - The website has a Papers page, at `papers/`, linked from the header of every page (website, books,
   blueprint, API docs and 404 page) after API docs. An introduction under its title stands beside
   the landing page's causal-diamond diagram and its caption, to the right. It lists "h6: A Lean 4

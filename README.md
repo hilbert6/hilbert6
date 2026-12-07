@@ -6,8 +6,8 @@ Official website at <https://hilbert6.org/>.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="web/static_files/axiom3-diagram-dark.svg">
-    <img src="web/static_files/axiom3-diagram-light.svg" width="320" alt="A causal diamond B containing two smaller diamonds B₁ and B₂. Dashed light-cone lines from B₁ bound its causal future and past, and B₂ lies outside them.">
+    <source media="(prefers-color-scheme: dark)" srcset="web/static_files/axiom3-spin-dark.svg">
+    <img src="web/static_files/axiom3-spin-light.svg" width="360" alt="A causal diamond B, a translucent double cone, turns about its time axis. Inside it two smaller diamonds B₁ and B₂ circle the axis, passing in front of and behind one another, and the dashed light cones of the tips of B₁ never reach B₂.">
   </picture>
 </p>
 
