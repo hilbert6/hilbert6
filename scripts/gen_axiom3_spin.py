@@ -2,8 +2,9 @@
 """Generate the turning picture of axiom 3 on the landing page of the website.
 
 Writes `web/static_files/axiom3-spin-light.svg` and `web/static_files/axiom3-spin-dark.svg`, in the
-colours of the website's light and dark themes; the hero shows one or the other according to the
-theme (`Site.Components.hero`, `Site.siteCss`). The caption is the HTML caption of the hero, not part
+colours of the website's light and dark themes. The website's hero shows one or the other
+according to the theme (`Site.Components.hero`, `Site.siteCss`), and the repository's `README.md`
+according to the reader's colour scheme. The caption is the HTML caption of the hero, not part
 of the picture.
 
 The picture is the landing page's picture of axiom 3 of algebraic quantum field theory (local
