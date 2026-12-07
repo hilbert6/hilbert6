@@ -29,7 +29,8 @@ examples on the page are elaborated against the library itself.
   `anchoredHeading`, the Get Involved page's `sideFigure`, `contributeSteps`, `contributeCards` and
   `callout`, and the Papers page's `titleFigure` and `papers`),
   built on verso-web-components.
-- `Site/Diagram.lean`: the causal-diamond diagram, as inline SVG.
+- `Site/Diagram.lean`: the causal-diamond diagram of the Get Involved and Papers pages and the
+  tutorial, as inline SVG.
 - `Site/CardArt.lean`: the illustrations of the feature cards (generated; see `static_files/`).
 - `Site/FrontPage.lean`: the landing page.
 - `Site/About.lean`, `Site/Roadmap.lean`, `Site/GetInvolved.lean`, `Site/Papers.lean`: the About,
@@ -84,7 +85,9 @@ examples on the page are elaborated against the library itself.
   standalone copies of the card illustrations. These, and `Site/CardArt.lean` (the card
   illustrations as inline SVG, in `currentColor` with the accent colours `--card-accent-1` and
   `--card-accent-2`), are written by `scripts/gen_hero_background.py`: run it from the repository
-  root after changing a drawing.
+  root after changing a drawing. `axiom3-spin-light.svg` and `axiom3-spin-dark.svg` are the hero's
+  turning picture of axiom 3 in 2+1 dimensions (SMIL-animated, shown by theme), written by
+  `scripts/gen_axiom3_spin.py`, which needs fontTools and TeX Live's fonts.
 - `redirects/`: static pages copied over the root of the published site, with the same paths as
   there, so that links to these addresses keep working. `guide.html`, `axioms.html`, the eight
   `sec10-*.html` section pages and `site/index.html` each hold a page that redirects at once
@@ -115,7 +118,7 @@ from `Tutorial.lean` with `{include 1 Tutorial.<Name>}`. Each chapter is one HTM
   :::::
   ```
 - Figures: `:::figure "diamond"` followed by the caption and `:::` shows the causal-diamond diagram
-  of the landing page (`Site/Diagram.lean`). Further diagrams are added to `Tutorial.diagrams`.
+  of the Get Involved page (`Site/Diagram.lean`). Further diagrams are added to `Tutorial.diagrams`.
 - Proof states: Verso shows the goal after a tactic when the reader clicks it. To show every goal
   without a click, as in a worked proof, wrap the Lean block in `goals`:
 

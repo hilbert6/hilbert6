@@ -220,7 +220,10 @@ main.landing { overflow-x: clip; }
 .landing-lede p { font-size: var(--fs-md); color: var(--color-text-light); margin: var(--space-6) 0 0; line-height: 1.6; }
 .landing-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 .landing-buttons .button { padding: var(--space-3) var(--space-6); text-decoration: none; }
-.landing-hero-figure { margin: 0; justify-self: center; width: 100%; max-width: 420px; }
+.landing-hero-figure { margin: 0; justify-self: center; width: 100%; max-width: 480px; }
+.axiom3-spin { display: block; width: 100%; height: auto; }
+.axiom3-spin-dark, .dark-theme .axiom3-spin-light { display: none; }
+.dark-theme .axiom3-spin-dark { display: block; }
 .landing-hero-figure figcaption { font-size: var(--fs-sm); color: var(--color-text-light); text-align: center; margin-top: var(--space-2); }
 
 .st-diagram { width: 100%; height: auto; display: block; }

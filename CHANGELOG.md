@@ -61,6 +61,11 @@ The first release, 1.0, is in preparation.
   `Hilbert6/AQFT/PositiveEnergyHalfPlane.lean`), and the reference manual has a chapter on it.
 
 - The website has About, Roadmap and Get Involved pages, and the header on every page links to them.
+- The home page's picture of axiom 3 is three-dimensional and turns: in 2+1 dimensions the diamonds
+  B, B₁ and B₂ are translucent double cones, B₁'s light cones are dashed, and the picture and its
+  t, x and y axes turn about the time axis of B. It is an SVG animation in the colours of the light
+  and dark themes (`web/static_files/axiom3-spin-light.svg`, `axiom3-spin-dark.svg`), written by
+  `scripts/gen_axiom3_spin.py`; the caption is unchanged.
 - The website has a Papers page, at `papers/`, linked from the header of every page (website, books,
   blueprint, API docs and 404 page) after API docs. An introduction under its title stands beside
   the landing page's causal-diamond diagram and its caption, to the right. It lists "h6: A Lean 4
