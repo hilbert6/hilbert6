@@ -15,7 +15,7 @@ The first release, 1.0, is in preparation.
     Axiom 7 extended to Borel outcome sets (Lüders);
   - Axiom 2 is the separate bridge structure `HallObservableCorrespondence`.
 
-  The chapter's 55 declarations are stated in Lean, with `sorry` proofs, in
+  The chapter's 55 declarations are formalized and proved in Lean, with no `sorry`, in
   `Hilbert6/QM/Hall/DensityMatrix/`.
 - The project is renamed from physicslib4 to hilbert6, after Hilbert's sixth problem, and moves to
   its own organisation and domain:

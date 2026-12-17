@@ -38,6 +38,7 @@ Hall's pure-state axioms (Sections~3.6 and~3.7 of the source text), in which the
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-19.6, def:non-negative-operator, def:identity-operator}
     In Lean, condition 2 of Definition~\ref{def:hall-19.6} reads $0 \le T \Rightarrow 0 \le \Phi(T)$, where $\le$ on $\mathcal{B}(\mathbf{H})$ is the Loewner order, for which $0 \le T$ exactly when $T$ is self-adjoint and non-negative (\texttt{ContinuousLinearMap.nonneg\_iff\_isPositive}), and $\le$ on $\mathbb{C}$ is the partial order in which $0 \le z$ means that $z$ is real and non-negative (\texttt{Complex.nonneg\_iff}). With this order $\mathcal{B}(\mathbf{H})$ is a C*-algebra and a star-ordered ring, so the continuous functional calculus bounds apply: $A \le \left\| A \right\|\mathbf{1}$ (\texttt{IsSelfAdjoint.le\_algebraMap\_norm\_self}) and $-\left\| A \right\|\mathbf{1} \le A$ (\texttt{IsSelfAdjoint.neg\_algebraMap\_norm\_le\_self}), where $\texttt{algebraMap}\, \mathbb{R}\, \mathcal{B}(\mathbf{H})\, r = r\mathbf{1}$ (\texttt{Algebra.algebraMap\_eq\_smul\_one}). So $0 \le \left\| A \right\|\mathbf{1} - A$ and $0 \le \left\| A \right\|\mathbf{1} + A$, and condition 2 with linearity and $\Phi(\mathbf{1}) = 1$ gives $0 \le \left\| A \right\| - \Phi(A)$ and $0 \le \left\| A \right\| + \Phi(A)$ in $\mathbb{C}$. By \texttt{Complex.le\_def} the first gives $\operatorname{Im}\Phi(A) = 0$ and $\operatorname{Re}\Phi(A) \le \left\| A \right\|$, and the second gives $-\left\| A \right\| \le \operatorname{Re}\Phi(A)$.
 \end{proof}
@@ -50,6 +51,7 @@ Hall's pure-state axioms (Sections~3.6 and~3.7 of the source text), in which the
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $P \in \mathcal{B}(\mathbf{H})$ be a bounded orthogonal projection. Then $\Phi(P)$ is real and $0 \le \Phi(P) \le 1$. In particular, for a self-adjoint operator $A$ and a Borel set $E \subset \mathbb{R}$, $\Phi(\mu^A(E))$ is real and lies in $\lbrack 0, 1 \rbrack$, so $\operatorname{Re}\Phi(\mu^A(E)) \in \lbrack 0, 1 \rbrack$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-19.6, def:bounded-orthogonal-projection, def:non-negative-operator, lmm:adjoint-algebra, def:identity-operator, def:projection-valued-measure, def:spectral-measure}
     Since $P^* = P$ and $P^2 = P$~(\ref{def:bounded-orthogonal-projection}), $\left< \psi, P\psi \right> = \left< P\psi, P\psi \right> = \left\| P\psi \right\|^2 \ge 0$, so $P$ is self-adjoint and non-negative~(\ref{def:non-negative-operator}) (in Mathlib, \texttt{ContinuousLinearMap.IsPositive.of\_isStarProjection}). The operator $\mathbf{1} - P$ is again a bounded orthogonal projection (\texttt{IsStarProjection.one\_sub}): it is self-adjoint by Lemma~\ref{lmm:adjoint-algebra}, and $(\mathbf{1} - P)^2 = \mathbf{1} - 2P + P^2 = \mathbf{1} - P$. By condition 2 of Definition~\ref{def:hall-19.6}, $\Phi(P)$ and $\Phi(\mathbf{1} - P) = 1 - \Phi(P)$ are both real and non-negative, which is the claim. The final sentence is the case $P = \mu^A(E)$, a bounded orthogonal projection by Definition~\ref{def:projection-valued-measure} applied to the spectral measure~(\ref{def:spectral-measure}).
 \end{proof}
@@ -65,6 +67,7 @@ A state and a self-adjoint operator together determine a probability measure on 
     Let $\Phi \in \mathcal{S}(\mathbf{H})$, let $A$ be a self-adjoint operator on $\mathbf{H}$, and let $E_0, E_1, \ldots$ be pairwise disjoint Borel subsets of $\mathbb{R}$, with union $E$. Then the non-negative reals $r_j = \operatorname{Re}\Phi(\mu^A(E_j))$ have sum $\operatorname{Re}\Phi(\mu^A(E))$, that is, in Lean, $\texttt{HasSum}\ r\ (\operatorname{Re}\Phi(\mu^A(E)))$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-19.6, def:projection-valued-measure, def:spectral-measure, lmm:hall-19.6-projection}
     Write $S_n = \sum_{j < n} \mu^A(E_j)$. By condition 3 of Definition~\ref{def:projection-valued-measure}, $S_n\psi \to \mu^A(E)\psi$ in norm for every $\psi \in \mathbf{H}$. By condition 3 of Definition~\ref{def:hall-19.6}, $\Phi(S_n) \to \Phi(\mu^A(E))$, and by linearity $\Phi(S_n) = \sum_{j<n} \Phi(\mu^A(E_j))$ (\texttt{map\_sum}). Taking real parts, which is continuous (\texttt{Complex.continuous\_re}) and additive (\texttt{Complex.re\_sum}), the partial sums $\sum_{j<n} r_j$ converge to $\operatorname{Re}\Phi(\mu^A(E))$. Each $r_j \ge 0$ by Lemma~\ref{lmm:hall-19.6-projection}, and for a sequence of non-negative reals convergence of the partial sums is equivalent to \texttt{HasSum} (\texttt{hasSum\_iff\_tendsto\_nat\_of\_nonneg}), which is the claim.
 \end{proof}
@@ -81,6 +84,7 @@ A state and a self-adjoint operator together determine a probability measure on 
     By Lemma~\ref{lmm:hall-19.6-projection}, $\Phi(\mu^A(E))$ is a real number in $\lbrack 0, 1 \rbrack$, so the right-hand side is that number.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-19.6-projection, lmm:spectral-state-countably-additive, def:projection-valued-measure, def:hall-19.6}
     Set $m(E) = \texttt{ENNReal.ofReal}(\operatorname{Re}\Phi(\mu^A(E)))$ for measurable $E$. Then $m(\emptyset) = 0$, since $\mu^A(\emptyset) = 0$ (Definition~\ref{def:projection-valued-measure}) and $\Phi(0) = 0$. For pairwise disjoint measurable $E_j$ with union $E$, Lemma~\ref{lmm:spectral-state-countably-additive} gives $\operatorname{Re}\Phi(\mu^A(E)) = \sum_j r_j$ (\texttt{HasSum.tsum\_eq}) with $r_j \ge 0$ (Lemma~\ref{lmm:hall-19.6-projection}) and $r$ summable, so $m(E) = \texttt{ENNReal.ofReal}(\sum_j r_j) = \sum_j \texttt{ENNReal.ofReal}(r_j) = \sum_j m(E_j)$ (\texttt{ENNReal.ofReal\_tsum\_of\_nonneg}). Hence $\nu^A_\Phi \equiv \texttt{MeasureTheory.Measure.ofMeasurable}\ m$ is a measure, with $\nu^A_\Phi(E) = m(E)$ for measurable $E$ (\texttt{MeasureTheory.Measure.ofMeasurable\_apply}). Uniqueness: a measure is determined by its values on measurable sets (\texttt{MeasureTheory.Measure.ext}).
 \end{proof}
@@ -93,6 +97,7 @@ A state and a self-adjoint operator together determine a probability measure on 
     The measure $\nu^A_\Phi$ of Lemma~\ref{lmm:spectral-state-measure} is a probability measure: $\nu^A_\Phi(\mathbb{R}) = 1$, that is, \texttt{IsProbabilityMeasure} $\nu^A_\Phi$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:spectral-state-measure, def:projection-valued-measure, def:hall-19.6}
     $\mathbb{R}$ is measurable, so $\nu^A_\Phi(\mathbb{R}) = \texttt{ENNReal.ofReal}(\operatorname{Re}\Phi(\mu^A(\mathbb{R})))$ by Lemma~\ref{lmm:spectral-state-measure}. Since $\mu^A(\mathbb{R}) = \mathbf{1}$ (Definition~\ref{def:projection-valued-measure}) and $\Phi(\mathbf{1}) = 1$ (condition 1 of Definition~\ref{def:hall-19.6}), this is $\texttt{ENNReal.ofReal}\ 1 = 1$, which is the field \texttt{measure\_univ} of \texttt{IsProbabilityMeasure}.
 \end{proof}
@@ -105,6 +110,7 @@ A state and a self-adjoint operator together determine a probability measure on 
     For every Borel set $\Delta$, $0 < \nu^A_\Phi(\Delta)$ if and only if $0 < \operatorname{Re}\Phi(\mu^A(\Delta))$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:spectral-state-measure}
     Rewrite $\nu^A_\Phi(\Delta)$ by Lemma~\ref{lmm:spectral-state-measure} and apply $0 < \texttt{ENNReal.ofReal}\, r \iff 0 < r$ (\texttt{ENNReal.ofReal\_pos}).
 \end{proof}

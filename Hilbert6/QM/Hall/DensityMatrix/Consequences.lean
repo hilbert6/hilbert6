@@ -56,8 +56,9 @@ The distribution of Axiom 6 is the measure of the state: μ^A_Φ = ν^A_Φ, the 
 Blueprint: lmm:hall-distribution-eq
 -/
 theorem distribution_eq (S : HallDensityMatrix H) (Φ : ExpectationFamily H) (A : H →ₗ.[ℂ] H)
-    (hA : IsSelfAdjoint A) : S.distribution Φ A hA = spectralStateMeasure Φ hA := by
-  sorry
+    (hA : IsSelfAdjoint A) : S.distribution Φ A hA = spectralStateMeasure Φ hA :=
+  Measure.ext fun E hE => by
+    rw [S.distribution_apply Φ A hA E hE, spectralStateMeasure_apply Φ hA hE]
 
 /--
 The distribution μ^A_Φ of Axiom 6 is a probability measure on ℝ. That it equals the measure
@@ -67,7 +68,8 @@ Blueprint: thrm:distribution-probability-measure
 -/
 instance isProbabilityMeasure_distribution (S : HallDensityMatrix H) (Φ : ExpectationFamily H)
     (A : H →ₗ.[ℂ] H) (hA : IsSelfAdjoint A) : IsProbabilityMeasure (S.distribution Φ A hA) := by
-  sorry
+  rw [distribution_eq]
+  exact isProbabilityMeasure_spectralStateMeasure Φ hA
 
 /--
 A self-adjoint operator A has finite expectation in the state Φ if λ ↦ λ is integrable for
@@ -102,7 +104,22 @@ theorem expectation_toPMap (S : HallDensityMatrix H) (Φ : ExpectationFamily H)
     {A : H →L[ℂ] H} (hA : IsSelfAdjoint A) :
     S.HasFiniteExpectation Φ (A.toPMap ⊤) (isSelfAdjoint_toPMap hA) ∧
       (S.expectation Φ (A.toPMap ⊤) (isSelfAdjoint_toPMap hA) : ℂ) = Φ A := by
-  sorry
+  refine ⟨?_, ?_⟩
+  · rw [HasFiniteExpectation, distribution_eq]
+    exact integrable_id_spectralStateMeasure Φ hA
+  · have hg : (fun x : ℝ => (((Set.Icc (-‖A‖) ‖A‖).indicator id x : ℝ) : ℂ)) ∈
+        Spectral.BddMeasurable ℝ := by
+      refine ⟨(Complex.measurable_ofReal.comp (measurable_id.indicator measurableSet_Icc)),
+        ‖A‖, fun x => ?_⟩
+      dsimp only
+      by_cases hx : x ∈ Set.Icc (-‖A‖) ‖A‖
+      · rw [Set.indicator_of_mem hx, Complex.norm_real, id, Real.norm_eq_abs]
+        exact abs_le.2 hx
+      · rw [Set.indicator_of_notMem hx]
+        simp
+    rw [expectation, distribution_eq, integral_id_eq_integral_truncation Φ hA,
+      ← integral_complex_ofReal,
+      ← apply_integral_spectralMeasure Φ _ hg, integral_truncation_spectralMeasure_toPMap hA]
 
 /-! ### Pure states -/
 
@@ -114,8 +131,10 @@ Blueprint: lmm:hall-vector-state-distribution
 -/
 theorem distribution_vectorState (S : HallDensityMatrix H) {ψ : H} (hψ : ‖ψ‖ = 1)
     (A : H →ₗ.[ℂ] H) (hA : IsSelfAdjoint A) :
-    S.distribution (vectorState ψ hψ) A hA = (spectralMeasure hA).assoc ψ := by
-  sorry
+    S.distribution (vectorState ψ hψ) A hA = (spectralMeasure hA).assoc ψ :=
+  Measure.ext fun E hE => by
+    rw [S.distribution_apply _ A hA E hE, vectorState_apply,
+      ← ProjectionValuedMeasure.assoc_apply _ ψ hE, ENNReal.ofReal_toReal (measure_ne_top _ _)]
 
 /-! ### Collapse -/
 
@@ -136,7 +155,13 @@ theorem collapse_singleton (S : HallDensityMatrix H) (Φ : ExpectationFamily H)
       ∀ B : H →L[ℂ] H, S.collapse Φ A hA {c} (measurableSet_singleton c) hpos B =
         Φ (eigenvalueProjection hA c ∘L B ∘L eigenvalueProjection hA c) /
           Φ (eigenvalueProjection hA c) := by
-  sorry
+  have hre : 0 < (Φ (eigenvalueProjection hA c)).re :=
+    ENNReal.ofReal_pos.1 (S.distribution_apply Φ A hA {c} (measurableSet_singleton c) ▸ hpos)
+  refine ⟨(eigenvalueProjection_ne_zero_iff hA c).1 fun h0 => ?_, ?_,
+    S.collapse_apply Φ A hA {c} (measurableSet_singleton c) hpos⟩
+  · rw [h0, map_zero, Complex.zero_re] at hre
+    exact lt_irrefl _ hre
+  · exact Complex.lt_def.2 ⟨hre, ((Φ.apply_spectralMeasure hA {c}).1).symm⟩
 
 /--
 The post-measurement state: if μ^A_Φ(Δ) > 0 for a Borel set Δ, then Re Φ(μ^A(Δ)) > 0, and
@@ -149,8 +174,9 @@ theorem collapse_eq (S : HallDensityMatrix H) (Φ : ExpectationFamily H) (A : H 
     (hpos : 0 < S.distribution Φ A hA Δ) :
     ∃ h : 0 < (Φ (spectralMeasure hA Δ)).re,
       S.collapse Φ A hA Δ hΔ hpos =
-        Φ.luders (spectralMeasure hA Δ) ((spectralMeasure hA).isStarProjection_apply Δ) h := by
-  sorry
+        Φ.luders (spectralMeasure hA Δ) ((spectralMeasure hA).isStarProjection_apply Δ) h :=
+  ⟨ENNReal.ofReal_pos.1 (S.distribution_apply Φ A hA Δ hΔ ▸ hpos), ExpectationFamily.ext fun B => by
+    rw [S.collapse_apply, ExpectationFamily.luders_apply]⟩
 
 end HallDensityMatrix
 

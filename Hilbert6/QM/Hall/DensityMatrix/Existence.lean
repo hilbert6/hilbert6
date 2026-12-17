@@ -81,8 +81,8 @@ Blueprint: lmm:hall-canonical-fields-axioms
 -/
 theorem canonicalDistribution_apply (Φ : ExpectationFamily H) (A : H →ₗ.[ℂ] H)
     (hA : IsSelfAdjoint A) (E : Set ℝ) (hE : MeasurableSet E) :
-    canonicalDistribution Φ A hA E = ENNReal.ofReal (Φ (spectralMeasure hA E)).re := by
-  sorry
+    canonicalDistribution Φ A hA E = ENNReal.ofReal (Φ (spectralMeasure hA E)).re :=
+  spectralStateMeasure_apply Φ hA hE
 
 /--
 The canonical collapse satisfies Axiom 7: its value at B is Φ(μ^A(Δ) B μ^A(Δ))/Φ(μ^A(Δ)).
@@ -93,8 +93,8 @@ theorem canonicalCollapse_apply (Φ : ExpectationFamily H) (A : H →ₗ.[ℂ] H
     (hA : IsSelfAdjoint A) (Δ : Set ℝ) (hΔ : MeasurableSet Δ)
     (hpos : 0 < canonicalDistribution Φ A hA Δ) (B : H →L[ℂ] H) :
     canonicalCollapse Φ A hA Δ hΔ hpos B =
-      Φ (spectralMeasure hA Δ ∘L B ∘L spectralMeasure hA Δ) / Φ (spectralMeasure hA Δ) := by
-  sorry
+      Φ (spectralMeasure hA Δ ∘L B ∘L spectralMeasure hA Δ) / Φ (spectralMeasure hA Δ) :=
+  ExpectationFamily.luders_apply _ _ _ _ B
 
 /--
 The canonical evolution satisfies Axiom 8: its value at A is Φ(U(t) A U(−t)).
@@ -106,7 +106,7 @@ theorem canonicalEvolution_apply {Hm : H →ₗ.[ℂ] H} (hH : IsSelfAdjoint Hm)
     canonicalEvolution hH t Φ A =
       Φ (((expUnitary hH t : H ≃L[ℂ] H) : H →L[ℂ] H) ∘L A ∘L
         ((expUnitary hH (-t) : H ≃L[ℂ] H) : H →L[ℂ] H)) := by
-  sorry
+  rw [canonicalEvolution, ExpectationFamily.conjugate_apply, adjoint_expUnitary]
 
 namespace HallDensityMatrix
 
@@ -133,7 +133,20 @@ S'.hamiltonian then S = S'.
 Blueprint: thrm:hall-density-matrix-ext
 -/
 theorem ext {S S' : HallDensityMatrix H} (h : S.hamiltonian = S'.hamiltonian) : S = S' := by
-  sorry
+  obtain ⟨H₁, hs₁, d₁, da₁, c₁, ca₁, e₁, ea₁⟩ := S
+  obtain ⟨H₂, hs₂, d₂, da₂, c₂, ca₂, e₂, ea₂⟩ := S'
+  subst h
+  obtain rfl : d₁ = d₂ := by
+    funext Φ A hA
+    ext E hE
+    rw [da₁ _ _ _ _ hE, da₂ _ _ _ _ hE]
+  obtain rfl : c₁ = c₂ := by
+    funext Φ A hA Δ hΔ hpos
+    exact ExpectationFamily.ext fun B => by rw [ca₁, ca₂]
+  obtain rfl : e₁ = e₂ := by
+    funext t Φ
+    exact ExpectationFamily.ext fun B => by rw [ea₁, ea₂]
+  rfl
 
 /--
 For every self-adjoint operator Ĥ there is a Hall density-matrix system with Hamiltonian Ĥ.

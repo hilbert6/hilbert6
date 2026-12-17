@@ -121,7 +121,16 @@ Blueprint: lmm:hall-19.6-real
 -/
 theorem apply_isSelfAdjoint (Φ : ExpectationFamily H) {A : H →L[ℂ] H} (hA : IsSelfAdjoint A) :
     (Φ A).im = 0 ∧ -‖A‖ ≤ (Φ A).re ∧ (Φ A).re ≤ ‖A‖ := by
-  sorry
+  have hc : Φ (algebraMap ℝ (H →L[ℂ] H) ‖A‖) = ‖A‖ := by
+    rw [Algebra.algebraMap_eq_smul_one, ← Complex.coe_smul, map_smul, ← coe_toLinearMap,
+      Φ.map_one, smul_eq_mul, mul_one]
+  have h1 := Φ.nonneg _ (sub_nonneg.2 (hA.le_algebraMap_norm_self A))
+  have h2 := Φ.nonneg _ (sub_nonneg.2 (hA.neg_algebraMap_norm_le_self A))
+  rw [coe_toLinearMap, map_sub, hc, Complex.nonneg_iff] at h1
+  rw [coe_toLinearMap, sub_neg_eq_add, map_add, hc, Complex.nonneg_iff] at h2
+  simp only [Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im,
+    Complex.ofReal_re, Complex.ofReal_im] at h1 h2
+  exact ⟨by linarith, by linarith, by linarith⟩
 
 /--
 A state takes values in [0, 1] on orthogonal projections: Φ(P) is real and 0 ≤ Φ(P) ≤ 1.
@@ -132,8 +141,9 @@ Implementation note: the conclusion is stated in the order of `ComplexOrder`, in
 Blueprint: lmm:hall-19.6-projection
 -/
 theorem apply_isStarProjection (Φ : ExpectationFamily H) {P : H →L[ℂ] H}
-    (hP : IsStarProjection P) : 0 ≤ Φ P ∧ Φ P ≤ 1 := by
-  sorry
+    (hP : IsStarProjection P) : 0 ≤ Φ P ∧ Φ P ≤ 1 :=
+  ⟨Φ.nonneg P hP.nonneg, sub_nonneg.mp <| by
+    simpa [map_sub, Φ.map_one] using Φ.nonneg _ hP.one_sub.nonneg⟩
 
 /--
 On a spectral projection μ^A(E) of a self-adjoint operator A, a state is real with real part in
@@ -148,7 +158,11 @@ theorem apply_spectralMeasure (Φ : ExpectationFamily H) {A : H →ₗ.[ℂ] H}
     (hA : IsSelfAdjoint A) (E : Set ℝ) :
     (Φ (Spectral.Unbounded.spectralMeasure hA E)).im = 0 ∧
       (Φ (Spectral.Unbounded.spectralMeasure hA E)).re ∈ Set.Icc (0 : ℝ) 1 := by
-  sorry
+  obtain ⟨h0, h1⟩ := Φ.apply_isStarProjection
+    ((Spectral.Unbounded.spectralMeasure hA).isStarProjection_apply E)
+  rw [Complex.nonneg_iff] at h0
+  rw [Complex.le_def] at h1
+  exact ⟨h0.2.symm, h0.1, by simpa using h1.1⟩
 
 /--
 A state is continuous along sequences converging in operator norm: if ‖B_n − B‖ → 0 then
@@ -158,8 +172,8 @@ Blueprint: lmm:state-norm-continuous
 -/
 theorem tendsto_of_tendsto_norm (Φ : ExpectationFamily H) {B : ℕ → H →L[ℂ] H}
     {B₀ : H →L[ℂ] H} (hB : Tendsto B atTop (𝓝 B₀)) :
-    Tendsto (fun n => Φ (B n)) atTop (𝓝 (Φ B₀)) := by
-  sorry
+    Tendsto (fun n => Φ (B n)) atTop (𝓝 (Φ B₀)) :=
+  Φ.tendsto B B₀ fun ψ => ((continuous_eval_const ψ).tendsto B₀).comp hB
 
 end ExpectationFamily
 
@@ -172,15 +186,15 @@ Blueprint: prpstn:hall-19.10
 -/
 theorem vectorState_map_one {ψ : H} (hψ : ‖ψ‖ = 1) :
     ⟪ψ, (1 : H →L[ℂ] H) ψ⟫_ℂ = 1 := by
-  sorry
+  simp [inner_self_eq_norm_sq_to_K, hψ]
 
 /--
 The vector-state functional is non-negative on non-negative operators: 0 ≤ ⟪ψ, Aψ⟫.
 
 Blueprint: prpstn:hall-19.10
 -/
-theorem vectorState_nonneg (ψ : H) (A : H →L[ℂ] H) (hA : 0 ≤ A) : 0 ≤ ⟪ψ, A ψ⟫_ℂ := by
-  sorry
+theorem vectorState_nonneg (ψ : H) (A : H →L[ℂ] H) (hA : 0 ≤ A) : 0 ≤ ⟪ψ, A ψ⟫_ℂ :=
+  (ContinuousLinearMap.nonneg_iff_isPositive.mp hA).inner_nonneg_right ψ
 
 /--
 The vector-state functional is strongly sequentially continuous: if A_n φ → B φ for every φ,
@@ -190,8 +204,8 @@ Blueprint: prpstn:hall-19.10
 -/
 theorem vectorState_tendsto (ψ : H) (A : ℕ → H →L[ℂ] H) (B : H →L[ℂ] H)
     (hA : ∀ φ : H, Tendsto (fun n => A n φ) atTop (𝓝 (B φ))) :
-    Tendsto (fun n => ⟪ψ, A n ψ⟫_ℂ) atTop (𝓝 ⟪ψ, B ψ⟫_ℂ) := by
-  sorry
+    Tendsto (fun n => ⟪ψ, A n ψ⟫_ℂ) atTop (𝓝 ⟪ψ, B ψ⟫_ℂ) :=
+  tendsto_const_nhds.inner (hA ψ)
 
 /--
 The vector state Φ_ψ(A) = ⟪ψ, Aψ⟫ of a unit vector ψ.
@@ -227,7 +241,11 @@ Blueprint: lmm:vector-state-phase
 theorem vectorState_exp_smul {ψ : H} (hψ : ‖ψ‖ = 1) (θ : ℝ) :
     ∃ h : ‖Complex.exp (θ * Complex.I) • ψ‖ = 1,
       vectorState (Complex.exp (θ * Complex.I) • ψ) h = vectorState ψ hψ := by
-  sorry
+  refine ⟨by rw [norm_smul, Complex.norm_exp_ofReal_mul_I, one_mul, hψ], ?_⟩
+  ext A
+  simp only [vectorState_apply, map_smul, inner_smul_left, inner_smul_right, ← mul_assoc,
+    Complex.mul_conj', Complex.norm_exp_ofReal_mul_I]
+  simp
 
 namespace ExpectationFamily
 
@@ -259,8 +277,9 @@ non-negative; in particular so is Φ(VV*).
 Blueprint: lmm:conjugation-positive-continuous
 -/
 theorem nonneg_apply_conj (Φ : ExpectationFamily H) (V : H →L[ℂ] H) {B : H →L[ℂ] H}
-    (hB : 0 ≤ B) : 0 ≤ Φ (V ∘L B ∘L ContinuousLinearMap.adjoint V) := by
-  sorry
+    (hB : 0 ≤ B) : 0 ≤ Φ (V ∘L B ∘L ContinuousLinearMap.adjoint V) :=
+  Φ.nonneg _ <| ContinuousLinearMap.nonneg_iff_isPositive.mpr <|
+    (ContinuousLinearMap.nonneg_iff_isPositive.mp hB).conj_adjoint V
 
 /--
 For a bounded operator V, Φ(VV*) is real and non-negative.
@@ -269,7 +288,7 @@ Blueprint: lmm:conjugation-positive-continuous
 -/
 theorem nonneg_apply_comp_adjoint (Φ : ExpectationFamily H) (V : H →L[ℂ] H) :
     0 ≤ Φ (V ∘L ContinuousLinearMap.adjoint V) := by
-  sorry
+  simpa [ContinuousLinearMap.one_def] using Φ.nonneg_apply_conj V (zero_le_one' (H →L[ℂ] H))
 
 /--
 Conjugating by a bounded operator V preserves strong sequential continuity: if B_n ψ → B ψ for
@@ -280,8 +299,8 @@ Blueprint: lmm:conjugation-positive-continuous
 theorem tendsto_apply_conj (Φ : ExpectationFamily H) (V : H →L[ℂ] H) (B : ℕ → H →L[ℂ] H)
     (B₀ : H →L[ℂ] H) (hB : ∀ ψ : H, Tendsto (fun n => B n ψ) atTop (𝓝 (B₀ ψ))) :
     Tendsto (fun n => Φ (V ∘L B n ∘L ContinuousLinearMap.adjoint V)) atTop
-      (𝓝 (Φ (V ∘L B₀ ∘L ContinuousLinearMap.adjoint V))) := by
-  sorry
+      (𝓝 (Φ (V ∘L B₀ ∘L ContinuousLinearMap.adjoint V))) :=
+  Φ.tendsto _ _ fun _ => (V.continuous.tendsto _).comp (hB _)
 
 /--
 The compressed functional B ↦ Φ(VBV*)/Φ(VV*) as a complex-linear map.
@@ -302,7 +321,8 @@ Blueprint: lmm:compressed-expectation-family -/
 theorem compressLinearMap_apply (Φ : ExpectationFamily H) (V B : H →L[ℂ] H) :
     compressLinearMap Φ V B =
       Φ (V ∘L B ∘L ContinuousLinearMap.adjoint V) / Φ (V ∘L ContinuousLinearMap.adjoint V) := by
-  sorry
+  rw [div_eq_mul_inv]
+  rfl
 
 /--
 The compressed functional is normalised: Φ^V(𝟙) = 1 when Re Φ(VV*) > 0.
@@ -312,7 +332,8 @@ Blueprint: lmm:compressed-expectation-family
 theorem compressLinearMap_map_one (Φ : ExpectationFamily H) {V : H →L[ℂ] H}
     (hV : 0 < (Φ (V ∘L ContinuousLinearMap.adjoint V)).re) :
     compressLinearMap Φ V 1 = 1 := by
-  sorry
+  rw [compressLinearMap_apply, ContinuousLinearMap.one_def, ContinuousLinearMap.id_comp]
+  exact div_self fun h => by simp [h] at hV
 
 /--
 The compressed functional is non-negative on non-negative operators when Re Φ(VV*) > 0.
@@ -322,7 +343,8 @@ Blueprint: lmm:compressed-expectation-family
 theorem compressLinearMap_nonneg (Φ : ExpectationFamily H) {V : H →L[ℂ] H}
     (hV : 0 < (Φ (V ∘L ContinuousLinearMap.adjoint V)).re) (B : H →L[ℂ] H) (hB : 0 ≤ B) :
     0 ≤ compressLinearMap Φ V B := by
-  sorry
+  rw [compressLinearMap_apply]
+  exact div_nonneg (Φ.nonneg_apply_conj V hB) (Φ.nonneg_apply_comp_adjoint V)
 
 /--
 The compressed functional is strongly sequentially continuous.
@@ -333,7 +355,7 @@ theorem compressLinearMap_tendsto (Φ : ExpectationFamily H) (V : H →L[ℂ] H)
     (B : ℕ → H →L[ℂ] H) (B₀ : H →L[ℂ] H)
     (hB : ∀ ψ : H, Tendsto (fun n => B n ψ) atTop (𝓝 (B₀ ψ))) :
     Tendsto (fun n => compressLinearMap Φ V (B n)) atTop (𝓝 (compressLinearMap Φ V B₀)) := by
-  sorry
+  simpa only [compressLinearMap_apply] using (Φ.tendsto_apply_conj V B B₀ hB).div_const _
 
 /--
 The compression Φ^V(B) = Φ(VBV*)/Φ(VV*) of a state Φ by a bounded operator V with
@@ -373,7 +395,8 @@ Blueprint: lmm:luders-expectation-family
 theorem re_apply_comp_adjoint_pos_of_isStarProjection (Φ : ExpectationFamily H)
     {E : H →L[ℂ] H} (hE : IsStarProjection E) (hpos : 0 < (Φ E).re) :
     0 < (Φ (E ∘L ContinuousLinearMap.adjoint E)).re := by
-  sorry
+  have hadj : ContinuousLinearMap.adjoint E = E := hE.isSelfAdjoint
+  rwa [hadj, ← ContinuousLinearMap.mul_def, hE.isIdempotentElem.eq]
 
 /--
 The Lüders state Φ_E(B) = Φ(EBE)/Φ(E) of a state Φ and an orthogonal projection E with
@@ -395,7 +418,9 @@ Blueprint: lmm:luders-expectation-family
 theorem luders_apply (Φ : ExpectationFamily H) (E : H →L[ℂ] H) (hE : IsStarProjection E)
     (hpos : 0 < (Φ E).re) (B : H →L[ℂ] H) :
     luders Φ E hE hpos B = Φ (E ∘L B ∘L E) / Φ E := by
-  sorry
+  have hadj : ContinuousLinearMap.adjoint E = E := hE.isSelfAdjoint
+  simp only [luders, compress_apply, hadj, ← ContinuousLinearMap.mul_def,
+    hE.isIdempotentElem.eq]
 
 /-! ### Conjugation by a unitary -/
 
@@ -406,7 +431,9 @@ Blueprint: lmm:conjugated-expectation-family
 -/
 theorem re_apply_comp_adjoint_pos_of_mem_unitary (Φ : ExpectationFamily H) {V : H →L[ℂ] H}
     (hV : V ∈ unitary (H →L[ℂ] H)) : 0 < (Φ (V ∘L ContinuousLinearMap.adjoint V)).re := by
-  sorry
+  rw [← ContinuousLinearMap.star_eq_adjoint, ← ContinuousLinearMap.mul_def,
+    Unitary.mul_star_self_of_mem hV, ← coe_toLinearMap, Φ.map_one, Complex.one_re]
+  exact one_pos
 
 /--
 The state A ↦ Φ(VAV*) obtained by conjugating a state Φ with a unitary V.
@@ -428,7 +455,9 @@ Blueprint: lmm:conjugated-expectation-family
 theorem conjugate_apply (Φ : ExpectationFamily H) (V : H →L[ℂ] H)
     (hV : V ∈ unitary (H →L[ℂ] H)) (A : H →L[ℂ] H) :
     conjugate Φ V hV A = Φ (V ∘L A ∘L ContinuousLinearMap.adjoint V) := by
-  sorry
+  rw [conjugate, compress_apply, ← ContinuousLinearMap.star_eq_adjoint,
+    ← ContinuousLinearMap.mul_def V (star V), Unitary.mul_star_self_of_mem hV,
+    ← coe_toLinearMap, Φ.map_one, div_one]
 
 end ExpectationFamily
 
