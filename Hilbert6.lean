@@ -89,6 +89,12 @@ import Hilbert6.Operators.Modular.Tomita
 import Hilbert6.Operators.Modular.TomitaAdjoint
 import Hilbert6.Operators.Modular.VanDaele
 import Hilbert6.Operators.ReducingSubspace
+import Hilbert6.QM.Hall.DensityMatrix.Axioms
+import Hilbert6.QM.Hall.DensityMatrix.Consequences
+import Hilbert6.QM.Hall.DensityMatrix.Dynamics
+import Hilbert6.QM.Hall.DensityMatrix.Existence
+import Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily
+import Hilbert6.QM.Hall.DensityMatrix.SpectralState
 import Hilbert6.Spacetime.AlongPath
 import Hilbert6.Spacetime.Basic
 import Hilbert6.Spacetime.CausalComplement

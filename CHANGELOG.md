@@ -8,6 +8,15 @@ file is where its history lives.
 
 The first release, 1.0, is in preparation.
 
+- The blueprint has a Chapter 11, "Quantum Mechanics Axioms", stating the density-matrix axioms of
+  Hall's *Quantum Theory for Mathematicians* (Section 19.4) in state form, with ħ = 1:
+  - states are Hall's families of expectation values (Definition 19.6);
+  - Axioms 6, 7 and 8 are data-and-equation fields of the structure `HallDensityMatrix H`, with
+    Axiom 7 extended to Borel outcome sets (Lüders);
+  - Axiom 2 is the separate bridge structure `HallObservableCorrespondence`.
+
+  The chapter's 55 declarations are stated in Lean, with `sorry` proofs, in
+  `Hilbert6/QM/Hall/DensityMatrix/`.
 - The project is renamed from physicslib4 to hilbert6, after Hilbert's sixth problem, and moves to
   its own organisation and domain:
   - The repository moves from `physicslib/physicslib4` to `hilbert6/hilbert6` on GitHub. GitHub

@@ -1,0 +1,371 @@
+\section{Consequences of Hall's Density-Matrix Axioms}\label{sctn:hall-density-matrix-consequences}
+This section derives the basic consequences of the axioms of Section~\ref{sctn:hall-density-matrix-axioms}: the distributions of Axiom~6 are probability measures and give the expectation values of Hall's Axiom~6; vector states are the pure states; the post-measurement and time-evolved states are well defined, with Hall's eigenvalue form of Axiom~7 and Hall's differential form (19.3) of Axiom~8 as consequences; and a Hall density-matrix system is determined by, and exists for, its Hamiltonian. Throughout, $S$ is a Hall density-matrix system on $\mathbf{H}$~(\ref{def:hall-density-matrix}) with Hamiltonian $\hat{H}$, and $U(t) \equiv e^{it\hat{H}}$~(\ref{def:exp-unitary-group}).
+
+\subsection{Distributions and Expectation Values}
+
+\begin{lemma}[The Distribution is the Measure of the State]
+    \label{lmm:hall-distribution-eq}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.distribution_eq}
+    \uses{def:hall-density-matrix, def:hall-axiom-6, lmm:spectral-state-measure}
+    \leanok
+    For every state $\Phi \in \mathcal{S}(\mathbf{H})$ and every self-adjoint operator $A$ on $\mathbf{H}$ with proof $h_A$, $S.\texttt{distribution}\ \Phi\ A\ h_A = \nu^A_\Phi$, the measure of Lemma~\ref{lmm:spectral-state-measure}.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-axiom-6, lmm:spectral-state-measure}
+    By \texttt{MeasureTheory.Measure.ext} it suffices to compare the two measures on a measurable set $E$. Axiom~6~(\ref{def:hall-axiom-6}) and Lemma~\ref{lmm:spectral-state-measure} give both the value $\texttt{ENNReal.ofReal}(\operatorname{Re}\Phi(\mu^A(E)))$.
+\end{proof}
+
+\begin{theorem}[The Distribution is a Probability Measure]
+    \label{thrm:distribution-probability-measure}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.isProbabilityMeasure_distribution, Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.distribution_eq}
+    \uses{def:hall-density-matrix, def:hall-axiom-6, lmm:spectral-state-measure}
+    \leanok
+    For every state $\Phi \in \mathcal{S}(\mathbf{H})$ and every self-adjoint operator $A$ on $\mathbf{H}$, the distribution $\mu^A_\Phi$ of $S$ is a probability measure on $\mathbb{R}$, and it equals the measure $\nu^A_\Phi$ of Lemma~\ref{lmm:spectral-state-measure}.
+\end{theorem}
+\begin{proof}
+    \uses{lmm:hall-distribution-eq, lmm:spectral-state-measure-probability}
+    The equality is Lemma~\ref{lmm:hall-distribution-eq}; rewriting with it, \texttt{IsProbabilityMeasure} is Lemma~\ref{lmm:spectral-state-measure-probability}. In words: $\mu^A_\Phi(\mathbb{R}) = 1$ because $\mu^A(\mathbb{R}) = \mathbf{1}$ and $\Phi(\mathbf{1}) = 1$, and countable additivity comes from condition 3 of Definition~\ref{def:hall-19.6}, since the partial sums of $\mu^A$ over disjoint Borel sets converge strongly to $\mu^A$ of the union.
+\end{proof}
+
+\begin{definition}[Expectation Value]
+    \label{def:hall-expectation}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.HasFiniteExpectation, Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.expectation}
+    \uses{def:hall-density-matrix, def:hall-axiom-6, thrm:distribution-probability-measure}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A$ be a self-adjoint operator on $\mathbf{H}$. We say that $A$ \textit{has finite expectation} in $\Phi$, \texttt{HasFiniteExpectation} $\Phi$ $A$, if the function $\lambda \mapsto \lambda$ is integrable with respect to $\mu^A_\Phi$, that is, $\int_{\mathbb{R}} \lvert \lambda \rvert \, d\mu^A_\Phi(\lambda) < \infty$. The \textit{expectation value} of $A$ in $\Phi$ is the real number
+    \begin{align}
+        \mathbb{E}_\Phi(A) \equiv \int_{\mathbb{R}} \lambda \, d\mu^A_\Phi(\lambda).
+    \end{align}
+    This is Hall's Axiom~6 for unbounded $A$. The definition is total: when $\lambda \mapsto \lambda$ is not integrable, the integral is $0$ by the convention of Mathlib's Bochner integral, and every result about $\mathbb{E}_\Phi(A)$ carries the hypothesis that $A$ has finite expectation in $\Phi$.
+\end{definition}
+
+The rest of this subsection shows that for bounded self-adjoint $A$ the expectation value is $\Phi(A)$. A bounded operator is regarded as an unbounded operator with domain $\mathbf{H}$ (in Lean, $A.\texttt{toPMap}\ \top$); the first lemma checks that self-adjointness is the same in both senses. For bounded self-adjoint $A$, $\mu^A$ denotes the spectral measure of $A$ regarded in this way.
+
+\begin{lemma}[A Bounded Self-Adjoint Operator is Self-Adjoint]
+    \label{lmm:bounded-self-adjoint-is-self-adjoint}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.isSelfAdjoint_toPMap, Hilbert6.QM.Hall.DensityMatrix.isSelfAdjoint_zero_linearPMap}
+    \uses{def:hall-9.5, def:adjoint-bounded, def:hall-3.1}
+    \leanok
+    Let $A \in \mathcal{B}(\mathbf{H})$ with $A^* = A$ in the sense of Definition~\ref{def:adjoint-bounded}. Then $A$, regarded as an unbounded operator with domain $\mathbf{H}$~(\ref{def:hall-3.1}), is self-adjoint in the sense of Definition~\ref{def:hall-9.5}. In particular the zero operator is self-adjoint.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-9.1, def:adjoint-bounded}
+    The whole space is dense (\texttt{dense\_univ}), so \texttt{ContinuousLinearMap.toPMap\_adjoint\_eq\_adjoint\_toPMap\_of\_dense} with $p = \top$ gives $(A.\texttt{toPMap}\ \top)^* = A^*.\texttt{toPMap}\ \top$: the unbounded adjoint~(\ref{def:hall-9.1}) of $A$ is the bounded adjoint, with domain $\mathbf{H}$. Rewriting $A^* = A$ gives $(A.\texttt{toPMap}\ \top)^* = A.\texttt{toPMap}\ \top$, which is self-adjointness. The zero operator satisfies $0^* = 0$ (\texttt{map\_zero} for the adjoint, or \texttt{star\_zero}).
+\end{proof}
+
+\begin{lemma}[Range Membership Gives Almost-Everywhere Membership]
+    \label{lmm:spectral-range-ae-mem}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ae_mem_of_spectralMeasure_apply_eq}
+    \uses{def:spectral-measure, def:hall-9.5}
+    \leanok
+    Let $A$ be self-adjoint, $E$ a Borel set and $\psi \in \mathbf{H}$ with $\mu^A(E)\psi = \psi$. Then $\lambda \in E$ for $\mu^A_\psi$-almost every $\lambda$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:range-membership-concentrates-measure, lmm:range-of-projection-is-kernel}
+    $\psi$ lies in the range of $\mu^A(E)$ (Lemma~\ref{lmm:range-of-projection-is-kernel}), so $\mu^A_\psi(\mathbb{R} \setminus E) = 0$ by Lemma~\ref{lmm:range-membership-concentrates-measure}. This is the almost-everywhere statement (\texttt{MeasureTheory.ae\_iff}).
+\end{proof}
+
+\begin{lemma}[A Vector in a Spectral Subspace above $c$]
+    \label{lmm:spectral-range-above}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.lt_re_inner_of_spectralMeasure_apply_eq}
+    \uses{def:spectral-measure, def:hall-9.5}
+    \leanok
+    Let $A$ be self-adjoint, $c \in \mathbb{R}$, and $E$ a Borel set with $E \subset (c, \infty)$. If $0 \ne \psi \in \text{Dom}(A)$ and $\mu^A(E)\psi = \psi$, then $\operatorname{Re}\left< \psi, A\psi \right> > c\left\| \psi \right\|^2$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:spectral-range-ae-mem, lmm:spectral-moments}
+    By Lemma~\ref{lmm:spectral-range-ae-mem} and $E \subset (c, \infty)$, $\lambda - c > 0$ for $\mu^A_\psi$-almost every $\lambda$; in particular $\mu^A_\psi(\{c\}) = 0$. By Lemma~\ref{lmm:spectral-moments}, $\lambda$ and $1$ are $\mu^A_\psi$-integrable, $\int \lambda \, d\mu^A_\psi = \operatorname{Re}\left< \psi, A\psi \right>$ and $\mu^A_\psi(\mathbb{R}) = \left\| \psi \right\|^2$, so $\int (\lambda - c) \, d\mu^A_\psi = \operatorname{Re}\left< \psi, A\psi \right> - c\left\| \psi \right\|^2$ (\texttt{MeasureTheory.integral\_sub}, \texttt{MeasureTheory.integral\_const}). The support of $\lambda - c$ is $\mathbb{R} \setminus \{c\}$, and $\mu^A_\psi(\mathbb{R}) \le \mu^A_\psi(\mathbb{R} \setminus \{c\}) + \mu^A_\psi(\{c\})$ (\texttt{MeasureTheory.measure\_union\_le}), so the support has measure $\left\| \psi \right\|^2 > 0$. Since the integrand is almost everywhere non-negative and integrable, \texttt{MeasureTheory.integral\_pos\_iff\_support\_of\_nonneg\_ae} gives $\int (\lambda - c) \, d\mu^A_\psi > 0$.
+\end{proof}
+
+\begin{lemma}[A Vector in a Spectral Subspace below $c$]
+    \label{lmm:spectral-range-below}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.re_inner_lt_of_spectralMeasure_apply_eq}
+    \uses{def:spectral-measure, def:hall-9.5}
+    \leanok
+    Let $A$ be self-adjoint, $c \in \mathbb{R}$, and $E$ a Borel set with $E \subset (-\infty, c)$. If $0 \ne \psi \in \text{Dom}(A)$ and $\mu^A(E)\psi = \psi$, then $\operatorname{Re}\left< \psi, A\psi \right> < c\left\| \psi \right\|^2$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:spectral-range-ae-mem, lmm:spectral-moments}
+    The proof of Lemma~\ref{lmm:spectral-range-above} with the integrand $c - \lambda$, which is $\mu^A_\psi$-almost everywhere positive by Lemma~\ref{lmm:spectral-range-ae-mem}, gives $\int (c - \lambda) \, d\mu^A_\psi = c\left\| \psi \right\|^2 - \operatorname{Re}\left< \psi, A\psi \right> > 0$, using Lemma~\ref{lmm:spectral-moments} for the integrals.
+\end{proof}
+
+\begin{lemma}[A Bounded Operator has no Spectrum beyond its Norm]
+    \label{lmm:bounded-spectral-tails}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.spectralMeasure_toPMap_Ioi_Iio}
+    \uses{lmm:bounded-self-adjoint-is-self-adjoint, def:spectral-measure}
+    \leanok
+    Let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint and $c = \left\| A \right\|$. Then $\mu^A((c, \infty)) = 0$ and $\mu^A((-\infty, -c)) = 0$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:spectral-range-above, lmm:spectral-range-below, def:projection-valued-measure, def:bounded-orthogonal-projection}
+    Let $E = (c, \infty)$, $\phi \in \mathbf{H}$ and $\psi = \mu^A(E)\phi$; then $\mu^A(E)\psi = \psi$ since $\mu^A(E)$ is a projection (Definition~\ref{def:projection-valued-measure}), and $\psi \in \text{Dom}(A) = \mathbf{H}$. By Cauchy--Schwarz and the operator-norm bound, $\operatorname{Re}\left< \psi, A\psi \right> \le \left\| \psi \right\| \left\| A\psi \right\| \le c\left\| \psi \right\|^2$ (\texttt{re\_inner\_le\_norm}, \texttt{ContinuousLinearMap.le\_opNorm}), so $\psi = 0$ by Lemma~\ref{lmm:spectral-range-above}. Hence $\mu^A(E)\phi = 0$ for every $\phi$, and $\mu^A(E) = 0$ (\texttt{ContinuousLinearMap.ext}). For $E = (-\infty, -c)$ the same argument uses $-c\left\| \psi \right\|^2 \le \operatorname{Re}\left< \psi, A\psi \right>$ (\texttt{abs\_re\_le\_norm}, \texttt{norm\_inner\_le\_norm}, \texttt{ContinuousLinearMap.le\_opNorm}) and Lemma~\ref{lmm:spectral-range-below}.
+\end{proof}
+
+\begin{lemma}[The Spectral Measure of a Bounded Operator is Supported in the Ball of Radius $\|A\|$]
+    \label{lmm:bounded-spectral-support}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.spectralMeasure_toPMap_norm_lt_abs}
+    \uses{lmm:bounded-self-adjoint-is-self-adjoint, def:spectral-measure}
+    \leanok
+    Let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint and $c = \left\| A \right\|$. Then $\mu^A\left( \{ \lambda \in \mathbb{R} : \lvert \lambda \rvert > c \} \right) = 0$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:bounded-spectral-tails, lmm:pvm-null-set-vector, thrm:projection-valued-measures-associated-measure}
+    Let $N$ be the set, $N = (c, \infty) \cup (-\infty, -c)$, and $\psi \in \mathbf{H}$. By Lemma~\ref{lmm:pvm-null-set-vector}, $\mu^A_\psi(E) = \left\| \mu^A(E)\psi \right\|^2$ for every Borel $E$, so $\mu^A_\psi((c, \infty)) = \mu^A_\psi((-\infty, -c)) = 0$ by Lemma~\ref{lmm:bounded-spectral-tails}. Since $\mu^A_\psi$ is a measure (Theorem~\ref{thrm:projection-valued-measures-associated-measure}), $\mu^A_\psi(N) \le \mu^A_\psi((c, \infty)) + \mu^A_\psi((-\infty, -c)) = 0$ (\texttt{MeasureTheory.measure\_union\_le}), so $\left\| \mu^A(N)\psi \right\|^2 = \mu^A_\psi(N) = 0$. Hence $\mu^A(N)\psi = 0$ for every $\psi$, and $\mu^A(N) = 0$ (\texttt{ContinuousLinearMap.ext}).
+\end{proof}
+
+\begin{lemma}[A State is Norm-Continuous along Sequences]
+    \label{lmm:state-norm-continuous}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.tendsto_of_tendsto_norm}
+    \uses{def:hall-19.6, def:bounded-operator-notation}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $B_n, B \in \mathcal{B}(\mathbf{H})$ with $\left\| B_n - B \right\| \to 0$. Then $\Phi(B_n) \to \Phi(B)$.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-19.6, def:bounded-operator-notation}
+    For each $\psi$, $\left\| B_n\psi - B\psi \right\| \le \left\| B_n - B \right\| \left\| \psi \right\|$ (\texttt{ContinuousLinearMap.le\_opNorm}), which tends to $0$ (\texttt{squeeze\_zero}). So $B_n \to B$ strongly, and condition 3 of Definition~\ref{def:hall-19.6} gives the claim.
+\end{proof}
+
+\begin{lemma}[A State on the Integral of a Simple Function]
+    \label{lmm:state-simple-integral}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.apply_integral_spectralMeasure_simpleFunc}
+    \uses{def:hall-19.6, lmm:spectral-state-measure, thrm:operator-valued-integration}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$, let $A$ be self-adjoint, and let $s = \sum_{k=1}^n \alpha_k 1_{E_k}$ be a complex-valued simple function on $\mathbb{R}$ with Borel sets $E_k$. Then
+    \begin{align}
+        \Phi\left( \int_{\mathbb{R}} s \, d\mu^A \right) = \int_{\mathbb{R}} s \, d\nu^A_\Phi.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{prpstn:integral-of-indicator, thrm:operator-valued-integration, lmm:spectral-state-measure, lmm:spectral-state-measure-probability, lmm:hall-19.6-projection, prpstn:basic-integral-properties}
+    By linearity of the operator-valued integral~(\ref{thrm:operator-valued-integration}) and Proposition~\ref{prpstn:integral-of-indicator}, $\int s \, d\mu^A = \sum_k \alpha_k \mu^A(E_k)$, so by linearity of $\Phi$ the left-hand side is $\sum_k \alpha_k \Phi(\mu^A(E_k))$. Each $\Phi(\mu^A(E_k))$ is real and non-negative (Lemma~\ref{lmm:hall-19.6-projection}), hence equal to $\nu^A_\Phi(E_k)$ read as a real number (Lemma~\ref{lmm:spectral-state-measure}, \texttt{ENNReal.toReal\_ofReal}). This is $\int s \, d\nu^A_\Phi$, by linearity of the scalar integral~(\ref{prpstn:basic-integral-properties}) and $\int 1_{E_k} \, d\nu^A_\Phi = \nu^A_\Phi(E_k)$ (\texttt{MeasureTheory.integral\_indicator\_one}), finite since $\nu^A_\Phi$ is a probability measure (Lemma~\ref{lmm:spectral-state-measure-probability}).
+\end{proof}
+
+\begin{lemma}[A State on the Integral of a Bounded Function]
+    \label{lmm:state-bounded-integral}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.apply_integral_spectralMeasure}
+    \uses{def:hall-19.6, lmm:spectral-state-measure, thrm:operator-valued-integration}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$, let $A$ be self-adjoint, and let $f : \mathbb{R} \to \mathbb{C}$ be bounded and Borel measurable. Then
+    \begin{align}
+        \Phi\left( \int_{\mathbb{R}} f \, d\mu^A \right) = \int_{\mathbb{R}} f \, d\nu^A_\Phi.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:state-simple-integral, thrm:complex-valued-simple-approximation-theorem, prpstn:integral-as-limit-of-simple, lmm:state-norm-continuous, thrm:dominated-convergence-theorem, lmm:spectral-state-measure-probability}
+    By Theorem~\ref{thrm:complex-valued-simple-approximation-theorem} there are simple functions $s_n \to f$ uniformly. By Proposition~\ref{prpstn:integral-as-limit-of-simple}, $\int s_n \, d\mu^A \to \int f \, d\mu^A$ in operator norm, so the left-hand sides $\Phi(\int s_n \, d\mu^A)$ converge to $\Phi(\int f \, d\mu^A)$ by Lemma~\ref{lmm:state-norm-continuous}. Uniform convergence gives the eventual bound $\left\| s_n(\lambda) \right\| \le \sup\lvert f \rvert + 1$ for all $\lambda$ and all large $n$, and the constant is integrable for the probability measure $\nu^A_\Phi$ (Lemma~\ref{lmm:spectral-state-measure-probability}); by the \textbf{Dominated Convergence Theorem}~(\ref{thrm:dominated-convergence-theorem}) in its filter form, which accepts an eventual bound (\texttt{MeasureTheory.tendsto\_integral\_filter\_of\_dominated\_convergence} on \texttt{atTop}), the right-hand sides $\int s_n \, d\nu^A_\Phi$ converge to $\int f \, d\nu^A_\Phi$. The two sequences agree term by term by Lemma~\ref{lmm:state-simple-integral}, so their limits agree (\texttt{tendsto\_nhds\_unique}).
+\end{proof}
+
+\begin{lemma}[The Truncated Identity Integrates to $A$]
+    \label{lmm:bounded-truncated-integral}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.integral_truncation_spectralMeasure_toPMap}
+    \uses{lmm:bounded-self-adjoint-is-self-adjoint, def:spectral-measure, thrm:operator-valued-integration}
+    \leanok
+    Let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint, $c = \left\| A \right\|$ and $g(\lambda) = \lambda\, 1_{[-c,c]}(\lambda)$. Then the bounded integral~(\ref{thrm:operator-valued-integration}) of $g$ against $\mu^A$ is $A$: $\int_{\mathbb{R}} g \, d\mu^A = A$ in $\mathcal{B}(\mathbf{H})$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:bounded-spectral-support, lmm:integral-ignores-null-sets, prpstn:coincidence-with-the-bounded-integral, def:spectral-measure}
+    Here $g$ is used complex-valued, as an integrand of the projection-valued measure. Let $\iota(\lambda) = \lambda$ and $N = \{ \lvert \lambda \rvert > c \}$. The function $g$ is measurable, as the indicator of the closed interval $[-c,c]$ applied to the identity (\texttt{Measurable.indicator} with \texttt{measurable\_id} and \texttt{measurableSet\_Icc}), and $g$ and $\iota$ agree off $N$, and $\mu^A(N) = 0$ by Lemma~\ref{lmm:bounded-spectral-support}, so by Lemma~\ref{lmm:integral-ignores-null-sets} their unbounded integrals coincide; the integral of $\iota$ is $A$, regarded as an unbounded operator, by Definition~\ref{def:spectral-measure}. Since $\lvert g \rvert \le c$, Proposition~\ref{prpstn:coincidence-with-the-bounded-integral} identifies the unbounded integral of $g$ with the bounded integral, as an operator with domain $\mathbf{H}$. So the bounded integral of $g$ and $A$ agree at every $\psi \in \mathbf{H}$, and are equal (\texttt{ContinuousLinearMap.ext}).
+\end{proof}
+
+\begin{lemma}[The Identity Agrees Almost Everywhere with its Truncation]
+    \label{lmm:identity-ae-truncation}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.id_ae_eq_truncation_spectralStateMeasure}
+    \uses{lmm:spectral-state-measure, lmm:bounded-self-adjoint-is-self-adjoint}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$, let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint, $c = \left\| A \right\|$ and $g(\lambda) = \lambda\, 1_{[-c,c]}(\lambda)$. Then $\lambda = g(\lambda)$ for $\nu^A_\Phi$-almost every $\lambda$; hence $\lambda \mapsto \lambda$ is $\nu^A_\Phi$-integrable and $\int \lambda \, d\nu^A_\Phi(\lambda) = \int g \, d\nu^A_\Phi$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:bounded-spectral-support, lmm:spectral-state-measure, lmm:spectral-state-measure-probability}
+    With $N = \{ \lvert \lambda \rvert > c \}$, Lemmas~\ref{lmm:spectral-state-measure} and~\ref{lmm:bounded-spectral-support} give $\nu^A_\Phi(N) = \texttt{ENNReal.ofReal}(\operatorname{Re}\Phi(0)) = 0$. Off $N$, $\lambda = g(\lambda)$, which is the almost-everywhere equality (\texttt{MeasureTheory.ae\_iff}, \texttt{MeasureTheory.measure\_mono\_null}). The function $g$ is measurable (\texttt{Measurable.indicator} with \texttt{measurable\_id} and \texttt{measurableSet\_Icc}) and bounded by $c$, and $\nu^A_\Phi$ is a probability measure (Lemma~\ref{lmm:spectral-state-measure-probability}), so $g$ is integrable (\texttt{MeasureTheory.Integrable.of\_bound}); hence so is $\lambda \mapsto \lambda$ (\texttt{MeasureTheory.Integrable.congr}), with the same integral (\texttt{MeasureTheory.integral\_congr\_ae}).
+\end{proof}
+
+\begin{lemma}[Expectation of a Bounded Observable]
+    \label{lmm:hall-expectation-bounded}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.expectation_toPMap}
+    \uses{def:hall-expectation, lmm:bounded-self-adjoint-is-self-adjoint}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint, regarded as a self-adjoint operator by Lemma~\ref{lmm:bounded-self-adjoint-is-self-adjoint}. Then $A$ has finite expectation in $\Phi$ and
+    \begin{align}
+        \mathbb{E}_\Phi(A) = \Phi(A),
+    \end{align}
+    the real number $\mathbb{E}_\Phi(A)$ being regarded as a complex number.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hall-distribution-eq, lmm:identity-ae-truncation, lmm:state-bounded-integral, lmm:bounded-truncated-integral}
+    By Lemma~\ref{lmm:hall-distribution-eq}, $\mu^A_\Phi = \nu^A_\Phi$, so finite expectation is the integrability in Lemma~\ref{lmm:identity-ae-truncation}, and
+    \begin{align}
+        \mathbb{E}_\Phi(A) = \int \lambda \, d\nu^A_\Phi = \int g \, d\nu^A_\Phi = \Phi\left( \int g \, d\mu^A \right) = \Phi(A),
+    \end{align}
+    by Lemma~\ref{lmm:identity-ae-truncation}, then Lemma~\ref{lmm:state-bounded-integral} for the bounded measurable function $g$ regarded as complex-valued (the complex integral of a real function is the real integral, \texttt{integral\_ofReal}), then Lemma~\ref{lmm:bounded-truncated-integral}.
+\end{proof}
+
+\subsection{Pure and Mixed States}
+
+\begin{definition}[Vector State]
+    \label{def:hall-vector-state}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.vectorState}
+    \uses{def:hall-19.6, def:inner-product, def:induced-norm}
+    \leanok
+    For a unit vector $\psi \in \mathbf{H}$, the \textit{vector state} of $\psi$ is the map $\Phi_\psi : \mathcal{B}(\mathbf{H}) \to \mathbb{C}$,
+    \begin{align}
+        \Phi_\psi(A) \equiv \left< \psi, A\psi \right>.
+    \end{align}
+    For the density matrix $\rho = |\psi\rangle\langle\psi|$, Hall's Proposition~19.10 gives $\text{trace}(\rho A) = \left< \psi, A\psi \right>$, so $\Phi_\psi$ is the state form of the density matrix $|\psi\rangle\langle\psi|$.
+\end{definition}
+
+\begin{proposition}[Vector States are States]
+    \label{prpstn:hall-19.10}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.vectorState_map_one, Hilbert6.QM.Hall.DensityMatrix.vectorState_nonneg, Hilbert6.QM.Hall.DensityMatrix.vectorState_tendsto}
+    \uses{def:hall-vector-state, def:hall-19.6}
+    \leanok
+    Let $\psi \in \mathbf{H}$ be a unit vector. Then $\Phi_\psi$ is a family of expectation values.
+\end{proposition}
+\begin{proof}
+    \uses{def:hall-vector-state, def:hall-19.6, def:inner-product, def:induced-norm, def:non-negative-operator, prpstn:continuity-of-norm-and-inner-product}
+    $\Phi_\psi$ is complex-linear because the inner product is linear in its second argument~(\ref{def:inner-product}). $\Phi_\psi(\mathbf{1}) = \left< \psi, \psi \right> = \left\| \psi \right\|^2 = 1$. If $A$ is self-adjoint and non-negative, $\Phi_\psi(A) = \left< \psi, A\psi \right>$ is real and $\ge 0$ by Definition~\ref{def:non-negative-operator}. If $A_n\psi' \to A\psi'$ for every $\psi'$, in particular $A_n\psi \to A\psi$, and continuity of the inner product (Proposition~\ref{prpstn:continuity-of-norm-and-inner-product}) gives $\Phi_\psi(A_n) \to \Phi_\psi(A)$.
+\end{proof}
+
+\begin{lemma}[A Vector State Ignores the Phase]
+    \label{lmm:vector-state-phase}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.vectorState_exp_smul}
+    \uses{def:hall-vector-state, prpstn:hall-19.10}
+    \leanok
+    Let $\psi \in \mathbf{H}$ be a unit vector and $\theta \in \mathbb{R}$. Then $e^{i\theta}\psi$ is a unit vector and $\Phi_{e^{i\theta}\psi} = \Phi_\psi$.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-vector-state, def:hall-19.6, def:inner-product}
+    $\left\| e^{i\theta}\psi \right\| = \lvert e^{i\theta} \rvert \left\| \psi \right\| = 1$ (\texttt{norm\_smul}, \texttt{Complex.norm\_exp\_ofReal\_mul\_I}). States are equal when their values agree~(\ref{def:hall-19.6}), and $\left< e^{i\theta}\psi, A e^{i\theta}\psi \right> = \overline{e^{i\theta}}e^{i\theta}\left< \psi, A\psi \right> = \left< \psi, A\psi \right>$ by conjugate-linearity in the first argument and linearity in the second (\texttt{inner\_smul\_left}, \texttt{inner\_smul\_right}, \texttt{map\_smul}), since $\overline{e^{i\theta}}e^{i\theta} = \lvert e^{i\theta} \rvert^2 = 1$.
+\end{proof}
+
+\begin{lemma}[The Distribution of a Vector State]
+    \label{lmm:hall-vector-state-distribution}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.distribution_vectorState}
+    \uses{prpstn:hall-19.10, def:hall-axiom-6, def:spectral-measure, def:hall-density-matrix}
+    \leanok
+    Let $\psi \in \mathbf{H}$ be a unit vector and $A$ a self-adjoint operator. Then $\mu^A_{\Phi_\psi} = \mu^A_\psi$, the scalar measure $E \mapsto \left< \psi, \mu^A(E)\psi \right>$ of Definition~\ref{def:spectral-measure}.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-axiom-6, def:hall-vector-state, thrm:projection-valued-measures-associated-measure}
+    By \texttt{MeasureTheory.Measure.ext} it suffices to compare values on a measurable set $E$. Axiom~6 gives $\mu^A_{\Phi_\psi}(E) = \texttt{ENNReal.ofReal}(\operatorname{Re}\left< \psi, \mu^A(E)\psi \right>)$, which is the value of $\mu^A_\psi(E)$ by Theorem~\ref{thrm:projection-valued-measures-associated-measure}.
+\end{proof}
+
+\begin{definition}[Pure and Mixed States]
+    \label{def:hall-19.11}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.IsPure, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.IsMixed}
+    \uses{def:hall-19.6, def:hall-vector-state, prpstn:hall-19.10}
+    \leanok
+    A state $\Phi \in \mathcal{S}(\mathbf{H})$ is \textit{pure} if $\Phi = \Phi_\psi$ for some unit vector $\psi \in \mathbf{H}$, and \textit{mixed} otherwise.
+
+    Pure states are also characterized as the extreme points of the convex set $\mathcal{S}(\mathbf{H})$, and in terms of density matrices as those $\rho$ with $\rho^2 = \rho$; those characterizations pass through Hall's Theorem~19.9 and are deferred until density matrices are available.
+\end{definition}
+
+\subsection{Compressed States}
+The post-measurement state of Axiom~7 and the evolved state of Axiom~8 are both instances of one construction: conjugating a state by a bounded operator $V$ and normalizing.
+
+\begin{lemma}[Conjugating a State Preserves Positivity and Continuity]
+    \label{lmm:conjugation-positive-continuous}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.nonneg_apply_conj, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.nonneg_apply_comp_adjoint, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.tendsto_apply_conj}
+    \uses{def:hall-19.6, def:adjoint-bounded}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$ and $V \in \mathcal{B}(\mathbf{H})$. Then
+    \begin{enumerate}
+        \item if $B \in \mathcal{B}(\mathbf{H})$ is self-adjoint and non-negative, then $\Phi(VBV^*)$ is real and non-negative; in particular $\Phi(VV^*)$ is real and non-negative;
+        \item if $B_n\psi \to B\psi$ for every $\psi \in \mathbf{H}$, then $\Phi(VB_nV^*) \to \Phi(VBV^*)$.
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-19.6, def:non-negative-operator, def:bounded-operator-notation}
+    (1) In the Loewner order, $0 \le B$ means that $B$ is positive (\texttt{ContinuousLinearMap.nonneg\_iff\_isPositive}); then $VBV^*$ is positive (\texttt{ContinuousLinearMap.IsPositive.conj\_adjoint}), and condition 2 of Definition~\ref{def:hall-19.6} gives $0 \le \Phi(VBV^*)$ in $\mathbb{C}$. For $B = \mathbf{1}$, or directly by \texttt{ContinuousLinearMap.isPositive\_self\_comp\_adjoint}, $\Phi(VV^*)$ is real and non-negative. (2) For each $\psi$, $\left\| VB_nV^*\psi - VBV^*\psi \right\| \le \left\| V \right\| \left\| (B_n - B)V^*\psi \right\|$ (\texttt{ContinuousLinearMap.le\_opNorm}), which tends to $0$ by hypothesis applied to the vector $V^*\psi$ (\texttt{squeeze\_zero}); condition 3 of Definition~\ref{def:hall-19.6} gives the claim.
+\end{proof}
+
+\begin{lemma}[The Compression of a State is a State]
+    \label{lmm:compressed-expectation-family}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.compress, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.compress_apply, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.compressLinearMap_map_one, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.compressLinearMap_nonneg, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.compressLinearMap_tendsto}
+    \uses{def:hall-19.6, def:adjoint-bounded}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$ and $V \in \mathcal{B}(\mathbf{H})$ with $\operatorname{Re}\Phi(VV^*) > 0$. Then
+    \begin{align}
+        \Phi^V(B) \equiv \frac{\Phi(VBV^*)}{\Phi(VV^*)}, \qquad B \in \mathcal{B}(\mathbf{H}),
+    \end{align}
+    is a family of expectation values.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:conjugation-positive-continuous, def:hall-19.6, def:identity-operator}
+    By Lemma~\ref{lmm:conjugation-positive-continuous}, $z = \Phi(VV^*)$ is real, so $z = (r : \mathbb{C})$ with $r = \operatorname{Re} z > 0$; in particular $z \ne 0$. $\Phi^V$ is complex-linear, as $B \mapsto VBV^*$ and $\Phi$ are and division by $z$ is multiplication by a constant. $\Phi^V(\mathbf{1}) = \Phi(VV^*)/z = 1$ (\texttt{div\_self}). If $B$ is self-adjoint and non-negative, $\Phi(VBV^*)$ is real and non-negative by Lemma~\ref{lmm:conjugation-positive-continuous}, and $\Phi^V(B) = \Phi(VBV^*)/r = (r^{-1} : \mathbb{C})\,\Phi(VBV^*)$ is real and non-negative, since $0 \le (r^{-1} : \mathbb{C})$ (\texttt{Complex.zero\_le\_real}) and a product of non-negative elements of $\mathbb{C}$ is non-negative (\texttt{mul\_nonneg}). If $B_n\psi \to B\psi$ for every $\psi$, Lemma~\ref{lmm:conjugation-positive-continuous} gives $\Phi(VB_nV^*) \to \Phi(VBV^*)$, and dividing by the constant $z$ preserves the limit (\texttt{Filter.Tendsto.div\_const}).
+\end{proof}
+
+\subsection{Collapse}
+
+\begin{lemma}[The Lüders Functional is a State]
+    \label{lmm:luders-expectation-family}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.luders, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.luders_apply}
+    \uses{def:hall-19.6, def:bounded-orthogonal-projection}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $E \in \mathcal{B}(\mathbf{H})$ be a bounded orthogonal projection with $\operatorname{Re}\Phi(E) > 0$. Then
+    \begin{align}
+        \Phi_E(B) \equiv \frac{\Phi(EBE)}{\Phi(E)}, \qquad B \in \mathcal{B}(\mathbf{H}),
+    \end{align}
+    is a family of expectation values, the \textit{Lüders state} of $\Phi$ and $E$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:compressed-expectation-family, def:bounded-orthogonal-projection}
+    Since $E^* = E$ and $E^2 = E$~(\ref{def:bounded-orthogonal-projection}), $EBE^* = EBE$ and $EE^* = E$, so $\Phi_E$ is the state $\Phi^E$ of Lemma~\ref{lmm:compressed-expectation-family} with $V = E$, whose hypothesis $\operatorname{Re}\Phi(EE^*) = \operatorname{Re}\Phi(E) > 0$ holds.
+\end{proof}
+
+\begin{definition}[The Eigenvalue Projection]
+    \label{def:eigenvalue-projection}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.eigenvalueProjection}
+    \uses{def:hall-9.5, def:spectral-measure, def:projection-valued-measure}
+    \leanok
+    Let $A$ be a self-adjoint operator on $\mathbf{H}$ and $\lambda \in \mathbb{R}$. The \textit{eigenvalue projection} of $A$ at $\lambda$ is
+    \begin{align}
+        P_\lambda \equiv \mu^A(\{\lambda\}),
+    \end{align}
+    a bounded orthogonal projection~(\ref{def:projection-valued-measure}). Lemma~\ref{lmm:eigenvalue-spectral-projection} shows that its range is the $\lambda$-eigenspace $\{ \psi \in \text{Dom}(A) : A\psi = \lambda\psi \}$, so $P_\lambda$ is Hall's projection onto the eigenspace; defining it through the spectral measure avoids a separate proof that the eigenspace is closed.
+\end{definition}
+
+\begin{lemma}[The Range of $\mu^A(\{\lambda\})$ Consists of Eigenvectors]
+    \label{lmm:spectral-projection-range-eigenspace}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.exists_mem_domain_of_spectralMeasure_singleton_apply_eq}
+    \uses{def:hall-9.5, def:spectral-measure}
+    \leanok
+    Let $A$ be self-adjoint, $\lambda \in \mathbb{R}$ and $\psi \in \mathbf{H}$ with $\mu^A(\{\lambda\})\psi = \psi$. Then $\psi \in \text{Dom}(A)$ and $A\psi = \lambda\psi$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:integral-preserves-spectral-subspaces, lmm:spectral-range-ae-mem, lmm:spectral-eigenvector-variance, lmm:range-of-projection-is-kernel, def:spectral-measure}
+    The function $\iota(\sigma) = \sigma$ is bounded on $\{\lambda\}$, so $\psi \in W_\iota = \text{Dom}(A)$ by Lemma~\ref{lmm:integral-preserves-spectral-subspaces} (with Lemma~\ref{lmm:range-of-projection-is-kernel} for range membership) and Definition~\ref{def:spectral-measure}. By Lemma~\ref{lmm:spectral-range-ae-mem}, $\sigma = \lambda$ for $\mu^A_\psi$-almost every $\sigma$, so $(\sigma - \lambda)^2 = 0$ almost everywhere and Lemma~\ref{lmm:spectral-eigenvector-variance} gives $\left\| A\psi - \lambda\psi \right\|^2 = \int (\sigma - \lambda)^2 \, d\mu^A_\psi(\sigma) = 0$ (\texttt{MeasureTheory.integral\_eq\_zero\_of\_ae}). Hence $A\psi = \lambda\psi$ (\texttt{norm\_eq\_zero}, \texttt{sub\_eq\_zero}).
+\end{proof}
+
+\begin{lemma}[The Spectral Projection of an Eigenvalue]
+    \label{lmm:eigenvalue-spectral-projection}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.range_eigenvalueProjection, Hilbert6.QM.Hall.DensityMatrix.eigenvalueProjection_ne_zero_iff}
+    \uses{def:eigenvalue-projection}
+    \leanok
+    Let $A$ be a self-adjoint operator on $\mathbf{H}$ and $\lambda \in \mathbb{R}$. Then
+    \begin{align}
+        \text{Range}\left( P_\lambda \right) = \{ \psi \in \text{Dom}(A) : A\psi = \lambda\psi \}.
+    \end{align}
+    In particular $P_\lambda \ne 0$ exactly when $\lambda$ is an eigenvalue of $A$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:spectral-eigenvector-projection, lmm:spectral-projection-range-eigenspace, lmm:range-of-projection-is-kernel}
+    A vector is in the range of the projection $P_\lambda$ exactly when $P_\lambda\psi = \psi$ (Lemma~\ref{lmm:range-of-projection-is-kernel}). If $\psi \in \text{Dom}(A)$ and $A\psi = \lambda\psi$, then $P_\lambda\psi = \psi$ by Lemma~\ref{lmm:spectral-eigenvector-projection}. Conversely, Lemma~\ref{lmm:spectral-projection-range-eigenspace}. A projection is non-zero exactly when its range contains a non-zero vector, which gives the final sentence.
+\end{proof}
+
+\begin{corollary}[Hall's Axiom 7]
+    \label{crllr:hall-axiom-7}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.collapse_singleton}
+    \uses{def:hall-density-matrix, def:hall-axiom-7, def:eigenvalue-projection}
+    \leanok
+    Let $A$ be a self-adjoint operator on $\mathbf{H}$, $\lambda \in \mathbb{R}$, and $\Phi \in \mathcal{S}(\mathbf{H})$ with $\mu^A_\Phi(\{\lambda\}) > 0$. Then $\lambda$ is an eigenvalue of $A$, $Z \equiv \Phi(P_\lambda)$ is a positive real, and the state $\Phi' = S.\text{collapse}(\Phi, A, \{\lambda\})$ is
+    \begin{align}
+        \Phi'(B) = \frac{\Phi\left( P_\lambda B P_\lambda \right)}{Z} \qquad \text{for all } B \in \mathcal{B}(\mathbf{H}),
+    \end{align}
+    where $P_\lambda$ is the projection onto the $\lambda$-eigenspace (Definition~\ref{def:eigenvalue-projection}, Lemma~\ref{lmm:eigenvalue-spectral-projection}). The hypothesis that $\lambda$ is an eigenvalue, present in Hall's statement, is therefore implied by $\mu^A_\Phi(\{\lambda\}) > 0$ and is not assumed.
+\end{corollary}
+\begin{proof}
+    \uses{def:hall-axiom-7, def:hall-axiom-6, lmm:eigenvalue-spectral-projection, lmm:hall-19.6-projection}
+    $\{\lambda\}$ is measurable (\texttt{measurableSet\_singleton}). By Axiom~6, $\texttt{ENNReal.ofReal}(\operatorname{Re}\Phi(P_\lambda)) = \mu^A_\Phi(\{\lambda\}) > 0$, so $\operatorname{Re} Z > 0$ (\texttt{ENNReal.ofReal\_pos}), and $Z$ is real by Lemma~\ref{lmm:hall-19.6-projection}. Hence $P_\lambda \ne 0$ (otherwise $Z = \Phi(0) = 0$), so $\lambda$ is an eigenvalue by Lemma~\ref{lmm:eigenvalue-spectral-projection}. Axiom~7~(\ref{def:hall-axiom-7}) with $\Delta = \{\lambda\}$ gives the displayed formula.
+
+    This is Hall's Axiom~7 in state form. For a density matrix $\rho$ with $\Phi(B) = \text{trace}(\rho B)$, cyclicity of the trace gives $\Phi(P_\lambda B P_\lambda) = \text{trace}(P_\lambda\rho P_\lambda\, B)$ and $Z = \text{trace}(P_\lambda\rho P_\lambda)$, so $\Phi'$ is the state of Hall's $\rho' = P_\lambda\rho P_\lambda/Z$, and the excluded outcomes are those with $Z = 0$.
+\end{proof}
