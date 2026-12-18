@@ -152,8 +152,12 @@ The difference quotient of U_{A,B} at an elementary tensor: for t ≠ 0, with
 q_A(t) = (1/i)(e^{itA}ψ − ψ)/t and q_B(t) = (1/i)(e^{itB}χ − χ)/t,
 (1/i)(U_{A,B}(t)(ψ ⊗ χ) − ψ ⊗ χ)/t = q_A(t) ⊗ e^{itB}χ + ψ ⊗ q_B(t).
 
+The hypothesis t ≠ 0 is the blueprint's; the proof does not need it, since at t = 0 both sides
+are 0 by the convention 0⁻¹ = 0.
+
 Blueprint: lmm:tensor-exp-group-quotient
 -/
+@[nolint unusedArguments]
 theorem generatorQuotient_tensorExpGroup_tmul (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B)
     (ψ : H₁) (χ : H₂) {t : ℝ} (ht : t ≠ 0) :
     generatorQuotient (tensorExpGroup hA hB) (tmul ψ χ) t =

@@ -49,6 +49,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-! ### The unitary group and the evolved state -/
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 For a self-adjoint Ĥ and t ∈ ℝ, U(t) = e^{itĤ} is a unitary bounded operator.
 
@@ -58,6 +59,7 @@ theorem expUnitary_mem_unitary {Hm : H →ₗ.[ℂ] H} (hH : IsSelfAdjoint Hm) (
     ((expUnitary hH t : H ≃L[ℂ] H) : H →L[ℂ] H) ∈ unitary (H →L[ℂ] H) :=
   (Unitary.linearIsometryEquiv.symm (expUnitary hH t)).2
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 For a self-adjoint Ĥ and t ∈ ℝ, the adjoint of U(t) = e^{itĤ} is U(−t).
 
@@ -123,6 +125,7 @@ end HallDensityMatrix
 
 /-! ### The Heisenberg difference quotient -/
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 If x_h → x as h → 0, h ≠ 0, then U(h) x_h → x, for U(h) = e^{ihĤ}.
 
@@ -169,6 +172,7 @@ noncomputable def heisenbergQuotient {Hm : H →ₗ.[ℂ] H} (hH : IsSelfAdjoint
   (h : ℂ)⁻¹ • (((expUnitary hH h : H ≃L[ℂ] H) : H →L[ℂ] H) ∘L A ∘L
     ((expUnitary hH (-h) : H ≃L[ℂ] H) : H →L[ℂ] H) - A)
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 Under the commutator hypothesis, D_h ψ → Cψ as h → 0, h ≠ 0, for every ψ ∈ Dom(Ĥ).
 
@@ -203,6 +207,7 @@ theorem tendsto_heisenbergQuotient_apply_domain {Hm : H →ₗ.[ℂ] H} (hH : Is
     LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul, sub_add_sub_cancel]
   rfl
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 Under the commutator hypothesis, for ψ ∈ Dom(Ĥ) the curve g(s) = U(s) A U(−s) ψ has derivative
 g'(s) = U(s) C U(−s) ψ at every s ∈ ℝ, and ‖g'(s)‖ ≤ ‖C‖ ‖ψ‖.
@@ -233,6 +238,7 @@ theorem hasDerivAt_heisenberg_orbit {Hm : H →ₗ.[ℂ] H} (hH : IsSelfAdjoint 
     refine (C.le_opNorm _).trans ?_
     rw [LinearIsometryEquiv.norm_map]
 
+omit [CompleteSpace H] [TopologicalSpace.SeparableSpace H] in
 /--
 An operator-norm bound from a dense subset: if ‖Tψ‖ ≤ M‖ψ‖ for every ψ in a dense set D and
 M ≥ 0, then ‖T‖ ≤ M.
@@ -247,6 +253,7 @@ theorem opNorm_le_of_dense {T : H →L[ℂ] H} {M : ℝ} (hM : 0 ≤ M) {D : Set
   have : closure D ⊆ {x : H | ‖T x‖ ≤ M * ‖x‖} := closure_minimal hT hC
   exact this (hD.closure_eq ▸ Set.mem_univ x)
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 Under the commutator hypothesis, ‖U(h) A U(−h) − A‖ ≤ |h| ‖C‖ for every h ∈ ℝ; equivalently
 ‖D_h‖ ≤ ‖C‖ for h ≠ 0.
@@ -275,6 +282,7 @@ theorem norm_heisenbergQuotient_le {Hm : H →ₗ.[ℂ] H} (hH : IsSelfAdjoint H
   calc |h|⁻¹ * _ ≤ |h|⁻¹ * (|h| * ‖C‖) := by gcongr
     _ = ‖C‖ := by field_simp
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 Under the commutator hypothesis, D_h χ → Cχ as h → 0, h ≠ 0, for every χ ∈ H.
 

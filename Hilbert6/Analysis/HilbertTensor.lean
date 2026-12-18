@@ -574,6 +574,7 @@ theorem tendsto_one_map_tmul {B : ℕ → H₂ →L[ℂ] H₂} {B₀ : H₂ →L
 
 variable [CompleteSpace H₁] [CompleteSpace H₂]
 
+omit [CompleteSpace H₂] in
 /--
 Hall's Lemma 19.14, first factor: if A_n → A strongly on H₁, then A_n ⊗ I → A ⊗ I strongly on
 H₁ ⊗̂ H₂.
@@ -591,6 +592,7 @@ theorem tendsto_map_one {A : ℕ → H₁ →L[ℂ] H₁} {A₀ : H₁ →L[ℂ]
   rintro _ ⟨p, rfl⟩
   exact tendsto_map_one_tmul h p.1 p.2
 
+omit [CompleteSpace H₁] in
 /--
 Hall's Lemma 19.14, second factor: if B_n → B strongly on H₂, then I ⊗ B_n → I ⊗ B strongly on
 H₁ ⊗̂ H₂.

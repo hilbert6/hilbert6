@@ -537,9 +537,8 @@ open Hilbert6 HilbertTensor in
 
 ```leanOutput checkLemma1914
 Hilbert6.HilbertTensor.tendsto_map_one.{u_1, u_2} {H₁ : Type u_1} {H₂ : Type u_2} [NormedAddCommGroup H₁]
-  [InnerProductSpace ℂ H₁] [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₁] [CompleteSpace H₂]
-  {A : ℕ → H₁ →L[ℂ] H₁} {A₀ : H₁ →L[ℂ] H₁}
-  (h : ∀ (φ : H₁), Filter.Tendsto (fun n => (A n) φ) Filter.atTop (nhds (A₀ φ))) (χ : H₁ ⊗̂ H₂) :
+  [InnerProductSpace ℂ H₁] [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₁] {A : ℕ → H₁ →L[ℂ] H₁}
+  {A₀ : H₁ →L[ℂ] H₁} (h : ∀ (φ : H₁), Filter.Tendsto (fun n => (A n) φ) Filter.atTop (nhds (A₀ φ))) (χ : H₁ ⊗̂ H₂) :
   Filter.Tendsto (fun n => (map (A n) 1) χ) Filter.atTop (nhds ((map A₀ 1) χ))
 ```
 

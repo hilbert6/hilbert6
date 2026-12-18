@@ -179,6 +179,7 @@ end ExpectationFamily
 
 /-! ### Vector states -/
 
+omit [CompleteSpace H] [TopologicalSpace.SeparableSpace H] in
 /--
 For a unit vector ψ, the vector-state functional satisfies Φ_ψ(𝟙) = ⟪ψ, ψ⟫ = 1.
 
@@ -188,6 +189,7 @@ theorem vectorState_map_one {ψ : H} (hψ : ‖ψ‖ = 1) :
     ⟪ψ, (1 : H →L[ℂ] H) ψ⟫_ℂ = 1 := by
   simp [inner_self_eq_norm_sq_to_K, hψ]
 
+omit [CompleteSpace H] [TopologicalSpace.SeparableSpace H] in
 /--
 The vector-state functional is non-negative on non-negative operators: 0 ≤ ⟪ψ, Aψ⟫.
 
@@ -196,6 +198,7 @@ Blueprint: prpstn:hall-19.10
 theorem vectorState_nonneg (ψ : H) (A : H →L[ℂ] H) (hA : 0 ≤ A) : 0 ≤ ⟪ψ, A ψ⟫_ℂ :=
   (ContinuousLinearMap.nonneg_iff_isPositive.mp hA).inner_nonneg_right ψ
 
+omit [CompleteSpace H] [TopologicalSpace.SeparableSpace H] in
 /--
 The vector-state functional is strongly sequentially continuous: if A_n φ → B φ for every φ,
 then ⟪ψ, A_n ψ⟫ → ⟪ψ, B ψ⟫.
@@ -338,8 +341,12 @@ theorem compressLinearMap_map_one (Φ : ExpectationFamily H) {V : H →L[ℂ] H}
 /--
 The compressed functional is non-negative on non-negative operators when Re Φ(VV*) > 0.
 
+The hypothesis Re Φ(VV*) > 0 is not needed for non-negativity; it is kept so that the three
+conditions of `compress` take the same hypotheses.
+
 Blueprint: lmm:compressed-expectation-family
 -/
+@[nolint unusedArguments]
 theorem compressLinearMap_nonneg (Φ : ExpectationFamily H) {V : H →L[ℂ] H}
     (hV : 0 < (Φ (V ∘L ContinuousLinearMap.adjoint V)).re) (B : H →L[ℂ] H) (hB : 0 ≤ B) :
     0 ≤ compressLinearMap Φ V B := by

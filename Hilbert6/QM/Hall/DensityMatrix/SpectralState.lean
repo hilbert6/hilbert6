@@ -146,6 +146,7 @@ theorem spectralStateMeasure_pos_iff (Φ : ExpectationFamily H) {A : H →ₗ.[�
 
 /-! ### Bounded self-adjoint operators -/
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 A bounded self-adjoint operator A, regarded as an unbounded operator with domain H, is
 self-adjoint.
@@ -157,6 +158,7 @@ theorem isSelfAdjoint_toPMap {A : H →L[ℂ] H} (hA : IsSelfAdjoint A) :
   rw [LinearPMap.isSelfAdjoint_def, A.toPMap_adjoint_eq_adjoint_toPMap_of_dense (by simp),
     hA.adjoint_eq]
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 The zero operator, with domain H, is self-adjoint.
 
@@ -169,6 +171,7 @@ theorem isSelfAdjoint_zero_linearPMap : IsSelfAdjoint (0 : H →ₗ.[ℂ] H) := 
     · simp
   exact h ▸ isSelfAdjoint_toPMap (IsSelfAdjoint.zero _)
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 If μ^A(E)ψ = ψ for a Borel set E, then λ ∈ E for μ^A_ψ-almost every λ.
 
@@ -184,6 +187,7 @@ theorem ae_mem_of_spectralMeasure_apply_eq {A : H →ₗ.[ℂ] H} (hA : IsSelfAd
     rw [← hψ, zero_apply, Hilbert6.Spectral.Unbounded.assoc_zero]
     exact ae_zero ▸ Filter.eventually_bot
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 A non-zero vector ψ ∈ Dom(A) in the range of μ^A(E), for a Borel set E ⊆ (c, ∞), satisfies
 Re⟪ψ, Aψ⟫ > c‖ψ‖².
@@ -223,6 +227,7 @@ theorem lt_re_inner_of_spectralMeasure_apply_eq {A : H →ₗ.[ℂ] H} (hA : IsS
   rw [integral_sub hint (integrable_const c), integral_const, smul_eq_mul, hν] at hpos
   rw [hre]; linarith
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 A non-zero vector ψ ∈ Dom(A) in the range of μ^A(E), for a Borel set E ⊆ (−∞, c), satisfies
 Re⟪ψ, Aψ⟫ < c‖ψ‖².
@@ -262,6 +267,7 @@ theorem re_inner_lt_of_spectralMeasure_apply_eq {A : H →ₗ.[ℂ] H} (hA : IsS
   rw [integral_sub (integrable_const c) hint, integral_const, smul_eq_mul, hν] at hpos
   rw [hre]; linarith
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 A bounded self-adjoint operator A has no spectrum beyond its norm c = ‖A‖:
 μ^A((c, ∞)) = 0 and μ^A((−∞, −c)) = 0.
@@ -285,6 +291,7 @@ theorem spectralMeasure_toPMap_Ioi_Iio {A : H →L[ℂ] H} (hA : IsSelfAdjoint A
       Submodule.mem_top h (hidem _ φ)).not_ge (by
         rw [neg_mul]; exact neg_le_of_abs_le (hle _))
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 The spectral measure of a bounded self-adjoint operator A vanishes on {λ : |λ| > ‖A‖}.
 
@@ -393,6 +400,7 @@ theorem apply_integral_spectralMeasure (Φ : ExpectationFamily H) {A : H →ₗ.
     _ ≤ ‖f x‖ + ‖s n x - f x‖ := norm_add_le _ _
     _ ≤ C + 1 := add_le_add (hC x) this.le
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 A bounded self-adjoint operator A is the bounded integral of the truncated identity
 g(λ) = λ·1_{[−‖A‖, ‖A‖]}(λ), regarded as complex-valued, against its spectral measure.
@@ -486,6 +494,7 @@ noncomputable def eigenvalueProjection {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoin
     H →L[ℂ] H :=
   spectralMeasure hA {c}
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 A vector ψ with μ^A({c})ψ = ψ lies in Dom(A) and satisfies Aψ = cψ.
 
@@ -503,6 +512,7 @@ theorem exists_mem_domain_of_spectralMeasure_singleton_apply_eq {A : H →ₗ.[�
   rw [← heq]
   exact integral_eq_zero_of_ae (hae.mono fun x hx => by simp [Set.mem_singleton_iff.1 hx])
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 The range of the eigenvalue projection P_c is the c-eigenspace {ψ ∈ Dom(A) : Aψ = cψ}.
 
@@ -516,6 +526,7 @@ theorem range_eigenvalueProjection {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A)
   exact ⟨exists_mem_domain_of_spectralMeasure_singleton_apply_eq hA,
     fun ⟨h, e⟩ => spectralMeasure_singleton_apply_of_eigenvector hA h e⟩
 
+omit [TopologicalSpace.SeparableSpace H] in
 /--
 The eigenvalue projection P_c is non-zero exactly when c is an eigenvalue of A.
 

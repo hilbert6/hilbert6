@@ -73,6 +73,7 @@ noncomputable def transportLinearMap (Φ : ExpectationFamily K) (W : K ≃ₗᵢ
         simp only [ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul,
           RingHom.id_apply] }
 
+omit [CompleteSpace L] [TopologicalSpace.SeparableSpace L] in
 /--
 The transported functional is normalised: Φ(W⁻¹𝟙W) = 1.
 
@@ -87,6 +88,7 @@ theorem transportLinearMap_map_one (Φ : ExpectationFamily K) (W : K ≃ₗᵢ[�
       ((W : K ≃L[ℂ] L) : K →L[ℂ] L)) = 1
   rw [h]; exact Φ.map_one
 
+omit [TopologicalSpace.SeparableSpace L] in
 /--
 The transported functional is non-negative on non-negative operators.
 
@@ -100,6 +102,7 @@ theorem transportLinearMap_nonneg (Φ : ExpectationFamily K) (W : K ≃ₗᵢ[�
   rw [W.adjoint_eq_symm] at h
   exact ContinuousLinearMap.nonneg_iff_isPositive.mpr h
 
+omit [CompleteSpace L] [TopologicalSpace.SeparableSpace L] in
 /--
 The transported functional is strongly sequentially continuous.
 
@@ -137,6 +140,8 @@ theorem transport_apply (Φ : ExpectationFamily K) (W : K ≃ₗᵢ[ℂ] L) (T :
 
 end ExpectationFamily
 
+omit [CompleteSpace K] [TopologicalSpace.SeparableSpace K] [CompleteSpace L]
+  [TopologicalSpace.SeparableSpace L] in
 /--
 Transporting a one-parameter unitary group U on L along a linear isometric equivalence
 W : K → L gives a one-parameter unitary group V(t) = W⁻¹U(t)W on K.
@@ -148,6 +153,8 @@ theorem isOneParameterUnitaryGroup_transport {U : ℝ → (L ≃ₗᵢ[ℂ] L)}
     IsOneParameterUnitaryGroup fun t => W.trans ((U t).trans W.symm) :=
   ⟨fun ψ => by simp [hU.map_zero], fun s t ψ => by simp [hU.map_add]⟩
 
+omit [CompleteSpace K] [TopologicalSpace.SeparableSpace K] [CompleteSpace L]
+  [TopologicalSpace.SeparableSpace L] in
 /--
 Transporting a strongly continuous family U on L along a linear isometric equivalence
 W : K → L gives a strongly continuous family V(t) = W⁻¹U(t)W on K.
@@ -288,6 +295,7 @@ noncomputable def reduced₂LinearMap (Φ : ExpectationFamily (H₁ ⊗̂ H₂))
       map_add' := fun B B' => HilbertTensor.map_add_right 1 B B'
       map_smul' := fun c B => HilbertTensor.map_smul_right c 1 B }
 
+omit [CompleteSpace H₁] [CompleteSpace H₂] in
 /--
 The first reduced functional is normalised: Φ(𝟙 ⊗ 𝟙) = 1.
 
@@ -297,6 +305,7 @@ theorem reduced₁LinearMap_map_one (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) :
     reduced₁LinearMap Φ 1 = 1 :=
   (congrArg Φ.toLinearMap HilbertTensor.map_one_one).trans Φ.map_one
 
+omit [CompleteSpace H₁] [CompleteSpace H₂] in
 /--
 The second reduced functional is normalised: Φ(𝟙 ⊗ 𝟙) = 1.
 
@@ -324,6 +333,7 @@ theorem reduced₂LinearMap_nonneg (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) (B
     (hB : 0 ≤ B) : 0 ≤ reduced₂LinearMap Φ B :=
   Φ.nonneg _ (HilbertTensor.one_map_nonneg hB)
 
+omit [CompleteSpace H₂] in
 /--
 The first reduced functional is strongly sequentially continuous.
 
@@ -334,6 +344,7 @@ theorem reduced₁LinearMap_tendsto (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) (
     Tendsto (fun n => reduced₁LinearMap Φ (A n)) atTop (𝓝 (reduced₁LinearMap Φ A₀)) :=
   Φ.tendsto _ _ (HilbertTensor.tendsto_map_one hA)
 
+omit [CompleteSpace H₁] in
 /--
 The second reduced functional is strongly sequentially continuous.
 
@@ -425,6 +436,8 @@ theorem reduced_eq_of_product (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) (Φ₁ 
 
 /-! ### Hall's formulas (19.6) and (19.7) -/
 
+omit [CompleteSpace H₁] [TopologicalSpace.SeparableSpace H₁] [CompleteSpace H₂]
+  [TopologicalSpace.SeparableSpace H₂] in
 /--
 The tensor product of rank-one operators is rank-one:
 |ψ⟩⟨φ| ⊗ |χ⟩⟨χ'| = |ψ ⊗ χ⟩⟨φ ⊗ χ'|.
@@ -438,6 +451,7 @@ theorem map_rankOne_rankOne (ψ φ : H₁) (χ χ' : H₂) :
   simp only [HilbertTensor.map_tmul, InnerProductSpace.rankOne_apply, HilbertTensor.inner_tmul]
   simp only [← HilbertTensor.tmulL_apply, map_smul, smul_apply, smul_smul, mul_comm]
 
+omit [CompleteSpace L] [TopologicalSpace.SeparableSpace L] in
 /--
 The partial sums P_s = ∑_{k ∈ s} |f_k⟩⟨f_k| of a Hilbert basis converge strongly to the
 identity along the finite subsets s of the index type.
@@ -451,6 +465,8 @@ theorem tendsto_sum_rankOne_hilbertBasis {ι : Type*} (f : HilbertBasis ι ℂ L
     ← f.repr_apply_apply]
   exact f.hasSum_repr χ
 
+omit [CompleteSpace H₁] [TopologicalSpace.SeparableSpace H₁] [CompleteSpace H₂]
+  [TopologicalSpace.SeparableSpace H₂] in
 /--
 The partial-trace sums over a Hilbert basis {f_k} of H₂ as products:
 ∑_{k ∈ s} |ψ ⊗ f_k⟩⟨φ ⊗ f_k| = (|ψ⟩⟨φ| ⊗ I)(I ⊗ P_s).
@@ -466,6 +482,8 @@ theorem sum_rankOne_tmul_right {ι : Type*} (ψ φ : H₁) (f : HilbertBasis ι 
   rw [HilbertTensor.map_mul_map, mul_one, one_mul, ← HilbertTensor.sum_map_right]
   simp only [map_rankOne_rankOne]
 
+omit [CompleteSpace H₁] [TopologicalSpace.SeparableSpace H₁] [CompleteSpace H₂]
+  [TopologicalSpace.SeparableSpace H₂] in
 /--
 The partial-trace sums over a Hilbert basis {e_j} of H₁ as products:
 ∑_{j ∈ s} |e_j ⊗ ψ⟩⟨e_j ⊗ φ| = (P_s ⊗ I)(I ⊗ |ψ⟩⟨φ|).
@@ -481,6 +499,7 @@ theorem sum_rankOne_tmul_left {ι : Type*} (ψ φ : H₂) (e : HilbertBasis ι �
   rw [HilbertTensor.map_mul_map, mul_one, one_mul, ← HilbertTensor.sum_map_left]
   simp only [map_rankOne_rankOne]
 
+omit [CompleteSpace H₁] [TopologicalSpace.SeparableSpace H₁] [TopologicalSpace.SeparableSpace H₂] in
 /--
 The partial-trace sums over a Hilbert basis {f_k} of H₂ converge strongly to |ψ⟩⟨φ| ⊗ I along
 every sequence of finite sets s_n → atTop.
@@ -498,6 +517,7 @@ theorem tendsto_sum_rankOne_tmul_right {ι : Type*} (ψ φ : H₁) (f : HilbertB
   rw [HilbertTensor.map_one_one] at h
   exact ((HilbertTensor.map (InnerProductSpace.rankOne ℂ ψ φ) 1).continuous.tendsto _).comp h
 
+omit [TopologicalSpace.SeparableSpace H₁] [CompleteSpace H₂] [TopologicalSpace.SeparableSpace H₂] in
 /--
 The partial-trace sums over a Hilbert basis {e_j} of H₁ converge strongly to I ⊗ |ψ⟩⟨φ| along
 every sequence of finite sets s_n → atTop.
@@ -553,6 +573,7 @@ section TensorExpGroup
 
 variable {A : H₁ →ₗ.[ℂ] H₁} {B : H₂ →ₗ.[ℂ] H₂}
 
+omit [TopologicalSpace.SeparableSpace H₁] [TopologicalSpace.SeparableSpace H₂] in
 /--
 Conjugating A' ⊗ I by the tensor product group U_{A,B}(t) = e^{itA} ⊗ e^{itB}:
 U_{A,B}(t)(A' ⊗ I)U_{A,B}(−t) = e^{itA}A'e^{−itA} ⊗ I.
@@ -572,6 +593,7 @@ theorem tensorExpGroup_conj_map_one (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B
   refine HilbertTensor.ext_tmul fun φ ψ => ?_
   simp [tensorExpGroup, HilbertTensor.coe_mapLIE, HilbertTensor.map_tmul, ← h.map_add, h.map_zero]
 
+omit [TopologicalSpace.SeparableSpace H₁] [TopologicalSpace.SeparableSpace H₂] in
 /--
 Conjugating I ⊗ B' by the tensor product group U_{A,B}(t) = e^{itA} ⊗ e^{itB}:
 U_{A,B}(t)(I ⊗ B')U_{A,B}(−t) = I ⊗ e^{itB}B'e^{−itB}.
