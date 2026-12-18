@@ -52,6 +52,7 @@ import Hilbert6.AQFT.PositiveEnergyHolomorphic
 import Hilbert6.Analysis.CStarCompletion
 import Hilbert6.Analysis.CStarDenseExtend
 import Hilbert6.Analysis.EdgeVanishing
+import Hilbert6.Analysis.HilbertTensor
 import Hilbert6.Analysis.HorizontalLineRemovable
 import Hilbert6.Analysis.StripFormula
 import Hilbert6.Analysis.StripPeriodicExtension
@@ -90,6 +91,7 @@ import Hilbert6.Operators.Modular.TomitaAdjoint
 import Hilbert6.Operators.Modular.VanDaele
 import Hilbert6.Operators.ReducingSubspace
 import Hilbert6.QM.Hall.DensityMatrix.Axioms
+import Hilbert6.QM.Hall.DensityMatrix.Composite
 import Hilbert6.QM.Hall.DensityMatrix.Consequences
 import Hilbert6.QM.Hall.DensityMatrix.Dynamics
 import Hilbert6.QM.Hall.DensityMatrix.Existence
@@ -130,6 +132,7 @@ import Hilbert6.Spectral.Stone.Basic
 import Hilbert6.Spectral.Stone.Bounded
 import Hilbert6.Spectral.Stone.Density
 import Hilbert6.Spectral.Stone.Exponential
+import Hilbert6.Spectral.Stone.TensorSum
 import Hilbert6.Spectral.Stone.Theorem
 import Hilbert6.Spectral.Unbounded.AbstractCalculus
 import Hilbert6.Spectral.Unbounded.Basic

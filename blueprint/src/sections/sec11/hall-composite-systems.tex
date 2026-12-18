@@ -1,0 +1,284 @@
+\subsection{Axioms 9 and 10}
+Hall's Axiom~9 identifies the Hilbert space of a composite system with $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$. Here the composite is a Hall density-matrix system on its own separable Hilbert space $\mathbf{K}$, and Axiom~9 is a unitary $W : \mathbf{K} \to \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$. States and unitary groups are carried across $W$ by the next two lemmas. For a linear isometric equivalence $W$ we write $W^{-1}$ for its inverse, which is its adjoint (\texttt{LinearIsometryEquiv.adjoint\_eq\_symm}).
+
+\begin{lemma}[Transporting a State along a Unitary]
+    \label{lmm:transport-expectation-family}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.transport, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.transportLinearMap_map_one, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.transportLinearMap_nonneg, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.transportLinearMap_tendsto}
+    \uses{def:hall-19.6, def:unitary-operator}
+    \leanok
+    Let $\mathbf{K}$ and $\mathbf{L}$ be separable complex Hilbert spaces, $W : \mathbf{K} \to \mathbf{L}$ a linear isometric equivalence, and $\Phi \in \mathcal{S}(\mathbf{K})$. Then
+    \begin{align}
+        \Phi^W(T) \equiv \Phi\left( W^{-1}TW \right), \qquad T \in \mathcal{B}(\mathbf{L}),
+    \end{align}
+    is a family of expectation values on $\mathbf{L}$, the \textit{transport} of $\Phi$ along $W$.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-19.6, def:non-negative-operator}
+    $T \mapsto W^{-1}TW$ is complex-linear, so $\Phi^W$ is. $\Phi^W(\mathbf{1}) = \Phi(W^{-1}W) = \Phi(\mathbf{1}) = 1$. If $0 \le T$, then $T$ is positive (\texttt{ContinuousLinearMap.nonneg\_iff\_isPositive}) and so is $W^{-1}T(W^{-1})^* = W^{-1}TW$ (\texttt{ContinuousLinearMap.IsPositive.conj\_adjoint}, \texttt{LinearIsometryEquiv.adjoint\_eq\_symm} for $W^{-1}$), so condition 2 of Definition~\ref{def:hall-19.6} gives $0 \le \Phi^W(T)$. If $T_n\chi \to T\chi$ for every $\chi \in \mathbf{L}$, then for $\psi \in \mathbf{K}$, $T_nW\psi \to TW\psi$, and applying the continuous map $W^{-1}$, $W^{-1}T_nW\psi \to W^{-1}TW\psi$; condition 3 of Definition~\ref{def:hall-19.6} gives $\Phi^W(T_n) \to \Phi^W(T)$.
+\end{proof}
+
+\begin{lemma}[Transporting a One-Parameter Unitary Group]
+    \label{lmm:transport-unitary-group}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.isOneParameterUnitaryGroup_transport, Hilbert6.QM.Hall.DensityMatrix.isStronglyContinuous_transport}
+    \uses{def:hall-10.11, def:unitary-operator}
+    \leanok
+    Let $W : \mathbf{K} \to \mathbf{L}$ be a linear isometric equivalence of Hilbert spaces and $U(\cdot)$ a one-parameter unitary group on $\mathbf{L}$. Then $V(t) \equiv W^{-1}U(t)W$ is a one-parameter unitary group on $\mathbf{K}$, strongly continuous if $U(\cdot)$ is. In Lean, $V(t) = W.\texttt{trans}\,(U(t).\texttt{trans}\,W.\texttt{symm})$.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-10.11, def:unitary-operator}
+    As in Lemma~\ref{lmm:conj-unitary-group}, with $W$ between two spaces: each $V(t)$ is a composite of linear isometric equivalences; $V(0) = W^{-1}W = \mathbf{1}$ and $V(s)V(t) = W^{-1}U(s)WW^{-1}U(t)W = W^{-1}U(s+t)W = V(s+t)$; and $\left\| V(t)\psi - V(s)\psi \right\| = \left\| U(t)W\psi - U(s)W\psi \right\|$ since $W^{-1}$ is isometric~(\ref{def:unitary-operator}), which gives strong continuity.
+\end{proof}
+
+\begin{definition}[Axiom 9: The Composite Hilbert Space]
+    \label{def:hall-axiom-9}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallComposite.iso}
+    \uses{def:hilbert-tensor, def:unitary-operator}
+    \leanok
+    Let $\mathbf{K}$ be a separable complex Hilbert space. A \textit{tensor-product identification} of $\mathbf{K}$ with the subsystem spaces $\mathbf{H}_1$ and $\mathbf{H}_2$ is a linear isometric equivalence, the field \texttt{iso},
+    \begin{align}
+        W : \mathbf{K} \longrightarrow \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2,
+    \end{align}
+    that is, a unitary map onto the Hilbert tensor product of Definition~\ref{def:hilbert-tensor} (in Lean, \texttt{K ≃ₗᵢ[ℂ] H₁ ⊗̂ H₂}).
+
+    This is Hall's Axiom~9, that the Hilbert space of a composite system is $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$, up to unitary equivalence: the Hilbert space of the composite is any space unitarily identified with $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$, for instance $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ itself with $W$ the identity, or $L^2(X_1 \times X_2)$ with the unitary of Hall's Proposition~19.12.
+\end{definition}
+
+\begin{definition}[Composite System]
+    \label{def:hall-composite}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallComposite}
+    \uses{def:hall-density-matrix, def:hall-axiom-9, lmm:hilbert-tensor-separable}
+    \leanok
+    Let $S_1$ and $S_2$ be Hall density-matrix systems~(\ref{def:hall-density-matrix}) on $\mathbf{H}_1$ and $\mathbf{H}_2$, and let $\mathbf{K}$ be a separable complex Hilbert space. A \textit{composite} of $S_1$ and $S_2$ on $\mathbf{K}$, the structure \texttt{HallComposite} $S_1$ $S_2$ $\mathbf{K}$, consists of
+    \begin{enumerate}
+        \item a Hall density-matrix system $S$ on $\mathbf{K}$, the field \texttt{system};
+        \item a tensor-product identification $W : \mathbf{K} \to \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$, the field \texttt{iso} (Axiom~9, Definition~\ref{def:hall-axiom-9}).
+    \end{enumerate}
+    For $C$ such a structure we write $C.S$ and $C.W$, or $S$ and $W$ when $C$ is fixed, and $\hat{H}$, $\hat{H}_1$, $\hat{H}_2$ for the Hamiltonians of $S$, $S_1$, $S_2$.
+
+    The Hilbert space $\mathbf{K}$ is a parameter of the structure, with its instances (\texttt{NormedAddCommGroup}, \texttt{InnerProductSpace} $\mathbb{C}$, \texttt{CompleteSpace}, \texttt{SeparableSpace}) as instance arguments, in the same way that \texttt{HallDensityMatrix} $\mathbf{H}$ is parametrized by $\mathbf{H}$; a type bundled as a field would carry its instances as fields, which instance resolution does not see. The subsystems enter only as parameters: the structure places no condition relating $S$ to $S_1$ and $S_2$ beyond Axiom~9. For a state $\Phi \in \mathcal{S}(\mathbf{K})$ of the composite, the states of the subsystems are the reduced states $(\Phi^W)^{(1)}$ and $(\Phi^W)^{(2)}$ of the transported state $\Phi^W \in \mathcal{S}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$ (Lemma~\ref{lmm:transport-expectation-family}, Theorem~\ref{thrm:hall-19.13}).
+\end{definition}
+
+\begin{definition}[Axiom 10: Non-Interacting Composites]
+    \label{def:hall-axiom-10}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallComposite.IsNoninteracting}
+    \uses{def:hall-composite, def:tensor-exp-group, def:hilbert-tensor-map-lie, def:hall-10.13, def:hall-19.15}
+    \leanok
+    Let $C$ be a composite of $S_1$ and $S_2$ on $\mathbf{K}$~(\ref{def:hall-composite}), with identification $W$, and let $U(t) = e^{it\hat{H}_1} \otimes e^{it\hat{H}_2}$ be the tensor product group of the subsystem Hamiltonians~(\ref{def:tensor-exp-group}). The composite is \textit{non-interacting}, the predicate \texttt{HallComposite.IsNoninteracting} $C$, if its Hamiltonian is the generator of the transported group: the field \texttt{hamiltonian\_eq},
+    \begin{align}
+        \hat{H} = \text{the infinitesimal generator~(\ref{def:hall-10.13}) of } t \longmapsto W^{-1}U(t)W,
+    \end{align}
+    an equality of unbounded operators on $\mathbf{K}$ that includes equality of domains. In Lean, \texttt{IsNoninteracting} is a \texttt{structure} $\ldots$ \texttt{: Prop} with the single field
+    \begin{align}
+        \texttt{hamiltonian\_eq : C.system.hamiltonian = generator (fun t => C.iso.trans ((U t).trans C.iso.symm))},
+    \end{align}
+    where \texttt{U t} is the linear isometric equivalence $e^{it\hat{H}_1} \otimes e^{it\hat{H}_2}$ of Definitions~\ref{def:tensor-exp-group} and~\ref{def:hilbert-tensor-map-lie}.
+
+    This is Hall's Axiom~10, that the Hamiltonian of a non-interacting composite is $\hat{H}_1 \otimes I + I \otimes \hat{H}_2$ with the domain of Definition~\ref{def:hall-19.15}, carried to $\mathbf{K}$ by $W$. The argument of Lemma~\ref{lmm:generator-conj}, for $W$ between two spaces, would show that the generator of $W^{-1}U(\cdot)W$ is $W^{-1}(\hat{H}_1 \otimes I + I \otimes \hat{H}_2)W$ with domain $W^{-1}\text{Dom}(\hat{H}_1 \otimes I + I \otimes \hat{H}_2)$; when $\mathbf{K} = \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ and $W$ is the identity, the field reads $\hat{H} = \hat{H}_1 \otimes I + I \otimes \hat{H}_2$. The field is stated through the generator, rather than through a transported unbounded operator, because the generator is the form in which Definition~\ref{def:hall-19.15} defines the operator, and it needs no separate notion of transporting an unbounded operator across $W$. An equivalent form in terms of the evolution groups is Lemma~\ref{lmm:hall-axiom-10-evolution}.
+
+    Axiom~10 is a predicate on composites, not a field of Definition~\ref{def:hall-composite}: as Hall notes, the Hamiltonian of an interacting composite has the form $\hat{H}_1 \otimes I + I \otimes \hat{H}_2 + \hat{H}_{\text{int}}$ with an interaction term $\hat{H}_{\text{int}}$, and such composites are composites in the sense of Definition~\ref{def:hall-composite} that do not satisfy this predicate. The interaction term is not part of the formalization.
+\end{definition}
+
+\begin{lemma}[Axiom 10 in Terms of the Evolution Groups]
+    \label{lmm:hall-axiom-10-evolution}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallComposite.isNoninteracting_iff}
+    \uses{def:hall-axiom-10, def:exp-unitary-group}
+    \leanok
+    A composite $C$ is non-interacting if and only if
+    \begin{align}
+        e^{it\hat{H}} = W^{-1}\left( e^{it\hat{H}_1} \otimes e^{it\hat{H}_2} \right)W \qquad \text{for all } t \in \mathbb{R}.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:transport-unitary-group, lmm:tensor-exp-group-law, lmm:tensor-exp-strongly-continuous, thrm:hall-10.15, prpstn:hall-10.14}
+    Let $V(t) = W^{-1}U(t)W$. By Lemmas~\ref{lmm:tensor-exp-group-law}, \ref{lmm:tensor-exp-strongly-continuous} and~\ref{lmm:transport-unitary-group}, $V(\cdot)$ is a strongly continuous one-parameter unitary group on $\mathbf{K}$. If $\hat{H}$ is the generator of $V(\cdot)$, Stone's Theorem~(\ref{thrm:hall-10.15}) gives $V(t) = e^{it\hat{H}}$ (the exponential depends only on the operator, the proofs of self-adjointness being equal by proof irrelevance). Conversely, if $V(t) = e^{it\hat{H}}$ for all $t$, then $V$ is the group $t \mapsto e^{it\hat{H}}$, whose generator is $\hat{H}$ by Proposition~\ref{prpstn:hall-10.14}.
+\end{proof}
+
+\begin{lemma}[Conjugation by the Evolution of a Non-Interacting Composite]
+    \label{lmm:hall-noninteracting-conj}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallComposite.IsNoninteracting.expUnitary_conj}
+    \uses{def:hall-axiom-10, def:exp-unitary-group, def:hilbert-tensor-map-lie}
+    \leanok
+    Let $C$ be non-interacting and $U(t) = e^{it\hat{H}_1} \otimes e^{it\hat{H}_2}$. For every $t \in \mathbb{R}$ and $T \in \mathcal{B}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$,
+    \begin{align}
+        e^{it\hat{H}}\left( W^{-1}TW \right)e^{-it\hat{H}} = W^{-1}\left( U(t)\,T\,U(-t) \right)W.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hall-axiom-10-evolution, lmm:hilbert-tensor-map-lie-coe}
+    By Lemma~\ref{lmm:hall-axiom-10-evolution} at $t$ and at $-t$, $e^{it\hat{H}} = W^{-1}U(t)W$ and $e^{-it\hat{H}} = W^{-1}U(-t)W$, as bounded operators (Lemma~\ref{lmm:hilbert-tensor-map-lie-coe}). Substituting, the left-hand side is $W^{-1}U(t)WW^{-1}TWW^{-1}U(-t)W$, and $WW^{-1} = \mathbf{1}$ (\texttt{LinearIsometryEquiv.self\_comp\_symm}) gives the right-hand side.
+\end{proof}
+
+\subsection{Reduced States}
+Throughout this subsection $\Phi \in \mathcal{S}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$, which is defined by Lemma~\ref{lmm:hilbert-tensor-separable}.
+
+\begin{lemma}[The Reduced States are States]
+    \label{lmm:hall-reduced-state}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.reduced₁, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.reduced₂, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.reduced₁LinearMap_map_one, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.reduced₂LinearMap_map_one, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.reduced₁LinearMap_nonneg, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.reduced₂LinearMap_nonneg, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.reduced₁LinearMap_tendsto, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.reduced₂LinearMap_tendsto}
+    \uses{def:hall-19.6, def:hilbert-tensor-map, lmm:hilbert-tensor-separable}
+    \leanok
+    The maps
+    \begin{align}
+        \Phi^{(1)}(A) \equiv \Phi(A \otimes I), \quad A \in \mathcal{B}(\mathbf{H}_1), \qquad \text{and} \qquad \Phi^{(2)}(B) \equiv \Phi(I \otimes B), \quad B \in \mathcal{B}(\mathbf{H}_2),
+    \end{align}
+    are families of expectation values on $\mathbf{H}_1$ and on $\mathbf{H}_2$, the \textit{reduced states} of $\Phi$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hilbert-tensor-map-linear, lmm:hilbert-tensor-map-mul, lmm:hilbert-tensor-map-nonneg, lmm:hall-19.14, def:hall-19.6}
+    $\Phi^{(1)}$ is the composite of the linear map $A \mapsto A \otimes \mathbf{1}$ (Lemma~\ref{lmm:hilbert-tensor-map-linear}) with $\Phi$, so it is complex-linear. $\Phi^{(1)}(\mathbf{1}) = \Phi(\mathbf{1} \otimes \mathbf{1}) = \Phi(\mathbf{1}) = 1$ by Lemma~\ref{lmm:hilbert-tensor-map-mul}. If $0 \le A$ then $0 \le A \otimes \mathbf{1}$ by Lemma~\ref{lmm:hilbert-tensor-map-nonneg}, so $0 \le \Phi^{(1)}(A)$ by condition 2 of Definition~\ref{def:hall-19.6}. If $A_n \to A$ strongly then $A_n \otimes I \to A \otimes I$ strongly by Lemma~\ref{lmm:hall-19.14}, so $\Phi^{(1)}(A_n) \to \Phi^{(1)}(A)$ by condition 3. The same argument with $I \otimes B$ applies to $\Phi^{(2)}$.
+\end{proof}
+
+\begin{theorem}[Hall's Theorem 19.13 in State Form]
+    \label{thrm:hall-19.13}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.existsUnique_reduced}
+    \uses{def:hall-19.6, def:hilbert-tensor-map, lmm:hilbert-tensor-separable}
+    \leanok
+    There is a unique $\Phi^{(1)} \in \mathcal{S}(\mathbf{H}_1)$ with
+    \begin{align}
+        \Phi^{(1)}(A) = \Phi(A \otimes I) \qquad \text{for all } A \in \mathcal{B}(\mathbf{H}_1),
+    \end{align}
+    and a unique $\Phi^{(2)} \in \mathcal{S}(\mathbf{H}_2)$ with $\Phi^{(2)}(B) = \Phi(I \otimes B)$ for all $B \in \mathcal{B}(\mathbf{H}_2)$.
+\end{theorem}
+\begin{proof}
+    \uses{lmm:hall-reduced-state, def:hall-19.6}
+    Existence is Lemma~\ref{lmm:hall-reduced-state}. Uniqueness: two states with these values agree on every $A$, and states are equal when their values agree~(\ref{def:hall-19.6}).
+
+    This is Hall's Theorem~19.13, equation (19.5), in state form: for $\Phi(T) = \text{trace}(\rho T)$, the reduced state $\Phi^{(1)}$ is $A \mapsto \text{trace}(\rho(A \otimes I))$, which Hall writes as $\text{trace}(\rho^{(1)}A)$ with $\rho^{(1)}$ the partial trace of $\rho$ over $\mathbf{H}_2$. Hall obtains $\rho^{(1)}$ from this functional by Theorem~19.9; that step, and the partial trace as a trace-class operator, wait for a theory of trace-class operators, as in Section~\ref{sctn:hall-density-matrix-axioms}.
+\end{proof}
+
+\begin{corollary}[Reduced States of a Product State]
+    \label{crllr:hall-reduced-state-product}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.reduced_eq_of_product}
+    \uses{thrm:hall-19.13}
+    \leanok
+    Let $\Phi_1 \in \mathcal{S}(\mathbf{H}_1)$ and $\Phi_2 \in \mathcal{S}(\mathbf{H}_2)$ with $\Phi(A \otimes B) = \Phi_1(A)\Phi_2(B)$ for all $A \in \mathcal{B}(\mathbf{H}_1)$, $B \in \mathcal{B}(\mathbf{H}_2)$. Then $\Phi^{(1)} = \Phi_1$ and $\Phi^{(2)} = \Phi_2$.
+\end{corollary}
+\begin{proof}
+    \uses{lmm:hall-reduced-state, def:hall-19.6}
+    For every $A$, $\Phi^{(1)}(A) = \Phi(A \otimes \mathbf{1}) = \Phi_1(A)\Phi_2(\mathbf{1}) = \Phi_1(A)$, by condition 1 of Definition~\ref{def:hall-19.6}; states are equal when their values agree. Likewise $\Phi^{(2)}(B) = \Phi_1(\mathbf{1})\Phi_2(B) = \Phi_2(B)$.
+
+    This is Hall's remark that $\rho^{(1)} = \rho_1$ and $\rho^{(2)} = \rho_2$ for $\rho = \rho_1 \otimes \rho_2$, with the product hypothesis as an assumption on $\Phi$. A vector state $\Phi_{\phi \otimes \psi}$ of unit vectors satisfies it, with $\Phi_1 = \Phi_\phi$ and $\Phi_2 = \Phi_\psi$, by Lemmas~\ref{lmm:hilbert-tensor-map-tmul} and~\ref{lmm:hilbert-tensor-tmul}. The construction of a product state $\Phi_1 \otimes \Phi_2$ on all of $\mathcal{B}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$ from arbitrary states $\Phi_1$ and $\Phi_2$ waits for density matrices (or normality of states): the values on the operators $A \otimes B$ do not by themselves yield a state.
+\end{proof}
+
+Hall's formulas (19.6) and (19.7) express the partial trace through an orthonormal basis of one factor. In state form they are series for the values of the reduced states on the rank-one operators $|\psi\rangle\langle\phi|$: for $\Phi(T) = \text{trace}(\rho T)$, $\Phi(|\psi\rangle\langle\phi|) = \left< \phi, \rho\psi \right>$.
+
+\begin{lemma}[Tensor Products of Rank-One Operators]
+    \label{lmm:rank-one-tensor}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.map_rankOne_rankOne}
+    \uses{def:hilbert-tensor-map}
+    \leanok
+    For $\psi, \phi \in \mathbf{H}_1$ and $\chi, \chi' \in \mathbf{H}_2$,
+    \begin{align}
+        |\psi\rangle\langle\phi| \otimes |\chi\rangle\langle\chi'| = |\psi \otimes \chi\rangle\langle\phi \otimes \chi'|.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-tmul}
+    By the converse in Lemma~\ref{lmm:hilbert-tensor-map-tmul} it suffices to evaluate the right-hand side on $x \otimes y$. By \texttt{InnerProductSpace.rankOne\_apply} and Lemma~\ref{lmm:hilbert-tensor-tmul},
+    \begin{align}
+        \left< \phi \otimes \chi', x \otimes y \right>(\psi \otimes \chi) = \left< \phi, x \right>\left< \chi', y \right>(\psi \otimes \chi) = \left( \left< \phi, x \right>\psi \right) \otimes \left( \left< \chi', y \right>\chi \right),
+    \end{align}
+    using bilinearity (\texttt{TensorProduct.smul\_tmul'}, \texttt{TensorProduct.tmul\_smul}); this is $|\psi\rangle\langle\phi|x \otimes |\chi\rangle\langle\chi'|y$.
+\end{proof}
+
+\begin{lemma}[Partial Sums of a Hilbert Basis Converge Strongly to the Identity]
+    \label{lmm:hilbert-basis-partial-sums}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.tendsto_sum_rankOne_hilbertBasis}
+    \uses{def:bounded-operator-notation}
+    \leanok
+    Let $\{f_k\}_{k \in \iota}$ be a Hilbert basis of a Hilbert space $\mathbf{H}$ and, for a finite set $s \subset \iota$, $P_s \equiv \sum_{k \in s} |f_k\rangle\langle f_k|$. Then $P_s\chi \to \chi$ along the directed set of finite subsets of $\iota$ (\texttt{Filter.atTop} on \texttt{Finset} $\iota$), for every $\chi \in \mathbf{H}$.
+\end{lemma}
+\begin{proof}
+    \uses{def:bounded-operator-notation}
+    $P_s\chi = \sum_{k \in s} \left< f_k, \chi \right> f_k$ (\texttt{ContinuousLinearMap.sum\_apply}, \texttt{InnerProductSpace.rankOne\_apply}), and $\left< f_k, \chi \right>$ is the $k$-th coordinate of $\chi$ (\texttt{HilbertBasis.repr\_apply\_apply}). So the claim is \texttt{HilbertBasis.hasSum\_repr}, a \texttt{HasSum} being convergence of the finite partial sums along \texttt{Filter.atTop} (\texttt{SummationFilter.unconditional\_filter}).
+\end{proof}
+
+\begin{lemma}[The Partial-Trace Sums as Products]
+    \label{lmm:partial-trace-operator-identity}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.sum_rankOne_tmul_right, Hilbert6.QM.Hall.DensityMatrix.sum_rankOne_tmul_left}
+    \uses{def:hilbert-tensor-map, lmm:hilbert-basis-partial-sums}
+    \leanok
+    Let $\psi, \phi \in \mathbf{H}_1$, let $\{f_k\}_{k \in \iota}$ be a Hilbert basis of $\mathbf{H}_2$, $P_s$ as in Lemma~\ref{lmm:hilbert-basis-partial-sums}, and $T_s \equiv \sum_{k \in s} |\psi \otimes f_k\rangle\langle\phi \otimes f_k|$ for finite $s \subset \iota$. Then
+    \begin{align}
+        T_s = (|\psi\rangle\langle\phi| \otimes I)(I \otimes P_s).
+    \end{align}
+    Likewise, for $\psi, \phi \in \mathbf{H}_2$ and a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}_1$, $\sum_{j \in s} |e_j \otimes \psi\rangle\langle e_j \otimes \phi| = (P_s \otimes I)(I \otimes |\psi\rangle\langle\phi|)$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:rank-one-tensor, lmm:hilbert-tensor-map-linear, lmm:hilbert-tensor-map-mul}
+    By Lemma~\ref{lmm:rank-one-tensor}, $T_s = \sum_{k \in s} |\psi\rangle\langle\phi| \otimes |f_k\rangle\langle f_k| = |\psi\rangle\langle\phi| \otimes P_s$, the second step by additivity in the second factor (Lemma~\ref{lmm:hilbert-tensor-map-linear}), and $|\psi\rangle\langle\phi| \otimes P_s = (|\psi\rangle\langle\phi| \otimes \mathbf{1})(\mathbf{1} \otimes P_s)$ by Lemma~\ref{lmm:hilbert-tensor-map-mul}. The second statement is the same with additivity in the first factor.
+\end{proof}
+
+\begin{lemma}[The Partial-Trace Sums Converge Strongly]
+    \label{lmm:partial-trace-operator-sums}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.tendsto_sum_rankOne_tmul_right, Hilbert6.QM.Hall.DensityMatrix.tendsto_sum_rankOne_tmul_left}
+    \uses{lmm:partial-trace-operator-identity}
+    \leanok
+    In the notation of Lemma~\ref{lmm:partial-trace-operator-identity}, for every sequence $s_n$ of finite subsets of $\iota$ with $s_n \to \texttt{atTop}$,
+    \begin{align}
+        T_{s_n}x \to (|\psi\rangle\langle\phi| \otimes I)x \qquad \text{for every } x \in \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2,
+    \end{align}
+    and likewise $\sum_{j \in s_n} |e_j \otimes \psi\rangle\langle e_j \otimes \phi|$ converges strongly to $I \otimes |\psi\rangle\langle\phi|$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:partial-trace-operator-identity, lmm:hall-19.14, lmm:hilbert-basis-partial-sums, lmm:hilbert-tensor-map-mul}
+    By Lemma~\ref{lmm:hilbert-basis-partial-sums} composed with $s_n \to \texttt{atTop}$ (\texttt{Filter.Tendsto.comp}), $P_{s_n} \to \mathbf{1}$ strongly, so $\mathbf{1} \otimes P_{s_n} \to \mathbf{1} \otimes \mathbf{1} = \mathbf{1}$ strongly by Lemmas~\ref{lmm:hall-19.14} and~\ref{lmm:hilbert-tensor-map-mul}. Applying the continuous operator $|\psi\rangle\langle\phi| \otimes \mathbf{1}$ (\texttt{Continuous.tendsto} composed with \texttt{Filter.Tendsto.comp}) and rewriting with Lemma~\ref{lmm:partial-trace-operator-identity} gives the limit. The second statement is the same with the factors exchanged.
+\end{proof}
+
+\begin{theorem}[Hall's Formulas (19.6) and (19.7) in State Form]
+    \label{thrm:reduced-state-basis-sum}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.hasSum_reduced₁_rankOne, Hilbert6.QM.Hall.DensityMatrix.hasSum_reduced₂_rankOne}
+    \uses{thrm:hall-19.13, lmm:hall-reduced-state}
+    \leanok
+    Let $\psi, \phi \in \mathbf{H}_1$ and let $\{f_k\}_{k \in \iota}$ be a Hilbert basis of $\mathbf{H}_2$ indexed by a countable type $\iota$. Then
+    \begin{align}
+        \Phi^{(1)}\left( |\psi\rangle\langle\phi| \right) = \sum_{k \in \iota} \Phi\left( |\psi \otimes f_k\rangle\langle\phi \otimes f_k| \right),
+    \end{align}
+    the series converging unconditionally (\texttt{HasSum}). Likewise, for $\psi, \phi \in \mathbf{H}_2$ and a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}_1$ with $\iota$ countable, $\Phi^{(2)}(|\psi\rangle\langle\phi|) = \sum_{j} \Phi(|e_j \otimes \psi\rangle\langle e_j \otimes \phi|)$.
+\end{theorem}
+\begin{proof}
+    \uses{lmm:partial-trace-operator-sums, lmm:hall-reduced-state, def:hall-19.6, prpstn:convergence-facts}
+    A \texttt{HasSum} is convergence of the finite partial sums along the summation filter $(\texttt{SummationFilter.unconditional}\ \iota).\texttt{filter}$, which is countably generated for countable $\iota$ (the instance \texttt{[Countable β] : IsCountablyGenerated (unconditional β).filter}). By the sequential characterization of limits (\texttt{Filter.tendsto\_iff\_seq\_tendsto}, point 4 of Proposition~\ref{prpstn:convergence-facts}) it suffices to prove convergence along every sequence $s_n \to \texttt{atTop}$. By linearity (\texttt{map\_sum}), $\sum_{k \in s_n} \Phi(|\psi \otimes f_k\rangle\langle\phi \otimes f_k|) = \Phi(T_{s_n})$, which converges to $\Phi(|\psi\rangle\langle\phi| \otimes I) = \Phi^{(1)}(|\psi\rangle\langle\phi|)$ by Lemma~\ref{lmm:partial-trace-operator-sums} and condition 3 of Definition~\ref{def:hall-19.6}. The second statement is the same with the second part of Lemma~\ref{lmm:partial-trace-operator-sums}.
+
+    For $\Phi(T) = \text{trace}(\rho T)$ the identity reads $\left< \phi, \rho^{(1)}\psi \right> = \sum_k \left< \phi \otimes f_k, \rho(\psi \otimes f_k) \right>$, Hall's (19.6), and the second is (19.7). The countability hypothesis is no restriction: $\mathbf{H}_2$ has a Hilbert basis (\texttt{exists\_hilbertBasis}), and every orthonormal family in a separable space is countable, its members being at mutual distance $\sqrt{2}$ (\texttt{Pairwise.countable\_of\_isOpen\_disjoint}).
+\end{proof}
+
+\subsection{Dynamics of a Non-Interacting Composite}
+For a non-interacting composite, the reduced states of the evolved state are the evolved reduced states: the subsystems evolve by their own Hamiltonians.
+
+\begin{lemma}[Conjugating $A' \otimes I$ by the Tensor Product Group]
+    \label{lmm:tensor-exp-group-conj}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.tensorExpGroup_conj_map_one, Hilbert6.QM.Hall.DensityMatrix.tensorExpGroup_conj_one_map}
+    \uses{def:tensor-exp-group, def:hilbert-tensor-map-lie}
+    \leanok
+    Let $A$ and $B$ be self-adjoint on $\mathbf{H}_1$ and $\mathbf{H}_2$, $U_{A,B}(t) = e^{itA} \otimes e^{itB}$, $A' \in \mathcal{B}(\mathbf{H}_1)$ and $B' \in \mathcal{B}(\mathbf{H}_2)$. Then for all $t \in \mathbb{R}$
+    \begin{align}
+        U_{A,B}(t)(A' \otimes I)U_{A,B}(-t) = e^{itA}A'e^{-itA} \otimes I, \qquad U_{A,B}(t)(I \otimes B')U_{A,B}(-t) = I \otimes e^{itB}B'e^{-itB}.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hilbert-tensor-map-lie-coe, lmm:hilbert-tensor-map-mul, lmm:exp-group-law}
+    The operators $U_{A,B}(\pm t)$ are the tensor products $e^{\pm itA} \otimes e^{\pm itB}$ of bounded operators (Lemma~\ref{lmm:hilbert-tensor-map-lie-coe}). By the product rule of Lemma~\ref{lmm:hilbert-tensor-map-mul} applied twice, the left-hand side is $e^{itA}A'e^{-itA} \otimes e^{itB}\mathbf{1}e^{-itB}$, and $e^{itB}e^{-itB} = e^{i0B} = \mathbf{1}$ by Lemma~\ref{lmm:exp-group-law}. The second identity is the same with the factors exchanged.
+\end{proof}
+
+\begin{theorem}[Reduced Dynamics of a Non-Interacting Composite]
+    \label{thrm:hall-noninteracting-reduced-evolution}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallComposite.IsNoninteracting.reduced₁_evolution, Hilbert6.QM.Hall.DensityMatrix.HallComposite.IsNoninteracting.reduced₂_evolution}
+    \uses{def:hall-axiom-10, def:hilbert-tensor-map-lie, lmm:hall-reduced-state, lmm:transport-expectation-family, def:hall-axiom-8}
+    \leanok
+    Let $C$ be a non-interacting composite of $S_1$ and $S_2$ on $\mathbf{K}$~(\ref{def:hall-axiom-10}), with identification $W$, and let $\Phi \in \mathcal{S}(\mathbf{K})$. Then for every $t \in \mathbb{R}$
+    \begin{align}
+        \left( (S.\Phi_t)^W \right)^{(1)} = S_1.\left( (\Phi^W)^{(1)} \right)_t \qquad \text{and} \qquad \left( (S.\Phi_t)^W \right)^{(2)} = S_2.\left( (\Phi^W)^{(2)} \right)_t,
+    \end{align}
+    where $\Phi^W$ is the transport of Lemma~\ref{lmm:transport-expectation-family}, the superscripts $(1)$, $(2)$ are the reduced states of Lemma~\ref{lmm:hall-reduced-state}, and $S.\Phi_t$, $S_i.\Psi_t$ are the evolutions of Axiom~8~(\ref{def:hall-axiom-8}) in the composite system $S$ and in the subsystems.
+\end{theorem}
+\begin{proof}
+    \uses{lmm:hall-noninteracting-conj, lmm:tensor-exp-group-conj, def:hall-axiom-8, lmm:transport-expectation-family, lmm:hall-reduced-state, def:hall-19.6}
+    States are equal when their values agree~(\ref{def:hall-19.6}); let $A \in \mathcal{B}(\mathbf{H}_1)$ and $U(t) = e^{it\hat{H}_1} \otimes e^{it\hat{H}_2}$. By the definitions of the reduced state and the transport, Axiom~8 for $S$, Lemma~\ref{lmm:hall-noninteracting-conj} with $T = A \otimes I$, Lemma~\ref{lmm:tensor-exp-group-conj}, and Axiom~8 for $S_1$,
+    \begin{align}
+        \left( (S.\Phi_t)^W \right)^{(1)}(A) &= S.\Phi_t\left( W^{-1}(A \otimes I)W \right) = \Phi\left( e^{it\hat{H}}W^{-1}(A \otimes I)We^{-it\hat{H}} \right) = \Phi\left( W^{-1}U(t)(A \otimes I)U(-t)W \right) \\
+        &= \Phi\left( W^{-1}\left( e^{it\hat{H}_1}Ae^{-it\hat{H}_1} \otimes I \right)W \right) = (\Phi^W)^{(1)}\left( e^{it\hat{H}_1}Ae^{-it\hat{H}_1} \right) = S_1.\left( (\Phi^W)^{(1)} \right)_t(A).
+    \end{align}
+    The second identity is the same calculation with $T = I \otimes B$, the second part of Lemma~\ref{lmm:tensor-exp-group-conj}, and Axiom~8 for $S_2$.
+
+    For an interacting composite the reduced states need not evolve by the subsystem Hamiltonians. Hall's example is a subsystem in contact with a large system at temperature $T$: by the postulates of quantum statistical mechanics, once the two are in thermal equilibrium the reduced state of the subsystem is the mixed state $e^{-\beta\hat{H}_1}/\text{trace}(e^{-\beta\hat{H}_1})$, $\beta = 1/(k_BT)$, even if it starts pure.
+\end{proof}

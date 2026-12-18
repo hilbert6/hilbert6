@@ -17,6 +17,16 @@ The first release, 1.0, is in preparation.
 
   The chapter's 55 declarations are formalized and proved in Lean, with no `sorry`, in
   `Hilbert6/QM/Hall/DensityMatrix/`.
+- Chapter 11 has a section on Hall's Section 19.5, composite systems:
+  - the Hilbert tensor product `HilbertTensor` (H₁ ⊗̂ H₂), with bounded operators A ⊗ B, in
+    `Hilbert6/Analysis/HilbertTensor.lean`;
+  - Hall's Definition 19.15 (A ⊗ I + I ⊗ B as a generator) in
+    `Hilbert6/Spectral/Stone/TensorSum.lean`;
+  - Axiom 9 as the field `iso` of `HallComposite`, and Axiom 10 as the predicate
+    `IsNoninteracting`;
+  - reduced states and Theorem 19.13 in state form.
+
+  Its 47 declarations are stated in Lean with `sorry` proofs.
 - The project is renamed from physicslib4 to hilbert6, after Hilbert's sixth problem, and moves to
   its own organisation and domain:
   - The repository moves from `physicslib/physicslib4` to `hilbert6/hilbert6` on GitHub. GitHub
