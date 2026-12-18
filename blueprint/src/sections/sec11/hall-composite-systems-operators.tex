@@ -220,7 +220,8 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     \uses{lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-ext-inner, lmm:hilbert-tensor-tmul, lmm:hilbert-tensor-dense-span, def:adjoint-bounded}
     Both sides are bounded, so by Lemma~\ref{lmm:hilbert-tensor-dense-span} it suffices that they agree on $\phi \otimes \psi$, and by Lemma~\ref{lmm:hilbert-tensor-ext-inner} that their values there have the same inner product with every $\phi' \otimes \psi'$. By Lemmas~\ref{lmm:hilbert-tensor-map-tmul} and~\ref{lmm:hilbert-tensor-tmul} and the defining property of the adjoint (\texttt{ContinuousLinearMap.adjoint\_inner\_left}),
     \begin{align}
-        \left< (A^* \otimes B^*)(\phi \otimes \psi), \phi' \otimes \psi' \right> = \left< A^*\phi, \phi' \right>\left< B^*\psi, \psi' \right> = \left< \phi, A\phi' \right>\left< \psi, B\psi' \right> = \left< \phi \otimes \psi, (A \otimes B)(\phi' \otimes \psi') \right>,
+        \left< (A^* \otimes B^*)(\phi \otimes \psi), \phi' \otimes \psi' \right> &= \left< A^*\phi, \phi' \right>\left< B^*\psi, \psi' \right> = \left< \phi, A\phi' \right>\left< \psi, B\psi' \right> \\
+        &= \left< \phi \otimes \psi, (A \otimes B)(\phi' \otimes \psi') \right>,
     \end{align}
     which is $\left< (A \otimes B)^*(\phi \otimes \psi), \phi' \otimes \psi' \right>$ by \texttt{ContinuousLinearMap.adjoint\_inner\_left}.
 \end{proof}
@@ -262,7 +263,8 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     \leanok
     For linear isometric equivalences $U$ of $\mathbf{H}_1$ and $V$ of $\mathbf{H}_2$, the linear isometric equivalence $U \otimes V$ of $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ is
     \begin{align}
-        U \otimes V \equiv \texttt{Unitary.linearIsometryEquiv}\ \left\langle \texttt{ContinuousLinearMap.completion}\ (\texttt{TensorProduct.mapL}\ U\ V),\ h \right\rangle,
+        U \otimes V &\equiv \texttt{Unitary.linearIsometryEquiv} \\
+        &\qquad \left\langle \texttt{ContinuousLinearMap.completion}\ (\texttt{TensorProduct.mapL}\ U\ V),\ h \right\rangle,
     \end{align}
     where $U$ and $V$ are regarded as bounded operators, which are unitary (\texttt{Unitary.linearIsometryEquiv}, applied in reverse), and $h$ is the proof of unitarity of Lemma~\ref{lmm:hilbert-tensor-map-unitary}.
 \end{definition}
@@ -280,7 +282,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     This is \texttt{Unitary.coe\_linearIsometryEquiv\_apply}, which says that the linear isometric equivalence of a unitary $u$ has underlying bounded operator $u$.
 \end{proof}
 
-\subsection{Strong Convergence of $A_n \otimes I$}
+\subsection{\texorpdfstring{Strong Convergence of $A_n \otimes I$}{Strong Convergence of Aₙ ⊗ I}}
 
 \begin{lemma}[Convergence from a Set with Dense Span]
     \label{lmm:tendsto-of-bounded-dense-span}
@@ -338,7 +340,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     By Lemma~\ref{lmm:strong-convergence-bounded}, $\left\| A_n \right\| \le C$ for all $n$, so $\left\| A_n \otimes I \right\| \le C$ by Lemma~\ref{lmm:hilbert-tensor-map-norm} and $\left\| \mathbf{1} \right\| \le 1$ (\texttt{ContinuousLinearMap.norm\_id\_le}). Lemma~\ref{lmm:tendsto-of-bounded-dense-span}, with $D$ the set of elementary tensors (Lemma~\ref{lmm:hilbert-tensor-dense-span}) and convergence on $D$ from Lemma~\ref{lmm:hall-19.14-tmul}, gives the claim. The case $I \otimes B_n$ is the same.
 \end{proof}
 
-\subsection{The Operator $A \otimes I + I \otimes B$}
+\subsection{\texorpdfstring{The Operator $A \otimes I + I \otimes B$}{The Operator A ⊗ I + I ⊗ B}}
 In this subsection $A$ is a self-adjoint operator on $\mathbf{H}_1$ and $B$ a self-adjoint operator on $\mathbf{H}_2$, both unbounded operators in the sense of Definition~\ref{def:hall-3.1}.
 
 \begin{definition}[The Tensor Product Group]

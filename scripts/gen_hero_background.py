@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the line drawings of the website's landing page.
 
-Writes `web/static_files/hero-wedge.svg`, the background of the hero; the eleven illustrations of
+Writes `web/static_files/hero-wedge.svg`, the background of the hero; the twelve illustrations of
 the feature cards, as standalone files in `web/static_files/cards/` and as Lean strings in
 `web/Site/CardArt.lean`, which the page inlines. The output is deterministic: the same script writes
 the same files.
@@ -330,6 +330,34 @@ def card_bw() -> list[str]:
     return body
 
 
+
+def card_density() -> list[str]:
+    """The Bloch ball: pure states (warm) on the sphere, and a mixed state (cool) inside the
+    triangle they span, a convex combination of them."""
+    cx, cy, r = 120, 72, 54
+    eq = 15
+    front = [(cx + r * math.cos(a), cy + eq * math.sin(a))
+             for a in (math.pi * i / 48 for i in range(49))]
+    back = [(cx + r * math.cos(a), cy + eq * math.sin(a))
+            for a in (math.pi + math.pi * i / 48 for i in range(49))]
+    body = [circle(cx, cy, r, w=1.4, fill=0.05),
+            path(poly(front), w=1.0, op=0.6),
+            path(poly(back), w=1.0, op=0.4, dash="3 4"),
+            path(poly([(cx, cy + r + 6), (cx, cy - r - 6)]), w=0.9, op=0.4, dash="2 4")]
+
+    def on_sphere(deg: float) -> tuple[float, float]:
+        a = math.radians(deg)
+        return cx + r * math.cos(a), cy - r * math.sin(a)
+
+    pure = [on_sphere(d) for d in (128, 18, 252)]
+    wts = (0.38, 0.4, 0.22)
+    mx = sum(w * x for w, (x, _) in zip(wts, pure))
+    my = sum(w * y for w, (_, y) in zip(wts, pure))
+    body.append(g("a2", [path(poly(pure, closed=True), w=1.1, op=0.8, fill=0.1),
+                         dot(mx, my, 3.6)]))
+    body.append(g("a1", [dot(x, y, 3.4) for x, y in pure]))
+    return body
+
 CARD_DRAWINGS = {
     "gns": (card_gns, "A vector and its cyclic orbit"),
     "spectral-bounded": (card_bounded, "A bounded spectrum with spectral projections"),
@@ -342,6 +370,7 @@ CARD_DRAWINGS = {
     "borchers": (card_borchers, "The strip and a dilation"),
     "reeh-schlieder": (card_reeh, "A small diamond whose reach fills the plane"),
     "bisognano-wichmann": (card_bw, "A wedge with its boost orbits"),
+    "density-matrix": (card_density, "Pure states on the Bloch sphere and a mixed state inside"),
 }
 
 

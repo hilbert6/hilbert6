@@ -27,6 +27,12 @@ The first release, 1.0, is in preparation.
   - reduced states and Theorem 19.13 in state form.
 
   Its 47 declarations are formalized and proved in Lean, with no `sorry`.
+- The reference manual has a chapter "The quantum mechanics axioms" for Chapter 11 of the
+  blueprint, and its appendix lists what Chapter 11 does not prove.
+- The landing page has a "Quantum mechanics" rail with a card for the density-matrix axioms,
+  illustrated by the Bloch ball, linking to that chapter.
+- The blueprint is titled "hilbert6: Solving Hilbert's 6th problem in Lean 4", and its abstract
+  describes the project's aims beyond algebraic quantum field theory.
 - The project is renamed from physicslib4 to hilbert6, after Hilbert's sixth problem, and moves to
   its own organisation and domain:
   - The repository moves from `physicslib/physicslib4` to `hilbert6/hilbert6` on GitHub. GitHub

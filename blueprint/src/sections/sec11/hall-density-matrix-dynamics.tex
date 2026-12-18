@@ -55,7 +55,8 @@ As in the rest of the section, $S$ is a Hall density-matrix system with Hamilton
     \uses{def:hall-axiom-8, lmm:exp-group-law, def:hall-19.6}
     States are equal when their values agree~(\ref{def:hall-19.6}), so it suffices to evaluate on $A \in \mathcal{B}(\mathbf{H})$. By Axiom~8 and $U(0) = \mathbf{1}$ (Lemma~\ref{lmm:exp-group-law}), $\Phi_0(A) = \Phi(A)$. Applying Axiom~8 twice and the group law $U(s)U(t) = U(s+t)$, $U(-t)U(-s) = U(-(s+t))$ of Lemma~\ref{lmm:exp-group-law},
     \begin{align}
-        (\Phi_s)_t(A) = \Phi_s\left( U(t)AU(-t) \right) = \Phi\left( U(s)U(t)\, A\, U(-t)U(-s) \right) = \Phi\left( U(s+t)AU(-(s+t)) \right) = \Phi_{s+t}(A).
+        (\Phi_s)_t(A) &= \Phi_s\left( U(t)AU(-t) \right) = \Phi\left( U(s)U(t)\, A\, U(-t)U(-s) \right) \\
+        &= \Phi\left( U(s+t)AU(-(s+t)) \right) = \Phi_{s+t}(A).
     \end{align}
 \end{proof}
 

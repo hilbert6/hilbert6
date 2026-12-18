@@ -71,7 +71,8 @@ Hall's Axiom~9 identifies the Hilbert space of a composite system with $\mathbf{
     \end{align}
     an equality of unbounded operators on $\mathbf{K}$ that includes equality of domains. In Lean, \texttt{IsNoninteracting} is a \texttt{structure} $\ldots$ \texttt{: Prop} with the single field
     \begin{align}
-        \texttt{hamiltonian\_eq : C.system.hamiltonian = generator (fun t => C.iso.trans ((U t).trans C.iso.symm))},
+        &\texttt{hamiltonian\_eq : C.system.hamiltonian =} \\
+        &\qquad \texttt{generator (fun t => C.iso.trans ((U t).trans C.iso.symm))},
     \end{align}
     where \texttt{U t} is the linear isometric equivalence $e^{it\hat{H}_1} \otimes e^{it\hat{H}_2}$ of Definitions~\ref{def:tensor-exp-group} and~\ref{def:hilbert-tensor-map-lie}.
 
@@ -289,8 +290,9 @@ For a non-interacting composite, the reduced states of the evolved state are the
     \uses{lmm:hall-noninteracting-conj, lmm:tensor-exp-group-conj, def:hall-axiom-8, lmm:transport-expectation-family, lmm:hall-reduced-state, def:hall-19.6}
     States are equal when their values agree~(\ref{def:hall-19.6}); let $A \in \mathcal{B}(\mathbf{H}_1)$ and $U(t) = e^{it\hat{H}_1} \otimes e^{it\hat{H}_2}$. By the definitions of the reduced state and the transport, Axiom~8 for $S$, Lemma~\ref{lmm:hall-noninteracting-conj} with $T = A \otimes I$, Lemma~\ref{lmm:tensor-exp-group-conj}, and Axiom~8 for $S_1$,
     \begin{align}
-        \left( (S.\Phi_t)^W \right)^{(1)}(A) &= S.\Phi_t\left( W^{-1}(A \otimes I)W \right) = \Phi\left( e^{it\hat{H}}W^{-1}(A \otimes I)We^{-it\hat{H}} \right) = \Phi\left( W^{-1}U(t)(A \otimes I)U(-t)W \right) \\
-        &= \Phi\left( W^{-1}\left( e^{it\hat{H}_1}Ae^{-it\hat{H}_1} \otimes I \right)W \right) = (\Phi^W)^{(1)}\left( e^{it\hat{H}_1}Ae^{-it\hat{H}_1} \right) = S_1.\left( (\Phi^W)^{(1)} \right)_t(A).
+        \left( (S.\Phi_t)^W \right)^{(1)}(A) &= S.\Phi_t\left( W^{-1}(A \otimes I)W \right) = \Phi\left( e^{it\hat{H}}W^{-1}(A \otimes I)We^{-it\hat{H}} \right) \\
+        &= \Phi\left( W^{-1}U(t)(A \otimes I)U(-t)W \right) = \Phi\left( W^{-1}\left( e^{it\hat{H}_1}Ae^{-it\hat{H}_1} \otimes I \right)W \right) \\
+        &= (\Phi^W)^{(1)}\left( e^{it\hat{H}_1}Ae^{-it\hat{H}_1} \right) = S_1.\left( (\Phi^W)^{(1)} \right)_t(A).
     \end{align}
     The second identity is the same calculation with $T = I \otimes B$, the second part of Lemma~\ref{lmm:tensor-exp-group-conj}, and Axiom~8 for $S_2$.
 

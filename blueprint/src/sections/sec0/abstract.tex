@@ -1,3 +1,7 @@
 \begin{abstract}
-The aim of this blueprint is to ``sharpen'' the statement of the Haag Kastler axioms [\href{https://doi.org/10.1063/1.1704187}{Haag and Kastler}] for Lean formalization. As originally presented they were revolutionary. However, several small details were left under-specified. This blueprint will hopefully clarify some of these details.
+hilbert6 works towards a formal resolution of Hilbert's sixth problem: a rigorous, axiomatic treatment of the physical theories, in the spirit of Hilbert's own \textit{Grundlagen der Geometrie}, checked by machine in the Lean~4 theorem prover. This blueprint is its specification. It states axiom systems of physics precisely enough for Lean formalization and decomposes their consequences into steps a proof assistant can verify.
+
+Two axiom systems are formalized. The first is algebraic quantum field theory. The Haag--Kastler axioms [\href{https://doi.org/10.1063/1.1704187}{Haag and Kastler}] were revolutionary as originally presented, but several details were left under-specified; this blueprint sharpens them, in Minkowski and in curved spacetime, and develops the theory around them: the GNS construction, spectral theory, Stone's theorem, the Reeh--Schlieder theorem and Tomita--Takesaki theory. The second is quantum mechanics, in the density-matrix axioms of Hall's \textit{Quantum Theory for Mathematicians}, with states as families of expectation values, together with Hall's axioms for composite systems and the Hilbert tensor product they require.
+
+Chapters~1 to~9 discuss the Haag--Kastler axioms and how they are sharpened, as context. Chapters~10 and~11 contain the declarations formalized in Lean: Chapter~10 for algebraic quantum field theory and Chapter~11 for quantum mechanics.
 \end{abstract}
