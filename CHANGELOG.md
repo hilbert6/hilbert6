@@ -26,7 +26,7 @@ The first release, 1.0, is in preparation.
     `IsNoninteracting`;
   - reduced states and Theorem 19.13 in state form.
 
-  Its 47 declarations are stated in Lean with `sorry` proofs.
+  Its 47 declarations are formalized and proved in Lean, with no `sorry`.
 - The project is renamed from physicslib4 to hilbert6, after Hilbert's sixth problem, and moves to
   its own organisation and domain:
   - The repository moves from `physicslib/physicslib4` to `hilbert6/hilbert6` on GitHub. GitHub

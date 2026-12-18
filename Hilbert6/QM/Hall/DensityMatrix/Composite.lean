@@ -80,7 +80,12 @@ Blueprint: lmm:transport-expectation-family
 -/
 theorem transportLinearMap_map_one (Φ : ExpectationFamily K) (W : K ≃ₗᵢ[ℂ] L) :
     transportLinearMap Φ W 1 = 1 := by
-  sorry
+  have h : ((W.symm : L ≃L[ℂ] K) : L →L[ℂ] K) ∘L (1 : L →L[ℂ] L) ∘L
+      ((W : K ≃L[ℂ] L) : K →L[ℂ] L) = 1 := by
+    ext x; simp
+  change Φ.toLinearMap (((W.symm : L ≃L[ℂ] K) : L →L[ℂ] K) ∘L (1 : L →L[ℂ] L) ∘L
+      ((W : K ≃L[ℂ] L) : K →L[ℂ] L)) = 1
+  rw [h]; exact Φ.map_one
 
 /--
 The transported functional is non-negative on non-negative operators.
@@ -89,7 +94,11 @@ Blueprint: lmm:transport-expectation-family
 -/
 theorem transportLinearMap_nonneg (Φ : ExpectationFamily K) (W : K ≃ₗᵢ[ℂ] L) (T : L →L[ℂ] L)
     (hT : 0 ≤ T) : 0 ≤ transportLinearMap Φ W T := by
-  sorry
+  refine Φ.nonneg _ ?_
+  have h := (ContinuousLinearMap.nonneg_iff_isPositive.mp hT).adjoint_conj
+    ((W : K ≃L[ℂ] L) : K →L[ℂ] L)
+  rw [W.adjoint_eq_symm] at h
+  exact ContinuousLinearMap.nonneg_iff_isPositive.mpr h
 
 /--
 The transported functional is strongly sequentially continuous.
@@ -100,7 +109,8 @@ theorem transportLinearMap_tendsto (Φ : ExpectationFamily K) (W : K ≃ₗᵢ[�
     (T : ℕ → L →L[ℂ] L) (T₀ : L →L[ℂ] L)
     (hT : ∀ χ : L, Tendsto (fun n => T n χ) atTop (𝓝 (T₀ χ))) :
     Tendsto (fun n => transportLinearMap Φ W (T n)) atTop (𝓝 (transportLinearMap Φ W T₀)) := by
-  sorry
+  exact Φ.tendsto _ _ fun χ =>
+    ((W.symm : L ≃L[ℂ] K) : L →L[ℂ] K).continuous.continuousAt.tendsto.comp (hT (W χ))
 
 /--
 The transport Φ^W(T) = Φ(W⁻¹TW) of a state Φ on K along a linear isometric equivalence
@@ -135,8 +145,8 @@ Blueprint: lmm:transport-unitary-group
 -/
 theorem isOneParameterUnitaryGroup_transport {U : ℝ → (L ≃ₗᵢ[ℂ] L)}
     (hU : IsOneParameterUnitaryGroup U) (W : K ≃ₗᵢ[ℂ] L) :
-    IsOneParameterUnitaryGroup fun t => W.trans ((U t).trans W.symm) := by
-  sorry
+    IsOneParameterUnitaryGroup fun t => W.trans ((U t).trans W.symm) :=
+  ⟨fun ψ => by simp [hU.map_zero], fun s t ψ => by simp [hU.map_add]⟩
 
 /--
 Transporting a strongly continuous family U on L along a linear isometric equivalence
@@ -145,8 +155,8 @@ W : K → L gives a strongly continuous family V(t) = W⁻¹U(t)W on K.
 Blueprint: lmm:transport-unitary-group
 -/
 theorem isStronglyContinuous_transport {U : ℝ → (L ≃ₗᵢ[ℂ] L)} (hU : IsStronglyContinuous U)
-    (W : K ≃ₗᵢ[ℂ] L) : IsStronglyContinuous fun t => W.trans ((U t).trans W.symm) := by
-  sorry
+    (W : K ≃ₗᵢ[ℂ] L) : IsStronglyContinuous fun t => W.trans ((U t).trans W.symm) :=
+  fun ψ => W.symm.continuous.comp (hU (W ψ))
 
 /-! ### Axioms 9 and 10 -/
 
@@ -207,7 +217,23 @@ theorem isNoninteracting_iff (C : HallComposite S₁ S₂ K) :
         C.iso.trans
           ((tensorExpGroup S₁.hamiltonian_isSelfAdjoint S₂.hamiltonian_isSelfAdjoint t).trans
             C.iso.symm) := by
-  sorry
+  have hV := isOneParameterUnitaryGroup_transport
+    (isOneParameterUnitaryGroup_tensorExpGroup S₁.hamiltonian_isSelfAdjoint
+      S₂.hamiltonian_isSelfAdjoint) C.iso
+  have hcV := isStronglyContinuous_transport
+    (isStronglyContinuous_tensorExpGroup S₁.hamiltonian_isSelfAdjoint
+      S₂.hamiltonian_isSelfAdjoint) C.iso
+  constructor
+  · intro hC t
+    obtain ⟨hA, -, hVt, -⟩ := stone hV hcV
+    have hcongr : ∀ {A B : K →ₗ.[ℂ] K} (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B), A = B →
+        expUnitary hA = expUnitary hB := by
+      rintro A B hA hB rfl; rfl
+    exact (congrFun (hcongr _ hA hC.hamiltonian_eq) t).trans (hVt t).symm
+  · intro h
+    refine ⟨?_⟩
+    rw [← funext h]
+    exact (generator_expUnitary C.system.hamiltonian_isSelfAdjoint).2.2.symm
 
 /--
 Conjugation by the evolution of a non-interacting composite: with
@@ -228,7 +254,9 @@ theorem IsNoninteracting.expUnitary_conj {C : HallComposite S₁ S₂ K} (hC : C
           ((tensorExpGroup S₁.hamiltonian_isSelfAdjoint S₂.hamiltonian_isSelfAdjoint (-t) :
               H₁ ⊗̂ H₂ ≃L[ℂ] H₁ ⊗̂ H₂) : H₁ ⊗̂ H₂ →L[ℂ] H₁ ⊗̂ H₂)) ∘L
         ((C.iso : K ≃L[ℂ] H₁ ⊗̂ H₂) : K →L[ℂ] H₁ ⊗̂ H₂) := by
-  sorry
+  have h := (isNoninteracting_iff C).mp hC
+  ext ψ
+  simp [h t, h (-t)]
 
 end HallComposite
 
@@ -266,8 +294,8 @@ The first reduced functional is normalised: Φ(𝟙 ⊗ 𝟙) = 1.
 Blueprint: lmm:hall-reduced-state
 -/
 theorem reduced₁LinearMap_map_one (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) :
-    reduced₁LinearMap Φ 1 = 1 := by
-  sorry
+    reduced₁LinearMap Φ 1 = 1 :=
+  (congrArg Φ.toLinearMap HilbertTensor.map_one_one).trans Φ.map_one
 
 /--
 The second reduced functional is normalised: Φ(𝟙 ⊗ 𝟙) = 1.
@@ -275,8 +303,8 @@ The second reduced functional is normalised: Φ(𝟙 ⊗ 𝟙) = 1.
 Blueprint: lmm:hall-reduced-state
 -/
 theorem reduced₂LinearMap_map_one (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) :
-    reduced₂LinearMap Φ 1 = 1 := by
-  sorry
+    reduced₂LinearMap Φ 1 = 1 :=
+  (congrArg Φ.toLinearMap HilbertTensor.map_one_one).trans Φ.map_one
 
 /--
 The first reduced functional is non-negative on non-negative operators.
@@ -284,8 +312,8 @@ The first reduced functional is non-negative on non-negative operators.
 Blueprint: lmm:hall-reduced-state
 -/
 theorem reduced₁LinearMap_nonneg (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) (A : H₁ →L[ℂ] H₁)
-    (hA : 0 ≤ A) : 0 ≤ reduced₁LinearMap Φ A := by
-  sorry
+    (hA : 0 ≤ A) : 0 ≤ reduced₁LinearMap Φ A :=
+  Φ.nonneg _ (HilbertTensor.map_one_nonneg hA)
 
 /--
 The second reduced functional is non-negative on non-negative operators.
@@ -293,8 +321,8 @@ The second reduced functional is non-negative on non-negative operators.
 Blueprint: lmm:hall-reduced-state
 -/
 theorem reduced₂LinearMap_nonneg (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) (B : H₂ →L[ℂ] H₂)
-    (hB : 0 ≤ B) : 0 ≤ reduced₂LinearMap Φ B := by
-  sorry
+    (hB : 0 ≤ B) : 0 ≤ reduced₂LinearMap Φ B :=
+  Φ.nonneg _ (HilbertTensor.one_map_nonneg hB)
 
 /--
 The first reduced functional is strongly sequentially continuous.
@@ -303,8 +331,8 @@ Blueprint: lmm:hall-reduced-state
 -/
 theorem reduced₁LinearMap_tendsto (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) (A : ℕ → H₁ →L[ℂ] H₁)
     (A₀ : H₁ →L[ℂ] H₁) (hA : ∀ ψ : H₁, Tendsto (fun n => A n ψ) atTop (𝓝 (A₀ ψ))) :
-    Tendsto (fun n => reduced₁LinearMap Φ (A n)) atTop (𝓝 (reduced₁LinearMap Φ A₀)) := by
-  sorry
+    Tendsto (fun n => reduced₁LinearMap Φ (A n)) atTop (𝓝 (reduced₁LinearMap Φ A₀)) :=
+  Φ.tendsto _ _ (HilbertTensor.tendsto_map_one hA)
 
 /--
 The second reduced functional is strongly sequentially continuous.
@@ -313,8 +341,8 @@ Blueprint: lmm:hall-reduced-state
 -/
 theorem reduced₂LinearMap_tendsto (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) (B : ℕ → H₂ →L[ℂ] H₂)
     (B₀ : H₂ →L[ℂ] H₂) (hB : ∀ ψ : H₂, Tendsto (fun n => B n ψ) atTop (𝓝 (B₀ ψ))) :
-    Tendsto (fun n => reduced₂LinearMap Φ (B n)) atTop (𝓝 (reduced₂LinearMap Φ B₀)) := by
-  sorry
+    Tendsto (fun n => reduced₂LinearMap Φ (B n)) atTop (𝓝 (reduced₂LinearMap Φ B₀)) :=
+  Φ.tendsto _ _ (HilbertTensor.tendsto_one_map hB)
 
 /--
 The reduced state Φ⁽¹⁾(A) = Φ(A ⊗ I) of a state Φ on H₁ ⊗̂ H₂, a family of expectation values
@@ -375,8 +403,9 @@ theorem existsUnique_reduced (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) :
     (∃! Φ₁ : ExpectationFamily H₁, ∀ A : H₁ →L[ℂ] H₁,
         Φ₁ A = Φ (HilbertTensor.map A (1 : H₂ →L[ℂ] H₂))) ∧
       ∃! Φ₂ : ExpectationFamily H₂, ∀ B : H₂ →L[ℂ] H₂,
-        Φ₂ B = Φ (HilbertTensor.map (1 : H₁ →L[ℂ] H₁) B) := by
-  sorry
+        Φ₂ B = Φ (HilbertTensor.map (1 : H₁ →L[ℂ] H₁) B) :=
+  ⟨⟨Φ.reduced₁, Φ.reduced₁_apply, fun _ h => ExpectationFamily.ext fun A => h A⟩,
+    ⟨Φ.reduced₂, Φ.reduced₂_apply, fun _ h => ExpectationFamily.ext fun B => h B⟩⟩
 
 /--
 The reduced states of a product state: if Φ(A ⊗ B) = Φ₁(A)Φ₂(B) for all bounded A and B, then
@@ -389,7 +418,10 @@ theorem reduced_eq_of_product (Φ : ExpectationFamily (H₁ ⊗̂ H₂)) (Φ₁ 
     (Φ₂ : ExpectationFamily H₂)
     (h : ∀ (A : H₁ →L[ℂ] H₁) (B : H₂ →L[ℂ] H₂), Φ (HilbertTensor.map A B) = Φ₁ A * Φ₂ B) :
     Φ.reduced₁ = Φ₁ ∧ Φ.reduced₂ = Φ₂ := by
-  sorry
+  have h₁ : Φ₁ 1 = 1 := Φ₁.map_one
+  have h₂ : Φ₂ 1 = 1 := Φ₂.map_one
+  exact ⟨ExpectationFamily.ext fun A => by rw [Φ.reduced₁_apply, h, h₂, mul_one],
+    ExpectationFamily.ext fun B => by rw [Φ.reduced₂_apply, h, h₁, one_mul]⟩
 
 /-! ### Hall's formulas (19.6) and (19.7) -/
 
@@ -402,7 +434,9 @@ Blueprint: lmm:rank-one-tensor
 theorem map_rankOne_rankOne (ψ φ : H₁) (χ χ' : H₂) :
     HilbertTensor.map (InnerProductSpace.rankOne ℂ ψ φ) (InnerProductSpace.rankOne ℂ χ χ') =
       InnerProductSpace.rankOne ℂ (HilbertTensor.tmul ψ χ) (HilbertTensor.tmul φ χ') := by
-  sorry
+  refine HilbertTensor.ext_tmul fun a b => ?_
+  simp only [HilbertTensor.map_tmul, InnerProductSpace.rankOne_apply, HilbertTensor.inner_tmul]
+  simp only [← HilbertTensor.tmulL_apply, map_smul, smul_apply, smul_smul, mul_comm]
 
 /--
 The partial sums P_s = ∑_{k ∈ s} |f_k⟩⟨f_k| of a Hilbert basis converge strongly to the
@@ -413,7 +447,9 @@ Blueprint: lmm:hilbert-basis-partial-sums
 theorem tendsto_sum_rankOne_hilbertBasis {ι : Type*} (f : HilbertBasis ι ℂ L) (χ : L) :
     Tendsto (fun s : Finset ι => (∑ k ∈ s, InnerProductSpace.rankOne ℂ (f k) (f k)) χ) atTop
       (𝓝 χ) := by
-  sorry
+  simp only [FunLike.coe_sum, Finset.sum_apply, InnerProductSpace.rankOne_apply,
+    ← f.repr_apply_apply]
+  exact f.hasSum_repr χ
 
 /--
 The partial-trace sums over a Hilbert basis {f_k} of H₂ as products:
@@ -427,7 +463,8 @@ theorem sum_rankOne_tmul_right {ι : Type*} (ψ φ : H₁) (f : HilbertBasis ι 
         (HilbertTensor.tmul φ (f k)) =
       HilbertTensor.map (InnerProductSpace.rankOne ℂ ψ φ) (1 : H₂ →L[ℂ] H₂) *
         HilbertTensor.map (1 : H₁ →L[ℂ] H₁) (∑ k ∈ s, InnerProductSpace.rankOne ℂ (f k) (f k)) := by
-  sorry
+  rw [HilbertTensor.map_mul_map, mul_one, one_mul, ← HilbertTensor.sum_map_right]
+  simp only [map_rankOne_rankOne]
 
 /--
 The partial-trace sums over a Hilbert basis {e_j} of H₁ as products:
@@ -441,7 +478,8 @@ theorem sum_rankOne_tmul_left {ι : Type*} (ψ φ : H₂) (e : HilbertBasis ι �
         (HilbertTensor.tmul (e j) φ) =
       HilbertTensor.map (∑ j ∈ s, InnerProductSpace.rankOne ℂ (e j) (e j)) (1 : H₂ →L[ℂ] H₂) *
         HilbertTensor.map (1 : H₁ →L[ℂ] H₁) (InnerProductSpace.rankOne ℂ ψ φ) := by
-  sorry
+  rw [HilbertTensor.map_mul_map, mul_one, one_mul, ← HilbertTensor.sum_map_left]
+  simp only [map_rankOne_rankOne]
 
 /--
 The partial-trace sums over a Hilbert basis {f_k} of H₂ converge strongly to |ψ⟩⟨φ| ⊗ I along
@@ -454,7 +492,11 @@ theorem tendsto_sum_rankOne_tmul_right {ι : Type*} (ψ φ : H₁) (f : HilbertB
     Tendsto (fun n => (∑ k ∈ s n, InnerProductSpace.rankOne ℂ (HilbertTensor.tmul ψ (f k))
         (HilbertTensor.tmul φ (f k))) x) atTop
       (𝓝 (HilbertTensor.map (InnerProductSpace.rankOne ℂ ψ φ) (1 : H₂ →L[ℂ] H₂) x)) := by
-  sorry
+  simp_rw [sum_rankOne_tmul_right, ContinuousLinearMap.mul_def, ContinuousLinearMap.comp_apply]
+  have h := HilbertTensor.tendsto_one_map (H₁ := H₁) (B₀ := 1)
+    (fun y => (tendsto_sum_rankOne_hilbertBasis f y).comp hs) x
+  rw [HilbertTensor.map_one_one] at h
+  exact ((HilbertTensor.map (InnerProductSpace.rankOne ℂ ψ φ) 1).continuous.tendsto _).comp h
 
 /--
 The partial-trace sums over a Hilbert basis {e_j} of H₁ converge strongly to I ⊗ |ψ⟩⟨φ| along
@@ -467,7 +509,11 @@ theorem tendsto_sum_rankOne_tmul_left {ι : Type*} (ψ φ : H₂) (e : HilbertBa
     Tendsto (fun n => (∑ j ∈ s n, InnerProductSpace.rankOne ℂ (HilbertTensor.tmul (e j) ψ)
         (HilbertTensor.tmul (e j) φ)) x) atTop
       (𝓝 (HilbertTensor.map (1 : H₁ →L[ℂ] H₁) (InnerProductSpace.rankOne ℂ ψ φ) x)) := by
-  sorry
+  simp_rw [sum_rankOne_tmul_left, ContinuousLinearMap.mul_def, ContinuousLinearMap.comp_apply]
+  have h := HilbertTensor.tendsto_map_one (H₂ := H₂) (A₀ := 1)
+    (fun y => (tendsto_sum_rankOne_hilbertBasis e y).comp hs)
+    (HilbertTensor.map (1 : H₁ →L[ℂ] H₁) (InnerProductSpace.rankOne ℂ ψ φ) x)
+  rwa [HilbertTensor.map_one_one] at h
 
 /--
 Hall's formula (19.6) in state form: for ψ, φ ∈ H₁ and a Hilbert basis {f_k} of H₂ indexed by a
@@ -481,7 +527,9 @@ theorem hasSum_reduced₁_rankOne {ι : Type*} [Countable ι] (Φ : ExpectationF
     HasSum (fun k => Φ (InnerProductSpace.rankOne ℂ (HilbertTensor.tmul ψ (f k))
         (HilbertTensor.tmul φ (f k))))
       (Φ.reduced₁ (InnerProductSpace.rankOne ℂ ψ φ)) := by
-  sorry
+  refine tendsto_iff_seq_tendsto.2 fun s hs => ?_
+  simp_rw [Function.comp_def, ← map_sum]
+  exact Φ.tendsto _ _ (tendsto_sum_rankOne_tmul_right ψ φ f hs)
 
 /--
 Hall's formula (19.7) in state form: for ψ, φ ∈ H₂ and a Hilbert basis {e_j} of H₁ indexed by a
@@ -495,7 +543,9 @@ theorem hasSum_reduced₂_rankOne {ι : Type*} [Countable ι] (Φ : ExpectationF
     HasSum (fun j => Φ (InnerProductSpace.rankOne ℂ (HilbertTensor.tmul (e j) ψ)
         (HilbertTensor.tmul (e j) φ)))
       (Φ.reduced₂ (InnerProductSpace.rankOne ℂ ψ φ)) := by
-  sorry
+  refine tendsto_iff_seq_tendsto.2 fun s hs => ?_
+  simp_rw [Function.comp_def, ← map_sum]
+  exact Φ.tendsto _ _ (tendsto_sum_rankOne_tmul_left ψ φ e hs)
 
 /-! ### Dynamics of a non-interacting composite -/
 
@@ -518,7 +568,9 @@ theorem tensorExpGroup_conj_map_one (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B
         (((expUnitary hA t : H₁ ≃L[ℂ] H₁) : H₁ →L[ℂ] H₁) ∘L A' ∘L
           ((expUnitary hA (-t) : H₁ ≃L[ℂ] H₁) : H₁ →L[ℂ] H₁))
         (1 : H₂ →L[ℂ] H₂) := by
-  sorry
+  have h := isOneParameterUnitaryGroup_expUnitary hB
+  refine HilbertTensor.ext_tmul fun φ ψ => ?_
+  simp [tensorExpGroup, HilbertTensor.coe_mapLIE, HilbertTensor.map_tmul, ← h.map_add, h.map_zero]
 
 /--
 Conjugating I ⊗ B' by the tensor product group U_{A,B}(t) = e^{itA} ⊗ e^{itB}:
@@ -534,7 +586,9 @@ theorem tensorExpGroup_conj_one_map (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B
       HilbertTensor.map (1 : H₁ →L[ℂ] H₁)
         (((expUnitary hB t : H₂ ≃L[ℂ] H₂) : H₂ →L[ℂ] H₂) ∘L B' ∘L
           ((expUnitary hB (-t) : H₂ ≃L[ℂ] H₂) : H₂ →L[ℂ] H₂)) := by
-  sorry
+  have h := isOneParameterUnitaryGroup_expUnitary hA
+  refine HilbertTensor.ext_tmul fun φ ψ => ?_
+  simp [tensorExpGroup, HilbertTensor.coe_mapLIE, HilbertTensor.map_tmul, ← h.map_add, h.map_zero]
 
 end TensorExpGroup
 
@@ -553,7 +607,10 @@ theorem IsNoninteracting.reduced₁_evolution {C : HallComposite S₁ S₂ K}
     (hC : C.IsNoninteracting) (Φ : ExpectationFamily K) (t : ℝ) :
     ((C.system.evolution t Φ).transport C.iso).reduced₁ =
       S₁.evolution t (Φ.transport C.iso).reduced₁ := by
-  sorry
+  ext A
+  rw [ExpectationFamily.reduced₁_apply, ExpectationFamily.transport_apply,
+    C.system.evolution_apply, hC.expUnitary_conj, tensorExpGroup_conj_map_one,
+    S₁.evolution_apply, ExpectationFamily.reduced₁_apply, ExpectationFamily.transport_apply]
 
 /--
 Reduced dynamics of a non-interacting composite, second subsystem: for a state Φ of the
@@ -566,7 +623,10 @@ theorem IsNoninteracting.reduced₂_evolution {C : HallComposite S₁ S₂ K}
     (hC : C.IsNoninteracting) (Φ : ExpectationFamily K) (t : ℝ) :
     ((C.system.evolution t Φ).transport C.iso).reduced₂ =
       S₂.evolution t (Φ.transport C.iso).reduced₂ := by
-  sorry
+  ext B
+  rw [ExpectationFamily.reduced₂_apply, ExpectationFamily.transport_apply,
+    C.system.evolution_apply, hC.expUnitary_conj, tensorExpGroup_conj_one_map,
+    S₂.evolution_apply, ExpectationFamily.reduced₂_apply, ExpectationFamily.transport_apply]
 
 end HallComposite
 
