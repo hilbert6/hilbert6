@@ -37,6 +37,7 @@ Hall's Proposition~19.12, the unitary identification $L^2(X_1, \mu_1) \hat{\otim
     and $(\phi, \psi) \mapsto \phi \otimes \psi$ is bilinear and jointly continuous.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hilbert-tensor}
     The inner product and norm of the completion restrict to those of $\mathbf{H}_1 \otimes_{\mathbb{C}} \mathbf{H}_2$ (\texttt{UniformSpace.Completion.inner\_coe}, \texttt{UniformSpace.Completion.norm\_coe}), where they are given on elementary tensors by \texttt{TensorProduct.inner\_tmul} and \texttt{TensorProduct.norm\_tmul}. Bilinearity and continuity hold because the map is the bounded bilinear map $\texttt{toComplL} \circ \texttt{TensorProduct.mkL}$ (\texttt{ContinuousLinearMap.continuous₂}).
 \end{proof}
@@ -49,6 +50,7 @@ Hall's Proposition~19.12, the unitary identification $L^2(X_1, \mu_1) \hat{\otim
     The linear span of the elementary tensors $\phi \otimes \psi$, $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$, is dense in $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$. Consequently, two bounded operators from $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ to a normed space that agree on every elementary tensor are equal.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hilbert-tensor}
     The elementary tensors $\phi \otimes_{\mathbb{C}} \psi$ span $\mathbf{H}_1 \otimes_{\mathbb{C}} \mathbf{H}_2$ (\texttt{TensorProduct.span\_tmul\_eq\_top}). The image of a span under the linear embedding \texttt{toComplL} is the span of the image (\texttt{Submodule.map\_span}), so the span of the elementary tensors of $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ contains the range of the embedding, which is dense (\texttt{UniformSpace.Completion.denseRange\_coe}); a superset of a dense set is dense (\texttt{Dense.mono}). The second sentence is \texttt{ContinuousLinearMap.ext\_on}.
 \end{proof}
@@ -61,6 +63,7 @@ Hall's Proposition~19.12, the unitary identification $L^2(X_1, \mu_1) \hat{\otim
     $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ is separable. In Lean this is a global instance of \texttt{TopologicalSpace.SeparableSpace} $(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$ for separable $\mathbf{H}_1$ and $\mathbf{H}_2$, so that \texttt{ExpectationFamily} $(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$, and with it $\mathcal{S}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$, is defined.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-tmul, lmm:hilbert-tensor-dense-span}
     $\mathbf{H}_1 \times \mathbf{H}_2$ is separable, so the set of elementary tensors, the range of the continuous map $(\phi, \psi) \mapsto \phi \otimes \psi$ (Lemma~\ref{lmm:hilbert-tensor-tmul}), is separable (\texttt{TopologicalSpace.isSeparable\_range}). Its complex span is separable, $\mathbb{C}$ being separable (\texttt{TopologicalSpace.IsSeparable.span}), and so is the closure of the span (\texttt{TopologicalSpace.IsSeparable.closure}), which is the whole space by Lemma~\ref{lmm:hilbert-tensor-dense-span}. Conclude by \texttt{TopologicalSpace.isSeparable\_univ\_iff}.
 \end{proof}

@@ -104,7 +104,7 @@ Blueprint: lmm:hilbert-tensor-tmul
 -/
 theorem inner_tmul (φ φ' : H₁) (ψ ψ' : H₂) :
     ⟪tmul φ ψ, tmul φ' ψ'⟫_ℂ = ⟪φ, φ'⟫_ℂ * ⟪ψ, ψ'⟫_ℂ := by
-  sorry
+  rw [tmul_def, tmul_def, UniformSpace.Completion.inner_coe, TensorProduct.inner_tmul]
 
 /--
 The norm of an elementary tensor is the product of the norms: ‖φ ⊗ ψ‖ = ‖φ‖‖ψ‖.
@@ -112,15 +112,15 @@ The norm of an elementary tensor is the product of the norms: ‖φ ⊗ ψ‖ = 
 Blueprint: lmm:hilbert-tensor-tmul
 -/
 theorem norm_tmul (φ : H₁) (ψ : H₂) : ‖tmul φ ψ‖ = ‖φ‖ * ‖ψ‖ := by
-  sorry
+  rw [tmul_def, UniformSpace.Completion.norm_coe, TensorProduct.norm_tmul]
 
 /--
 The elementary-tensor map (φ, ψ) ↦ φ ⊗ ψ is jointly continuous.
 
 Blueprint: lmm:hilbert-tensor-tmul
 -/
-theorem continuous_tmul : Continuous fun p : H₁ × H₂ => tmul p.1 p.2 := by
-  sorry
+theorem continuous_tmul : Continuous fun p : H₁ × H₂ => tmul p.1 p.2 :=
+  (tmulL : H₁ →L[ℂ] H₂ →L[ℂ] H₁ ⊗̂ H₂).continuous₂
 
 /--
 The elementary tensors φ ⊗ ψ span a dense subspace of H₁ ⊗̂ H₂.
@@ -129,7 +129,16 @@ Blueprint: lmm:hilbert-tensor-dense-span
 -/
 theorem dense_span_tmul :
     Dense (Submodule.span ℂ (Set.range fun p : H₁ × H₂ => tmul p.1 p.2) : Set (H₁ ⊗̂ H₂)) := by
-  sorry
+  let L : H₁ ⊗[ℂ] H₂ →L[ℂ] H₁ ⊗̂ H₂ := UniformSpace.Completion.toComplL
+  have hr : (Set.range fun p : H₁ × H₂ => tmul p.1 p.2) =
+      (L : H₁ ⊗[ℂ] H₂ →ₗ[ℂ] H₁ ⊗̂ H₂) '' {t | ∃ m n, m ⊗ₜ n = t} := by
+    ext x
+    simp only [Set.mem_range, Set.mem_image, Set.mem_ofPred_eq, Prod.exists]
+    constructor
+    · rintro ⟨m, n, rfl⟩; exact ⟨_, ⟨m, n, rfl⟩, rfl⟩
+    · rintro ⟨_, ⟨m, n, rfl⟩, rfl⟩; exact ⟨m, n, rfl⟩
+  rw [hr, Submodule.span_image, TensorProduct.span_tmul_eq_top, Submodule.map_top]
+  exact UniformSpace.Completion.denseRange_coe
 
 /--
 Two bounded operators from H₁ ⊗̂ H₂ to a normed space that agree on every elementary tensor are
@@ -138,8 +147,8 @@ equal.
 Blueprint: lmm:hilbert-tensor-dense-span
 -/
 theorem ext_tmul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {S T : H₁ ⊗̂ H₂ →L[ℂ] F}
-    (h : ∀ (φ : H₁) (ψ : H₂), S (tmul φ ψ) = T (tmul φ ψ)) : S = T := by
-  sorry
+    (h : ∀ (φ : H₁) (ψ : H₂), S (tmul φ ψ) = T (tmul φ ψ)) : S = T :=
+  ContinuousLinearMap.ext_on dense_span_tmul (by rintro _ ⟨p, rfl⟩; exact h p.1 p.2)
 
 /--
 The Hilbert tensor product of separable spaces is separable. As an instance it makes
@@ -149,7 +158,10 @@ Blueprint: lmm:hilbert-tensor-separable
 -/
 instance instSeparableSpace [TopologicalSpace.SeparableSpace H₁]
     [TopologicalSpace.SeparableSpace H₂] : TopologicalSpace.SeparableSpace (H₁ ⊗̂ H₂) := by
-  sorry
+  have h := ((TopologicalSpace.isSeparable_range
+    (continuous_tmul (H₁ := H₁) (H₂ := H₂))).span (R := ℂ)).closure
+  rw [dense_span_tmul.closure_eq] at h
+  exact TopologicalSpace.isSeparable_univ_iff.mp h
 
 section HilbertBasis
 
