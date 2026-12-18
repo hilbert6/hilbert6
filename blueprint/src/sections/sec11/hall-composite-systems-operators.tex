@@ -78,6 +78,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     The family $\{e_j \otimes f_k\}_{(j,k) \in J \times K}$ is orthonormal in $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hilbert-tensor}
     Orthonormality holds in the algebraic tensor product (\texttt{Orthonormal.tmul}) and is preserved by the isometric embedding into the completion (\texttt{Orthonormal.comp\_linearIsometry} with \texttt{UniformSpace.Completion.toComplₗᵢ}).
 \end{proof}
@@ -90,6 +91,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     Let $E$ and $F$ be normed spaces, $T : E \to F$ bounded and linear, $D \subset E$ a set whose linear span is dense, and $C \subset F$ a closed subspace with $Tx \in C$ for every $x \in D$. Then $Tx \in C$ for every $x \in E$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:bounded-operator-notation}
     The preimage $T^{-1}(C)$ is a subspace (\texttt{Submodule.comap}) and is closed, as the preimage of a closed set under a continuous map (\texttt{IsClosed.preimage}). It contains $D$, hence the span of $D$ (\texttt{Submodule.span\_le}), hence the closure of the span (\texttt{closure\_minimal}), which is $E$.
 \end{proof}
@@ -102,6 +104,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     Let $C$ be a closed subspace of $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ with $e_j \otimes f_k \in C$ for all $j, k$. Then $\phi \otimes \psi \in C$ for all $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:map-dense-span-mem-closed, lmm:hilbert-tensor-tmul}
     The spans of $\{e_j\}$ and $\{f_k\}$ are dense (\texttt{HilbertBasis.dense\_span}, \texttt{Submodule.dense\_iff\_topologicalClosure\_eq\_top}). For fixed $k$, $\phi \mapsto \phi \otimes f_k$ is bounded and linear (Lemma~\ref{lmm:hilbert-tensor-tmul}), so Lemma~\ref{lmm:map-dense-span-mem-closed} with $D = \{e_j\}$ gives $\phi \otimes f_k \in C$ for all $\phi$. For fixed $\phi$, $\psi \mapsto \phi \otimes \psi$ is bounded and linear, so the same lemma with $D = \{f_k\}$ gives $\phi \otimes \psi \in C$.
 \end{proof}
@@ -114,6 +117,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     $\{e_j \otimes f_k\}_{(j,k) \in J \times K}$ is a Hilbert basis of $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-orthonormal, lmm:hilbert-tensor-basis-tmul-mem, lmm:hilbert-tensor-dense-span}
     Let $C$ be the closure of the span of the $e_j \otimes f_k$, a closed subspace (\texttt{Submodule.isClosed\_topologicalClosure}) containing every $e_j \otimes f_k$ (\texttt{Submodule.subset\_span}, \texttt{Submodule.le\_topologicalClosure}). By Lemma~\ref{lmm:hilbert-tensor-basis-tmul-mem}, $C$ contains every elementary tensor, hence their span (\texttt{Submodule.span\_le}), which is dense by Lemma~\ref{lmm:hilbert-tensor-dense-span}; a closed subspace containing a dense set is the whole space (\texttt{closure\_minimal}). With Lemma~\ref{lmm:hilbert-tensor-orthonormal}, \texttt{HilbertBasis.mk} gives the Hilbert basis.
 
@@ -140,6 +144,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     $(A \otimes B)(\phi \otimes \psi) = A\phi \otimes B\psi$ for all $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$. Conversely, a bounded operator $T$ on $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ with $T(\phi \otimes \psi) = A\phi \otimes B\psi$ for all $\phi, \psi$ equals $A \otimes B$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hilbert-tensor-map, lmm:hilbert-tensor-dense-span}
     On the image of the algebraic tensor product the extension is $\texttt{mapL}\ A\ B$ (\texttt{ContinuousLinearMap.completion\_apply\_coe}), which sends $\phi \otimes_{\mathbb{C}} \psi$ to $A\phi \otimes_{\mathbb{C}} B\psi$ (\texttt{TensorProduct.mapL\_tmul}). The converse is the second sentence of Lemma~\ref{lmm:hilbert-tensor-dense-span}.
 \end{proof}
@@ -152,6 +157,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     $\left\| A \otimes B \right\| \le \left\| A \right\| \left\| B \right\|$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hilbert-tensor-map, lmm:hilbert-tensor-dense-span}
     Let $M = \left\| A \right\| \left\| B \right\| \ge 0$. For $x$ in the algebraic tensor product, $\left\| (A \otimes B)x \right\| = \left\| \texttt{mapL}\ A\ B\ x \right\| \le M\left\| x \right\|$ by \texttt{ContinuousLinearMap.completion\_apply\_coe}, \texttt{UniformSpace.Completion.norm\_coe}, \texttt{ContinuousLinearMap.le\_opNorm} and \texttt{TensorProduct.norm\_mapL\_le}. The set $\{ y : \left\| (A \otimes B)y \right\| \le M\left\| y \right\| \}$ is closed (\texttt{isClosed\_le}) and contains the dense range of the embedding, so it is everything (\texttt{isClosed\_property} with \texttt{UniformSpace.Completion.denseRange\_coe}); \texttt{ContinuousLinearMap.opNorm\_le\_bound} gives the claim.
 \end{proof}
@@ -168,6 +174,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     and the same in the second factor. In particular $A \mapsto A \otimes \mathbf{1}$ and $B \mapsto \mathbf{1} \otimes B$ are complex-linear, and $\sum_{k \in s} A \otimes B_k = A \otimes \sum_{k \in s} B_k$ and $\sum_{k \in s} A_k \otimes B = \left( \sum_{k \in s} A_k \right) \otimes B$ for every finite family.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-tmul}
     In each identity the left-hand side is a single tensor product and the right-hand side a bounded operator, so by the converse in Lemma~\ref{lmm:hilbert-tensor-map-tmul} it suffices to evaluate the right-hand side on $\phi \otimes \psi$, where the identity is bilinearity of $(\phi, \psi) \mapsto \phi \otimes \psi$ (Lemma~\ref{lmm:hilbert-tensor-tmul}: \texttt{TensorProduct.add\_tmul}, \texttt{TensorProduct.tmul\_add}, \texttt{TensorProduct.smul\_tmul'}, \texttt{TensorProduct.tmul\_smul}). The finite sums follow from additivity and $A \otimes 0 = 0 = 0 \otimes B$ by induction on the finite set (\texttt{Finset.induction\_on}).
 \end{proof}
@@ -183,6 +190,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-map-tmul}
     By the converse in Lemma~\ref{lmm:hilbert-tensor-map-tmul} it suffices to evaluate the left-hand sides on $\phi \otimes \psi$: $(A \otimes B)(A'\phi \otimes B'\psi) = AA'\phi \otimes BB'\psi$, and $\mathbf{1}(\phi \otimes \psi) = \mathbf{1}\phi \otimes \mathbf{1}\psi$.
 \end{proof}
@@ -195,6 +203,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     Let $u, v \in \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ with $\left< u, \phi \otimes \psi \right> = \left< v, \phi \otimes \psi \right>$ for all $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$. Then $u = v$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-dense-span}
     The maps $z \mapsto \left< u, z \right>$ and $z \mapsto \left< v, z \right>$ are bounded linear functionals (\texttt{innerSL}) that agree on elementary tensors, so they are equal by Lemma~\ref{lmm:hilbert-tensor-dense-span}; then $u = v$ by \texttt{ext\_inner\_right}.
 \end{proof}
@@ -207,6 +216,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     $(A \otimes B)^* = A^* \otimes B^*$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-ext-inner, lmm:hilbert-tensor-tmul, lmm:hilbert-tensor-dense-span, def:adjoint-bounded}
     Both sides are bounded, so by Lemma~\ref{lmm:hilbert-tensor-dense-span} it suffices that they agree on $\phi \otimes \psi$, and by Lemma~\ref{lmm:hilbert-tensor-ext-inner} that their values there have the same inner product with every $\phi' \otimes \psi'$. By Lemmas~\ref{lmm:hilbert-tensor-map-tmul} and~\ref{lmm:hilbert-tensor-tmul} and the defining property of the adjoint (\texttt{ContinuousLinearMap.adjoint\_inner\_left}),
     \begin{align}
@@ -223,6 +233,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     If $A \in \mathcal{B}(\mathbf{H}_1)$ is self-adjoint and non-negative, so is $A \otimes I$; if $B \in \mathcal{B}(\mathbf{H}_2)$ is self-adjoint and non-negative, so is $I \otimes B$. In the Loewner order: $0 \le A \Rightarrow 0 \le A \otimes \mathbf{1}$ and $0 \le B \Rightarrow 0 \le \mathbf{1} \otimes B$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-map-mul, lmm:hilbert-tensor-map-adjoint, def:non-negative-operator}
     Let $R = \sqrt{A}$, the square root of the continuous functional calculus (\texttt{CFC.sqrt}); $R \ge 0$ (\texttt{CFC.sqrt\_nonneg}), so $R^* = R$ (\texttt{IsSelfAdjoint} of a non-negative element, \texttt{LE.le.isSelfAdjoint}), and $A = RR = R^*R$ (\texttt{CFC.sqrt\_mul\_sqrt\_self}). By Lemma~\ref{lmm:hilbert-tensor-map-mul} and Lemma~\ref{lmm:hilbert-tensor-map-adjoint}, with $\mathbf{1}^* = \mathbf{1}$ (\texttt{star\_one}),
     \begin{align}
@@ -239,6 +250,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     If $U \in \mathcal{B}(\mathbf{H}_1)$ and $V \in \mathcal{B}(\mathbf{H}_2)$ are unitary, so is $U \otimes V$: in Lean, membership in Mathlib's \texttt{unitary} submonoid of $\mathcal{B}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-map-mul, lmm:hilbert-tensor-map-adjoint, lmm:unitary-is-normal}
     By Lemma~\ref{lmm:unitary-is-normal}, $U^*U = UU^* = \mathbf{1}$ and $V^*V = VV^* = \mathbf{1}$. By Lemmas~\ref{lmm:hilbert-tensor-map-adjoint} and~\ref{lmm:hilbert-tensor-map-mul}, $(U \otimes V)^*(U \otimes V) = U^*U \otimes V^*V = \mathbf{1} \otimes \mathbf{1} = \mathbf{1}$, and likewise $(U \otimes V)(U \otimes V)^* = \mathbf{1}$, which is membership in \texttt{unitary} (\texttt{Unitary.mem\_iff}).
 \end{proof}
@@ -277,6 +289,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     Let $E$ and $F$ be normed spaces, $T_i, T \in \mathcal{B}(E, F)$ for $i$ in an index set with a filter $l$, with $\left\| T_i \right\| \le C$ for all $i$, and let $D \subset E$ be a set whose linear span is dense. If $T_i x \to Tx$ along $l$ for every $x \in D$, then $T_i x \to Tx$ along $l$ for every $x \in E$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:bounded-operator-notation}
     The family $\{T_i\}$ is equicontinuous, being uniformly bounded (\texttt{NormedSpace.equicontinuous\_tfae}), and $T$ is continuous, so the set $G = \{ x : T_i x \to Tx \}$ is closed (\texttt{Equicontinuous.isClosed\_setOfPred\_tendsto}). $G$ is a subspace: $0 \in G$, and $G$ is closed under sums and scalar multiples (\texttt{Filter.Tendsto.add}, \texttt{Filter.Tendsto.const\_smul}, linearity of $T_i$ and $T$). It contains $D$, hence the span of $D$ (\texttt{Submodule.span\_le}), hence its closure, which is $E$ (\texttt{closure\_minimal}).
 \end{proof}
@@ -289,6 +302,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     Let $E$ be a Banach space, $F$ a normed space, and $A_n, A \in \mathcal{B}(E, F)$ with $A_nx \to Ax$ for every $x \in E$. Then there is $C$ with $\left\| A_n \right\| \le C$ for all $n$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:bounded-operator-notation}
     For each $x$, the convergent sequence $A_nx$ is bounded (\texttt{Metric.isBounded\_range\_of\_tendsto}), so $\left\| A_nx \right\| \le C_x$ for all $n$ (\texttt{isBounded\_iff\_forall\_norm\_le}). The Banach--Steinhaus theorem (\texttt{banach\_steinhaus}) gives the uniform bound.
 \end{proof}
@@ -301,6 +315,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     Let $A_n, A \in \mathcal{B}(\mathbf{H}_1)$ with $A_n\phi \to A\phi$ for every $\phi$. Then $(A_n \otimes I)(\phi \otimes \psi) \to (A \otimes I)(\phi \otimes \psi)$ for all $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$. Likewise, if $B_n\psi \to B\psi$ for every $\psi$, then $(I \otimes B_n)(\phi \otimes \psi) \to (I \otimes B)(\phi \otimes \psi)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-tmul}
     By Lemmas~\ref{lmm:hilbert-tensor-map-tmul} and~\ref{lmm:hilbert-tensor-tmul} (with \texttt{TensorProduct.sub\_tmul}),
     \begin{align}
@@ -317,6 +332,7 @@ In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert
     Let $A_n, A \in \mathcal{B}(\mathbf{H}_1)$ with $A_n\phi \to A\phi$ for every $\phi \in \mathbf{H}_1$. Then $(A_n \otimes I)\chi \to (A \otimes I)\chi$ for every $\chi \in \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$. Likewise, if $B_n, B \in \mathcal{B}(\mathbf{H}_2)$ with $B_n\psi \to B\psi$ for every $\psi \in \mathbf{H}_2$, then $(I \otimes B_n)\chi \to (I \otimes B)\chi$ for every $\chi$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:strong-convergence-bounded, lmm:hilbert-tensor-map-norm, lmm:hall-19.14-tmul, lmm:hilbert-tensor-dense-span, lmm:tendsto-of-bounded-dense-span}
     By Lemma~\ref{lmm:strong-convergence-bounded}, $\left\| A_n \right\| \le C$ for all $n$, so $\left\| A_n \otimes I \right\| \le C$ by Lemma~\ref{lmm:hilbert-tensor-map-norm} and $\left\| \mathbf{1} \right\| \le 1$ (\texttt{ContinuousLinearMap.norm\_id\_le}). Lemma~\ref{lmm:tendsto-of-bounded-dense-span}, with $D$ the set of elementary tensors (Lemma~\ref{lmm:hilbert-tensor-dense-span}) and convergence on $D$ from Lemma~\ref{lmm:hall-19.14-tmul}, gives the claim. The case $I \otimes B_n$ is the same.
 \end{proof}
