@@ -56,7 +56,31 @@ Blueprint: lmm:tensor-exp-group-law
 -/
 theorem isOneParameterUnitaryGroup_tensorExpGroup (hA : IsSelfAdjoint A)
     (hB : IsSelfAdjoint B) : IsOneParameterUnitaryGroup (tensorExpGroup hA hB) := by
-  sorry
+  have hA' := isOneParameterUnitaryGroup_expUnitary hA
+  have hB' := isOneParameterUnitaryGroup_expUnitary hB
+  have h0A : ((expUnitary hA 0 : H₁ ≃ₗᵢ[ℂ] H₁) : H₁ →L[ℂ] H₁) = 1 :=
+    ContinuousLinearMap.ext hA'.map_zero
+  have h0B : ((expUnitary hB 0 : H₂ ≃ₗᵢ[ℂ] H₂) : H₂ →L[ℂ] H₂) = 1 :=
+    ContinuousLinearMap.ext hB'.map_zero
+  have hsA : ∀ s t, ((expUnitary hA (s + t) : H₁ ≃ₗᵢ[ℂ] H₁) : H₁ →L[ℂ] H₁) =
+      (expUnitary hA s : H₁ →L[ℂ] H₁) * (expUnitary hA t : H₁ →L[ℂ] H₁) :=
+    fun s t => ContinuousLinearMap.ext (hA'.map_add s t)
+  have hsB : ∀ s t, ((expUnitary hB (s + t) : H₂ ≃ₗᵢ[ℂ] H₂) : H₂ →L[ℂ] H₂) =
+      (expUnitary hB s : H₂ →L[ℂ] H₂) * (expUnitary hB t : H₂ →L[ℂ] H₂) :=
+    fun s t => ContinuousLinearMap.ext (hB'.map_add s t)
+  refine ⟨fun ψ => ?_, fun s t ψ => ?_⟩
+  · change ((mapLIE (expUnitary hA 0) (expUnitary hB 0) : H₁ ⊗̂ H₂ ≃ₗᵢ[ℂ] H₁ ⊗̂ H₂) :
+      H₁ ⊗̂ H₂ →L[ℂ] H₁ ⊗̂ H₂) ψ = ψ
+    rw [coe_mapLIE, h0A, h0B, map_one_one]
+    rfl
+  · change ((mapLIE (expUnitary hA (s + t)) (expUnitary hB (s + t)) : H₁ ⊗̂ H₂ ≃ₗᵢ[ℂ] H₁ ⊗̂ H₂) :
+      H₁ ⊗̂ H₂ →L[ℂ] H₁ ⊗̂ H₂) ψ =
+      ((mapLIE (expUnitary hA s) (expUnitary hB s) : H₁ ⊗̂ H₂ ≃ₗᵢ[ℂ] H₁ ⊗̂ H₂) :
+        H₁ ⊗̂ H₂ →L[ℂ] H₁ ⊗̂ H₂)
+      (((mapLIE (expUnitary hA t) (expUnitary hB t) : H₁ ⊗̂ H₂ ≃ₗᵢ[ℂ] H₁ ⊗̂ H₂) :
+        H₁ ⊗̂ H₂ →L[ℂ] H₁ ⊗̂ H₂) ψ)
+    rw [coe_mapLIE, coe_mapLIE, coe_mapLIE, hsA, hsB, ← map_mul_map]
+    rfl
 
 /--
 U_{A,B}(t) = e^{itA} ⊗ e^{itB} is strongly continuous.
@@ -65,7 +89,16 @@ Blueprint: lmm:tensor-exp-strongly-continuous
 -/
 theorem isStronglyContinuous_tensorExpGroup (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
     IsStronglyContinuous (tensorExpGroup hA hB) := by
-  sorry
+  intro χ
+  refine continuous_iff_continuousAt.2 fun t₀ => ?_
+  let T : ℝ → H₁ ⊗̂ H₂ →L[ℂ] H₁ ⊗̂ H₂ := fun t =>
+    ((tensorExpGroup hA hB t : H₁ ⊗̂ H₂ ≃ₗᵢ[ℂ] H₁ ⊗̂ H₂) : H₁ ⊗̂ H₂ →L[ℂ] H₁ ⊗̂ H₂)
+  refine Hilbert6.tendsto_of_bounded_of_dense_span (T := T) (T₀ := T t₀) (C := 1)
+    (fun t => LinearIsometry.norm_toContinuousLinearMap_le _) dense_span_tmul ?_ χ
+  rintro _ ⟨⟨φ, ψ⟩, rfl⟩
+  simp only [T, tensorExpGroup, coe_mapLIE, map_tmul]
+  exact (continuous_tmul.comp ((isStronglyContinuous_expUnitary hA φ).prodMk
+    (isStronglyContinuous_expUnitary hB ψ))).continuousAt
 
 /--
 Hall's Definition 19.15: the operator A ⊗ I + I ⊗ B on H₁ ⊗̂ H₂, for self-adjoint A on H₁ and B
@@ -90,8 +123,9 @@ A ⊗ I + I ⊗ B is self-adjoint.
 Blueprint: lmm:hall-19.15-self-adjoint
 -/
 theorem isSelfAdjoint_tensorSum (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
-    IsSelfAdjoint (tensorSum hA hB) := by
-  sorry
+    IsSelfAdjoint (tensorSum hA hB) :=
+  (stone (isOneParameterUnitaryGroup_tensorExpGroup hA hB)
+    (isStronglyContinuous_tensorExpGroup hA hB)).1
 
 /--
 A ⊗ I + I ⊗ B is densely defined.
@@ -99,8 +133,9 @@ A ⊗ I + I ⊗ B is densely defined.
 Blueprint: lmm:hall-19.15-self-adjoint
 -/
 theorem hasDenseDomain_tensorSum (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
-    HasDenseDomain (tensorSum hA hB) := by
-  sorry
+    HasDenseDomain (tensorSum hA hB) :=
+  (stone (isOneParameterUnitaryGroup_tensorExpGroup hA hB)
+    (isStronglyContinuous_tensorExpGroup hA hB)).2.1
 
 /--
 e^{it(A ⊗ I + I ⊗ B)} = e^{itA} ⊗ e^{itB} for every real t.
@@ -108,8 +143,9 @@ e^{it(A ⊗ I + I ⊗ B)} = e^{itA} ⊗ e^{itB} for every real t.
 Blueprint: lmm:hall-19.15-self-adjoint
 -/
 theorem expUnitary_tensorSum (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) (t : ℝ) :
-    expUnitary (isSelfAdjoint_tensorSum hA hB) t = tensorExpGroup hA hB t := by
-  sorry
+    expUnitary (isSelfAdjoint_tensorSum hA hB) t = tensorExpGroup hA hB t :=
+  ((stone (isOneParameterUnitaryGroup_tensorExpGroup hA hB)
+    (isStronglyContinuous_tensorExpGroup hA hB)).2.2.1 t).symm
 
 /--
 The difference quotient of U_{A,B} at an elementary tensor: for t ≠ 0, with
@@ -123,7 +159,32 @@ theorem generatorQuotient_tensorExpGroup_tmul (hA : IsSelfAdjoint A) (hB : IsSel
     generatorQuotient (tensorExpGroup hA hB) (tmul ψ χ) t =
       tmul (generatorQuotient (expUnitary hA) ψ t) (expUnitary hB t χ) +
         tmul ψ (generatorQuotient (expUnitary hB) χ t) := by
-  sorry
+  have key : tensorExpGroup hA hB t (tmul ψ χ) = tmul (expUnitary hA t ψ) (expUnitary hB t χ) :=
+    (congrArg (fun T : H₁ ⊗̂ H₂ →L[ℂ] H₁ ⊗̂ H₂ => T (tmul ψ χ))
+      (coe_mapLIE (expUnitary hA t) (expUnitary hB t))).trans (map_tmul _ _ ψ χ)
+  rw [generatorQuotient, key]
+  simp only [generatorQuotient, ← tmulL_apply, map_smul, map_sub, FunLike.coe_smul,
+    FunLike.coe_sub, Pi.smul_apply, Pi.sub_apply, ← smul_add]
+  congr 1
+  abel
+
+/-- The difference quotient of U_{A,B} at ψ ⊗ χ, for ψ ∈ Dom(A) and χ ∈ Dom(B), tends to
+Aψ ⊗ χ + ψ ⊗ Bχ as t → 0, t ≠ 0. -/
+private theorem tendsto_generatorQuotient_tensorExpGroup_tmul (hA : IsSelfAdjoint A)
+    (hB : IsSelfAdjoint B) (ψ : A.domain) (χ : B.domain) :
+    Tendsto (generatorQuotient (tensorExpGroup hA hB) (tmul (ψ : H₁) (χ : H₂))) (𝓝[≠] 0)
+      (𝓝 (tmul (A ψ) (χ : H₂) + tmul (ψ : H₁) (B χ))) := by
+  have hUB : Tendsto (fun t => expUnitary hB t (χ : H₂)) (𝓝[≠] 0) (𝓝 (χ : H₂)) := by
+    have h := ((isStronglyContinuous_expUnitary hB) (χ : H₂)).tendsto 0
+    rw [(isOneParameterUnitaryGroup_expUnitary hB).map_zero] at h
+    exact h.mono_left nhdsWithin_le_nhds
+  have h1 := (continuous_tmul.tendsto ((A ψ), (χ : H₂))).comp
+    ((tendsto_generatorQuotient_expUnitary hA ψ).prodMk_nhds hUB)
+  have h2 := (continuous_tmul.tendsto ((ψ : H₁), B χ)).comp
+    ((tendsto_const_nhds (x := (ψ : H₁))).prodMk_nhds (tendsto_generatorQuotient_expUnitary hB χ))
+  refine (h1.add h2).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  exact (generatorQuotient_tensorExpGroup_tmul hA hB _ _ ht).symm
 
 /--
 For ψ ∈ Dom(A) and χ ∈ Dom(B), the elementary tensor ψ ⊗ χ lies in Dom(A ⊗ I + I ⊗ B).
@@ -132,8 +193,9 @@ Blueprint: lmm:hall-19.15-tmul
 -/
 theorem tmul_mem_tensorSum_domain (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) {ψ : H₁}
     (hψ : ψ ∈ A.domain) {χ : H₂} (hχ : χ ∈ B.domain) :
-    tmul ψ χ ∈ (tensorSum hA hB).domain := by
-  sorry
+    tmul ψ χ ∈ (tensorSum hA hB).domain :=
+  ((exists_generator_eq_iff _ _ _).2
+    (tendsto_generatorQuotient_tensorExpGroup_tmul hA hB ⟨ψ, hψ⟩ ⟨χ, hχ⟩)).1
 
 /--
 (A ⊗ I + I ⊗ B)(ψ ⊗ χ) = Aψ ⊗ χ + ψ ⊗ Bχ for ψ ∈ Dom(A) and χ ∈ Dom(B).
@@ -143,8 +205,9 @@ Blueprint: lmm:hall-19.15-tmul
 theorem tensorSum_apply_tmul (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) (ψ : A.domain)
     (χ : B.domain) :
     tensorSum hA hB ⟨tmul (ψ : H₁) (χ : H₂), tmul_mem_tensorSum_domain hA hB ψ.2 χ.2⟩ =
-      tmul (A ψ) (χ : H₂) + tmul (ψ : H₁) (B χ) := by
-  sorry
+      tmul (A ψ) (χ : H₂) + tmul (ψ : H₁) (B χ) :=
+  ((exists_generator_eq_iff _ _ _).2
+    (tendsto_generatorQuotient_tensorExpGroup_tmul hA hB ψ χ)).2
 
 end Stone
 end Spectral

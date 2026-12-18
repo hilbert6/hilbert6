@@ -356,6 +356,7 @@ In this subsection $A$ is a self-adjoint operator on $\mathbf{H}_1$ and $B$ a se
     $U_{A,B}(\cdot)$ is a one-parameter unitary group on $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$~(\ref{def:hall-10.11}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:exp-group-law, lmm:hilbert-tensor-map-mul, lmm:hilbert-tensor-map-lie-coe}
     Each $U_{A,B}(t)$ is a linear isometric equivalence by Definition~\ref{def:tensor-exp-group}. Linear isometric equivalences are equal when their underlying bounded operators are (\texttt{LinearIsometryEquiv.ext}), and these are tensor products of bounded operators by Lemma~\ref{lmm:hilbert-tensor-map-lie-coe}. By Lemma~\ref{lmm:exp-group-law}, $e^{i0A} = \mathbf{1}$ and $e^{i(s+t)A} = e^{isA}e^{itA}$, and likewise for $B$; by Lemma~\ref{lmm:hilbert-tensor-map-mul}, $U_{A,B}(0) = \mathbf{1} \otimes \mathbf{1} = \mathbf{1}$ and $U_{A,B}(s+t) = e^{isA}e^{itA} \otimes e^{isB}e^{itB} = U_{A,B}(s)U_{A,B}(t)$.
 \end{proof}
@@ -368,6 +369,7 @@ In this subsection $A$ is a self-adjoint operator on $\mathbf{H}_1$ and $B$ a se
     $U_{A,B}(\cdot)$ is strongly continuous.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:tensor-exp-group-law, lmm:strongly-continuous-iff-at-zero, lmm:exp-strongly-continuous, lmm:exp-group-law, lmm:hilbert-tensor-map-lie-coe, lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-tmul, lmm:hilbert-tensor-dense-span, lmm:tendsto-of-bounded-dense-span}
     By Lemmas~\ref{lmm:tensor-exp-group-law} and~\ref{lmm:strongly-continuous-iff-at-zero} it suffices that $U_{A,B}(s)\chi \to \chi$ as $s \to 0$ for every $\chi$. On an elementary tensor, $U_{A,B}(s)(\phi \otimes \psi) = e^{isA}\phi \otimes e^{isB}\psi$ (Lemmas~\ref{lmm:hilbert-tensor-map-lie-coe} and~\ref{lmm:hilbert-tensor-map-tmul}); $e^{isA}\phi \to e^{i0A}\phi = \phi$ and $e^{isB}\psi \to \psi$ by Lemmas~\ref{lmm:exp-strongly-continuous} and~\ref{lmm:exp-group-law}, so $U_{A,B}(s)(\phi \otimes \psi) \to \phi \otimes \psi$ by joint continuity of $(\phi, \psi) \mapsto \phi \otimes \psi$ (Lemma~\ref{lmm:hilbert-tensor-tmul}; \texttt{Filter.Tendsto.prodMk\_nhds}). Linear isometries have norm at most $1$ (\texttt{LinearIsometry.norm\_toContinuousLinearMap\_le}), so Lemma~\ref{lmm:tendsto-of-bounded-dense-span} with the filter $s \to 0$, $T_s = U_{A,B}(s)$, $T = \mathbf{1}$ and $D$ the elementary tensors (Lemma~\ref{lmm:hilbert-tensor-dense-span}) gives the claim.
 \end{proof}
@@ -390,6 +392,7 @@ In this subsection $A$ is a self-adjoint operator on $\mathbf{H}_1$ and $B$ a se
     $A \otimes I + I \otimes B$ is densely defined and self-adjoint, and $e^{it(A \otimes I + I \otimes B)} = e^{itA} \otimes e^{itB}$ for all $t \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{thrm:hall-10.15, lmm:tensor-exp-group-law, lmm:tensor-exp-strongly-continuous}
     $U_{A,B}(\cdot)$ is a strongly continuous one-parameter unitary group by Lemmas~\ref{lmm:tensor-exp-group-law} and~\ref{lmm:tensor-exp-strongly-continuous}, so \textbf{Stone's Theorem}~(\ref{thrm:hall-10.15}) applies to it: its generator is densely defined and self-adjoint, and $U_{A,B}(t)$ is the exponential of the generator.
 \end{proof}
@@ -405,6 +408,7 @@ In this subsection $A$ is a self-adjoint operator on $\mathbf{H}_1$ and $B$ a se
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hilbert-tensor-map-lie-coe, lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-tmul}
     By Lemmas~\ref{lmm:hilbert-tensor-map-lie-coe} and~\ref{lmm:hilbert-tensor-map-tmul}, $U_{A,B}(t)(\psi \otimes \chi) = e^{itA}\psi \otimes e^{itB}\chi$, and
     \begin{align}
@@ -424,6 +428,7 @@ In this subsection $A$ is a self-adjoint operator on $\mathbf{H}_1$ and $B$ a se
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:tensor-exp-group-quotient, lmm:generator-spec, prpstn:hall-10.14, lmm:hilbert-tensor-tmul}
     By Lemma~\ref{lmm:tensor-exp-group-quotient} the difference quotient of $U_{A,B}$ at $\psi \otimes \chi$ is $q_A(t) \otimes e^{itB}\chi + \psi \otimes q_B(t)$. By point 2 of Proposition~\ref{prpstn:hall-10.14}, $q_A(t) \to A\psi$ and $q_B(t) \to B\chi$ as $t \to 0$, $t \ne 0$; by point 1, $e^{itB}\chi \to \chi$. Joint continuity of $(\phi, \psi) \mapsto \phi \otimes \psi$ (Lemma~\ref{lmm:hilbert-tensor-tmul}) gives the limit $A\psi \otimes \chi + \psi \otimes B\chi$, and Lemma~\ref{lmm:generator-spec} gives the domain membership and the value.
 \end{proof}
