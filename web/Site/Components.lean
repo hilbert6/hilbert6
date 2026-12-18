@@ -246,6 +246,7 @@ inductive FeatureGroup where
   | spacetime
   | modular
   | structural
+  | quantum
   deriving BEq
 
 /-- The heading of a rail of feature cards. -/
@@ -254,6 +255,7 @@ def FeatureGroup.heading : FeatureGroup → String
   | .spacetime => "Spacetime and axioms"
   | .modular => "Modular theory"
   | .structural => "Structural theorems"
+  | .quantum => "Quantum mechanics"
 
 /-- The anchor of a rail of feature cards. -/
 def FeatureGroup.anchor : FeatureGroup → String
@@ -261,9 +263,11 @@ def FeatureGroup.anchor : FeatureGroup → String
   | .spacetime => "rail-spacetime"
   | .modular => "rail-modular"
   | .structural => "rail-structural"
+  | .quantum => "rail-quantum"
 
 /-- The groups of feature cards, in order. -/
-def featureGroups : Array FeatureGroup := #[.operators, .spacetime, .modular, .structural]
+def featureGroups : Array FeatureGroup :=
+  #[.operators, .spacetime, .modular, .structural, .quantum]
 
 /--
 One feature card: its group, title, description (at most two lines on the card), blueprint
@@ -347,7 +351,13 @@ def featureCards : Array FeatureCard := #[
     sections := #["§10.11"]
     url := manualChapterUrl "Borchers-theorem-and-the-wedge-modular-group" ++
       "#borchers-wedges-bw-internal"
-    image := "bisognano-wichmann" }
+    image := "bisognano-wichmann" },
+  { group := .quantum
+    title := "The density-matrix axioms"
+    desc := "Hall's axioms with states as expectation families: Born rule, collapse, dynamics, composites."
+    sections := #["§11.1", "§11.2", "§11.3"]
+    url := manualChapterUrl "The-quantum-mechanics-axioms"
+    image := "density-matrix" }
 ]
 
 /--
@@ -405,7 +415,7 @@ def featureCardHtml (c : FeatureCard) : Html :=
   }
 
 /--
-The feature cards in four rails, one per `FeatureGroup`, each with a heading and a horizontally
+The feature cards in five rails, one per `FeatureGroup`, each with a heading and a horizontally
 scrolling, scroll-snapping row of cards. The markup is this site's own (`verso-web-components`'
 `learnCard` has a fixed "OPEN" label); the styles are in `Site.Theme.siteCss`. Without JavaScript a
 rail is a scrollable row; with it, `railScript` adds previous and next buttons.

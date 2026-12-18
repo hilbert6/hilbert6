@@ -8,6 +8,31 @@ file is where its history lives.
 
 The first release, 1.0, is in preparation.
 
+- The blueprint has a Chapter 11, "Quantum Mechanics Axioms", stating the density-matrix axioms of
+  Hall's *Quantum Theory for Mathematicians* (Section 19.4) in state form, with ħ = 1:
+  - states are Hall's families of expectation values (Definition 19.6);
+  - Axioms 6, 7 and 8 are data-and-equation fields of the structure `HallDensityMatrix H`, with
+    Axiom 7 extended to Borel outcome sets (Lüders);
+  - Axiom 2 is the separate bridge structure `HallObservableCorrespondence`.
+
+  The chapter's 55 declarations are formalized and proved in Lean, with no `sorry`, in
+  `Hilbert6/QM/Hall/DensityMatrix/`.
+- Chapter 11 has a section on Hall's Section 19.5, composite systems:
+  - the Hilbert tensor product `HilbertTensor` (H₁ ⊗̂ H₂), with bounded operators A ⊗ B, in
+    `Hilbert6/Analysis/HilbertTensor.lean`;
+  - Hall's Definition 19.15 (A ⊗ I + I ⊗ B as a generator) in
+    `Hilbert6/Spectral/Stone/TensorSum.lean`;
+  - Axiom 9 as the field `iso` of `HallComposite`, and Axiom 10 as the predicate
+    `IsNoninteracting`;
+  - reduced states and Theorem 19.13 in state form.
+
+  Its 47 declarations are formalized and proved in Lean, with no `sorry`.
+- The reference manual has a chapter "The quantum mechanics axioms" for Chapter 11 of the
+  blueprint, and its appendix lists what Chapter 11 does not prove.
+- The landing page has a "Quantum mechanics" rail with a card for the density-matrix axioms,
+  illustrated by the Bloch ball, linking to that chapter.
+- The blueprint is titled "hilbert6: Solving Hilbert's 6th problem in Lean 4", and its abstract
+  describes the project's aims beyond algebraic quantum field theory.
 - The project is renamed from physicslib4 to hilbert6, after Hilbert's sixth problem, and moves to
   its own organisation and domain:
   - The repository moves from `physicslib/physicslib4` to `hilbert6/hilbert6` on GitHub. GitHub

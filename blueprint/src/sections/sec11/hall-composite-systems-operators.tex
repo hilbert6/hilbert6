@@ -1,0 +1,439 @@
+\section{Composite Systems}\label{sctn:hall-composite-systems}
+This section states Hall's axioms for composite systems, Section~19.5 of \href{https://doi.org/10.1007/978-1-4614-7116-5}{Quantum Theory for Mathematicians}, in the state form of Section~\ref{sctn:hall-density-matrix-axioms}. Axiom~9 says that the Hilbert space of a system made up of two subsystems, with Hilbert spaces $\mathbf{H}_1$ and $\mathbf{H}_2$, is the Hilbert tensor product $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$. Axiom~10 says that when the subsystems do not interact, the Hamiltonian of the composite is $\hat{H}_1 \otimes I + I \otimes \hat{H}_2$, the operator of Hall's Definition~19.15. Hall's Theorem~19.13 assigns to each state of the composite the states of its two subsystems, the \emph{reduced states} (in density-matrix language, the partial traces). The section also builds the analytic tools these statements need: the Hilbert tensor product, the tensor product $A \otimes B$ of bounded operators, Hall's Lemma~19.14 on strong convergence of $A_n \otimes I$, and the operator $A \otimes I + I \otimes B$ for unbounded self-adjoint $A$ and $B$.
+
+\paragraph{Design.} The Hilbert tensor product $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$~(\ref{def:hilbert-tensor}), the Lean type \texttt{HilbertTensor} $\mathbf{H}_1$ $\mathbf{H}_2$ with notation $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$, is the completion of Mathlib's algebraic tensor product with its inner product, and $A \otimes B$~(\ref{def:hilbert-tensor-map}) is the extension to the completion of Mathlib's \texttt{TensorProduct.mapL} $A$ $B$. A composite system is the structure \texttt{HallComposite} $S_1$ $S_2$ $\mathbf{K}$~(\ref{def:hall-composite}): a Hall density-matrix system on its own Hilbert space $\mathbf{K}$, together with Axiom~9 as a field, a unitary identification of $\mathbf{K}$ with $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$~(\ref{def:hall-axiom-9}). Axiom~10 is kept out of that structure, as the separate predicate \texttt{HallComposite.IsNoninteracting}~(\ref{def:hall-axiom-10}), since Hall's composites may interact. Theorem~19.13 is stated for states, the families of expectation values of Definition~\ref{def:hall-19.6}: the reduced states of $\Phi$ are $A \mapsto \Phi(A \otimes I)$ and $B \mapsto \Phi(I \otimes B)$~(\ref{thrm:hall-19.13}).
+
+\paragraph{Conventions.} As in Section~\ref{sctn:hall-density-matrix-axioms}, units are chosen with $\hbar = 1$, states are families of expectation values (Definition~\ref{def:hall-19.6}, Lean \texttt{ExpectationFamily}), $\mathcal{S}(\mathbf{H})$ is the set of states on $\mathbf{H}$, and $\mu^A$ is the spectral measure of a self-adjoint operator $A$. Throughout, $\mathbf{H}_1$ and $\mathbf{H}_2$ are separable complex Hilbert spaces, $I$ (or $\mathbf{1}$) is an identity operator, and for $\psi, \phi$ in a Hilbert space $|\psi\rangle\langle\phi|$ is the bounded operator $\chi \mapsto \left< \phi, \chi \right>\psi$ (Mathlib's \texttt{InnerProductSpace.rankOne} $\mathbb{C}$ $\psi$ $\phi$). For a self-adjoint operator $A$, $e^{itA}$ is the unitary group of Definition~\ref{def:exp-unitary-group}, an element of $\mathbf{H} \simeq_{\text{li}} \mathbf{H}$ (Lean \texttt{H ≃ₗᵢ[ℂ] H}, a linear isometric equivalence), regarded as a bounded operator where needed.
+
+Hall's Proposition~19.12, the unitary identification $L^2(X_1, \mu_1) \hat{\otimes} L^2(X_2, \mu_2) \cong L^2(X_1 \times X_2, \mu_1 \times \mu_2)$ with $\phi \otimes \psi \mapsto \phi(x)\psi(y)$ for $\sigma$-finite measure spaces, is the motivating example for Axiom~9. It is not stated here; its proof needs a monotone-class argument for surjectivity. Since Axiom~9 is a unitary identification rather than an equality of spaces, the Hilbert space $L^2(\mathbb{R}^6)$ of two particles in $\mathbb{R}^3$ is a composite in the sense of Definition~\ref{def:hall-composite} once Proposition~19.12 supplies the unitary.
+
+\subsection{The Hilbert Tensor Product}
+
+\begin{definition}[Hilbert Tensor Product]
+    \label{def:hilbert-tensor}
+    \lean{Hilbert6.HilbertTensor, Hilbert6.HilbertTensor.tmulL, Hilbert6.HilbertTensor.tmul}
+    \uses{def:inner-product, def:induced-norm}
+    \leanok
+    The \textit{Hilbert tensor product} of $\mathbf{H}_1$ and $\mathbf{H}_2$ is the completion
+    \begin{align}
+        \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2 \equiv \texttt{UniformSpace.Completion}\left( \mathbf{H}_1 \otimes_{\mathbb{C}} \mathbf{H}_2 \right)
+    \end{align}
+    of the algebraic tensor product $\mathbf{H}_1 \otimes_{\mathbb{C}} \mathbf{H}_2$ (Mathlib's \texttt{TensorProduct}), equipped with Mathlib's inner product \texttt{TensorProduct.instInnerProductSpace}, for which $\left< \phi \otimes \psi, \phi' \otimes \psi' \right> = \left< \phi, \phi' \right>\left< \psi, \psi' \right>$ (\texttt{TensorProduct.inner\_tmul}). The completion of an inner product space is a complete inner product space (\texttt{UniformSpace.Completion.innerProductSpace}, \texttt{UniformSpace.Completion.completeSpace}), so $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ is a complex Hilbert space. In Lean it is \texttt{HilbertTensor} $\mathbf{H}_1$ $\mathbf{H}_2$, with notation $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$.
+
+    For $\phi \in \mathbf{H}_1$ and $\psi \in \mathbf{H}_2$, the \textit{elementary tensor} $\phi \otimes \psi \in \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ is the image of $\phi \otimes_{\mathbb{C}} \psi$ under the embedding of the algebraic tensor product into its completion. The map $(\phi, \psi) \mapsto \phi \otimes \psi$ is the bounded bilinear map $\texttt{toComplL} \circ \texttt{TensorProduct.mkL}$, with \texttt{UniformSpace.Completion.toComplL} the embedding as a bounded linear map.
+
+    This is Hall's Hilbert tensor product of Appendix~A.4.5: the algebraic tensor product with the inner product determined on elementary tensors, completed.
+\end{definition}
+
+\begin{lemma}[Elementary Tensors]
+    \label{lmm:hilbert-tensor-tmul}
+    \lean{Hilbert6.HilbertTensor.inner_tmul, Hilbert6.HilbertTensor.norm_tmul, Hilbert6.HilbertTensor.continuous_tmul, Hilbert6.HilbertTensor.tmulL_apply}
+    \uses{def:hilbert-tensor}
+    \leanok
+    For $\phi, \phi' \in \mathbf{H}_1$ and $\psi, \psi' \in \mathbf{H}_2$,
+    \begin{align}
+        \left< \phi \otimes \psi, \phi' \otimes \psi' \right> = \left< \phi, \phi' \right>\left< \psi, \psi' \right>, \qquad \left\| \phi \otimes \psi \right\| = \left\| \phi \right\| \left\| \psi \right\|,
+    \end{align}
+    and $(\phi, \psi) \mapsto \phi \otimes \psi$ is bilinear and jointly continuous.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:hilbert-tensor}
+    The inner product and norm of the completion restrict to those of $\mathbf{H}_1 \otimes_{\mathbb{C}} \mathbf{H}_2$ (\texttt{UniformSpace.Completion.inner\_coe}, \texttt{UniformSpace.Completion.norm\_coe}), where they are given on elementary tensors by \texttt{TensorProduct.inner\_tmul} and \texttt{TensorProduct.norm\_tmul}. Bilinearity and continuity hold because the map is the bounded bilinear map $\texttt{toComplL} \circ \texttt{TensorProduct.mkL}$ (\texttt{ContinuousLinearMap.continuous₂}).
+\end{proof}
+
+\begin{lemma}[Elementary Tensors Span a Dense Subspace]
+    \label{lmm:hilbert-tensor-dense-span}
+    \lean{Hilbert6.HilbertTensor.dense_span_tmul, Hilbert6.HilbertTensor.ext_tmul}
+    \uses{def:hilbert-tensor}
+    \leanok
+    The linear span of the elementary tensors $\phi \otimes \psi$, $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$, is dense in $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$. Consequently, two bounded operators from $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ to a normed space that agree on every elementary tensor are equal.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:hilbert-tensor}
+    The elementary tensors $\phi \otimes_{\mathbb{C}} \psi$ span $\mathbf{H}_1 \otimes_{\mathbb{C}} \mathbf{H}_2$ (\texttt{TensorProduct.span\_tmul\_eq\_top}). The image of a span under the linear embedding \texttt{toComplL} is the span of the image (\texttt{Submodule.map\_span}), so the span of the elementary tensors of $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ contains the range of the embedding, which is dense (\texttt{UniformSpace.Completion.denseRange\_coe}); a superset of a dense set is dense (\texttt{Dense.mono}). The second sentence is \texttt{ContinuousLinearMap.ext\_on}.
+\end{proof}
+
+\begin{lemma}[Separability]
+    \label{lmm:hilbert-tensor-separable}
+    \lean{Hilbert6.HilbertTensor.instSeparableSpace}
+    \uses{def:hilbert-tensor}
+    \leanok
+    $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ is separable. In Lean this is a global instance of \texttt{TopologicalSpace.SeparableSpace} $(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$ for separable $\mathbf{H}_1$ and $\mathbf{H}_2$, so that \texttt{ExpectationFamily} $(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$, and with it $\mathcal{S}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$, is defined.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-tmul, lmm:hilbert-tensor-dense-span}
+    $\mathbf{H}_1 \times \mathbf{H}_2$ is separable, so the set of elementary tensors, the range of the continuous map $(\phi, \psi) \mapsto \phi \otimes \psi$ (Lemma~\ref{lmm:hilbert-tensor-tmul}), is separable (\texttt{TopologicalSpace.isSeparable\_range}). Its complex span is separable, $\mathbb{C}$ being separable (\texttt{TopologicalSpace.IsSeparable.span}), and so is the closure of the span (\texttt{TopologicalSpace.IsSeparable.closure}), which is the whole space by Lemma~\ref{lmm:hilbert-tensor-dense-span}. Conclude by \texttt{TopologicalSpace.isSeparable\_univ\_iff}.
+\end{proof}
+
+In the next three lemmas $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ are Hilbert bases (complete orthonormal families, Mathlib's \texttt{HilbertBasis}) of $\mathbf{H}_1$ and $\mathbf{H}_2$.
+
+\begin{lemma}[Products of Orthonormal Families are Orthonormal]
+    \label{lmm:hilbert-tensor-orthonormal}
+    \lean{Hilbert6.HilbertTensor.orthonormal_tmul}
+    \uses{def:hilbert-tensor}
+    \leanok
+    The family $\{e_j \otimes f_k\}_{(j,k) \in J \times K}$ is orthonormal in $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:hilbert-tensor}
+    Orthonormality holds in the algebraic tensor product (\texttt{Orthonormal.tmul}) and is preserved by the isometric embedding into the completion (\texttt{Orthonormal.comp\_linearIsometry} with \texttt{UniformSpace.Completion.toComplₗᵢ}).
+\end{proof}
+
+\begin{lemma}[A Bounded Map Sends a Dense Span into a Closed Subspace]
+    \label{lmm:map-dense-span-mem-closed}
+    \lean{Hilbert6.map_mem_of_dense_span}
+    \uses{def:bounded-operator-notation}
+    \leanok
+    Let $E$ and $F$ be normed spaces, $T : E \to F$ bounded and linear, $D \subset E$ a set whose linear span is dense, and $C \subset F$ a closed subspace with $Tx \in C$ for every $x \in D$. Then $Tx \in C$ for every $x \in E$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:bounded-operator-notation}
+    The preimage $T^{-1}(C)$ is a subspace (\texttt{Submodule.comap}) and is closed, as the preimage of a closed set under a continuous map (\texttt{IsClosed.preimage}). It contains $D$, hence the span of $D$ (\texttt{Submodule.span\_le}), hence the closure of the span (\texttt{closure\_minimal}), which is $E$.
+\end{proof}
+
+\begin{lemma}[Products of Basis Vectors Generate the Elementary Tensors]
+    \label{lmm:hilbert-tensor-basis-tmul-mem}
+    \lean{Hilbert6.HilbertTensor.tmul_mem_of_basis}
+    \uses{def:hilbert-tensor}
+    \leanok
+    Let $C$ be a closed subspace of $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ with $e_j \otimes f_k \in C$ for all $j, k$. Then $\phi \otimes \psi \in C$ for all $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:map-dense-span-mem-closed, lmm:hilbert-tensor-tmul}
+    The spans of $\{e_j\}$ and $\{f_k\}$ are dense (\texttt{HilbertBasis.dense\_span}, \texttt{Submodule.dense\_iff\_topologicalClosure\_eq\_top}). For fixed $k$, $\phi \mapsto \phi \otimes f_k$ is bounded and linear (Lemma~\ref{lmm:hilbert-tensor-tmul}), so Lemma~\ref{lmm:map-dense-span-mem-closed} with $D = \{e_j\}$ gives $\phi \otimes f_k \in C$ for all $\phi$. For fixed $\phi$, $\psi \mapsto \phi \otimes \psi$ is bounded and linear, so the same lemma with $D = \{f_k\}$ gives $\phi \otimes \psi \in C$.
+\end{proof}
+
+\begin{lemma}[Products of Hilbert Bases]
+    \label{lmm:hilbert-tensor-hilbert-basis}
+    \lean{Hilbert6.HilbertTensor.hilbertBasis, Hilbert6.HilbertTensor.top_le_span_tmul, Hilbert6.HilbertTensor.coe_hilbertBasis}
+    \uses{def:hilbert-tensor}
+    \leanok
+    $\{e_j \otimes f_k\}_{(j,k) \in J \times K}$ is a Hilbert basis of $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-orthonormal, lmm:hilbert-tensor-basis-tmul-mem, lmm:hilbert-tensor-dense-span}
+    Let $C$ be the closure of the span of the $e_j \otimes f_k$, a closed subspace (\texttt{Submodule.isClosed\_topologicalClosure}) containing every $e_j \otimes f_k$ (\texttt{Submodule.subset\_span}, \texttt{Submodule.le\_topologicalClosure}). By Lemma~\ref{lmm:hilbert-tensor-basis-tmul-mem}, $C$ contains every elementary tensor, hence their span (\texttt{Submodule.span\_le}), which is dense by Lemma~\ref{lmm:hilbert-tensor-dense-span}; a closed subspace containing a dense set is the whole space (\texttt{closure\_minimal}). With Lemma~\ref{lmm:hilbert-tensor-orthonormal}, \texttt{HilbertBasis.mk} gives the Hilbert basis.
+
+    In finite dimensions this is Mathlib's \texttt{OrthonormalBasis.tensorProduct}. Hall's proof of (19.6) expands a trace in this basis; the state form below (Theorem~\ref{thrm:reduced-state-basis-sum}) needs only a Hilbert basis of one factor.
+\end{proof}
+
+\subsection{Tensor Products of Bounded Operators}
+
+\begin{definition}[Tensor Product of Bounded Operators]
+    \label{def:hilbert-tensor-map}
+    \lean{Hilbert6.HilbertTensor.map}
+    \uses{def:hilbert-tensor, def:bounded-operator-notation}
+    \leanok
+    For $A \in \mathcal{B}(\mathbf{H}_1)$ and $B \in \mathcal{B}(\mathbf{H}_2)$, the bounded operator $A \otimes B \in \mathcal{B}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$ is the extension to the completion of the bounded operator $\texttt{TensorProduct.mapL}\ A\ B$ on $\mathbf{H}_1 \otimes_{\mathbb{C}} \mathbf{H}_2$, that is, $\texttt{ContinuousLinearMap.completion}\ (\texttt{TensorProduct.mapL}\ A\ B)$. The operator $\texttt{mapL}\ A\ B$ is bounded, with $\left\| \texttt{mapL}\ A\ B \right\| \le \left\| A \right\| \left\| B \right\|$ (\texttt{TensorProduct.norm\_mapL\_le}), hence uniformly continuous, so the extension exists.
+
+    We write $A \otimes I$ for $A \otimes \mathbf{1}$ and $I \otimes B$ for $\mathbf{1} \otimes B$.
+\end{definition}
+
+\begin{lemma}[$A \otimes B$ on Elementary Tensors]
+    \label{lmm:hilbert-tensor-map-tmul}
+    \lean{Hilbert6.HilbertTensor.map_tmul, Hilbert6.HilbertTensor.eq_map_of_tmul}
+    \uses{def:hilbert-tensor-map}
+    \leanok
+    $(A \otimes B)(\phi \otimes \psi) = A\phi \otimes B\psi$ for all $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$. Conversely, a bounded operator $T$ on $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ with $T(\phi \otimes \psi) = A\phi \otimes B\psi$ for all $\phi, \psi$ equals $A \otimes B$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:hilbert-tensor-map, lmm:hilbert-tensor-dense-span}
+    On the image of the algebraic tensor product the extension is $\texttt{mapL}\ A\ B$ (\texttt{ContinuousLinearMap.completion\_apply\_coe}), which sends $\phi \otimes_{\mathbb{C}} \psi$ to $A\phi \otimes_{\mathbb{C}} B\psi$ (\texttt{TensorProduct.mapL\_tmul}). The converse is the second sentence of Lemma~\ref{lmm:hilbert-tensor-dense-span}.
+\end{proof}
+
+\begin{lemma}[Norm Bound]
+    \label{lmm:hilbert-tensor-map-norm}
+    \lean{Hilbert6.HilbertTensor.norm_map_le}
+    \uses{def:hilbert-tensor-map}
+    \leanok
+    $\left\| A \otimes B \right\| \le \left\| A \right\| \left\| B \right\|$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:hilbert-tensor-map, lmm:hilbert-tensor-dense-span}
+    Let $M = \left\| A \right\| \left\| B \right\| \ge 0$. For $x$ in the algebraic tensor product, $\left\| (A \otimes B)x \right\| = \left\| \texttt{mapL}\ A\ B\ x \right\| \le M\left\| x \right\|$ by \texttt{ContinuousLinearMap.completion\_apply\_coe}, \texttt{UniformSpace.Completion.norm\_coe}, \texttt{ContinuousLinearMap.le\_opNorm} and \texttt{TensorProduct.norm\_mapL\_le}. The set $\{ y : \left\| (A \otimes B)y \right\| \le M\left\| y \right\| \}$ is closed (\texttt{isClosed\_le}) and contains the dense range of the embedding, so it is everything (\texttt{isClosed\_property} with \texttt{UniformSpace.Completion.denseRange\_coe}); \texttt{ContinuousLinearMap.opNorm\_le\_bound} gives the claim.
+\end{proof}
+
+\begin{lemma}[Linearity of Tensor Products in Each Factor]
+    \label{lmm:hilbert-tensor-map-linear}
+    \lean{Hilbert6.HilbertTensor.map_add_left, Hilbert6.HilbertTensor.map_add_right, Hilbert6.HilbertTensor.map_smul_left, Hilbert6.HilbertTensor.map_smul_right, Hilbert6.HilbertTensor.sum_map_left, Hilbert6.HilbertTensor.sum_map_right}
+    \uses{def:hilbert-tensor-map}
+    \leanok
+    For $A, A' \in \mathcal{B}(\mathbf{H}_1)$, $B, B' \in \mathcal{B}(\mathbf{H}_2)$ and $c \in \mathbb{C}$,
+    \begin{align}
+        (A + A') \otimes B = A \otimes B + A' \otimes B, \qquad (cA) \otimes B = c(A \otimes B),
+    \end{align}
+    and the same in the second factor. In particular $A \mapsto A \otimes \mathbf{1}$ and $B \mapsto \mathbf{1} \otimes B$ are complex-linear, and $\sum_{k \in s} A \otimes B_k = A \otimes \sum_{k \in s} B_k$ and $\sum_{k \in s} A_k \otimes B = \left( \sum_{k \in s} A_k \right) \otimes B$ for every finite family.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-tmul}
+    In each identity the left-hand side is a single tensor product and the right-hand side a bounded operator, so by the converse in Lemma~\ref{lmm:hilbert-tensor-map-tmul} it suffices to evaluate the right-hand side on $\phi \otimes \psi$, where the identity is bilinearity of $(\phi, \psi) \mapsto \phi \otimes \psi$ (Lemma~\ref{lmm:hilbert-tensor-tmul}: \texttt{TensorProduct.add\_tmul}, \texttt{TensorProduct.tmul\_add}, \texttt{TensorProduct.smul\_tmul'}, \texttt{TensorProduct.tmul\_smul}). The finite sums follow from additivity and $A \otimes 0 = 0 = 0 \otimes B$ by induction on the finite set (\texttt{Finset.induction\_on}).
+\end{proof}
+
+\begin{lemma}[Products and Unit]
+    \label{lmm:hilbert-tensor-map-mul}
+    \lean{Hilbert6.HilbertTensor.map_mul_map, Hilbert6.HilbertTensor.map_one_one}
+    \uses{def:hilbert-tensor-map}
+    \leanok
+    For $A, A' \in \mathcal{B}(\mathbf{H}_1)$ and $B, B' \in \mathcal{B}(\mathbf{H}_2)$,
+    \begin{align}
+        (A \otimes B)(A' \otimes B') = AA' \otimes BB' \qquad \text{and} \qquad \mathbf{1} \otimes \mathbf{1} = \mathbf{1}.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-map-tmul}
+    By the converse in Lemma~\ref{lmm:hilbert-tensor-map-tmul} it suffices to evaluate the left-hand sides on $\phi \otimes \psi$: $(A \otimes B)(A'\phi \otimes B'\psi) = AA'\phi \otimes BB'\psi$, and $\mathbf{1}(\phi \otimes \psi) = \mathbf{1}\phi \otimes \mathbf{1}\psi$.
+\end{proof}
+
+\begin{lemma}[A Vector is Determined by its Inner Products with Elementary Tensors]
+    \label{lmm:hilbert-tensor-ext-inner}
+    \lean{Hilbert6.HilbertTensor.ext_inner_tmul}
+    \uses{def:hilbert-tensor}
+    \leanok
+    Let $u, v \in \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ with $\left< u, \phi \otimes \psi \right> = \left< v, \phi \otimes \psi \right>$ for all $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$. Then $u = v$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-dense-span}
+    The maps $z \mapsto \left< u, z \right>$ and $z \mapsto \left< v, z \right>$ are bounded linear functionals (\texttt{innerSL}) that agree on elementary tensors, so they are equal by Lemma~\ref{lmm:hilbert-tensor-dense-span}; then $u = v$ by \texttt{ext\_inner\_right}.
+\end{proof}
+
+\begin{lemma}[Adjoint of a Tensor Product]
+    \label{lmm:hilbert-tensor-map-adjoint}
+    \lean{Hilbert6.HilbertTensor.adjoint_map}
+    \uses{def:hilbert-tensor-map, def:adjoint-bounded}
+    \leanok
+    $(A \otimes B)^* = A^* \otimes B^*$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-ext-inner, lmm:hilbert-tensor-tmul, lmm:hilbert-tensor-dense-span, def:adjoint-bounded}
+    Both sides are bounded, so by Lemma~\ref{lmm:hilbert-tensor-dense-span} it suffices that they agree on $\phi \otimes \psi$, and by Lemma~\ref{lmm:hilbert-tensor-ext-inner} that their values there have the same inner product with every $\phi' \otimes \psi'$. By Lemmas~\ref{lmm:hilbert-tensor-map-tmul} and~\ref{lmm:hilbert-tensor-tmul} and the defining property of the adjoint (\texttt{ContinuousLinearMap.adjoint\_inner\_left}),
+    \begin{align}
+        \left< (A^* \otimes B^*)(\phi \otimes \psi), \phi' \otimes \psi' \right> &= \left< A^*\phi, \phi' \right>\left< B^*\psi, \psi' \right> = \left< \phi, A\phi' \right>\left< \psi, B\psi' \right> \\
+        &= \left< \phi \otimes \psi, (A \otimes B)(\phi' \otimes \psi') \right>,
+    \end{align}
+    which is $\left< (A \otimes B)^*(\phi \otimes \psi), \phi' \otimes \psi' \right>$ by \texttt{ContinuousLinearMap.adjoint\_inner\_left}.
+\end{proof}
+
+\begin{lemma}[Positivity of $A \otimes I$ and $I \otimes B$]
+    \label{lmm:hilbert-tensor-map-nonneg}
+    \lean{Hilbert6.HilbertTensor.map_one_nonneg, Hilbert6.HilbertTensor.one_map_nonneg}
+    \uses{def:hilbert-tensor-map, def:non-negative-operator}
+    \leanok
+    If $A \in \mathcal{B}(\mathbf{H}_1)$ is self-adjoint and non-negative, so is $A \otimes I$; if $B \in \mathcal{B}(\mathbf{H}_2)$ is self-adjoint and non-negative, so is $I \otimes B$. In the Loewner order: $0 \le A \Rightarrow 0 \le A \otimes \mathbf{1}$ and $0 \le B \Rightarrow 0 \le \mathbf{1} \otimes B$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-map-mul, lmm:hilbert-tensor-map-adjoint, def:non-negative-operator}
+    Let $R = \sqrt{A}$, the square root of the continuous functional calculus (\texttt{CFC.sqrt}); $R \ge 0$ (\texttt{CFC.sqrt\_nonneg}), so $R^* = R$ (\texttt{IsSelfAdjoint} of a non-negative element, \texttt{LE.le.isSelfAdjoint}), and $A = RR = R^*R$ (\texttt{CFC.sqrt\_mul\_sqrt\_self}). By Lemma~\ref{lmm:hilbert-tensor-map-mul} and Lemma~\ref{lmm:hilbert-tensor-map-adjoint}, with $\mathbf{1}^* = \mathbf{1}$ (\texttt{star\_one}),
+    \begin{align}
+        A \otimes \mathbf{1} = R^*R \otimes \mathbf{1}\mathbf{1} = (R^* \otimes \mathbf{1})(R \otimes \mathbf{1}) = (R \otimes \mathbf{1})^*(R \otimes \mathbf{1}),
+    \end{align}
+    which is non-negative in the star order of $\mathcal{B}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$, where $\star$ is the adjoint (\texttt{ContinuousLinearMap.star\_eq\_adjoint}, \texttt{star\_mul\_self\_nonneg}). The case $\mathbf{1} \otimes B$ is the same with the factors exchanged.
+\end{proof}
+
+\begin{lemma}[Tensor Products of Unitaries are Unitary]
+    \label{lmm:hilbert-tensor-map-unitary}
+    \lean{Hilbert6.HilbertTensor.map_mem_unitary}
+    \uses{def:hilbert-tensor-map, def:unitary-operator}
+    \leanok
+    If $U \in \mathcal{B}(\mathbf{H}_1)$ and $V \in \mathcal{B}(\mathbf{H}_2)$ are unitary, so is $U \otimes V$: in Lean, membership in Mathlib's \texttt{unitary} submonoid of $\mathcal{B}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-map-mul, lmm:hilbert-tensor-map-adjoint, lmm:unitary-is-normal}
+    By Lemma~\ref{lmm:unitary-is-normal}, $U^*U = UU^* = \mathbf{1}$ and $V^*V = VV^* = \mathbf{1}$. By Lemmas~\ref{lmm:hilbert-tensor-map-adjoint} and~\ref{lmm:hilbert-tensor-map-mul}, $(U \otimes V)^*(U \otimes V) = U^*U \otimes V^*V = \mathbf{1} \otimes \mathbf{1} = \mathbf{1}$, and likewise $(U \otimes V)(U \otimes V)^* = \mathbf{1}$, which is membership in \texttt{unitary} (\texttt{Unitary.mem\_iff}).
+\end{proof}
+
+\begin{definition}[Tensor Product of Linear Isometric Equivalences]
+    \label{def:hilbert-tensor-map-lie}
+    \lean{Hilbert6.HilbertTensor.mapLIE}
+    \uses{def:hilbert-tensor-map, lmm:hilbert-tensor-map-unitary, def:unitary-operator}
+    \leanok
+    For linear isometric equivalences $U$ of $\mathbf{H}_1$ and $V$ of $\mathbf{H}_2$, the linear isometric equivalence $U \otimes V$ of $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ is
+    \begin{align}
+        U \otimes V &\equiv \texttt{Unitary.linearIsometryEquiv} \\
+        &\qquad \left\langle \texttt{ContinuousLinearMap.completion}\ (\texttt{TensorProduct.mapL}\ U\ V),\ h \right\rangle,
+    \end{align}
+    where $U$ and $V$ are regarded as bounded operators, which are unitary (\texttt{Unitary.linearIsometryEquiv}, applied in reverse), and $h$ is the proof of unitarity of Lemma~\ref{lmm:hilbert-tensor-map-unitary}.
+\end{definition}
+
+\begin{lemma}[The Bounded Operator of $U \otimes V$]
+    \label{lmm:hilbert-tensor-map-lie-coe}
+    \lean{Hilbert6.HilbertTensor.coe_mapLIE}
+    \uses{def:hilbert-tensor-map-lie, def:hilbert-tensor-map}
+    \leanok
+    For linear isometric equivalences $U$ and $V$, the bounded operator underlying the linear isometric equivalence $U \otimes V$ of Definition~\ref{def:hilbert-tensor-map-lie} is the tensor product $U \otimes V$ of Definition~\ref{def:hilbert-tensor-map} of the bounded operators $U$ and $V$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:hilbert-tensor-map-lie}
+    This is \texttt{Unitary.coe\_linearIsometryEquiv\_apply}, which says that the linear isometric equivalence of a unitary $u$ has underlying bounded operator $u$.
+\end{proof}
+
+\subsection{\texorpdfstring{Strong Convergence of $A_n \otimes I$}{Strong Convergence of Aₙ ⊗ I}}
+
+\begin{lemma}[Convergence from a Set with Dense Span]
+    \label{lmm:tendsto-of-bounded-dense-span}
+    \lean{Hilbert6.tendsto_of_bounded_of_dense_span}
+    \uses{def:bounded-operator-notation}
+    \leanok
+    Let $E$ and $F$ be normed spaces, $T_i, T \in \mathcal{B}(E, F)$ for $i$ in an index set with a filter $l$, with $\left\| T_i \right\| \le C$ for all $i$, and let $D \subset E$ be a set whose linear span is dense. If $T_i x \to Tx$ along $l$ for every $x \in D$, then $T_i x \to Tx$ along $l$ for every $x \in E$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:bounded-operator-notation}
+    The family $\{T_i\}$ is equicontinuous, being uniformly bounded (\texttt{NormedSpace.equicontinuous\_tfae}), and $T$ is continuous, so the set $G = \{ x : T_i x \to Tx \}$ is closed (\texttt{Equicontinuous.isClosed\_setOfPred\_tendsto}). $G$ is a subspace: $0 \in G$, and $G$ is closed under sums and scalar multiples (\texttt{Filter.Tendsto.add}, \texttt{Filter.Tendsto.const\_smul}, linearity of $T_i$ and $T$). It contains $D$, hence the span of $D$ (\texttt{Submodule.span\_le}), hence its closure, which is $E$ (\texttt{closure\_minimal}).
+\end{proof}
+
+\begin{lemma}[A Strongly Convergent Sequence is Bounded]
+    \label{lmm:strong-convergence-bounded}
+    \lean{Hilbert6.exists_norm_le_of_tendsto}
+    \uses{def:bounded-operator-notation}
+    \leanok
+    Let $E$ be a Banach space, $F$ a normed space, and $A_n, A \in \mathcal{B}(E, F)$ with $A_nx \to Ax$ for every $x \in E$. Then there is $C$ with $\left\| A_n \right\| \le C$ for all $n$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:bounded-operator-notation}
+    For each $x$, the convergent sequence $A_nx$ is bounded (\texttt{Metric.isBounded\_range\_of\_tendsto}), so $\left\| A_nx \right\| \le C_x$ for all $n$ (\texttt{isBounded\_iff\_forall\_norm\_le}). The Banach--Steinhaus theorem (\texttt{banach\_steinhaus}) gives the uniform bound.
+\end{proof}
+
+\begin{lemma}[Lemma 19.14 on Elementary Tensors]
+    \label{lmm:hall-19.14-tmul}
+    \lean{Hilbert6.HilbertTensor.tendsto_map_one_tmul, Hilbert6.HilbertTensor.tendsto_one_map_tmul}
+    \uses{def:hilbert-tensor-map}
+    \leanok
+    Let $A_n, A \in \mathcal{B}(\mathbf{H}_1)$ with $A_n\phi \to A\phi$ for every $\phi$. Then $(A_n \otimes I)(\phi \otimes \psi) \to (A \otimes I)(\phi \otimes \psi)$ for all $\phi \in \mathbf{H}_1$, $\psi \in \mathbf{H}_2$. Likewise, if $B_n\psi \to B\psi$ for every $\psi$, then $(I \otimes B_n)(\phi \otimes \psi) \to (I \otimes B)(\phi \otimes \psi)$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-tmul}
+    By Lemmas~\ref{lmm:hilbert-tensor-map-tmul} and~\ref{lmm:hilbert-tensor-tmul} (with \texttt{TensorProduct.sub\_tmul}),
+    \begin{align}
+        \left\| (A_n \otimes I)(\phi \otimes \psi) - (A \otimes I)(\phi \otimes \psi) \right\| = \left\| (A_n\phi - A\phi) \otimes \psi \right\| = \left\| A_n\phi - A\phi \right\| \left\| \psi \right\| \to 0
+    \end{align}
+    (\texttt{tendsto\_iff\_norm\_sub\_tendsto\_zero}, \texttt{Filter.Tendsto.mul\_const}). The case $I \otimes B_n$ is the same with \texttt{TensorProduct.tmul\_sub}.
+\end{proof}
+
+\begin{lemma}[Hall's Lemma 19.14]
+    \label{lmm:hall-19.14}
+    \lean{Hilbert6.HilbertTensor.tendsto_map_one, Hilbert6.HilbertTensor.tendsto_one_map}
+    \uses{def:hilbert-tensor-map}
+    \leanok
+    Let $A_n, A \in \mathcal{B}(\mathbf{H}_1)$ with $A_n\phi \to A\phi$ for every $\phi \in \mathbf{H}_1$. Then $(A_n \otimes I)\chi \to (A \otimes I)\chi$ for every $\chi \in \mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$. Likewise, if $B_n, B \in \mathcal{B}(\mathbf{H}_2)$ with $B_n\psi \to B\psi$ for every $\psi \in \mathbf{H}_2$, then $(I \otimes B_n)\chi \to (I \otimes B)\chi$ for every $\chi$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:strong-convergence-bounded, lmm:hilbert-tensor-map-norm, lmm:hall-19.14-tmul, lmm:hilbert-tensor-dense-span, lmm:tendsto-of-bounded-dense-span}
+    By Lemma~\ref{lmm:strong-convergence-bounded}, $\left\| A_n \right\| \le C$ for all $n$, so $\left\| A_n \otimes I \right\| \le C$ by Lemma~\ref{lmm:hilbert-tensor-map-norm} and $\left\| \mathbf{1} \right\| \le 1$ (\texttt{ContinuousLinearMap.norm\_id\_le}). Lemma~\ref{lmm:tendsto-of-bounded-dense-span}, with $D$ the set of elementary tensors (Lemma~\ref{lmm:hilbert-tensor-dense-span}) and convergence on $D$ from Lemma~\ref{lmm:hall-19.14-tmul}, gives the claim. The case $I \otimes B_n$ is the same.
+\end{proof}
+
+\subsection{\texorpdfstring{The Operator $A \otimes I + I \otimes B$}{The Operator A ⊗ I + I ⊗ B}}
+In this subsection $A$ is a self-adjoint operator on $\mathbf{H}_1$ and $B$ a self-adjoint operator on $\mathbf{H}_2$, both unbounded operators in the sense of Definition~\ref{def:hall-3.1}.
+
+\begin{definition}[The Tensor Product Group]
+    \label{def:tensor-exp-group}
+    \lean{Hilbert6.Spectral.Stone.tensorExpGroup}
+    \uses{def:exp-unitary-group, def:hilbert-tensor-map-lie}
+    \leanok
+    For $t \in \mathbb{R}$, $U_{A,B}(t) \equiv e^{itA} \otimes e^{itB}$, the tensor product of linear isometric equivalences~(\ref{def:hilbert-tensor-map-lie}) of the unitary groups $e^{itA}$ and $e^{itB}$ of Definition~\ref{def:exp-unitary-group}; it is a linear isometric equivalence of $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$, whose underlying bounded operator is the tensor product $e^{itA} \otimes e^{itB}$ of Definition~\ref{def:hilbert-tensor-map} (Lemma~\ref{lmm:hilbert-tensor-map-lie-coe}).
+\end{definition}
+
+\begin{lemma}[The Tensor Product Group is a One-Parameter Unitary Group]
+    \label{lmm:tensor-exp-group-law}
+    \lean{Hilbert6.Spectral.Stone.isOneParameterUnitaryGroup_tensorExpGroup}
+    \uses{def:tensor-exp-group, def:hall-10.11}
+    \leanok
+    $U_{A,B}(\cdot)$ is a one-parameter unitary group on $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$~(\ref{def:hall-10.11}).
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:exp-group-law, lmm:hilbert-tensor-map-mul, lmm:hilbert-tensor-map-lie-coe}
+    Each $U_{A,B}(t)$ is a linear isometric equivalence by Definition~\ref{def:tensor-exp-group}. Linear isometric equivalences are equal when their underlying bounded operators are (\texttt{LinearIsometryEquiv.ext}), and these are tensor products of bounded operators by Lemma~\ref{lmm:hilbert-tensor-map-lie-coe}. By Lemma~\ref{lmm:exp-group-law}, $e^{i0A} = \mathbf{1}$ and $e^{i(s+t)A} = e^{isA}e^{itA}$, and likewise for $B$; by Lemma~\ref{lmm:hilbert-tensor-map-mul}, $U_{A,B}(0) = \mathbf{1} \otimes \mathbf{1} = \mathbf{1}$ and $U_{A,B}(s+t) = e^{isA}e^{itA} \otimes e^{isB}e^{itB} = U_{A,B}(s)U_{A,B}(t)$.
+\end{proof}
+
+\begin{lemma}[The Tensor Product Group is Strongly Continuous]
+    \label{lmm:tensor-exp-strongly-continuous}
+    \lean{Hilbert6.Spectral.Stone.isStronglyContinuous_tensorExpGroup}
+    \uses{def:tensor-exp-group, def:hall-10.11}
+    \leanok
+    $U_{A,B}(\cdot)$ is strongly continuous.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:tensor-exp-group-law, lmm:strongly-continuous-iff-at-zero, lmm:exp-strongly-continuous, lmm:exp-group-law, lmm:hilbert-tensor-map-lie-coe, lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-tmul, lmm:hilbert-tensor-dense-span, lmm:tendsto-of-bounded-dense-span}
+    By Lemmas~\ref{lmm:tensor-exp-group-law} and~\ref{lmm:strongly-continuous-iff-at-zero} it suffices that $U_{A,B}(s)\chi \to \chi$ as $s \to 0$ for every $\chi$. On an elementary tensor, $U_{A,B}(s)(\phi \otimes \psi) = e^{isA}\phi \otimes e^{isB}\psi$ (Lemmas~\ref{lmm:hilbert-tensor-map-lie-coe} and~\ref{lmm:hilbert-tensor-map-tmul}); $e^{isA}\phi \to e^{i0A}\phi = \phi$ and $e^{isB}\psi \to \psi$ by Lemmas~\ref{lmm:exp-strongly-continuous} and~\ref{lmm:exp-group-law}, so $U_{A,B}(s)(\phi \otimes \psi) \to \phi \otimes \psi$ by joint continuity of $(\phi, \psi) \mapsto \phi \otimes \psi$ (Lemma~\ref{lmm:hilbert-tensor-tmul}; \texttt{Filter.Tendsto.prodMk\_nhds}). Linear isometries have norm at most $1$ (\texttt{LinearIsometry.norm\_toContinuousLinearMap\_le}), so Lemma~\ref{lmm:tendsto-of-bounded-dense-span} with the filter $s \to 0$, $T_s = U_{A,B}(s)$, $T = \mathbf{1}$ and $D$ the elementary tensors (Lemma~\ref{lmm:hilbert-tensor-dense-span}) gives the claim.
+\end{proof}
+
+\begin{definition}[Hall's Definition 19.15: $A \otimes I + I \otimes B$]
+    \label{def:hall-19.15}
+    \lean{Hilbert6.Spectral.Stone.tensorSum}
+    \uses{def:tensor-exp-group, def:hall-10.13}
+    \leanok
+    The operator $A \otimes I + I \otimes B$ on $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ is the infinitesimal generator~(\ref{def:hall-10.13}) of the one-parameter unitary group $U_{A,B}(t) = e^{itA} \otimes e^{itB}$, with its domain: the vectors $\chi$ for which $\lim_{t \to 0,\, t \ne 0} \frac{1}{i}\frac{U_{A,B}(t)\chi - \chi}{t}$ exists.
+
+    The notation is a name: the operator is not defined as a sum. Hall's motivating computation, that it acts on $\psi \otimes \chi$ as $A\psi \otimes \chi + \psi \otimes B\chi$, is Lemma~\ref{lmm:hall-19.15-tmul}. For $B = 0$, $e^{itB} = \mathbf{1}$ and the operator is the generator of $e^{itA} \otimes \mathbf{1}$, which is Hall's $A \otimes I$; likewise $I \otimes B$ for $A = 0$.
+\end{definition}
+
+\begin{lemma}[$A \otimes I + I \otimes B$ is Self-Adjoint]
+    \label{lmm:hall-19.15-self-adjoint}
+    \lean{Hilbert6.Spectral.Stone.isSelfAdjoint_tensorSum, Hilbert6.Spectral.Stone.hasDenseDomain_tensorSum, Hilbert6.Spectral.Stone.expUnitary_tensorSum}
+    \uses{def:hall-19.15, def:hall-9.5}
+    \leanok
+    $A \otimes I + I \otimes B$ is densely defined and self-adjoint, and $e^{it(A \otimes I + I \otimes B)} = e^{itA} \otimes e^{itB}$ for all $t \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{thrm:hall-10.15, lmm:tensor-exp-group-law, lmm:tensor-exp-strongly-continuous}
+    $U_{A,B}(\cdot)$ is a strongly continuous one-parameter unitary group by Lemmas~\ref{lmm:tensor-exp-group-law} and~\ref{lmm:tensor-exp-strongly-continuous}, so \textbf{Stone's Theorem}~(\ref{thrm:hall-10.15}) applies to it: its generator is densely defined and self-adjoint, and $U_{A,B}(t)$ is the exponential of the generator.
+\end{proof}
+
+\begin{lemma}[The Difference Quotient of $U_{A,B}$ on Elementary Tensors]
+    \label{lmm:tensor-exp-group-quotient}
+    \lean{Hilbert6.Spectral.Stone.generatorQuotient_tensorExpGroup_tmul}
+    \uses{def:tensor-exp-group, def:hilbert-tensor}
+    \leanok
+    For $\psi \in \mathbf{H}_1$, $\chi \in \mathbf{H}_2$ and $t \ne 0$, with $q_A(t) = \frac{1}{i}\frac{e^{itA}\psi - \psi}{t}$ and $q_B(t) = \frac{1}{i}\frac{e^{itB}\chi - \chi}{t}$,
+    \begin{align}
+        \frac{1}{i}\frac{U_{A,B}(t)(\psi \otimes \chi) - \psi \otimes \chi}{t} = q_A(t) \otimes e^{itB}\chi + \psi \otimes q_B(t).
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hilbert-tensor-map-lie-coe, lmm:hilbert-tensor-map-tmul, lmm:hilbert-tensor-tmul}
+    By Lemmas~\ref{lmm:hilbert-tensor-map-lie-coe} and~\ref{lmm:hilbert-tensor-map-tmul}, $U_{A,B}(t)(\psi \otimes \chi) = e^{itA}\psi \otimes e^{itB}\chi$, and
+    \begin{align}
+        e^{itA}\psi \otimes e^{itB}\chi - \psi \otimes \chi = (e^{itA}\psi - \psi) \otimes e^{itB}\chi + \psi \otimes (e^{itB}\chi - \chi)
+    \end{align}
+    by bilinearity (Lemma~\ref{lmm:hilbert-tensor-tmul}: \texttt{TensorProduct.sub\_tmul}, \texttt{TensorProduct.tmul\_sub}). Multiplying by the scalar $\frac{1}{it}$ and moving it into one factor of each term (\texttt{TensorProduct.smul\_tmul'}, \texttt{TensorProduct.tmul\_smul}) gives the identity.
+\end{proof}
+
+\begin{lemma}[$A \otimes I + I \otimes B$ on Elementary Tensors]
+    \label{lmm:hall-19.15-tmul}
+    \lean{Hilbert6.Spectral.Stone.tmul_mem_tensorSum_domain, Hilbert6.Spectral.Stone.tensorSum_apply_tmul}
+    \uses{def:hall-19.15, def:hilbert-tensor}
+    \leanok
+    Let $\psi \in \text{Dom}(A)$ and $\chi \in \text{Dom}(B)$. Then $\psi \otimes \chi \in \text{Dom}(A \otimes I + I \otimes B)$ and
+    \begin{align}
+        (A \otimes I + I \otimes B)(\psi \otimes \chi) = A\psi \otimes \chi + \psi \otimes B\chi.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:tensor-exp-group-quotient, lmm:generator-spec, prpstn:hall-10.14, lmm:hilbert-tensor-tmul}
+    By Lemma~\ref{lmm:tensor-exp-group-quotient} the difference quotient of $U_{A,B}$ at $\psi \otimes \chi$ is $q_A(t) \otimes e^{itB}\chi + \psi \otimes q_B(t)$. By point 2 of Proposition~\ref{prpstn:hall-10.14}, $q_A(t) \to A\psi$ and $q_B(t) \to B\chi$ as $t \to 0$, $t \ne 0$; by point 1, $e^{itB}\chi \to \chi$. Joint continuity of $(\phi, \psi) \mapsto \phi \otimes \psi$ (Lemma~\ref{lmm:hilbert-tensor-tmul}) gives the limit $A\psi \otimes \chi + \psi \otimes B\chi$, and Lemma~\ref{lmm:generator-spec} gives the domain membership and the value.
+\end{proof}
+
+If $A$ and $B$ are bounded, Lemma~\ref{lmm:hall-19.15-tmul} and the closedness of a self-adjoint operator identify $A \otimes I + I \otimes B$ with the bounded operator $A \otimes \mathbf{1} + \mathbf{1} \otimes B$ of Definition~\ref{def:hilbert-tensor-map}, as Hall remarks; that identification is not used below.

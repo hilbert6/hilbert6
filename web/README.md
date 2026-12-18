@@ -7,7 +7,7 @@ Three documents written with [Verso](https://github.com/leanprover/verso):
   lean-lang.org;
 - the tutorial: a book in Verso's manual (`VersoManual`) genre, with one chapter per file;
 - the reference manual: a second manual-genre book, with one chapter per section of Chapter 10 of
-  the blueprint.
+  the blueprint and one chapter for Chapter 11.
 
 All three share one look: the verso-web-components design tokens with a deep-teal accent, and the
 same header with the "hilbert6" wordmark and the navigation About, Tutorial, Roadmap, Get involved,
@@ -69,6 +69,7 @@ examples on the page are elaborated against the library itself.
 - `Manual/TomitaTakesaki.lean`: "Tomita–Takesaki theory" (blueprint Section 10.10).
 - `Manual/BorchersWedges.lean`: "Borchers' theorem and the wedge modular group" (blueprint
   Section 10.11).
+- `Manual/QuantumMechanics.lean`: "The quantum mechanics axioms" (blueprint Chapter 11).
 - `Manual/Conventions.lean`: "Conventions and design decisions", the library's conventions and
   design decisions, each stated once with links to where it matters.
 - `Manual/NotProved.lean`: "Appendix: what the library does not prove", the standard facts the

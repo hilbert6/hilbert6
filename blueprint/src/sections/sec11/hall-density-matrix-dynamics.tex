@@ -1,0 +1,249 @@
+\subsection{Dynamics}
+As in the rest of the section, $S$ is a Hall density-matrix system with Hamiltonian $\hat{H}$ and $U(t) = e^{it\hat{H}}$~(\ref{def:exp-unitary-group}).
+
+\begin{lemma}[Conjugation by a Unitary Preserves States]
+    \label{lmm:conjugated-expectation-family}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.conjugate, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.conjugate_apply}
+    \uses{def:hall-19.6, def:unitary-operator}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $V \in \mathcal{B}(\mathbf{H})$ be unitary. Then $A \mapsto \Phi(VAV^*)$ is a family of expectation values.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:compressed-expectation-family, lmm:unitary-is-normal, def:hall-19.6}
+    $VV^* = \mathbf{1}$ by Lemma~\ref{lmm:unitary-is-normal}, so $\Phi(VV^*) = \Phi(\mathbf{1}) = 1$ has real part $1 > 0$, and the state $\Phi^V$ of Lemma~\ref{lmm:compressed-expectation-family} is $\Phi^V(A) = \Phi(VAV^*)/1 = \Phi(VAV^*)$ (\texttt{div\_one}).
+\end{proof}
+
+\begin{lemma}[The Adjoint of $U(t)$]
+    \label{lmm:hall-unitary-adjoint}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.expUnitary_mem_unitary, Hilbert6.QM.Hall.DensityMatrix.adjoint_expUnitary}
+    \uses{def:exp-unitary-group, def:hall-9.5, def:unitary-operator}
+    \leanok
+    For every $t \in \mathbb{R}$, $U(t)$ is unitary and $U(t)^* = U(-t)$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:exp-unitary-group, lmm:exp-group-law, lmm:unitary-group-inner-adjoint}
+    $U(t)$ is unitary by Definition~\ref{def:exp-unitary-group}, and $t \mapsto U(t)$ is a one-parameter unitary group by Lemma~\ref{lmm:exp-group-law}, so Lemma~\ref{lmm:unitary-group-inner-adjoint} gives $U(t)^* = U(-t)$.
+\end{proof}
+
+\begin{lemma}[The Evolved State]
+    \label{lmm:hall-evolution-eq}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.evolution_eq}
+    \uses{def:hall-density-matrix, def:hall-axiom-8, lmm:conjugated-expectation-family}
+    \leanok
+    For every $t \in \mathbb{R}$ and $\Phi \in \mathcal{S}(\mathbf{H})$, $S.\texttt{evolution}\ t\ \Phi$ is the state $A \mapsto \Phi(U(t)AU(t)^*)$ of Lemma~\ref{lmm:conjugated-expectation-family} with $V = U(t)$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:hall-axiom-8, lmm:hall-unitary-adjoint, def:hall-19.6}
+    States are equal when their values agree~(\ref{def:hall-19.6}). For $A \in \mathcal{B}(\mathbf{H})$, Axiom~8 gives $\Phi_t(A) = \Phi(U(t)AU(-t))$, and $U(-t) = U(t)^*$ by Lemma~\ref{lmm:hall-unitary-adjoint}.
+\end{proof}
+
+\begin{theorem}[Evolution is a One-Parameter Group]
+    \label{thrm:hall-evolution-group}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.evolution_zero, Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.evolution_evolution}
+    \uses{def:hall-density-matrix, def:hall-axiom-8}
+    \leanok
+    For every $\Phi \in \mathcal{S}(\mathbf{H})$ and $s, t \in \mathbb{R}$,
+    \begin{align}
+        \Phi_0 = \Phi \qquad \text{and} \qquad (\Phi_s)_t = \Phi_{s+t}.
+    \end{align}
+\end{theorem}
+\begin{proof}
+    \leanok
+    \uses{def:hall-axiom-8, lmm:exp-group-law, def:hall-19.6}
+    States are equal when their values agree~(\ref{def:hall-19.6}), so it suffices to evaluate on $A \in \mathcal{B}(\mathbf{H})$. By Axiom~8 and $U(0) = \mathbf{1}$ (Lemma~\ref{lmm:exp-group-law}), $\Phi_0(A) = \Phi(A)$. Applying Axiom~8 twice and the group law $U(s)U(t) = U(s+t)$, $U(-t)U(-s) = U(-(s+t))$ of Lemma~\ref{lmm:exp-group-law},
+    \begin{align}
+        (\Phi_s)_t(A) &= \Phi_s\left( U(t)AU(-t) \right) = \Phi\left( U(s)U(t)\, A\, U(-t)U(-s) \right) \\
+        &= \Phi\left( U(s+t)AU(-(s+t)) \right) = \Phi_{s+t}(A).
+    \end{align}
+\end{proof}
+
+The differential form of Axiom~8 concerns a bounded operator $A$ and a bounded operator $C$ subject to the following \textbf{commutator hypothesis}: $A$ maps $\text{Dom}(\hat{H})$ into $\text{Dom}(\hat{H})$, and
+\begin{align}
+    C\psi = i\left( \hat{H}A\psi - A\hat{H}\psi \right) \qquad \text{for all } \psi \in \text{Dom}(\hat{H}),
+\end{align}
+that is, the commutator $i[\hat{H}, A]$, defined on $\text{Dom}(\hat{H})$, extends to the bounded operator $C$. For $h \ne 0$ write
+\begin{align}
+    D_h \equiv \frac{U(h)AU(-h) - A}{h} \in \mathcal{B}(\mathbf{H}).
+\end{align}
+Limits as $h \to 0$ are taken along $h \ne 0$, that is, along the filter $\mathcal{N}_{\ne}(0)$ (\texttt{nhdsWithin} $0$ $\{0\}^c$).
+
+\begin{lemma}[A Unitary Group Applied to a Convergent Family]
+    \label{lmm:unitary-group-apply-tendsto}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.tendsto_expUnitary_apply}
+    \uses{def:exp-unitary-group, def:hall-9.5}
+    \leanok
+    Let $x_h \in \mathbf{H}$ for $h \ne 0$, with $x_h \to x$ as $h \to 0$. Then $U(h)x_h \to x$ as $h \to 0$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{prpstn:hall-10.14, lmm:exp-group-law, def:unitary-operator}
+    Unitaries are isometric~(\ref{def:unitary-operator}), so
+    \begin{align}
+        \left\| U(h)x_h - x \right\| \le \left\| U(h)(x_h - x) \right\| + \left\| U(h)x - x \right\| = \left\| x_h - x \right\| + \left\| U(h)x - x \right\|.
+    \end{align}
+    The first term tends to $0$ by hypothesis, and the second by strong continuity (point 1 of Proposition~\ref{prpstn:hall-10.14}) and $U(0) = \mathbf{1}$ (Lemma~\ref{lmm:exp-group-law}); conclude by \texttt{squeeze\_zero}.
+\end{proof}
+
+\begin{lemma}[The Heisenberg Quotient on the Domain of $\hat{H}$]
+    \label{lmm:heisenberg-quotient-on-domain}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.tendsto_heisenbergQuotient_apply_domain}
+    \uses{def:exp-unitary-group, def:hall-9.5, def:bounded-operator-notation}
+    \leanok
+    Under the commutator hypothesis, $D_h\psi \to C\psi$ in norm as $h \to 0$, $h \ne 0$, for every $\psi \in \text{Dom}(\hat{H})$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{prpstn:hall-10.14, lmm:unitary-group-apply-tendsto, def:bounded-operator-notation}
+    Write $D_h\psi = U(h)x_h + y_h$ with $x_h = A\,\frac{U(-h)\psi - \psi}{h}$ and $y_h = \frac{U(h)A\psi - A\psi}{h}$. By point 2 of Proposition~\ref{prpstn:hall-10.14}, $\frac{U(t)\phi - \phi}{t} \to i\hat{H}\phi$ for $\phi \in \text{Dom}(\hat{H})$. With $\phi = \psi$ and $t = -h$, $\frac{U(-h)\psi - \psi}{h} \to -i\hat{H}\psi$, so $x_h \to -iA\hat{H}\psi$ since $A$ is continuous; Lemma~\ref{lmm:unitary-group-apply-tendsto} gives $U(h)x_h \to -iA\hat{H}\psi$. With $\phi = A\psi \in \text{Dom}(\hat{H})$, $y_h \to i\hat{H}A\psi$. So $D_h\psi \to -iA\hat{H}\psi + i\hat{H}A\psi = C\psi$.
+\end{proof}
+
+\begin{lemma}[The Heisenberg Orbit is Differentiable]
+    \label{lmm:heisenberg-orbit-derivative}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.hasDerivAt_heisenberg_orbit}
+    \uses{def:exp-unitary-group, def:hall-9.5}
+    \leanok
+    Under the commutator hypothesis, for every $\psi \in \text{Dom}(\hat{H})$ the curve $g(s) = U(s)AU(-s)\psi$ has derivative $g'(s) = U(s)CU(-s)\psi$ at every $s \in \mathbb{R}$ (in Lean, \texttt{HasDerivAt} $g$ $(U(s)CU(-s)\psi)$ $s$), and $\left\| g'(s) \right\| \le \left\| C \right\| \left\| \psi \right\|$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:heisenberg-quotient-on-domain, lmm:exp-group-law, lmm:generator-commutes, prpstn:hall-10.14, def:unitary-operator, def:bounded-operator-notation}
+    By the group law (Lemma~\ref{lmm:exp-group-law}), $g(s+h) - g(s) = U(s)\left( U(h)AU(-h) - A \right)U(-s)\psi = h\, U(s) D_h U(-s)\psi$. Since $\hat{H}$ is the generator of $U(\cdot)$ (Proposition~\ref{prpstn:hall-10.14}), Lemma~\ref{lmm:generator-commutes} gives $U(-s)\psi \in \text{Dom}(\hat{H})$, so by Lemma~\ref{lmm:heisenberg-quotient-on-domain} $D_hU(-s)\psi \to CU(-s)\psi$, and applying the bounded operator $U(s)$ gives $h^{-1}(g(s+h) - g(s)) \to U(s)CU(-s)\psi$ as $h \to 0$, $h \ne 0$, which is the derivative in the increment form of \texttt{hasDerivAt\_iff\_tendsto\_slope\_zero}. Unitaries are isometric~(\ref{def:unitary-operator}), so $\left\| U(s)CU(-s)\psi \right\| \le \left\| C \right\| \left\| \psi \right\|$.
+\end{proof}
+
+\begin{lemma}[An Operator-Norm Bound from a Dense Subspace]
+    \label{lmm:opnorm-bound-of-dense}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.opNorm_le_of_dense}
+    \uses{def:bounded-operator-notation}
+    \leanok
+    Let $T \in \mathcal{B}(\mathbf{H})$, $M \ge 0$, and $D \subset \mathbf{H}$ dense with $\left\| T\psi \right\| \le M\left\| \psi \right\|$ for every $\psi \in D$. Then $\left\| T \right\| \le M$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:bounded-operator-notation}
+    The set $\{ \psi : \left\| T\psi \right\| \le M\left\| \psi \right\| \}$ is closed, as the set where one continuous function is at most another (\texttt{isClosed\_le}), and it contains $D$, so it contains $\overline{D} = \mathbf{H}$ (\texttt{closure\_minimal}, \texttt{Dense.closure\_eq}). Then $\left\| T \right\| \le M$ by \texttt{ContinuousLinearMap.opNorm\_le\_bound}.
+\end{proof}
+
+\begin{lemma}[The Heisenberg Quotient is Uniformly Bounded]
+    \label{lmm:heisenberg-quotient-bound}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.norm_heisenbergQuotient_le}
+    \uses{def:exp-unitary-group, def:hall-9.5, def:bounded-operator-notation}
+    \leanok
+    Under the commutator hypothesis, $\left\| U(h)AU(-h) - A \right\| \le \lvert h \rvert \left\| C \right\|$ for every $h \in \mathbb{R}$; equivalently $\left\| D_h \right\| \le \left\| C \right\|$ for $h \ne 0$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:heisenberg-orbit-derivative, lmm:opnorm-bound-of-dense, def:hall-3.1, lmm:exp-group-law}
+    Let $\psi \in \text{Dom}(\hat{H})$ and $g$ as in Lemma~\ref{lmm:heisenberg-orbit-derivative}, so $g(0) = A\psi$ by $U(0) = \mathbf{1}$ (Lemma~\ref{lmm:exp-group-law}). By that lemma $g$ is differentiable everywhere with $\left\| g'(s) \right\| \le \left\| C \right\| \left\| \psi \right\|$ (\texttt{HasDerivAt.deriv}), so the mean value inequality on the convex set $\mathbb{R}$ (\texttt{Convex.norm\_image\_sub\_le\_of\_norm\_deriv\_le} with \texttt{convex\_univ}, $x = 0$, $y = h$, valid for either sign of $h$) gives $\left\| (U(h)AU(-h) - A)\psi \right\| = \left\| g(h) - g(0) \right\| \le \lvert h \rvert \left\| C \right\| \left\| \psi \right\|$. Since $\text{Dom}(\hat{H})$ is dense~(\ref{def:hall-3.1}), Lemma~\ref{lmm:opnorm-bound-of-dense} with $T = U(h)AU(-h) - A$ and $M = \lvert h \rvert \left\| C \right\|$ gives the operator-norm bound. Dividing by $\lvert h \rvert$ gives $\left\| D_h \right\| \le \left\| C \right\|$ (\texttt{norm\_smul}).
+\end{proof}
+
+\begin{lemma}[The Heisenberg Quotient Converges Strongly]
+    \label{lmm:heisenberg-quotient-strong}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.tendsto_heisenbergQuotient_apply}
+    \uses{def:exp-unitary-group, def:hall-9.5, def:bounded-operator-notation}
+    \leanok
+    Under the commutator hypothesis, $D_h\chi \to C\chi$ in norm as $h \to 0$, $h \ne 0$, for every $\chi \in \mathbf{H}$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:heisenberg-quotient-on-domain, lmm:heisenberg-quotient-bound, def:hall-3.1, def:bounded-operator-notation}
+    Let $\chi \in \mathbf{H}$ and $\varepsilon > 0$. Since $\text{Dom}(\hat{H})$ is dense~(\ref{def:hall-3.1}), choose $\psi \in \text{Dom}(\hat{H})$ with $\left\| \chi - \psi \right\| < \varepsilon$. By Lemma~\ref{lmm:heisenberg-quotient-bound},
+    \begin{align}
+        \left\| D_h\chi - C\chi \right\| \le \left\| D_h \right\| \left\| \chi - \psi \right\| + \left\| D_h\psi - C\psi \right\| + \left\| C \right\| \left\| \psi - \chi \right\| \le 2\left\| C \right\|\varepsilon + \left\| D_h\psi - C\psi \right\|,
+    \end{align}
+    and the last term tends to $0$ by Lemma~\ref{lmm:heisenberg-quotient-on-domain}. So $\limsup_{h \to 0} \left\| D_h\chi - C\chi \right\| \le 2\left\| C \right\|\varepsilon$ for every $\varepsilon > 0$ (in Lean, \texttt{Metric.tendsto\_nhds} with $\varepsilon$ chosen as a fraction of the target tolerance).
+\end{proof}
+
+\begin{theorem}[Hall's Equation (19.3) in State Form]
+    \label{thrm:hall-19.3-state-form}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.hasDerivAt_evolution_apply}
+    \uses{def:hall-density-matrix, def:hall-axiom-8, def:hall-19.6}
+    \leanok
+    Let $A, C \in \mathcal{B}(\mathbf{H})$ satisfy the commutator hypothesis: $A$ maps $\text{Dom}(\hat{H})$ into $\text{Dom}(\hat{H})$ and $i[\hat{H}, A]$, defined on $\text{Dom}(\hat{H})$, extends to $C$. Then for every $\Phi \in \mathcal{S}(\mathbf{H})$ the function $t \mapsto \Phi_t(A)$ is differentiable on $\mathbb{R}$ and
+    \begin{align}
+        \frac{d}{dt}\Phi_t(A) = \Phi_t(C) \qquad \text{for all } t \in \mathbb{R}.
+    \end{align}
+\end{theorem}
+\begin{proof}
+    \leanok
+    \uses{thrm:hall-evolution-group, def:hall-axiom-8, lmm:heisenberg-quotient-strong, prpstn:convergence-facts, def:hall-19.6}
+    Fix $t$. By Theorem~\ref{thrm:hall-evolution-group}, $\Phi_{t+h} = (\Phi_t)_h$, so Axiom~8 and linearity of $\Phi_t$ give, for $h \ne 0$,
+    \begin{align}
+        \frac{\Phi_{t+h}(A) - \Phi_t(A)}{h} = \frac{\Phi_t\left( U(h)AU(-h) \right) - \Phi_t(A)}{h} = \Phi_t(D_h).
+    \end{align}
+    By the sequential characterization of limits (point 4 of Proposition~\ref{prpstn:convergence-facts}) it suffices to show $\Phi_t(D_{h_n}) \to \Phi_t(C)$ for every sequence $h_n \to 0$ with $h_n \ne 0$. For such a sequence $D_{h_n}\chi \to C\chi$ for every $\chi$ (Lemma~\ref{lmm:heisenberg-quotient-strong}), so condition 3 of Definition~\ref{def:hall-19.6}, applied to the state $\Phi_t$, gives $\Phi_t(D_{h_n}) \to \Phi_t(C)$.
+
+    For a density matrix, $\Phi_t(A) = \text{trace}(\rho(t)A)$ and $\Phi_t(C) = \text{trace}(\rho(t)\, i[\hat{H}, A]) = \text{trace}(i[\rho(t), \hat{H}]A)$ formally, so the theorem is the state form of Hall's equation (19.3), $d\rho/dt = -\frac{1}{i}[\rho, \hat{H}]$ with $\hbar = 1$.
+\end{proof}
+
+\subsection{Uniqueness and Existence}
+The two theorems of this subsection are assembled from one characterization lemma for each field of the structure and one canonical construction for each field.
+
+\begin{lemma}[The Post-Measurement State]
+    \label{lmm:hall-collapse-eq}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.collapse_eq}
+    \uses{def:hall-density-matrix, def:hall-axiom-7, lmm:luders-expectation-family}
+    \leanok
+    Let $\Phi \in \mathcal{S}(\mathbf{H})$, $A$ self-adjoint with proof $h_A$, $\Delta$ a Borel set and $0 < S.\mu^A_\Phi(\Delta)$. Then $\operatorname{Re}\Phi(\mu^A(\Delta)) > 0$, and $S.\text{collapse}(\Phi, A, \Delta)$ is the Lüders state $\Phi_{\mu^A(\Delta)}$ of Lemma~\ref{lmm:luders-expectation-family}.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:hall-distribution-eq, lmm:spectral-state-measure-pos, def:hall-axiom-7, def:projection-valued-measure, def:hall-19.6}
+    By Lemma~\ref{lmm:hall-distribution-eq}, $S.\mu^A_\Phi(\Delta) = \nu^A_\Phi(\Delta)$, so Lemma~\ref{lmm:spectral-state-measure-pos} gives $\operatorname{Re}\Phi(\mu^A(\Delta)) > 0$; $\mu^A(\Delta)$ is a bounded orthogonal projection~(\ref{def:projection-valued-measure}), so the Lüders state is defined. States are equal when their values agree~(\ref{def:hall-19.6}), and on each $B$ both states take the value $\Phi(\mu^A(\Delta)B\mu^A(\Delta))/\Phi(\mu^A(\Delta))$, by Axiom~7 and by the definition of $\Phi_{\mu^A(\Delta)}$.
+\end{proof}
+
+\begin{definition}[The Canonical Fields]
+    \label{def:hall-canonical-fields}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.canonicalDistribution, Hilbert6.QM.Hall.DensityMatrix.canonicalCollapse, Hilbert6.QM.Hall.DensityMatrix.canonicalEvolution}
+    \uses{lmm:spectral-state-measure, lmm:spectral-state-measure-pos, lmm:luders-expectation-family, lmm:conjugated-expectation-family, lmm:hall-unitary-adjoint, def:exp-unitary-group}
+    \leanok
+    Let $\hat{H}$ be a self-adjoint operator on $\mathbf{H}$ and $U(t) = e^{it\hat{H}}$. The \textit{canonical fields} for $\hat{H}$ are
+    \begin{enumerate}
+        \item the \textit{canonical distribution} $(\Phi, A, h_A) \mapsto \nu^A_\Phi$, the measure of Lemma~\ref{lmm:spectral-state-measure};
+        \item the \textit{canonical collapse}, which sends $(\Phi, A, h_A, \Delta, h_\Delta, h_{>0})$, with $h_{>0} : 0 < \nu^A_\Phi(\Delta)$, to the Lüders state $\Phi_{\mu^A(\Delta)}$ of Lemma~\ref{lmm:luders-expectation-family}, whose hypothesis $\operatorname{Re}\Phi(\mu^A(\Delta)) > 0$ is supplied by Lemma~\ref{lmm:spectral-state-measure-pos};
+        \item the \textit{canonical evolution} $(t, \Phi) \mapsto (A \mapsto \Phi(U(t)AU(t)^*))$, the state of Lemma~\ref{lmm:conjugated-expectation-family} with the unitary $V = U(t)$ (Lemma~\ref{lmm:hall-unitary-adjoint}).
+    \end{enumerate}
+\end{definition}
+
+\begin{lemma}[The Canonical Fields Satisfy the Axioms]
+    \label{lmm:hall-canonical-fields-axioms}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.canonicalDistribution_apply, Hilbert6.QM.Hall.DensityMatrix.canonicalCollapse_apply, Hilbert6.QM.Hall.DensityMatrix.canonicalEvolution_apply}
+    \uses{def:hall-canonical-fields, def:hall-axiom-6, def:hall-axiom-7, def:hall-axiom-8}
+    \leanok
+    The canonical distribution is a Born-rule assignment~(\ref{def:hall-axiom-6}), the canonical collapse is a collapse map for it~(\ref{def:hall-axiom-7}), and the canonical evolution is an evolution for $\hat{H}$~(\ref{def:hall-axiom-8}).
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:spectral-state-measure, lmm:luders-expectation-family, lmm:hall-unitary-adjoint}
+    Axiom~6 is the defining equation of $\nu^A_\Phi$ in Lemma~\ref{lmm:spectral-state-measure}. Axiom~7 holds by the definition of the Lüders state (Lemma~\ref{lmm:luders-expectation-family}), whose value at $B$ is $\Phi(\mu^A(\Delta)B\mu^A(\Delta))/\Phi(\mu^A(\Delta))$. Axiom~8: the canonical evolution has value $\Phi(U(t)AU(t)^*) = \Phi(U(t)AU(-t))$ at $A$, by Lemma~\ref{lmm:hall-unitary-adjoint}.
+\end{proof}
+
+\begin{theorem}[A Hall Density-Matrix System is Determined by its Hamiltonian]
+    \label{thrm:hall-density-matrix-ext}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.ext}
+    \uses{def:hall-density-matrix}
+    \leanok
+    Let $S$ and $S'$ be Hall density-matrix systems on $\mathbf{H}$ with $S.\hat{H} = S'.\hat{H}$. Then $S = S'$.
+\end{theorem}
+\begin{proof}
+    \leanok
+    \uses{lmm:hall-distribution-eq, lmm:hall-collapse-eq, lmm:hall-evolution-eq, def:hall-density-matrix}
+    Destructure $S$ and $S'$ and substitute $S'.\hat{H} = S.\hat{H}$; the self-adjointness proofs are equal by proof irrelevance. The distribution fields are equal by function extensionality and Lemma~\ref{lmm:hall-distribution-eq}, both being $(\Phi, A, h_A) \mapsto \nu^A_\Phi$. After rewriting this equality, the two collapse fields have the same type and are equal by function extensionality and Lemma~\ref{lmm:hall-collapse-eq}, both returning the Lüders state $\Phi_{\mu^A(\Delta)}$. The evolution fields are equal by function extensionality and Lemma~\ref{lmm:hall-evolution-eq}, both returning the state $A \mapsto \Phi(U(t)AU(t)^*)$ for the common $\hat{H}$. The axiom fields are propositions.
+\end{proof}
+
+\begin{theorem}[Hall Density-Matrix Systems Exist]
+    \label{thrm:nonempty-hall-density-matrix}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.exists_hamiltonian_eq, Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.instNonempty, Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.canonical}
+    \uses{def:hall-density-matrix}
+    \leanok
+    For every self-adjoint operator $\hat{H}$ on $\mathbf{H}$ there is a Hall density-matrix system $S$ on $\mathbf{H}$ with $S.\hat{H} = \hat{H}$. In particular, Hall density-matrix systems on $\mathbf{H}$ exist, for instance with $\hat{H} = 0$.
+\end{theorem}
+\begin{proof}
+    \leanok
+    \uses{def:hall-canonical-fields, lmm:hall-canonical-fields-axioms, lmm:bounded-self-adjoint-is-self-adjoint}
+    Take $\hat{H}$ with its proof of self-adjointness, the canonical fields of Definition~\ref{def:hall-canonical-fields}, and the proofs of their axioms from Lemma~\ref{lmm:hall-canonical-fields-axioms}. For the final sentence, the zero operator is self-adjoint by Lemma~\ref{lmm:bounded-self-adjoint-is-self-adjoint}.
+
+    Together with Theorem~\ref{thrm:hall-density-matrix-ext}, this says that $S \mapsto S.\hat{H}$ is a bijection from Hall density-matrix systems on $\mathbf{H}$ onto self-adjoint operators on $\mathbf{H}$.
+\end{proof}
