@@ -3,6 +3,9 @@ version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["Hilbert6"]
 lintDriver = "batteries/runLinter"
+# Mathlib uses the module system and this library does not; this suppresses Lake's warning for
+# each such import.
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -17,11 +20,11 @@ git = "https://github.com/PatrickMassot/checkdecls.git"
 [[require]]
 name = "«doc-gen4»"
 git = "https://github.com/leanprover/doc-gen4"
-rev = "v4.36.0"
+rev = "v4.37.1"
 [[lean_lib]]
 name = "Hilbert6"
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.37.1"

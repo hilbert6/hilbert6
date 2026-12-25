@@ -465,7 +465,7 @@ noncomputable def restrictPVM (μ : ProjectionValuedMeasure Y H) {Y₀ : Set Y}
   toFun E := μ (Subtype.val '' E)
   isStarProjection' E := μ.isStarProjection_apply _
   notMeasurable' E hE := μ.apply_of_not_measurableSet fun h =>
-    hE (Set.preimage_image_eq E Subtype.val_injective ▸ measurable_subtype_coe h)
+    hE (Set.preimage_image_eq E Subtype.val_injective ▸ measurable_subtypeVal h)
   univ' := by
     have hempty : μ (∅ : Set Y) = 0 := by
       rw [← Set.inter_empty Y₀ᶜ, μ.apply_inter hY₀.compl MeasurableSet.empty, hmass, zero_mul]
@@ -493,7 +493,7 @@ noncomputable def restrictPVM (μ : ProjectionValuedMeasure Y H) {Y₀ : Set Y}
   hasSum' E hE hdisj v := by
     have h := μ.hasSum_apply (fun j => Subtype.val '' E j)
       (fun j => hY₀.subtype_image (hE j))
-      (fun i j hij => (hdisj hij).image Set.injOn_subtype_val (Set.subset_univ _)
+      (fun i j hij => (hdisj hij).image Set.injOn_subtypeVal (Set.subset_univ _)
         (Set.subset_univ _)) v
     rwa [← Set.image_iUnion] at h
   inter' E F hE hF := by
@@ -561,15 +561,15 @@ for every `μ^U_ψ`.
 
 Blueprint reference: `lmm:cayley-omits-one`.
 -/
-theorem spectralMeasure_singleton_one_eq_zero [Nontrivial H] {A : H →ₗ.[ℂ] H}
+theorem spectralMeasure_singleton_one_eq_zero {A : H →ₗ.[ℂ] H}
     (_hA : IsSelfAdjoint A) {B U : H →L[ℂ] H} (hU : IsCayleyTransform A B U)
     {μU : ProjectionValuedMeasure (spectrum ℂ U) H}
     (hμU : μU.integral (fun u => (u : ℂ)) = U) :
     μU {u : spectrum ℂ U | (u : ℂ) = 1} = 0 := by
   set E : Set (spectrum ℂ U) := {u | (u : ℂ) = 1}
-  have hE : MeasurableSet E := measurable_subtype_coe (measurableSet_singleton (1 : ℂ))
+  have hE : MeasurableSet E := measurable_subtypeVal (measurableSet_singleton (1 : ℂ))
   have hid : (fun u : spectrum ℂ U => (u : ℂ)) ∈ BddMeasurable (spectrum ℂ U) :=
-    mem_bddMeasurable.mpr ⟨measurable_subtype_coe, ‖U‖, fun u => spectrum.norm_le_norm_of_mem u.2⟩
+    mem_bddMeasurable.mpr ⟨measurable_subtypeVal, ‖U‖, fun u => spectrum.norm_le_norm_of_mem u.2⟩
   have hind : E.indicator (1 : spectrum ℂ U → ℂ) ∈ BddMeasurable (spectrum ℂ U) :=
     mem_bddMeasurable.mpr ⟨measurable_const.indicator hE, 1, fun u => by
       by_cases hu : u ∈ E
@@ -641,11 +641,11 @@ theorem pmapIntegral_cayleyInv_apply_sub_one {U : H →L[ℂ] H} (hUu : U ∈ un
   have hsph : ∀ u : spectrum ℂ U, ‖(u : ℂ)‖ = 1 := fun u => by
     simpa using spectrum.subset_circle_of_unitary (𝕜 := ℂ) hUu u.2
   have hDm : Measurable D :=
-    Complex.measurable_ofReal.comp (measurable_cayleyInv.comp measurable_subtype_coe)
+    Complex.measurable_ofReal.comp (measurable_cayleyInv.comp measurable_subtypeVal)
   set h : spectrum ℂ U → ℂ := fun u => (u : ℂ) - 1
   set g : spectrum ℂ U → ℂ := fun u => Complex.I * ((u : ℂ) + 1)
   have hid : (fun u : spectrum ℂ U => (u : ℂ)) ∈ BddMeasurable (spectrum ℂ U) :=
-    ⟨measurable_subtype_coe, 1, fun u => (hsph u).le⟩
+    ⟨measurable_subtypeVal, 1, fun u => (hsph u).le⟩
   have hone : (1 : spectrum ℂ U → ℂ) ∈ BddMeasurable (spectrum ℂ U) :=
     ⟨measurable_const, 1, fun u => by simp⟩
   have hh' : h = (fun u : spectrum ℂ U => (u : ℂ)) + (-1 : ℂ) • 1 := by
@@ -676,7 +676,8 @@ theorem pmapIntegral_cayleyInv_apply_sub_one {U : H →L[ℂ] H} (hUu : U ∈ un
     · rw [hDh u hu]; exact hgb u
   rw [← hhint]
   have hmem : μU.integral h χ ∈ integralDomain μU D := by
-    rw [mem_integralDomain, memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero
+    rw [mem_integralDomain, memLp_iff, inhmgELpNorm_eq_eLpNorm one_le_two,
+        eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero
         ENNReal.ofNat_ne_top hDm.aestronglyMeasurable,
       lintegral_assoc_integral_apply μU hh χ (hDm.eNorm.pow_const _)]
     refine lt_of_le_of_lt (lintegral_mono fun x => ?_ :
@@ -714,7 +715,7 @@ theorem pmapIntegral_cayleyInv_apply_sub_one {U : H →L[ℂ] H} (hUu : U ∈ un
     rw [neg_one_mul, norm_neg]
     linarith [hFhb n x, hgb x]
   have hN : MeasurableSet {u : spectrum ℂ U | (u : ℂ) = 1} :=
-    (measurableSet_singleton (1 : ℂ)).preimage measurable_subtype_coe
+    (measurableSet_singleton (1 : ℂ)).preimage measurable_subtypeVal
   have h1χ : μU.assoc χ {u : spectrum ℂ U | (u : ℂ) = 1} = 0 := by
     rw [assoc_apply_eq_norm_sq μU χ hN, h1]; simp
   have hae : ∀ᵐ x : spectrum ℂ U ∂(μU.assoc χ), (x : ℂ) ≠ 1 :=
@@ -750,7 +751,7 @@ theorem pmapIntegral_cayleyInv_apply_sub_one {U : H →L[ℂ] H} (hUu : U ∈ un
 
 Blueprint reference: `prpstn:hall-10.29`.
 -/
-theorem pmapIntegral_cayleyInv_eq [Nontrivial H] {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A)
+theorem pmapIntegral_cayleyInv_eq {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A)
     {B U : H →L[ℂ] H} (hU : IsCayleyTransform A B U)
     {μU : ProjectionValuedMeasure (spectrum ℂ U) H}
     (hμU : μU.integral (fun u => (u : ℂ)) = U) :
@@ -758,7 +759,7 @@ theorem pmapIntegral_cayleyInv_eq [Nontrivial H] {A : H →ₗ.[ℂ] H} (hA : Is
   obtain ⟨B', U', hU', hUu, -, hran, hAeq, -⟩ := exists_isCayleyTransform hA
   obtain rfl := hU'.unitary_eq hU
   have hD : Measurable fun u : spectrum ℂ U' => ((cayleyInv (u : ℂ) : ℝ) : ℂ) :=
-    Complex.measurable_ofReal.comp (measurable_cayleyInv.comp measurable_subtype_coe)
+    Complex.measurable_ofReal.comp (measurable_cayleyInv.comp measurable_subtypeVal)
   have key := pmapIntegral_cayleyInv_apply_sub_one hUu hμU
     (spectralMeasure_singleton_one_eq_zero hA hU hμU)
   refine (eq_of_le_of_isSelfAdjoint hA
@@ -825,7 +826,7 @@ theorem assoc_cayleyPVM {U : H →L[ℂ] H} (μU : ProjectionValuedMeasure (spec
     (ψ : H) :
     (cayleyPVM μU).assoc ψ = (μU.assoc ψ).map fun u : spectrum ℂ U => cayleyInv (u : ℂ) := by
   have hD : Measurable fun u : spectrum ℂ U => cayleyInv (u : ℂ) :=
-    measurable_cayleyInv.comp measurable_subtype_coe
+    measurable_cayleyInv.comp measurable_subtypeVal
   ext E hE
   rw [Measure.map_apply hD hE, ← ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _)
     (measure_ne_top _ _), ProjectionValuedMeasure.assoc_apply _ _ hE,
@@ -838,7 +839,7 @@ theorem pmapIntegral_cayleyPVM_id_eq {U : H →L[ℂ] H}
     pmapIntegral (cayleyPVM μU) (fun x : ℝ => (x : ℂ)) =
       pmapIntegral μU (fun u => ((cayleyInv (u : ℂ) : ℝ) : ℂ)) := by
   have hD : Measurable fun u : spectrum ℂ U => cayleyInv (u : ℂ) :=
-    measurable_cayleyInv.comp measurable_subtype_coe
+    measurable_cayleyInv.comp measurable_subtypeVal
   have hdom : integralDomain μU (fun u => ((cayleyInv (u : ℂ) : ℝ) : ℂ)) =
       integralDomain (cayleyPVM μU) (fun x : ℝ => (x : ℂ)) := by
     ext ψ
@@ -858,7 +859,7 @@ measure on `ℝ` integrating the identity to `A`.
 
 Blueprint reference: `thrm:hall-10.30`.
 -/
-theorem pmapIntegral_cayleyPVM_id [Nontrivial H] {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A)
+theorem pmapIntegral_cayleyPVM_id {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A)
     {B U : H →L[ℂ] H} (hU : IsCayleyTransform A B U)
     {μU : ProjectionValuedMeasure (spectrum ℂ U) H}
     (hμU : μU.integral (fun u => (u : ℂ)) = U) :
@@ -992,14 +993,14 @@ theorem eq_cayleyPVM_of_pmapIntegral_eq {A : H →ₗ.[ℂ] H} {B U : H →L[ℂ
   set T : ℝ → Y := fun x => ⟨cayleyMap x, by simpa [Y] using (cayleyMap_mem x).1⟩
   have hT : Measurable T := continuous_cayleyMap.measurable.subtype_mk
   have hid : (fun y : Y => (y : ℂ)) ∈ BddMeasurable Y :=
-    ⟨measurable_subtype_coe, 1, fun y => by simp [Y]⟩
+    ⟨measurable_subtypeVal, 1, fun y => by simp [Y]⟩
   have hν : (pushforwardPVM μ T hT).integral (fun y : Y => (y : ℂ)) = U := by
     rw [integral_pushforwardPVM μ hT hid]
     exact integral_cayleyMap_eq_unitary hU hU1 hμ
   refine ProjectionValuedMeasure.ext fun E => ?_
   by_cases hE : MeasurableSet E
   · have hF : MeasurableSet {y : Y | cayleyInv (y : ℂ) ∈ E} :=
-      (measurable_cayleyInv.comp measurable_subtype_coe) hE
+      (measurable_cayleyInv.comp measurable_subtypeVal) hE
     have h := eq_of_integral_id_eq_ambient (unitary_mul_adjoint hUu).2.2 (isCompact_sphere 0 1)
       hsub hμU hν hF
     rw [pushforwardPVM_apply μ hT hF] at h
@@ -1073,12 +1074,12 @@ theorem spectralMeasure_concentrated {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint 
     ext x
     exact mem_spectrum_iff_cayleyMap_mem_spectrum hA hU x
   have hSm : MeasurableSet S :=
-    hSeq ▸ ((spectrum.isClosed U).preimage continuous_cayleyMap).measurableSet
+    hSeq ▸ ((spectrum.isClosed ℂ U).preimage continuous_cayleyMap).measurableSet
   have hD : Measurable fun u : spectrum ℂ U => cayleyInv (u : ℂ) :=
-    measurable_cayleyInv.comp measurable_subtype_coe
+    measurable_cayleyInv.comp measurable_subtypeVal
   have h1 := spectralMeasure_singleton_one_eq_zero hA hU hμU
   have hN : MeasurableSet {u : spectrum ℂ U | (u : ℂ) = 1} :=
-    (measurableSet_singleton (1 : ℂ)).preimage measurable_subtype_coe
+    (measurableSet_singleton (1 : ℂ)).preimage measurable_subtypeVal
   have hcompl : cayleyPVM μU Sᶜ = 0 := by
     rw [cayleyPVM_apply μU hSm.compl]
     set G : Set (spectrum ℂ U) := {u | cayleyInv (u : ℂ) ∈ Sᶜ}

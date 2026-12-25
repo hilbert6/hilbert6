@@ -540,7 +540,7 @@ Blueprint reference: `prpstn:mua-integrates-to-A`.
 -/
 theorem spectralMeasure_integral_id (hA : IsSelfAdjoint A) :
     (spectralMeasure hA).integral (fun l => ((l : ℝ) : ℂ)) = A := by
-  let g : C(spectrum ℝ A, ℝ) := ⟨fun l => (l : ℝ), continuous_subtype_val⟩
+  let g : C(spectrum ℝ A, ℝ) := ⟨fun l => (l : ℝ), continuous_subtypeVal⟩
   have hf : (fun l : spectrum ℝ A => ((l : ℝ) : ℂ)) ∈ BddMeasurable (spectrum ℝ A) := by
     exact (continuous_mem_FClass hA g).1
   calc
@@ -601,7 +601,7 @@ theorem pvm_integral_polynomial_eq (hA : IsSelfAdjoint A)
   have hpoly_mem : ∀ p : Polynomial ℂ, F p ∈ BddMeasurable (spectrum ℝ A) := by
     intro p
     have hcont : Continuous (F p) :=
-      p.continuous.comp (Complex.continuous_ofReal.comp continuous_subtype_val)
+      p.continuous.comp (Complex.continuous_ofReal.comp continuous_subtypeVal)
     rw [mem_bddMeasurable]
     refine ⟨hcont.measurable, ?_⟩
     obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn
@@ -609,7 +609,7 @@ theorem pvm_integral_polynomial_eq (hA : IsSelfAdjoint A)
     exact ⟨C, fun x => hC x trivial⟩
   have hid_mem : idF ∈ BddMeasurable (spectrum ℝ A) := by
     have hcont : Continuous idF :=
-      Complex.continuous_ofReal.comp continuous_subtype_val
+      Complex.continuous_ofReal.comp continuous_subtypeVal
     rw [mem_bddMeasurable]
     refine ⟨hcont.measurable, ?_⟩
     obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn

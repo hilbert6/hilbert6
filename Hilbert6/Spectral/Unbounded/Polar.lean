@@ -841,9 +841,9 @@ theorem existsUnique_polarIsometry {T : H →ₗ.[ℂ] H} (hT : HasDenseDomain T
   obtain ⟨-, -, hd, -⟩ := absoluteValue_domain hT hcl
   obtain ⟨V₀, hV₀⟩ := exists_polarIsometry_on_range hT hcl
   have hden := (absoluteValue_injective_denseRange hT hcl hinj).2
-  have hdr : DenseRange (range A).subtypeL := hden.denseRange_val
+  have hdr : DenseRange (range A).subtypeL := hden.denseRange_subtypeVal
   have hui : IsUniformInducing (range A).subtypeL :=
-    isUniformEmbedding_subtype_val.isUniformInducing
+    isUniformEmbedding_subtypeVal.isUniformInducing
   let V := V₀.toContinuousLinearMap.extend (range A).subtypeL
   have hVe : ∀ x : range A, V x = V₀ x := fun x =>
     ContinuousLinearMap.extend_eq V₀.toContinuousLinearMap hdr hui x
@@ -1021,7 +1021,7 @@ theorem inverse_unitary_compPMap (U : H ≃ₗᵢ[ℂ] H) {A : H →ₗ.[ℂ] H}
   rw [LinearPMap.inverse_graph hk]
   ext ⟨y, x⟩
   rw [mem_graph_pmapMul_iff, LinearPMap.inverse_graph hA']
-  simp only [Submodule.mem_map, LinearPMap.mem_graph_iff, LinearEquiv.coe_coe,
+  simp only [Submodule.mem_map, LinearPMap.mem_graph_iff, LinearEquiv.coe_toLinearMap,
     LinearEquiv.prodComm_apply]
   constructor
   · rintro ⟨⟨p1, p2⟩, ⟨z, rfl, rfl⟩, he⟩
@@ -1173,7 +1173,7 @@ theorem inverse_eq_functionalCalculus_inv {A : H →ₗ.[ℂ] H} (hA : IsSelfAdj
     obtain ⟨ψ, rfl⟩ := hx
     exact (functionalCalculus_inv_apply_self hA hinj ψ).1
   · obtain ⟨h, e⟩ := h3.1 ⟨x, hy⟩
-    exact LinearPMap.inverse_apply_eq (y := ⟨x, hx⟩) hinj e
+    exact LinearPMap.inverse_apply_eq hinj hx h e
 
 open MeasureTheory in
 /-- A non-negative real function of a self-adjoint operator is a positive operator. -/

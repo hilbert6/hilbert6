@@ -934,7 +934,7 @@ theorem existsUnique_spectralMeasure_normal {A : H →L[ℂ] H}
       norm_map := norm_normalCalculus hA
       map_one := (normalCalculus_one_and_id hA).1 }
   have hμ : (abstractPVM hΦ).integral (fun lam => (lam : ℂ)) = A :=
-    (abstractPVM_integral_continuous hΦ ⟨fun lam => (lam : ℂ), continuous_subtype_val⟩).trans
+    (abstractPVM_integral_continuous hΦ ⟨fun lam => (lam : ℂ), continuous_subtypeVal⟩).trans
       (normalCalculus_one_and_id hA).2
   refine ⟨abstractPVM hΦ, hμ, fun ν hν => ProjectionValuedMeasure.ext fun E => ?_⟩
   by_cases hE : MeasurableSet E

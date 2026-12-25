@@ -8,6 +8,24 @@ file is where its history lives.
 
 The first release, 1.0, is in preparation.
 
+- The project builds against Lean and Mathlib `v4.37.1` (doc-gen4 `v4.37.1`); the website builds
+  with Verso and verso-web-components `v4.37.0` on the same toolchain. Proofs follow Mathlib API
+  changes:
+  - `spectrum.isCompact`, `spectrum.isClosed`, `isOpen_resolventSet` and
+    `spectralRadius_le_nnNorm` take the field explicitly;
+  - `MemLp` unfolds to `inhmgELpNorm`, so the `L²` domain proofs rewrite with
+    `inhmgELpNorm_eq_eLpNorm` or use `memLp_iff_eLpNorm_of_ne_zero`;
+  - `LinearPMap.inverse_apply_eq` takes its vector and domain proofs explicitly;
+  - a compact-space `C(X, ℝ)` becomes a compactly supported map through
+    `CompactlySupportedContinuousMap.continuousMapEquiv`;
+  - renamed lemmas (`measurable_subtypeVal`, `continuous_subtypeVal`,
+    `LinearEquiv.coe_toLinearMap` and others).
+
+  `mem_resolventSet_of_norm_lt`, `spectralMeasure_singleton_one_eq_zero`,
+  `pmapIntegral_cayleyInv_eq` and `pmapIntegral_cayleyPVM_id` drop their `Nontrivial H` hypothesis,
+  which the new Mathlib no longer needs. Both lakefiles set `allowNonModules`, since the library
+  imports module-system code from non-module files.
+
 - The blueprint has a Chapter 11, "Quantum Mechanics Axioms", stating the density-matrix axioms of
   Hall's *Quantum Theory for Mathematicians* (Section 19.4) in state form, with ħ = 1:
   - states are Hall's families of expectation values (Definition 19.6);

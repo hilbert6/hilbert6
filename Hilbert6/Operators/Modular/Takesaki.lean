@@ -107,14 +107,14 @@ theorem commutantExtension_bounded {M : Set (H →L[ℂ] H)} {Ω : H}
   set S := Submodule.span ℂ ((fun b => b Ω) '' Set.centralizer M)
   obtain ⟨⟨T₀, hT₀, -⟩, hbd⟩ := commutantExtension_linearMap hψ
   let T₁ : S →L[ℂ] H := T₀.mkContinuous c (hbd T₀ hT₀)
-  have hdr : DenseRange S.subtypeL := (hΩ.2.mono Submodule.subset_span).denseRange_val
-  have hui : IsUniformInducing S.subtypeL := isUniformEmbedding_subtype_val.isUniformInducing
+  have hdr : DenseRange S.subtypeL := (hΩ.2.mono Submodule.subset_span).denseRange_subtypeVal
+  have hui : IsUniformInducing S.subtypeL := isUniformEmbedding_subtypeVal.isUniformInducing
   let T := T₁.extend S.subtypeL
   have hT : ∀ b ∈ Set.centralizer M, T (b Ω) = b ψ := fun b hb =>
     (ContinuousLinearMap.extend_eq T₁ hdr hui ⟨b Ω, Submodule.subset_span ⟨b, hb, rfl⟩⟩).trans
       (hT₀ b hb)
   refine ⟨T, hT, ?_, fun T' hT' => ContinuousLinearMap.ext (congrFun
-    (hΩ.2.denseRange_val.equalizer T'.continuous T.continuous
+    (hΩ.2.denseRange_subtypeVal.equalizer T'.continuous T.continuous
       (funext fun ⟨_, hx⟩ => by
         obtain ⟨b, hb, rfl⟩ := hx
         exact (hT' b hb).trans (hT b hb).symm)))⟩

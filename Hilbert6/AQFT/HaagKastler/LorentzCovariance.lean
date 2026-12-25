@@ -205,13 +205,13 @@ theorem toProd_mul (a b : InhomogeneousLorentzGroup) :
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · ext x
     simp only [toProd, ContinuousLinearMap.comp_apply,
-      LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_coe]
+      LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_toLinearMap]
     rfl
   · ext x
     simp only [toProd, ContinuousLinearMap.comp_apply,
-      LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_coe]
+      LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_toLinearMap]
     rfl
-  · simp only [toProd, LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_coe]
+  · simp only [toProd, LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_toLinearMap]
     rfl
 
 /-- The embedding decomposes inversion: swap the two linear coordinates and
@@ -223,10 +223,10 @@ theorem toProd_inv (a : InhomogeneousLorentzGroup) :
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · rfl
   · ext x
-    simp only [toProd, LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_coe]
+    simp only [toProd, LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_toLinearMap]
     change a.linear.symm.symm x = a.linear x
     rw [LinearEquiv.symm_symm]
-  · simp only [toProd, LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_coe]
+  · simp only [toProd, LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_toLinearMap]
     rfl
 
 noncomputable instance : ContinuousMul InhomogeneousLorentzGroup := by
