@@ -52,6 +52,7 @@ import Hilbert6.AQFT.PositiveEnergyHolomorphic
 import Hilbert6.Analysis.CStarCompletion
 import Hilbert6.Analysis.CStarDenseExtend
 import Hilbert6.Analysis.EdgeVanishing
+import Hilbert6.Analysis.GaussianStrip
 import Hilbert6.Analysis.HilbertTensor
 import Hilbert6.Analysis.HorizontalLineRemovable
 import Hilbert6.Analysis.StripFormula
@@ -86,6 +87,7 @@ import Hilbert6.Operators.Modular.Intertwining
 import Hilbert6.Operators.Modular.Modular
 import Hilbert6.Operators.Modular.Takesaki
 import Hilbert6.Operators.Modular.TakesakiKMS
+import Hilbert6.Operators.Modular.TakesakiUniqueness
 import Hilbert6.Operators.Modular.Tomita
 import Hilbert6.Operators.Modular.TomitaAdjoint
 import Hilbert6.Operators.Modular.VanDaele

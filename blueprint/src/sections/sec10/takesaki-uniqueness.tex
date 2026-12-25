@@ -1,0 +1,712 @@
+\subsection{Takesaki's Uniqueness Theorem}\label{sbsctn:takesaki-uniqueness}
+
+Theorem~\ref{thrm:takesaki-kms} shows that the vector state $\omega_\Omega$ of a unit cyclic and separating vector is a KMS state at inverse temperature $1$ for the reversed modular flow $t \mapsto \sigma_{-t}$. This subsection proves the converse: a one-parameter group of $*$-automorphisms of the modular algebra for which $\omega_\Omega$ is KMS at inverse temperature $1$ is the reversed modular flow (Theorem~\ref{thrm:takesaki-kms-uniqueness}). The KMS condition determines the dynamics. This is Takesaki's theorem in the form of M.~Takesaki, \emph{Theory of Operator Algebras~II}, Springer, 2003, Theorem~VIII.1.2, and O.~Bratteli and D.~W.~Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics~2}, Theorem~5.3.10. In the convention of Bratteli and Robinson, the modular group is the only flow for which $\omega_\Omega$ is KMS at inverse temperature $-1$.
+
+No continuity of the flow is assumed, in line with Definitions~\ref{def:one-parameter-aut} and~\ref{def:kms-state}; continuity is derived. The proof implements the flow by a unitary group $V(t)$ (the continuity of the KMS functions makes it strongly continuous), writes $V(t) = e^{itH}$ by Stone's theorem, and reads off from the KMS condition that $\|e^{-H/2}b\Omega\| = \|b^*\Omega\| = \|\Delta^{1/2}b\Omega\|$ for $b \in \mathcal{M}$. Since $\mathcal{M}\Omega$ is a core for both operators, $e^{-H/2} = \Delta^{1/2}$, and hence $V(t) = \Delta^{-it}$. The analytic step, that the KMS function at $i$ is $\int e^{-\lambda}\,d\mu$ for the spectral measure $\mu$ of $H$ in $b\Omega$, uses Gaussian smoothing.
+
+\subsubsection{Gaussian Smoothing on a Strip}
+
+\emph{Notation.} For $\beta \in \mathbb{R}$ let $\Sigma_\beta = \{ z \in \mathbb{C} : 0 \le \operatorname{Im} z \le \beta \}$ and $\Sigma^\circ_\beta = \{ z \in \mathbb{C} : 0 < \operatorname{Im} z < \beta \}$, as in Subsection~\ref{sbsctn:borchers-theorem}; for $\beta = 1$ these are the strips of Definition~\ref{def:kms-state}. For $b > 0$, $s \in \mathbb{R}$ and $\lambda \in \mathbb{R}$ let
+\begin{align}
+    k_b(s) = \sqrt{b/\pi}\,e^{-bs^2}, \qquad \gamma_b(\lambda) = e^{-\lambda^2/(4b)}.
+\end{align}
+For a finite positive Borel measure $\mu$ on $\mathbb{R}$, a function $F : \mathbb{C} \to \mathbb{C}$, $b > 0$ and $z \in \mathbb{C}$ let
+\begin{align}
+    G^\mu_b(z) = \int_{\mathbb{R}} e^{iz\lambda}\gamma_b(\lambda)\,d\mu(\lambda), \qquad F_b(z) = \int_{\mathbb{R}} F(z + s)\,k_b(s)\,ds.
+\end{align}
+Sequences indexed by $n$ run over the integers $n \ge 1$.
+
+\begin{lemma}[The Gaussian Kernel]
+    \label{lmm:gaussian-kernel}
+    \lean{Hilbert6.gaussianKernel_properties}
+    \leanok
+    Let $b > 0$. Then $k_b$ is continuous, nonnegative and integrable, and $\int_{\mathbb{R}} k_b(s)\,ds = 1$.
+\end{lemma}
+\begin{proof}
+    Continuity and nonnegativity follow from those of $\exp$ and $\sqrt{\cdot}$ (\texttt{Real.continuous\_exp}, \texttt{Real.exp\_pos}, \texttt{Real.sqrt\_nonneg}). Integrability: \texttt{integrable\_exp\_neg\_mul\_sq} and \texttt{Integrable.const\_mul}. By \texttt{integral\_gaussian}, $\int e^{-bs^2}\,ds = \sqrt{\pi/b}$, so $\int k_b = \sqrt{b/\pi}\sqrt{\pi/b} = 1$ (\texttt{integral\_mul\_left}; $\sqrt{b/\pi}\sqrt{\pi/b} = \sqrt{1} = 1$ by \texttt{Real.sqrt\_mul} and \texttt{Real.sqrt\_one}).
+\end{proof}
+
+\begin{lemma}[The Fourier Transform of the Gaussian Kernel]
+    \label{lmm:gaussian-kernel-fourier}
+    \lean{Hilbert6.integral_cexp_mul_gaussianKernel}
+    \leanok
+    Let $b > 0$. For every $\lambda \in \mathbb{R}$,
+    \begin{align}
+        \int_{\mathbb{R}} e^{i\lambda s}k_b(s)\,ds = \gamma_b(\lambda).
+    \end{align}
+\end{lemma}
+\begin{proof}
+    By \texttt{fourierIntegral\_gaussian} with $t = \lambda$, $\int e^{i\lambda s}e^{-bs^2}\,ds = (\pi/b)^{1/2}e^{-\lambda^2/(4b)}$, where $(\pi/b)^{1/2} = \sqrt{\pi/b}$ for the positive real $\pi/b$ (\texttt{Complex.ofReal\_cpow}). Multiply by $\sqrt{b/\pi}$ (\texttt{integral\_mul\_left}) and use $\sqrt{b/\pi}\sqrt{\pi/b} = 1$.
+\end{proof}
+
+\begin{lemma}[The Gaussian Damping Factor]
+    \label{lmm:gaussian-damping-factor}
+    \lean{Hilbert6.gaussianDamping_bounds_tendsto}
+    \leanok
+    For $b > 0$ and $\lambda \in \mathbb{R}$, $0 < \gamma_b(\lambda) \le 1$, and $\gamma_n(\lambda) \to 1$ as $n \to \infty$.
+\end{lemma}
+\begin{proof}
+    $-\lambda^2/(4b) \le 0$ (\texttt{Real.exp\_pos}, \texttt{Real.exp\_le\_one\_iff}). $-\lambda^2/(4n) \to 0$ (\texttt{tendsto\_one\_div\_atTop\_nhds\_zero\_nat}, \texttt{Filter.Tendsto.const\_mul}), so $\gamma_n(\lambda) \to e^0 = 1$ (\texttt{Real.continuous\_exp}).
+\end{proof}
+
+\begin{lemma}[A Gaussian Damps an Exponential]
+    \label{lmm:gaussian-weight-bound}
+    \lean{Hilbert6.one_add_abs_mul_exp_mul_gaussianDamping_le}
+    \leanok
+    Let $b > 0$ and $c \ge 0$. Then for every $\lambda \in \mathbb{R}$,
+    \begin{align}
+        (1 + |\lambda|)\,e^{c|\lambda|}\,\gamma_b(\lambda) \le e^{b(c+1)^2}.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    $1 + |\lambda| \le e^{|\lambda|}$ (\texttt{Real.add\_one\_le\_exp}), so the left side is at most $\exp\big((c+1)|\lambda| - \lambda^2/(4b)\big)$ (\texttt{Real.exp\_add}). With $x = |\lambda|$, $4b\big(b(c+1)^2 - (c+1)x + x^2/(4b)\big) = (x - 2b(c+1))^2 \ge 0$, so the exponent is at most $b(c+1)^2$ (\texttt{nlinarith}, \texttt{Real.exp\_le\_exp}).
+\end{proof}
+
+\begin{lemma}[The Gaussian Fubini Integrand is Integrable]
+    \label{lmm:gaussian-fubini-integrable}
+    \lean{Hilbert6.integrable_gaussianKernel_mul_cexp_prod}
+    \leanok
+    Let $\mu$ be a finite positive Borel measure on $\mathbb{R}$, $b > 0$ and $t \in \mathbb{R}$. Then $(s, \lambda) \mapsto k_b(s)e^{i(t+s)\lambda}$ is integrable for the product of Lebesgue measure and $\mu$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-kernel}
+    The integrand is continuous, hence measurable, with modulus $k_b(s)$ (\texttt{Complex.norm\_exp\_ofReal\_mul\_I}). $(s, \lambda) \mapsto k_b(s) \cdot 1$ is integrable, $k_b$ being integrable (Lemma~\ref{lmm:gaussian-kernel}) and $\mu$ finite (\texttt{Integrable.mul\_prod}, \texttt{integrable\_const}); conclude with \texttt{Integrable.mono'}.
+\end{proof}
+
+\begin{lemma}[Fubini for the Gaussian Average of a Fourier--Stieltjes Transform]
+    \label{lmm:gaussian-fubini}
+    \lean{Hilbert6.integral_gaussianKernel_mul_integral_cexp}
+    \leanok
+    Let $\mu$ be a finite positive Borel measure on $\mathbb{R}$, $b > 0$ and $t \in \mathbb{R}$. Then
+    \begin{align}
+        \int_{\mathbb{R}} k_b(s)\left(\int_{\mathbb{R}} e^{i(t+s)\lambda}\,d\mu(\lambda)\right)ds = \int_{\mathbb{R}} e^{it\lambda}\gamma_b(\lambda)\,d\mu(\lambda).
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-fubini-integrable, lmm:gaussian-kernel-fourier}
+    Move $k_b(s)$ inside the inner integral (\texttt{integral\_mul\_left}) and swap the integrals (\texttt{integral\_integral\_swap}, licensed by Lemma~\ref{lmm:gaussian-fubini-integrable}). For fixed $\lambda$, $e^{i(t+s)\lambda} = e^{it\lambda}e^{i\lambda s}$ (\texttt{Complex.exp\_add}), so the new inner integral is $e^{it\lambda}\int e^{i\lambda s}k_b(s)\,ds = e^{it\lambda}\gamma_b(\lambda)$ by Lemma~\ref{lmm:gaussian-kernel-fourier}.
+\end{proof}
+
+\begin{lemma}[A Local Bound for the Gaussian-Damped Exponentials]
+    \label{lmm:gaussian-laplace-local-bound}
+    \lean{Hilbert6.norm_cexp_mul_gaussianDamping_le}
+    \leanok
+    Let $b > 0$, $z_0 \in \mathbb{C}$ and $c = |\operatorname{Im} z_0| + 1$. For $|z - z_0| < 1$ and $\lambda \in \mathbb{R}$,
+    \begin{align}
+        |e^{iz\lambda}\gamma_b(\lambda)| \le e^{b(c+1)^2} \qquad\text{and}\qquad |\lambda e^{iz\lambda}\gamma_b(\lambda)| \le e^{b(c+1)^2}.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-weight-bound}
+    $|e^{iz\lambda}| = e^{-\lambda\operatorname{Im} z} \le e^{|\operatorname{Im} z|\,|\lambda|} \le e^{c|\lambda|}$, since $|\operatorname{Im} z| \le |\operatorname{Im} z_0| + |z - z_0| \le c$ (\texttt{Complex.norm\_exp}, \texttt{Complex.abs\_im\_le\_norm}, \texttt{Real.exp\_le\_exp}). Both moduli are therefore at most $(1 + |\lambda|)e^{c|\lambda|}\gamma_b(\lambda)$, which is at most $e^{b(c+1)^2}$ by Lemma~\ref{lmm:gaussian-weight-bound}.
+\end{proof}
+
+\begin{lemma}[The Gaussian-Damped Transform is Entire]
+    \label{lmm:gaussian-laplace-entire}
+    \lean{Hilbert6.differentiable_integral_cexp_mul_gaussianDamping}
+    \leanok
+    Let $\mu$ be a finite positive Borel measure on $\mathbb{R}$ and $b > 0$. For every $z \in \mathbb{C}$, $\lambda \mapsto e^{iz\lambda}\gamma_b(\lambda)$ is $\mu$-integrable, and $G^\mu_b$ is complex differentiable on $\mathbb{C}$; in particular it is continuous.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-laplace-local-bound}
+    Fix $z_0$. On the ball of radius $1$ about $z_0$, the integrand and its $z$-derivative $i\lambda e^{iz\lambda}\gamma_b(\lambda)$ (\texttt{HasDerivAt.cexp}) are bounded by a constant (Lemma~\ref{lmm:gaussian-laplace-local-bound}), which is $\mu$-integrable as $\mu$ is finite (\texttt{integrable\_const}, \texttt{Integrable.mono'}). Differentiation under the integral sign (\texttt{hasDerivAt\_integral\_of\_dominated\_loc\_of\_deriv\_le}) gives differentiability at $z_0$; continuity is \texttt{Differentiable.continuous}.
+\end{proof}
+
+For $h : \mathbb{C} \to \mathbb{C}$, $\Phi_h(z) = \overline{h(\overline{z})}$ if $\operatorname{Im} z < 0$ and $\Phi_h(z) = h(z)$ otherwise, the Schwarz reflection of Subsection~\ref{sbsctn:borchers-theorem}.
+
+\begin{lemma}[The Reflection of a Function Vanishing on the Real Axis]
+    \label{lmm:strip-reflection-vanishes}
+    \lean{Hilbert6.stripReflection_eqOn_zero}
+    \leanok
+    Let $\beta > 0$ and let $h$ be continuous on $\Sigma_\beta$ and holomorphic on $\Sigma^\circ_\beta$, with $h(t) = 0$ for every $t \in \mathbb{R}$. Then $\Phi_h = 0$ on $U = \{ -\beta < \operatorname{Im} z < \beta \}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:strip-reflection-holomorphic}
+    Since $h(t) = 0$ is real on $\mathbb{R}$, $\Phi_h$ is holomorphic on $U$ (Lemma~\ref{lmm:strip-reflection-holomorphic}), hence analytic there, $U$ being open (\texttt{DifferentiableOn.analyticOnNhd}). $U$ is convex, hence preconnected (\texttt{Convex.isPreconnected}), it contains $0$, and $\Phi_h$ vanishes at the points $1/n \to 0$ of $U \setminus \{0\}$. The identity theorem (\texttt{AnalyticOnNhd.eqOn\_zero\_of\_preconnected\_of\_frequently\_eq\_zero}) gives $\Phi_h = 0$ on $U$.
+\end{proof}
+
+\begin{lemma}[Vanishing on the Edge of a Strip]
+    \label{lmm:strip-edge-vanishing}
+    \lean{Hilbert6.eqOn_zero_strip_of_eq_zero_real}
+    \leanok
+    Let $\beta > 0$ and let $h$ be continuous on $\Sigma_\beta$ and holomorphic on $\Sigma^\circ_\beta$, with $h(t) = 0$ for every $t \in \mathbb{R}$. Then $h = 0$ on $\Sigma_\beta$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:strip-reflection-vanishes}
+    On $\Sigma_\beta \cap U = \{ 0 \le \operatorname{Im} z < \beta \}$, $h = \Phi_h = 0$ (Lemma~\ref{lmm:strip-reflection-vanishes}). Every point $z$ of $\Sigma_\beta$ is a limit of points of this set ($z - i/n \to z$), so $\Sigma_\beta$ lies in its closure, and $h$ is continuous on $\Sigma_\beta$; hence $h = 0$ on $\Sigma_\beta$ (\texttt{Set.EqOn.of\_subset\_closure}).
+\end{proof}
+
+\begin{lemma}[A Cauchy Bound for the Derivative on a Strip]
+    \label{lmm:strip-cauchy-derivative-bound}
+    \lean{Hilbert6.norm_deriv_le_of_strip}
+    \leanok
+    Let $\beta > 0$, $M \ge 0$, and let $F$ be continuous on $\Sigma_\beta$, holomorphic on $\Sigma^\circ_\beta$ and bounded by $M$ on $\Sigma_\beta$. If $r > 0$ and $r \le \operatorname{Im} w \le \beta - r$, then $|F'(w)| \le M/r$.
+\end{lemma}
+\begin{proof}
+    Since $|\operatorname{Im} z - \operatorname{Im} w| \le |z - w|$ (\texttt{Complex.abs\_im\_le\_norm}), the open disc of radius $r$ about $w$ lies in $\Sigma^\circ_\beta$ and its closure in $\Sigma_\beta$, so $F$ is differentiable on the disc and continuous on its closure (\texttt{DiffContOnCl}, \texttt{closure\_ball}). The Cauchy estimate \texttt{Complex.norm\_deriv\_le\_of\_forall\_mem\_sphere\_norm\_le}, with the bound $M$ on the circle, gives $|F'(w)| \le M/r$.
+\end{proof}
+
+\begin{lemma}[The Smoothed Function is Defined and Bounded]
+    \label{lmm:strip-mollifier-bounded}
+    \lean{Hilbert6.stripMollifier_integrable_norm_le}
+    \leanok
+    Let $\beta \ge 0$, $M \ge 0$, $b > 0$, and let $F$ be continuous on $\Sigma_\beta$ and bounded by $M$ there. For $z \in \Sigma_\beta$, $s \mapsto F(z + s)k_b(s)$ is integrable and $|F_b(z)| \le M$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-kernel}
+    For $z \in \Sigma_\beta$ and real $s$, $\operatorname{Im}(z + s) = \operatorname{Im} z$, so $z + s \in \Sigma_\beta$. Hence $s \mapsto F(z + s)$ is continuous (\texttt{ContinuousOn.comp\_continuous}) and bounded by $M$, and its product with the integrable $k_b$ is integrable (\texttt{Integrable.bdd\_mul}, Lemma~\ref{lmm:gaussian-kernel}). The bound is $\int Mk_b = M$ (\texttt{norm\_integral\_le\_of\_norm\_le}, Lemma~\ref{lmm:gaussian-kernel}).
+\end{proof}
+
+\begin{lemma}[The Smoothed Function is Continuous]
+    \label{lmm:strip-mollifier-continuous}
+    \lean{Hilbert6.continuousOn_stripMollifier}
+    \leanok
+    Let $\beta \ge 0$, $M \ge 0$, $b > 0$, and let $F$ be continuous on $\Sigma_\beta$ and bounded by $M$ there. Then $F_b$ is continuous on $\Sigma_\beta$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:strip-mollifier-bounded, lmm:gaussian-kernel}
+    For fixed $s$, $z \mapsto F(z + s)k_b(s)$ is continuous on $\Sigma_\beta$ (\texttt{ContinuousOn.comp}, as $z \mapsto z + s$ maps $\Sigma_\beta$ into itself) and bounded there by $Mk_b(s)$, integrable in $s$ (Lemma~\ref{lmm:gaussian-kernel}). The integrands are measurable (Lemma~\ref{lmm:strip-mollifier-bounded}), so $F_b$ is continuous on $\Sigma_\beta$ (\texttt{continuousOn\_of\_dominated}).
+\end{proof}
+
+For the next two results, $\beta > 0$, $M \ge 0$, $b > 0$, $F$ is continuous on $\Sigma_\beta$, holomorphic on $\Sigma^\circ_\beta$ and bounded by $M$ on $\Sigma_\beta$, $z_0 \in \Sigma^\circ_\beta$, $r = \min(\operatorname{Im} z_0, \beta - \operatorname{Im} z_0)/2 > 0$, and $B$ is the open ball of radius $r$ about $z_0$.
+
+\begin{lemma}[The Derivative of the Smoothed Integrand]
+    \label{lmm:strip-mollifier-integrand-derivative}
+    \lean{Hilbert6.hasDerivAt_stripMollifier_integrand}
+    \leanok
+    For $z \in B$ and $s \in \mathbb{R}$, $z \mapsto F(z + s)k_b(s)$ has derivative $F'(z + s)k_b(s)$ at $z$, and $|F'(z + s)k_b(s)| \le (M/r)k_b(s)$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:strip-cauchy-derivative-bound}
+    $|\operatorname{Im} z - \operatorname{Im} z_0| < r$ (\texttt{Complex.abs\_im\_le\_norm}), so $r \le \operatorname{Im}(z + s) \le \beta - r$; in particular $z + s$ lies in the open set $\Sigma^\circ_\beta$, where $F$ is differentiable (\texttt{DifferentiableOn.differentiableAt}, \texttt{isOpen\_lt}). The chain rule with $z \mapsto z + s$ and the constant factor $k_b(s)$ gives the derivative (\texttt{DifferentiableAt.hasDerivAt}, \texttt{HasDerivAt.comp\_add\_const}, \texttt{HasDerivAt.mul\_const}), and Lemma~\ref{lmm:strip-cauchy-derivative-bound} at $w = z + s$ gives the bound.
+\end{proof}
+
+\begin{lemma}[The Smoothed Function is Holomorphic]
+    \label{lmm:strip-mollifier-holomorphic}
+    \lean{Hilbert6.differentiableOn_stripMollifier}
+    \leanok
+    $F_b$ is complex differentiable at $z_0$. Hence $F_b$ is holomorphic on $\Sigma^\circ_\beta$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:strip-mollifier-integrand-derivative, lmm:strip-mollifier-bounded, lmm:gaussian-kernel}
+    Apply \texttt{hasDerivAt\_integral\_of\_dominated\_loc\_of\_deriv\_le} on the neighbourhood $B$ of $z_0$: the integrands are integrable (Lemma~\ref{lmm:strip-mollifier-bounded}), $s \mapsto F'(z_0 + s)k_b(s)$ is measurable (\texttt{measurable\_deriv}), and the derivatives and their bound $(M/r)k_b$, integrable by Lemma~\ref{lmm:gaussian-kernel}, are supplied by Lemma~\ref{lmm:strip-mollifier-integrand-derivative}. As $z_0 \in \Sigma^\circ_\beta$ is arbitrary, $F_b$ is holomorphic there.
+\end{proof}
+
+\begin{lemma}[Rescaling the Gaussian Kernel]
+    \label{lmm:gaussian-kernel-rescaling}
+    \lean{Hilbert6.integral_mul_gaussianKernel_natCast}
+    \leanok
+    Let $\varphi : \mathbb{R} \to \mathbb{C}$ and $n \ge 1$. Then
+    \begin{align}
+        \int_{\mathbb{R}} \varphi(s)k_n(s)\,ds = \int_{\mathbb{R}} \varphi(u/\sqrt{n})\,k_1(u)\,du.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    $k_n(u/\sqrt{n}) = \sqrt{n/\pi}\,e^{-u^2} = \sqrt{n}\,k_1(u)$ (\texttt{Real.sq\_sqrt}, \texttt{Real.sqrt\_div}). The substitution $s = u/\sqrt{n}$ (\texttt{MeasureTheory.Measure.integral\_comp\_mul\_left} with $a = 1/\sqrt{n}$) gives $\int \varphi(u/\sqrt{n})k_n(u/\sqrt{n})\,du = \sqrt{n}\int \varphi(s)k_n(s)\,ds$; divide by $\sqrt{n} > 0$ (\texttt{integral\_mul\_left}).
+\end{proof}
+
+\begin{lemma}[The Gaussian Kernel is an Approximate Identity]
+    \label{lmm:gaussian-approximate-identity}
+    \lean{Hilbert6.tendsto_integral_mul_gaussianKernel}
+    \leanok
+    Let $\varphi : \mathbb{R} \to \mathbb{C}$ be measurable, bounded by $M$, and continuous at $0$. Then $\int_{\mathbb{R}} \varphi(s)k_n(s)\,ds \to \varphi(0)$ as $n \to \infty$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-kernel-rescaling, lmm:gaussian-kernel}
+    By Lemma~\ref{lmm:gaussian-kernel-rescaling} the integrals are $\int \varphi(u/\sqrt{n})k_1(u)\,du$. These integrands are measurable and bounded by the integrable $Mk_1$ (Lemma~\ref{lmm:gaussian-kernel}), and $\varphi(u/\sqrt{n}) \to \varphi(0)$ for every $u$ by continuity at $0$ (\texttt{ContinuousAt.tendsto}; $u/\sqrt{n} \to 0$ by \texttt{Filter.Tendsto.div\_atTop} with \texttt{Real.tendsto\_sqrt\_atTop} and \texttt{tendsto\_natCast\_atTop\_atTop}). Dominated convergence (\texttt{tendsto\_integral\_of\_dominated\_convergence}) gives the limit $\varphi(0)\int k_1 = \varphi(0)$ (Lemma~\ref{lmm:gaussian-kernel}).
+\end{proof}
+
+For the next six results, $\mu$ is a finite positive Borel measure on $\mathbb{R}$, $\beta > 0$, $M \ge 0$, and $F : \mathbb{C} \to \mathbb{C}$ is continuous on $\Sigma_\beta$, holomorphic on $\Sigma^\circ_\beta$ and bounded by $M$ on $\Sigma_\beta$, with
+\begin{align}
+    F(t) = \int_{\mathbb{R}} e^{it\lambda}\,d\mu(\lambda) \qquad (t \in \mathbb{R}).
+\end{align}
+
+\begin{lemma}[The Smoothed Function Agrees with the Damped Transform]
+    \label{lmm:strip-mollified-agrees}
+    \lean{Hilbert6.stripMollifier_eqOn_integral}
+    \leanok
+    For every $b > 0$, $F_b = G^\mu_b$ on $\Sigma_\beta$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:strip-edge-vanishing, lmm:strip-mollifier-continuous, lmm:strip-mollifier-holomorphic, lmm:gaussian-laplace-entire, lmm:gaussian-fubini}
+    Let $h = F_b - G^\mu_b$. It is continuous on $\Sigma_\beta$ and holomorphic on $\Sigma^\circ_\beta$ (Lemmas~\ref{lmm:strip-mollifier-continuous}, \ref{lmm:strip-mollifier-holomorphic} and~\ref{lmm:gaussian-laplace-entire}). For real $t$, $F_b(t) = \int k_b(s)F(t + s)\,ds = G^\mu_b(t)$ by the hypothesis on $F$ and Lemma~\ref{lmm:gaussian-fubini}. So $h = 0$ on $\Sigma_\beta$ (Lemma~\ref{lmm:strip-edge-vanishing}).
+\end{proof}
+
+\begin{lemma}[The Smoothed Function at the Upper Edge]
+    \label{lmm:strip-mollified-transform-identity}
+    \lean{Hilbert6.integral_exp_mul_gaussianDamping_eq_stripMollifier}
+    \leanok
+    For every $b > 0$, $\lambda \mapsto e^{-\beta\lambda}\gamma_b(\lambda)$ is $\mu$-integrable and
+    \begin{align}
+        \int_{\mathbb{R}} e^{-\beta\lambda}\gamma_b(\lambda)\,d\mu(\lambda) = F_b(i\beta), \qquad\text{so}\qquad \int_{\mathbb{R}} e^{-\beta\lambda}\gamma_b(\lambda)\,d\mu(\lambda) \le M.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:strip-mollified-agrees, lmm:gaussian-laplace-entire, lmm:strip-mollifier-bounded}
+    $i\beta \in \Sigma_\beta$, so $F_b(i\beta) = G^\mu_b(i\beta)$ (Lemma~\ref{lmm:strip-mollified-agrees}). Since $e^{i(i\beta)\lambda} = e^{-\beta\lambda}$, $G^\mu_b(i\beta)$ is the integral of the real integrable function $e^{-\beta\lambda}\gamma_b(\lambda)$ (Lemma~\ref{lmm:gaussian-laplace-entire}, \texttt{integral\_ofReal}), and $|F_b(i\beta)| \le M$ (Lemma~\ref{lmm:strip-mollifier-bounded}).
+\end{proof}
+
+\begin{lemma}[A Uniform Bound for the Damped Lebesgue Integrals]
+    \label{lmm:gaussian-damped-lintegral-bound}
+    \lean{Hilbert6.lintegral_exp_mul_gaussianDamping_le}
+    \leanok
+    For every $n$, the $[0, \infty]$-valued Lebesgue integral (\texttt{lintegral}) of $\lambda \mapsto e^{-\beta\lambda}\gamma_n(\lambda)$ against $\mu$ is at most $M$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:strip-mollified-transform-identity}
+    The function is nonnegative and integrable, so its Lebesgue integral is the extended real number of its Bochner integral (\texttt{ofReal\_integral\_eq\_lintegral\_ofReal}), which is at most $M$ by Lemma~\ref{lmm:strip-mollified-transform-identity} (\texttt{ENNReal.ofReal\_le\_ofReal}).
+\end{proof}
+
+\begin{lemma}[The Exponential is Integrable]
+    \label{lmm:fourier-stieltjes-strip-integrable}
+    \lean{Hilbert6.integrable_exp_neg_mul_of_strip}
+    \leanok
+    The function $\lambda \mapsto e^{-\beta\lambda}$ is $\mu$-integrable, with $\int_{\mathbb{R}} e^{-\beta\lambda}\,d\mu(\lambda) \le M$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-damped-lintegral-bound, lmm:gaussian-damping-factor}
+    By Lemma~\ref{lmm:gaussian-damping-factor}, $e^{-\beta\lambda}\gamma_n(\lambda) \to e^{-\beta\lambda}$, so its $\liminf$ is $e^{-\beta\lambda}$ (\texttt{Filter.Tendsto.liminf\_eq}, \texttt{ENNReal.continuous\_ofReal}). Fatou's lemma (\texttt{lintegral\_liminf\_le}) and Lemma~\ref{lmm:gaussian-damped-lintegral-bound} bound the Lebesgue integral of $e^{-\beta\lambda}$ by $M < \infty$. So the continuous, hence measurable, function $e^{-\beta\lambda}$ is integrable (\texttt{hasFiniteIntegral\_iff\_ofReal}), and the bound passes to the Bochner integral.
+\end{proof}
+
+\begin{lemma}[Removing the Gaussian Damping]
+    \label{lmm:gaussian-damped-exponential-limit}
+    \lean{Hilbert6.tendsto_integral_exp_mul_gaussianDamping}
+    \leanok
+    $\int_{\mathbb{R}} e^{-\beta\lambda}\gamma_n(\lambda)\,d\mu(\lambda) \to \int_{\mathbb{R}} e^{-\beta\lambda}\,d\mu(\lambda)$ as $n \to \infty$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:fourier-stieltjes-strip-integrable, lmm:gaussian-damping-factor}
+    Dominated convergence (\texttt{tendsto\_integral\_of\_dominated\_convergence}) with the integrable dominating function $e^{-\beta\lambda}$ (Lemma~\ref{lmm:fourier-stieltjes-strip-integrable}), since $0 < \gamma_n \le 1$ and $\gamma_n \to 1$ pointwise (Lemma~\ref{lmm:gaussian-damping-factor}).
+\end{proof}
+
+\begin{lemma}[Analytic Continuation of a Fourier--Stieltjes Transform to a Strip]
+    \label{lmm:fourier-stieltjes-strip}
+    \lean{Hilbert6.fourierStieltjes_strip}
+    \leanok
+    The function $\lambda \mapsto e^{-\beta\lambda}$ is $\mu$-integrable, and
+    \begin{align}
+        F(i\beta) = \int_{\mathbb{R}} e^{-\beta\lambda}\,d\mu(\lambda).
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:strip-mollified-transform-identity, lmm:fourier-stieltjes-strip-integrable, lmm:gaussian-damped-exponential-limit, lmm:gaussian-approximate-identity}
+    Integrability is Lemma~\ref{lmm:fourier-stieltjes-strip-integrable}. By Lemma~\ref{lmm:strip-mollified-transform-identity}, $\int e^{-\beta\lambda}\gamma_n(\lambda)\,d\mu = F_n(i\beta) = \int F(i\beta + s)k_n(s)\,ds$ for every $n$. The left side tends to $\int e^{-\beta\lambda}\,d\mu$ (Lemma~\ref{lmm:gaussian-damped-exponential-limit}). The right side tends to $F(i\beta)$ by Lemma~\ref{lmm:gaussian-approximate-identity} with $\varphi(s) = F(i\beta + s)$, continuous because $i\beta + s \in \Sigma_\beta$, and bounded by $M$. Limits are unique (\texttt{tendsto\_nhds\_unique}).
+\end{proof}
+
+\subsubsection{Functional Calculus and Cores}
+
+This paragraph collects facts on unbounded operators used below. $A$ is a self-adjoint operator on $\mathbf{H}$ with spectral measure $\mu^A$ (Definition~\ref{def:spectral-measure}), and $f(A)$ is the functional calculus of Definition~\ref{def:hall-10.5}, with domain $W_f$. For $t \in \mathbb{R}$, $f_t(\lambda) = e^{it\lambda}$, so $e^{itA} = f_t(A)$ (Definition~\ref{def:exp-unitary-group}). Let
+\begin{align}
+    \rho(\lambda) = e^{-\lambda/2}, \qquad \ell_2(\lambda) = -2\log\lambda,
+\end{align}
+with Mathlib's \texttt{Real.log}, so that $\ell_2(\rho(\lambda)) = \lambda$ for every $\lambda \in \mathbb{R}$ (\texttt{Real.log\_exp}); $e^{-A/2} \equiv \rho(A)$.
+
+\begin{lemma}[A Nonnegative Function of $A$ is Positive]
+    \label{lmm:fc-nonneg-positive}
+    \lean{Hilbert6.Spectral.Unbounded.isPositive_functionalCalculus_of_nonneg}
+    \uses{def:hall-10.5, def:positive-unbounded-operator}
+    \leanok
+    Let $f : \mathbb{R} \to \mathbb{R}$ be measurable with $f \ge 0$. Then $f(A)$ is a positive self-adjoint operator.
+\end{lemma}
+\begin{proof}
+    \uses{prpstn:hall-10.3, prpstn:hall-10.1}
+    $f(A)$ is self-adjoint by Proposition~\ref{prpstn:hall-10.3}, so in particular symmetric. For $\psi \in W_f$, $\left< \psi, f(A)\psi \right> = \int f \, d\mu^A_\psi \ge 0$ (Proposition~\ref{prpstn:hall-10.1}, \texttt{integral\_nonneg}).
+\end{proof}
+
+\begin{lemma}[Bounded Functions of $A$ Commute with Functions of $A$]
+    \label{lmm:fc-bounded-commutes}
+    \lean{Hilbert6.Spectral.Unbounded.functionalCalculus_integral_apply_comm}
+    \uses{def:hall-10.5}
+    \leanok
+    Let $f$ be measurable, $g$ bounded and measurable, and $\psi \in W_f$. Then $g(A)\psi \in W_f$ and $f(A)g(A)\psi = g(A)f(A)\psi$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:fc-composition, lmm:fc-bounded-left-composition, lmm:functional-calculus-bounded}
+    $W_g = \mathbf{H}$ (Lemma~\ref{lmm:functional-calculus-bounded}), and $\psi \in W_{gf}$ with $g(A)f(A)\psi = (gf)(A)\psi$ by Lemma~\ref{lmm:fc-bounded-left-composition}. So $\psi \in W_g \cap W_{fg}$, and Theorem~\ref{thrm:fc-composition} gives $g(A)\psi \in W_f$ with $f(A)g(A)\psi = (fg)(A)\psi$. Since $fg = gf$, the two sides agree.
+\end{proof}
+
+\begin{lemma}[The Gaussian Average of the Unitary Group is Linear]
+    \label{lmm:gaussian-average-linear}
+    \lean{Hilbert6.Spectral.Unbounded.integrable_gaussianKernel_smul_expUnitary}
+    \uses{def:exp-unitary-group}
+    \leanok
+    Let $b > 0$. For $\psi \in \mathbf{H}$, $t \mapsto k_b(t)e^{itA}\psi$ is Bochner integrable, and $T_b\psi = \int_{\mathbb{R}} k_b(t)\,e^{itA}\psi\,dt$ defines a linear map $T_b$ of $\mathbf{H}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:exp-strongly-continuous, lmm:exp-unitary, lmm:gaussian-kernel}
+    The integrand is continuous (Lemma~\ref{lmm:exp-strongly-continuous}), hence measurable, with norm $k_b(t)\|\psi\|$ (Lemma~\ref{lmm:exp-unitary}), so integrable (Lemma~\ref{lmm:gaussian-kernel}, \texttt{Integrable.mono'}). Linearity is that of $e^{itA}$ and of the integral (\texttt{integral\_add}, \texttt{integral\_smul}).
+\end{proof}
+
+\begin{lemma}[The Quadratic Form of the Gaussian Average]
+    \label{lmm:gaussian-average-quadratic-form}
+    \lean{Hilbert6.Spectral.Unbounded.inner_integral_gaussianKernel_smul_expUnitary}
+    \uses{lmm:gaussian-average-linear, def:hall-10.5, def:spectral-measure}
+    \leanok
+    Let $b > 0$ and $\psi \in \mathbf{H}$. Then $\left< \psi, T_b\psi \right> = \int \gamma_b \, d\mu^A_\psi = \left< \psi, \gamma_b(A)\psi \right>$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-average-linear, lmm:gaussian-fubini, prpstn:hall-10.1, lmm:functional-calculus-bounded, thrm:projection-valued-measures-associated-measure}
+    By \texttt{integral\_inner} and Proposition~\ref{prpstn:hall-10.1} (with Lemma~\ref{lmm:functional-calculus-bounded} for the bounded $f_t$ and $\gamma_b$),
+    \begin{align}
+        \left< \psi, T_b\psi \right> = \int k_b(t) \int e^{it\lambda}\,d\mu^A_\psi(\lambda)\,dt \qquad\text{and}\qquad \left< \psi, \gamma_b(A)\psi \right> = \int \gamma_b \, d\mu^A_\psi.
+    \end{align}
+    $\mu^A_\psi$ is a finite positive measure (Theorem~\ref{thrm:projection-valued-measures-associated-measure}), so Lemma~\ref{lmm:gaussian-fubini} at $t = 0$ identifies the two.
+\end{proof}
+
+\begin{lemma}[The Gaussian Average of the Unitary Group]
+    \label{lmm:gaussian-average-fc}
+    \lean{Hilbert6.Spectral.Unbounded.integral_gaussianKernel_smul_expUnitary}
+    \uses{lmm:gaussian-average-linear, def:hall-10.5}
+    \leanok
+    Let $b > 0$. Then $T_b = \gamma_b(A)$: for every $\psi \in \mathbf{H}$,
+    \begin{align}
+        \int_{\mathbb{R}} k_b(t)\,e^{itA}\psi\,dt = \gamma_b(A)\psi.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-average-linear, lmm:gaussian-average-quadratic-form, lmm:functional-calculus-bounded}
+    $T_b$ and $\gamma_b(A)$ are linear maps of $\mathbf{H}$ (Lemmas~\ref{lmm:gaussian-average-linear} and~\ref{lmm:functional-calculus-bounded}) with equal quadratic forms (Lemma~\ref{lmm:gaussian-average-quadratic-form}, conjugated by \texttt{inner\_conj\_symm}). Linear maps of a complex inner product space with equal quadratic forms are equal (\texttt{LinearMap.ext\_inner\_map}).
+\end{proof}
+
+\begin{lemma}[Gaussian Averages Stay in a Closed Convex Set]
+    \label{lmm:gaussian-average-closed-convex}
+    \lean{Hilbert6.integral_gaussianKernel_smul_mem}
+    \leanok
+    Let $E$ be a real Banach space, $C \subset E$ closed and convex, $b > 0$, and $g : \mathbb{R} \to E$ continuous and bounded with $g(t) \in C$ for every $t$. Then $\int_{\mathbb{R}} k_b(t)\,g(t)\,dt \in C$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-kernel}
+    Let $\nu$ be Lebesgue measure with density $k_b$ (\texttt{MeasureTheory.Measure.withDensity}). It is a probability measure, as $\nu(\mathbb{R}) = \int k_b = 1$ (\texttt{withDensity\_apply}, \texttt{ofReal\_integral\_eq\_lintegral\_ofReal}, Lemma~\ref{lmm:gaussian-kernel}), and $\int k_b g = \int g\,d\nu$ (\texttt{integral\_withDensity\_eq\_integral\_smul}). $g$ is $\nu$-integrable, being continuous and bounded for a finite measure (\texttt{MeasureTheory.Integrable.of\_bound}). \texttt{Convex.integral\_mem} gives $\int g\,d\nu \in C$.
+\end{proof}
+
+For the next six results, $X = \rho(A)$, which is positive and self-adjoint (Lemma~\ref{lmm:fc-nonneg-positive}), hence closed (Lemma~\ref{lmm:fc-real-closed}); $D \subset \text{Dom}(X)$ is a dense subspace with $e^{itA}D \subset D$ for every $t \in \mathbb{R}$; and $\overline{\Gamma}_D$ is the closure in $\mathbf{H} \times \mathbf{H}$ of $\{ (\eta, X\eta) \mid \eta \in D \}$, a closed subspace.
+
+\begin{lemma}[Gaussian Averages of $D$ stay in the Graph Closure]
+    \label{lmm:gaussian-average-graph-closure}
+    \lean{Hilbert6.Spectral.Unbounded.gaussianDamping_mem_closure_graph}
+    \uses{def:hall-10.5, def:hall-9.6}
+    \leanok
+    For $\eta \in D$ and $b > 0$, $(\gamma_b(A)\eta, X\gamma_b(A)\eta) \in \overline{\Gamma}_D$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:fc-bounded-commutes, lmm:gaussian-average-fc, lmm:gaussian-average-closed-convex, lmm:exp-strongly-continuous, lmm:exp-unitary}
+    By Lemma~\ref{lmm:fc-bounded-commutes}, $X\gamma_b(A)\eta = \gamma_b(A)X\eta$ and $Xe^{itA}\eta = e^{itA}X\eta$. By Lemma~\ref{lmm:gaussian-average-fc}, applied to $\eta$ and to $X\eta$, and \texttt{integral\_pair},
+    \begin{align}
+        (\gamma_b(A)\eta, X\gamma_b(A)\eta) = \int_{\mathbb{R}} k_b(t)\,g(t)\,dt, \qquad g(t) = (e^{itA}\eta, e^{itA}X\eta).
+    \end{align}
+    $g$ is continuous (Lemma~\ref{lmm:exp-strongly-continuous}) and bounded (Lemma~\ref{lmm:exp-unitary}), and $g(t) = (e^{itA}\eta, Xe^{itA}\eta)$ with $e^{itA}\eta \in D$, so $g(t) \in \overline{\Gamma}_D$. A closed subspace is closed and convex, so Lemma~\ref{lmm:gaussian-average-closed-convex} applies.
+\end{proof}
+
+\begin{lemma}[$X\gamma_b(A)$ is Bounded]
+    \label{lmm:gaussian-damped-exp-half-bounded}
+    \lean{Hilbert6.Spectral.Unbounded.pmapMul_expHalf_gaussianDamping}
+    \uses{def:hall-10.5}
+    \leanok
+    For $b > 0$, $\rho\gamma_b$ is bounded, and $X\gamma_b(A) = (\rho\gamma_b)(A)$, a bounded operator defined on all of $\mathbf{H}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-weight-bound, thrm:fc-composition, lmm:functional-calculus-bounded}
+    $\rho(\lambda) \le e^{|\lambda|/2}$, so $0 < \rho\gamma_b \le e^{9b/4}$ (Lemma~\ref{lmm:gaussian-weight-bound} with $c = 1/2$). By Theorem~\ref{thrm:fc-composition}, $(\rho\gamma_b)(A)$ extends $X\gamma_b(A)$, whose domain is $W_{\gamma_b} \cap W_{\rho\gamma_b} = \mathbf{H}$ (Lemma~\ref{lmm:functional-calculus-bounded}); so they are equal, and bounded by Lemma~\ref{lmm:functional-calculus-bounded}.
+\end{proof}
+
+\begin{lemma}[Gaussian Averages of $\text{Dom}(X)$ stay in the Graph Closure]
+    \label{lmm:gaussian-average-graph-closure-domain}
+    \lean{Hilbert6.Spectral.Unbounded.gaussianDamping_mem_closure_graph_of_mem_domain}
+    \uses{def:hall-10.5, def:hall-9.6}
+    \leanok
+    For $\chi \in \text{Dom}(X)$ and $b > 0$, $(\gamma_b(A)\chi, X\gamma_b(A)\chi) \in \overline{\Gamma}_D$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-damped-exp-half-bounded, lmm:functional-calculus-bounded, lmm:gaussian-average-graph-closure}
+    Take $\eta_k \in D$ with $\eta_k \to \chi$ (density of $D$, \texttt{mem\_closure\_iff\_seq\_limit}). The operators $\gamma_b(A)$ and $X\gamma_b(A) = (\rho\gamma_b)(A)$ are bounded (Lemmas~\ref{lmm:functional-calculus-bounded} and~\ref{lmm:gaussian-damped-exp-half-bounded}), so
+    \begin{align}
+        (\gamma_b(A)\eta_k, X\gamma_b(A)\eta_k) \to (\gamma_b(A)\chi, X\gamma_b(A)\chi)
+    \end{align}
+    by continuity (\texttt{ContinuousLinearMap.continuous}, \texttt{Filter.Tendsto.prodMk\_nhds}). These points lie in the closed set $\overline{\Gamma}_D$ by Lemma~\ref{lmm:gaussian-average-graph-closure}, hence so does the limit (\texttt{IsClosed.mem\_of\_tendsto}).
+\end{proof}
+
+\begin{lemma}[Gaussian Averages Converge in the Graph Norm]
+    \label{lmm:gaussian-average-converges}
+    \lean{Hilbert6.Spectral.Unbounded.tendsto_gaussianDamping_apply}
+    \uses{def:hall-10.5}
+    \leanok
+    For $\chi \in \text{Dom}(X)$, $\gamma_n(A)\chi \to \chi$ and $X\gamma_n(A)\chi \to X\chi$ as $n \to \infty$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:fc-dominated-convergence, lmm:gaussian-damping-factor, lmm:fc-bounded-commutes, prpstn:integral-of-indicator, lmm:functional-calculus-bounded}
+    The functions $\gamma_n$ are bounded and measurable, so $\gamma_n(A)$ is defined on all of $\mathbf{H}$ (Lemma~\ref{lmm:functional-calculus-bounded}), with $|\gamma_n| \le 1$ and $\gamma_n \to 1$ pointwise (Lemma~\ref{lmm:gaussian-damping-factor}), and the constant $1$ gives the identity operator (Proposition~\ref{prpstn:integral-of-indicator} with $E = \mathbb{R}$). Lemma~\ref{lmm:fc-dominated-convergence} with $h = 1$ and $h_n = \gamma_n$ gives $\gamma_n(A)\phi \to \phi$ for every $\phi$; apply it to $\phi = \chi$ and to $\phi = X\chi$, using $X\gamma_n(A)\chi = \gamma_n(A)X\chi$ (Lemma~\ref{lmm:fc-bounded-commutes}).
+\end{proof}
+
+\begin{lemma}[An Invariant Dense Subspace is a Core for $e^{-A/2}$]
+    \label{lmm:invariant-subspace-core}
+    \lean{Hilbert6.Spectral.Unbounded.hasCore_expHalf_of_invariant}
+    \uses{def:core, def:hall-10.5, def:exp-unitary-group}
+    \leanok
+    $D$ is a core for $X = e^{-A/2}$ (Definition~\ref{def:core}).
+\end{lemma}
+\begin{proof}
+    \uses{lmm:gaussian-average-graph-closure-domain, lmm:gaussian-average-converges, lmm:componentwise-convergence, thrm:sequential-closedness, lmm:fc-real-closed, lmm:fc-nonneg-positive}
+    Let $\chi \in \text{Dom}(X)$. The points $(\gamma_n(A)\chi, X\gamma_n(A)\chi)$ lie in $\overline{\Gamma}_D$ (Lemma~\ref{lmm:gaussian-average-graph-closure-domain}) and converge to $(\chi, X\chi)$ (Lemmas~\ref{lmm:gaussian-average-converges} and~\ref{lmm:componentwise-convergence}), so $(\chi, X\chi) \in \overline{\Gamma}_D$, $\overline{\Gamma}_D$ being closed. By Theorem~\ref{thrm:sequential-closedness} and Lemma~\ref{lmm:componentwise-convergence} there are $\eta_k \in D$ with $\eta_k \to \chi$ and $X\eta_k \to X\chi$.
+\end{proof}
+
+\begin{lemma}[Equal Norms Give Equal Inner Products]
+    \label{lmm:equal-norms-equal-inner}
+    \lean{Hilbert6.Spectral.Unbounded.inner_map_eq_of_norm_eq}
+    \leanok
+    Let $P$ and $Q$ be linear operators on $\mathbf{H}$ with $\text{Dom}(P) = \text{Dom}(Q)$ and $\|P\psi\| = \|Q\psi\|$ for every $\psi$ in it. Then $\left< P\phi, P\psi \right> = \left< Q\phi, Q\psi \right>$ for all $\phi, \psi$ in the common domain.
+\end{lemma}
+\begin{proof}
+    \uses{prpstn:polarization-identity}
+    Apply the polarization identity (Proposition~\ref{prpstn:polarization-identity}) to $P\phi$ and $P\psi$ and to $Q\phi$ and $Q\psi$. By linearity $P\phi \pm P\psi = P(\phi \pm \psi)$ and $P\phi \pm iP\psi = P(\phi \pm i\psi)$, and likewise for $Q$, with $\phi \pm \psi, \phi \pm i\psi$ in the common domain; so the four norms agree term by term.
+\end{proof}
+
+\begin{lemma}[Equal Norms Give Equal $T^*T$]
+    \label{lmm:adjoint-product-equal-norms}
+    \lean{Hilbert6.Spectral.Unbounded.adjointMulSelf_eq_of_norm_eq}
+    \uses{def:adjoint-product-operator}
+    \leanok
+    Let $P$ and $Q$ be densely defined operators on $\mathbf{H}$ with $\text{Dom}(P) = \text{Dom}(Q)$ and $\|P\psi\| = \|Q\psi\|$ for every $\psi$ in it. Then $P^*P = Q^*Q$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:equal-norms-equal-inner, lmm:characterizing-adjoint-domain-membership}
+    By Lemma~\ref{lmm:characterizing-adjoint-domain-membership} and Definition~\ref{def:adjoint-product-operator}, $\psi \in \text{Dom}(P^*P)$ with $P^*P\psi = \chi$ if and only if $\psi \in \text{Dom}(P)$ and $\left< P\psi, P\phi \right> = \left< \chi, \phi \right>$ for every $\phi \in \text{Dom}(P)$. By Lemma~\ref{lmm:equal-norms-equal-inner} this condition is the same for $Q$, so the two operators have the same graph.
+\end{proof}
+
+\begin{lemma}[Positive Operators with Equal Norms on a Common Core are Equal]
+    \label{lmm:positive-equal-on-core}
+    \lean{Hilbert6.Spectral.Unbounded.eq_of_hasCore_norm_eq}
+    \uses{def:core, def:positive-unbounded-operator, def:hall-9.5}
+    \leanok
+    Let $P$ and $Q$ be positive self-adjoint operators on $\mathbf{H}$ and $D$ a subspace that is a core for both, with $\|P\xi\| = \|Q\xi\|$ for every $\xi \in D$. Then $P = Q$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:closure-transfer-common-core, lmm:adjoint-product-equal-norms, lmm:positive-square-root-unique, prpstn:hall-9.8}
+    Self-adjoint operators are closed (Proposition~\ref{prpstn:hall-9.8}), so by Lemma~\ref{lmm:closure-transfer-common-core}, $\text{Dom}(P) = \text{Dom}(Q)$ with $\|P\psi\| = \|Q\psi\|$ there, so $P^*P = Q^*Q$ by Lemma~\ref{lmm:adjoint-product-equal-norms}. As $P^* = P$ and $Q^* = Q$, this says $PP = QQ$, and Lemma~\ref{lmm:positive-square-root-unique} gives $P = (PP)^{1/2} = (QQ)^{1/2} = Q$.
+\end{proof}
+
+\begin{lemma}[The Unitary Group as a Function of $e^{-A/2}$]
+    \label{lmm:exp-group-via-exp-half}
+    \lean{Hilbert6.Spectral.Unbounded.expUnitary_eq_functionalCalculus_expHalf}
+    \uses{def:exp-unitary-group, def:hall-10.5}
+    \leanok
+    For every $t \in \mathbb{R}$, $e^{itA} = (f_t \circ \ell_2)(e^{-A/2})$.
+\end{lemma}
+\begin{proof}
+    \uses{crllr:fc-of-fc}
+    $\rho$ is real and measurable (\texttt{Real.continuous\_exp}), and $f_t \circ \ell_2$ is measurable (\texttt{Real.measurable\_log}). By Corollary~\ref{crllr:fc-of-fc}, $(f_t \circ \ell_2)(\rho(A)) = (f_t \circ \ell_2 \circ \rho)(A)$, and $\ell_2 \circ \rho$ is the identity (\texttt{Real.log\_exp}), so this is $f_t(A) = e^{itA}$.
+\end{proof}
+
+\subsubsection{The Unitary Implementation of the KMS Flow}
+
+\emph{Setting.} For the rest of the subsection, $\mathcal{M}$ is a von Neumann algebra on $\mathbf{H}$ (Definition~\ref{def:von-neumann-algebra-commutant-convention}) with a cyclic and separating vector $\Omega$ (Definition~\ref{def:cyclic-separating-vector}) with $\|\Omega\| = 1$; $\Delta$, $\Delta^{1/2} = s(\Delta)$, $\Delta^{it}$, $J$ and $\sigma_t$ are its modular objects (Definitions~\ref{def:modular-operator}, \ref{def:modular-unitary-group}, \ref{def:modular-conjugation} and~\ref{def:modular-automorphism}); and $\omega = \omega_\Omega$ is the vector state on the modular algebra (Definitions~\ref{def:vector-state} and~\ref{def:modular-algebra}), whose underlying set is $\mathcal{M}$ (Lemma~\ref{lmm:modular-algebra-closed}). $t \mapsto \alpha_t$ is a one-parameter group of $*$-automorphisms of the modular algebra (Definition~\ref{def:one-parameter-aut}) such that $\omega$ is $(\alpha, 1)$-KMS (Definition~\ref{def:kms-state}): for $a, b \in \mathcal{M}$ there is a \emph{KMS function} $F$ of the pair $(a, b)$, continuous and bounded on $\Sigma_1$ and holomorphic on $\Sigma^\circ_1$, with
+\begin{align}
+    F(t) = \omega(a\,\alpha_t(b)), \qquad F(t + i) = \omega(\alpha_t(b)\,a) \qquad (t \in \mathbb{R}).
+\end{align}
+No continuity of $t \mapsto \alpha_t$ is assumed. $D = \mathcal{M}\Omega = \{ x\Omega \mid x \in \mathcal{M} \}$, a dense subspace of $\mathbf{H}$.
+
+\begin{lemma}[The KMS Flow is Isometric on $\mathcal{M}\Omega$]
+    \label{lmm:kms-vector-isometry}
+    \lean{Hilbert6.Modular.norm_apply_vector_eq_of_isKMSState}
+    \uses{def:kms-state, def:vector-state, def:one-parameter-aut}
+    \leanok
+    For $x \in \mathcal{M}$ and $t \in \mathbb{R}$, $\|\alpha_t(x)\Omega\| = \|x\Omega\|$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:kms-invariance}
+    By invariance at $\beta = 1 > 0$ (Theorem~\ref{thrm:kms-invariance}), $\omega(\alpha_t(x^*x)) = \omega(x^*x)$, and $\alpha_t(x^*x) = \alpha_t(x)^*\alpha_t(x)$ (\texttt{map\_mul}, \texttt{map\_star}). For $y \in \mathcal{M}$, $\omega(y^*y) = \left< \Omega, y^*y\Omega \right> = \|y\Omega\|^2$ (Definition~\ref{def:vector-state}; \texttt{ContinuousLinearMap.adjoint\_inner\_right}, \texttt{inner\_self\_eq\_norm\_sq\_to\_K}).
+\end{proof}
+
+\begin{lemma}[The KMS Flow is Unitarily Implemented]
+    \label{lmm:kms-unitary-implementation}
+    \lean{Hilbert6.Modular.existsUnique_kmsUnitary, Hilbert6.Modular.kmsUnitaryGroup}
+    \uses{def:kms-state, def:one-parameter-aut, def:cyclic-separating-vector, def:unitary-operator}
+    \leanok
+    For every $t \in \mathbb{R}$ there is a unique unitary $V(t)$ on $\mathbf{H}$ with $V(t)x\Omega = \alpha_t(x)\Omega$ for every $x \in \mathcal{M}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-vector-isometry, lmm:agree-on-dense-subspace}
+    Apply Mathlib's \texttt{LinearEquiv.extendOfIsometry} with $E$ the modular algebra, $\sigma = \alpha_t$ as a linear equivalence of $E$ (\texttt{StarAlgEquiv.toAlgEquiv}, \texttt{AlgEquiv.toLinearEquiv}), and $e_1 = e_2 = e$, $e(x) = x\Omega$. The map $e$ is linear with dense range, since $\Omega$ is cyclic (Definition~\ref{def:cyclic-separating-vector}), and $\|e(\alpha_t x)\| = \|e(x)\|$ by Lemma~\ref{lmm:kms-vector-isometry}. The result is a linear isometry equivalence $V(t)$ of $\mathbf{H}$, hence a unitary, with $V(t)x\Omega = \alpha_t(x)\Omega$ by \texttt{LinearEquiv.extendOfIsometry\_eq}. This is the construction of \texttt{Hilbert6.GNS.exists\_gns\_unitary\_of\_invariant}. Two bounded operators agreeing on the dense set $D$ are equal (Lemma~\ref{lmm:agree-on-dense-subspace}), which gives uniqueness.
+\end{proof}
+
+\begin{lemma}[The Implementing Unitaries form a Group]
+    \label{lmm:kms-unitary-group}
+    \lean{Hilbert6.Modular.isOneParameterUnitaryGroup_kmsUnitaryGroup}
+    \uses{lmm:kms-unitary-implementation, def:hall-10.11}
+    \leanok
+    $V(0) = \mathbf{1}$ and $V(s + t) = V(s)V(t)$ for $s, t \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-unitary-implementation, lmm:agree-on-dense-subspace}
+    For $x \in \mathcal{M}$, $V(0)x\Omega = \alpha_0(x)\Omega = x\Omega$ and $V(s)V(t)x\Omega = \alpha_s(\alpha_t(x))\Omega = \alpha_{s+t}(x)\Omega = V(s + t)x\Omega$ (Definition~\ref{def:one-parameter-aut}). The operators agree on the dense set $D$, so they are equal (Lemma~\ref{lmm:agree-on-dense-subspace}).
+\end{proof}
+
+\begin{lemma}[The Implementing Unitaries Fix $\Omega$]
+    \label{lmm:kms-unitary-fixes-omega}
+    \lean{Hilbert6.Modular.kmsUnitaryGroup_apply_vector}
+    \uses{lmm:kms-unitary-implementation}
+    \leanok
+    $V(t)\Omega = \Omega$ for every $t \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-unitary-implementation}
+    $V(t)\Omega = V(t)\mathbf{1}\Omega = \alpha_t(\mathbf{1})\Omega = \Omega$ (\texttt{map\_one}).
+\end{proof}
+
+\begin{lemma}[The Implementing Unitaries Implement the Flow]
+    \label{lmm:kms-unitary-covariance}
+    \lean{Hilbert6.Modular.kmsUnitaryGroup_covariance}
+    \uses{lmm:kms-unitary-implementation}
+    \leanok
+    For $x \in \mathcal{M}$ and $t \in \mathbb{R}$, $V(t)\,x = \alpha_t(x)\,V(t)$, that is, $V(t)\,x\,V(t)^* = \alpha_t(x)$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-unitary-implementation, lmm:agree-on-dense-subspace}
+    For $y \in \mathcal{M}$, $V(t)xy\Omega = \alpha_t(xy)\Omega = \alpha_t(x)\alpha_t(y)\Omega = \alpha_t(x)V(t)y\Omega$ (\texttt{map\_mul}). So the bounded operators $V(t)x$ and $\alpha_t(x)V(t)$ agree on the dense set $D$, and are equal (Lemma~\ref{lmm:agree-on-dense-subspace}). Multiply on the right by $V(t)^* = V(t)^{-1}$. In Lean this is \texttt{Hilbert6.GNS.gns\_operator\_covariance}, applied to $e(x) = x\Omega$.
+\end{proof}
+
+\begin{lemma}[The Implementing Group is Strongly Continuous]
+    \label{lmm:kms-unitary-continuous}
+    \lean{Hilbert6.Modular.isStronglyContinuous_kmsUnitaryGroup}
+    \uses{lmm:kms-unitary-implementation}
+    \leanok
+    For every $\psi \in \mathbf{H}$, $t \mapsto V(t)\psi$ is continuous.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-unitary-implementation, lmm:weak-continuity-implies-strong, def:kms-state, def:vector-state}
+    Let $\xi, \eta \in D$, say $\xi = a^*\Omega$ and $\eta = b\Omega$ with $a, b \in \mathcal{M}$. Then
+    \begin{align}
+        \left< \xi, V(t)\eta \right> = \left< a^*\Omega, \alpha_t(b)\Omega \right> = \left< \Omega, a\,\alpha_t(b)\Omega \right> = \omega(a\,\alpha_t(b)) = F(t)
+    \end{align}
+    for a KMS function $F$ of the pair $(a, b)$ (Lemma~\ref{lmm:kms-unitary-implementation}, \texttt{ContinuousLinearMap.adjoint\_inner\_left}). $F$ is continuous on $\Sigma_1 \supset \mathbb{R}$, so the matrix coefficient is continuous in $t$. $D$ is dense and each $V(t)$ is unitary, so Lemma~\ref{lmm:weak-continuity-implies-strong} applies.
+\end{proof}
+
+\begin{lemma}[The Generator of the Implementing Group]
+    \label{lmm:kms-generator}
+    \lean{Hilbert6.Modular.exists_kmsUnitaryGroup_eq_expUnitary}
+    \uses{lmm:kms-unitary-implementation, def:hall-9.5, def:exp-unitary-group}
+    \leanok
+    There is a self-adjoint operator $H$ on $\mathbf{H}$ with $V(t) = e^{itH}$ for every $t \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-unitary-group, lmm:kms-unitary-continuous, thrm:hall-10.15}
+    By Lemmas~\ref{lmm:kms-unitary-group} and~\ref{lmm:kms-unitary-continuous}, $V$ is a strongly continuous one-parameter unitary group (Definition~\ref{def:hall-10.11}). Stone's theorem (Theorem~\ref{thrm:hall-10.15}) gives its self-adjoint generator $H$ with $V(t) = e^{itH}$.
+\end{proof}
+
+From here on $H$ is the operator of Lemma~\ref{lmm:kms-generator}, $\mu^H$ is its spectral measure, and $\mu^H_\psi$ is the finite positive Borel measure $E \mapsto \left< \psi, \mu^H(E)\psi \right>$ (Theorem~\ref{thrm:projection-valued-measures-associated-measure}).
+
+\subsubsection{The Norm Identity and the Cores}
+
+\begin{lemma}[KMS Functions as Fourier--Stieltjes Transforms]
+    \label{lmm:kms-correlation-spectral}
+    \lean{Hilbert6.Modular.kmsFunction_eq_integral_spectralMeasure}
+    \uses{lmm:kms-generator, def:kms-state, def:spectral-measure}
+    \leanok
+    Let $b \in \mathcal{M}$, $\psi = b\Omega$, and let $F$ be a KMS function of the pair $(b^*, b)$. Then $\mu^H_\psi$ is a finite positive Borel measure and
+    \begin{align}
+        F(t) = \int_{\mathbb{R}} e^{it\lambda}\,d\mu^H_\psi(\lambda) \qquad (t \in \mathbb{R}).
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-unitary-implementation, prpstn:hall-10.1, lmm:functional-calculus-bounded, def:vector-state, thrm:projection-valued-measures-associated-measure}
+    $\mu^H_\psi$ is finite and positive by Theorem~\ref{thrm:projection-valued-measures-associated-measure}. $F(t) = \omega(b^*\alpha_t(b)) = \left< \Omega, b^*\alpha_t(b)\Omega \right> = \left< b\Omega, \alpha_t(b)\Omega \right> = \left< \psi, V(t)\psi \right>$ (Lemma~\ref{lmm:kms-unitary-implementation}; \texttt{ContinuousLinearMap.adjoint\_inner\_left}, $b^{**} = b$). As $V(t) = e^{itH} = f_t(H)$ with $f_t$ bounded, Proposition~\ref{prpstn:hall-10.1} and Lemma~\ref{lmm:functional-calculus-bounded} give $\left< \psi, f_t(H)\psi \right> = \int f_t \, d\mu^H_\psi$.
+\end{proof}
+
+\begin{lemma}[The KMS Function at $i$]
+    \label{lmm:kms-correlation-upper}
+    \lean{Hilbert6.Modular.kmsFunction_I_eq_norm_sq}
+    \uses{def:kms-state}
+    \leanok
+    Let $b \in \mathcal{M}$ and let $F$ be a KMS function of the pair $(b^*, b)$. Then $F(i) = \|b^*\Omega\|^2$.
+\end{lemma}
+\begin{proof}
+    \uses{def:vector-state, def:one-parameter-aut}
+    At the upper edge with $t = 0$, $F(i) = \omega(\alpha_0(b)\,b^*) = \omega(bb^*)$, as $\alpha_0 = \mathrm{id}$ (Definition~\ref{def:one-parameter-aut}), and $\omega(bb^*) = \left< \Omega, bb^*\Omega \right> = \left< b^*\Omega, b^*\Omega \right> = \|b^*\Omega\|^2$ (Definition~\ref{def:vector-state}; \texttt{ContinuousLinearMap.adjoint\_inner\_right}, \texttt{inner\_self\_eq\_norm\_sq\_to\_K}).
+\end{proof}
+
+\begin{lemma}[The KMS Norm Identity]
+    \label{lmm:kms-norm-identity}
+    \lean{Hilbert6.Modular.norm_expHalf_eq_norm_modularOperatorSqrt}
+    \uses{lmm:kms-generator, def:hall-10.5, def:modular-operator}
+    \leanok
+    For every $b \in \mathcal{M}$, $b\Omega \in \text{Dom}(e^{-H/2})$ and $\|e^{-H/2}b\Omega\| = \|\Delta^{1/2}b\Omega\|$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-correlation-spectral, lmm:kms-correlation-upper, lmm:fourier-stieltjes-strip, prpstn:hall-10.1, prpstn:hall-10.2, thrm:projection-valued-measures-associated-measure, lmm:modular-sqrt-on-algebra, thrm:modular-conjugation-polar, lmm:antiunitary-isometric}
+    Let $\psi = b\Omega$ and let $F$ be a KMS function of $(b^*, b)$; it is continuous and bounded on $\Sigma_1$ and holomorphic on $\Sigma^\circ_1$. $\mu^H_\psi$ is a finite positive Borel measure (Theorem~\ref{thrm:projection-valued-measures-associated-measure}), and by Lemmas~\ref{lmm:kms-correlation-spectral} (with Proposition~\ref{prpstn:hall-10.1}) and~\ref{lmm:kms-correlation-upper}, Lemma~\ref{lmm:fourier-stieltjes-strip} applies with $\beta = 1$ and $\mu = \mu^H_\psi$: $\int e^{-\lambda}\,d\mu^H_\psi = F(i) = \|b^*\Omega\|^2 < \infty$. Since $|\rho(\lambda)|^2 = e^{-\lambda}$, $\psi \in W_\rho = \text{Dom}(e^{-H/2})$ and $\|e^{-H/2}\psi\|^2 = \int e^{-\lambda}\,d\mu^H_\psi$ (Proposition~\ref{prpstn:hall-10.2}). Finally $\Delta^{1/2}b\Omega = Jb^*\Omega$ (Lemma~\ref{lmm:modular-sqrt-on-algebra}), and $J$ is antiunitary (Theorem~\ref{thrm:modular-conjugation-polar}), hence isometric (Lemma~\ref{lmm:antiunitary-isometric}).
+\end{proof}
+
+\begin{lemma}[$\mathcal{M}\Omega$ is a Core for $\Delta^{1/2}$]
+    \label{lmm:algebra-core-modular-sqrt}
+    \lean{Hilbert6.Modular.hasCore_modularOperatorSqrt}
+    \uses{def:core, def:modular-operator}
+    \leanok
+    $D = \mathcal{M}\Omega$ is a core for $\Delta^{1/2}$: for every $\chi \in \text{Dom}(\Delta^{1/2})$ there are $x_n \in \mathcal{M}$ with $x_n\Omega \to \chi$ and $\Delta^{1/2}x_n\Omega \to \Delta^{1/2}\chi$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:tomita-core, thrm:modular-conjugation-polar, lmm:modular-sqrt-on-algebra, thrm:modular-conjugation-involution, lmm:antiunitary-isometric}
+    $\text{Dom}(\Delta^{1/2}) = \text{Dom}(S)$ and $S = J\Delta^{1/2}$ (Theorem~\ref{thrm:modular-conjugation-polar}). By Lemma~\ref{lmm:tomita-core} there are $x_n \in \mathcal{M}$ with $x_n\Omega \to \chi$ and $x_n^*\Omega \to S\chi = J\Delta^{1/2}\chi$. $J$ is continuous (Lemma~\ref{lmm:antiunitary-isometric}) with $J(J\phi) = \phi$ (Theorem~\ref{thrm:modular-conjugation-involution}), so $\Delta^{1/2}x_n\Omega = Jx_n^*\Omega \to JJ\Delta^{1/2}\chi = \Delta^{1/2}\chi$ (Lemma~\ref{lmm:modular-sqrt-on-algebra}).
+\end{proof}
+
+\begin{lemma}[$\mathcal{M}\Omega$ is a Core for $e^{-H/2}$]
+    \label{lmm:kms-algebra-core-generator}
+    \lean{Hilbert6.Modular.hasCore_expHalf_kmsGenerator}
+    \uses{def:core, lmm:kms-generator, def:hall-10.5}
+    \leanok
+    $D = \mathcal{M}\Omega$ is a core for $e^{-H/2}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:invariant-subspace-core, lmm:kms-norm-identity, lmm:kms-unitary-implementation}
+    $D$ is a dense subspace (Definition~\ref{def:cyclic-separating-vector}), contained in $\text{Dom}(e^{-H/2})$ by Lemma~\ref{lmm:kms-norm-identity}, and invariant under $e^{itH} = V(t)$, since $V(t)x\Omega = \alpha_t(x)\Omega$ with $\alpha_t(x) \in \mathcal{M}$ (Lemma~\ref{lmm:kms-unitary-implementation}). Lemma~\ref{lmm:invariant-subspace-core} with $A = H$ applies.
+\end{proof}
+
+\subsubsection{The Theorem}
+
+\begin{lemma}[$e^{-H/2} = \Delta^{1/2}$]
+    \label{lmm:kms-exp-half-eq-modular-sqrt}
+    \lean{Hilbert6.Modular.expHalf_eq_modularOperatorSqrt}
+    \uses{lmm:kms-generator, def:hall-10.5, def:modular-operator}
+    \leanok
+    $e^{-H/2} = \Delta^{1/2}$, including equality of domains.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:fc-nonneg-positive, thrm:modular-operator-properties, lmm:kms-algebra-core-generator, lmm:algebra-core-modular-sqrt, lmm:kms-norm-identity, lmm:positive-equal-on-core}
+    $e^{-H/2} = \rho(H)$ and $\Delta^{1/2} = s(\Delta)$ are positive and self-adjoint by Lemma~\ref{lmm:fc-nonneg-positive}, since $\rho, s \ge 0$ and $H$ and $\Delta$ are self-adjoint (Theorem~\ref{thrm:modular-operator-properties}). $D$ is a core for both (Lemmas~\ref{lmm:kms-algebra-core-generator} and~\ref{lmm:algebra-core-modular-sqrt}), on which their norms agree (Lemma~\ref{lmm:kms-norm-identity}). Lemma~\ref{lmm:positive-equal-on-core} concludes.
+\end{proof}
+
+\begin{lemma}[$\Delta^{-it}$ as a Function of $\Delta^{1/2}$]
+    \label{lmm:modular-unitary-group-via-sqrt}
+    \lean{Hilbert6.Modular.functionalCalculus_modularOperatorSqrt_eq_modularUnitaryGroup}
+    \uses{def:modular-unitary-group, def:modular-operator, def:hall-10.5}
+    \leanok
+    For every $t \in \mathbb{R}$, $(f_t \circ \ell_2)(\Delta^{1/2}) = \Delta^{-it}$.
+\end{lemma}
+\begin{proof}
+    \uses{crllr:fc-of-fc, lmm:modular-unitary-group-fc, lmm:positive-spectral-support, thrm:modular-operator-properties, lmm:integral-ignores-null-sets}
+    By Corollary~\ref{crllr:fc-of-fc} with the real measurable $s$, $(f_t \circ \ell_2)(s(\Delta)) = (f_t \circ \ell_2 \circ s)(\Delta)$. For $\lambda \ge 0$, $\ell_2(\sqrt{\lambda}) = -\log\lambda$ (\texttt{Real.log\_sqrt}), so $(f_t \circ \ell_2 \circ s)(\lambda) = e^{-it\log\lambda} = e_{-t}(\lambda)$, with $e_t$ as in Lemma~\ref{lmm:modular-unitary-group-fc}. The two functions agree off $(-\infty, 0)$, which is $\mu^\Delta$-null because $\Delta$ is positive (Lemma~\ref{lmm:positive-spectral-support}, Theorem~\ref{thrm:modular-operator-properties}). So $(f_t \circ \ell_2 \circ s)(\Delta) = e_{-t}(\Delta) = \Delta^{-it}$ (Lemmas~\ref{lmm:integral-ignores-null-sets} and~\ref{lmm:modular-unitary-group-fc}).
+\end{proof}
+
+\begin{lemma}[The Implementing Group is $\Delta^{-it}$]
+    \label{lmm:kms-unitary-group-modular}
+    \lean{Hilbert6.Modular.kmsUnitaryGroup_eq_modularUnitaryGroup}
+    \uses{lmm:kms-unitary-implementation, def:modular-unitary-group}
+    \leanok
+    For every $t \in \mathbb{R}$, $V(t) = \Delta^{-it}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-generator, lmm:exp-group-via-exp-half, lmm:kms-exp-half-eq-modular-sqrt, lmm:modular-unitary-group-via-sqrt}
+    $V(t) = e^{itH}$ (Lemma~\ref{lmm:kms-generator}), which is $(f_t \circ \ell_2)(e^{-H/2})$ by Lemma~\ref{lmm:exp-group-via-exp-half}. By Lemma~\ref{lmm:kms-exp-half-eq-modular-sqrt} this is $(f_t \circ \ell_2)(\Delta^{1/2})$, which is $\Delta^{-it}$ by Lemma~\ref{lmm:modular-unitary-group-via-sqrt}.
+\end{proof}
+
+\begin{theorem}[Takesaki's Uniqueness Theorem]
+    \label{thrm:takesaki-kms-uniqueness}
+    \lean{Hilbert6.Modular.eq_modularAutomorphism_of_isKMSState}
+    \uses{def:kms-state, def:one-parameter-aut, def:modular-algebra, def:vector-state, def:modular-automorphism, def:cyclic-separating-vector, def:von-neumann-algebra-commutant-convention}
+    \leanok
+    Let $\mathcal{M}$ be a von Neumann algebra on $\mathbf{H}$ with a cyclic and separating vector $\Omega$ with $\|\Omega\| = 1$, let $\omega_\Omega$ be the vector state of $\Omega$ on the modular algebra, and let $\alpha$ be a one-parameter group of $*$-automorphisms of the modular algebra, not assumed continuous, such that $\omega_\Omega$ is a KMS state at inverse temperature $1$ for $\alpha$. Then $\alpha_t = \sigma_{-t}$ for every $t \in \mathbb{R}$.
+\end{theorem}
+\begin{proof}
+    \uses{lmm:kms-unitary-covariance, lmm:kms-unitary-group-modular, lmm:modular-unitary-group-props}
+    Let $x \in \mathcal{M}$ and $t \in \mathbb{R}$. By Lemmas~\ref{lmm:kms-unitary-covariance} and~\ref{lmm:kms-unitary-group-modular}, $\alpha_t(x) = V(t)\,x\,V(t)^* = \Delta^{-it}x(\Delta^{-it})^*$, and $(\Delta^{-it})^* = \Delta^{it}$ (Lemma~\ref{lmm:modular-unitary-group-props}). So $\alpha_t(x) = \Delta^{-it}x\Delta^{it} = \sigma_{-t}(x)$ (Definition~\ref{def:modular-automorphism}). Elements of the modular algebra are equal when their underlying operators are (\texttt{Subtype.ext}), and $*$-algebra equivalences are equal when they agree pointwise (\texttt{StarAlgEquiv.ext}).
+\end{proof}
+
+Together with Theorem~\ref{thrm:takesaki-kms}, Theorem~\ref{thrm:takesaki-kms-uniqueness} says that $\omega_\Omega$ is $(\alpha, 1)$-KMS if and only if $\alpha_t = \sigma_{-t}$ for every $t$. In particular every such $\alpha$ is implemented by the strongly continuous unitary group $t \mapsto \Delta^{-it}$.
