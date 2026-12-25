@@ -223,7 +223,7 @@ theorem modularUnitaryGroup_unitary_intertwine {M₁ M₂ : Set (H →L[ℂ] H)}
   have h2 := Submodule.mem_map_of_mem (f := Φ[V]) hmem
   rw [← hg, LinearPMap.mem_graph_iff] at h2
   obtain ⟨y, hy1, hy2⟩ := h2
-  simp only [LinearMap.toPMap_domain, LinearMap.prodMap_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.toPMap_domain, LinearMap.prodMap_apply, LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_toLinearEquiv, LinearIsometryEquiv.apply_symm_apply] at hy1 hy2
   rw [← hy2, ← hy1]
   rfl
@@ -251,7 +251,7 @@ theorem modularConjugation_unitary_intertwine {M₁ M₂ : Set (H →L[ℂ] H)} 
   rw [hG, Submodule.mem_map] at hmem
   obtain ⟨⟨a, b⟩, hab, he⟩ := hmem
   obtain ⟨⟨c, hc⟩, hca, hcb⟩ := (LinearPMap.mem_graph_iff _).1 hab
-  simp only [LinearMap.prodMap_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.prodMap_apply, LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_toLinearEquiv, Prod.mk.injEq] at he hca hcb
   obtain ⟨rfl, hb⟩ := he
   subst hca hcb

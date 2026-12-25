@@ -128,7 +128,7 @@ theorem eq_zero_of_commute_of_cyclic {S : Set (H →L[ℂ] H)} {Ω : H}
   have hRx : (⇑R) = fun _ => (0 : H) :=
     Continuous.ext_on hcyc R.continuous continuous_const hzero
   exact ContinuousLinearMap.ext fun x =>
-    (congrFun hRx x).trans (zero_apply x).symm
+    congrFun hRx x
 
 /-- **Statistical independence (Schlieder property) for spacelike curved regions.**
 If `Ω` is cyclic for the local observables of `B₁` - the role supplied in

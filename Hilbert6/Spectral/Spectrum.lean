@@ -123,7 +123,7 @@ Borel σ-algebra, are the subtype instances `Subtype.instMetricSpace`,
 Blueprint: lmm:spectrum-is-compact-metric-measurable
 -/
 theorem isCompact_spectrum (A : H →L[ℂ] H) : IsCompact (spectrum ℂ A) :=
-  spectrum.isCompact A
+  spectrum.isCompact ℂ A
 
 /--
 On a nonzero Hilbert space the spectrum of every bounded operator is non-empty.
@@ -147,14 +147,13 @@ contained in the closed disc of radius `‖A‖`.
 This is the only part of `prpstn:hall-7.5` that is not already `isCompact_spectrum`
 or `spectrum_nonempty`.
 
-`Nontrivial H` is carried because the bound `‖z‖ ≤ ‖A‖` on `σ(A)` is stated in
-Mathlib for a `NormOneClass` ring, and `‖1‖ = 1` in `𝓑(H)` needs `H ≠ {0}`. (On the
-zero space `𝓑(H)` is the zero ring, so `resolventSet ℂ A = ℂ` and the conclusion
-holds vacuously; the hypothesis is an artefact of the proof, not of the statement.)
+No `Nontrivial H` hypothesis is needed: Mathlib's bound `‖z‖ ≤ ‖A‖` on `σ(A)`
+(`spectrum.norm_le_norm_of_mem`) holds in every Banach algebra, and on the zero space
+`resolventSet ℂ A = ℂ`.
 
 Blueprint reference: `prpstn:hall-7.5`.
 -/
-theorem mem_resolventSet_of_norm_lt [Nontrivial H] (A : H →L[ℂ] H) {z : ℂ}
+theorem mem_resolventSet_of_norm_lt (A : H →L[ℂ] H) {z : ℂ}
     (hz : ‖A‖ < ‖z‖) : z ∈ resolventSet ℂ A := by
   have h : z ∉ spectrum ℂ A := fun hmem =>
     absurd (spectrum.norm_le_norm_of_mem hmem) (not_le.mpr hz)
@@ -167,7 +166,7 @@ Blueprint reference: `prpstn:resolvent-holomorphy-and-neumann-series` (part 1,
 openness).
 -/
 theorem isOpen_resolventSet (A : H →L[ℂ] H) : IsOpen (resolventSet ℂ A) :=
-  spectrum.isOpen_resolventSet A
+  _root_.isOpen_resolventSet ℂ A
 
 /--
 Near every point of the resolvent set, the resolvent is given by an operator-norm

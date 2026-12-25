@@ -382,7 +382,7 @@ open Hilbert6 Spectral Unbounded in
 ```leanOutput checkDirectSum
 Hilbert6.Spectral.Unbounded.isEssentiallySelfAdjoint_of_isDirectSumOperator.{u_2, u_3} {ι : Type u_2} {G : ι → Type u_3}
   [(i : ι) → NormedAddCommGroup (G i)] [(i : ι) → InnerProductSpace ℂ (G i)] [∀ (i : ι), CompleteSpace (G i)]
-  {A : (i : ι) → G i →L[ℂ] G i} {T : ↥(lp G 2) →ₗ.[ℂ] ↥(lp G 2)} (hA : ∀ (i : ι), IsSelfAdjoint (A i))
+  {A : (i : ι) → G i →L[ℂ] G i} {T : lp G 2 →ₗ.[ℂ] lp G 2} (hA : ∀ (i : ι), IsSelfAdjoint (A i))
   (hT : IsDirectSumOperator A T) : IsEssentiallySelfAdjoint T
 ```
 
@@ -583,7 +583,7 @@ open Hilbert6 Spectral Unbounded in
 
 ```leanOutput checkCayleyPVM
 Hilbert6.Spectral.Unbounded.pmapIntegral_cayleyPVM_id.{u_1} {H : Type u_1} [NormedAddCommGroup H]
-  [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H] {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A) {B U : H →L[ℂ] H}
+  [InnerProductSpace ℂ H] [CompleteSpace H] {A : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A) {B U : H →L[ℂ] H}
   (hU : IsCayleyTransform A B U) {μU : ProjectionValuedMeasure (↑(spectrum ℂ U)) H}
   (hμU : (μU.integral fun u => ↑u) = U) : (pmapIntegral (cayleyPVM μU) fun x => ↑x) = A
 ```

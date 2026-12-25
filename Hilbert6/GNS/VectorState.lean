@@ -29,7 +29,7 @@ theorem exists_vectorFunctional (𝔄 : StarSubalgebra ℂ (H →L[ℂ] H)) {Ω 
     ∃ ω : 𝔄 →L[ℂ] ℂ, (∀ x : 𝔄, ω x = ⟪Ω, (x : H →L[ℂ] H) Ω⟫_ℂ) ∧ ‖ω‖ ≤ 1 ∧
       ∀ x : 𝔄, 0 ≤ ω (star x * x) := by
   refine ⟨(innerSL ℂ Ω).comp ((ContinuousLinearMap.apply ℂ H Ω).comp
-    { toLinearMap := 𝔄.subtype.toAlgHom.toLinearMap, cont := continuous_subtype_val }),
+    { toLinearMap := 𝔄.subtype.toAlgHom.toLinearMap, cont := continuous_subtypeVal }),
     fun _ => rfl, ?_, fun x => ?_⟩
   · refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => ?_
     change ‖⟪Ω, (x : H →L[ℂ] H) Ω⟫_ℂ‖ ≤ 1 * ‖x‖
@@ -66,7 +66,7 @@ Blueprint: def:vector-state -/
 noncomputable def vectorState (𝔄 : StarSubalgebra ℂ (H →L[ℂ] H)) [IsClosed (𝔄 : Set (H →L[ℂ] H))]
     (Ω : H) (hΩ : ‖Ω‖ = 1) : State 𝔄 where
   toContinuousLinearMap := (innerSL ℂ Ω).comp ((ContinuousLinearMap.apply ℂ H Ω).comp
-    { toLinearMap := 𝔄.subtype.toAlgHom.toLinearMap, cont := continuous_subtype_val })
+    { toLinearMap := 𝔄.subtype.toAlgHom.toLinearMap, cont := continuous_subtypeVal })
   isPositive x := by
     obtain ⟨ω, hω, -, hpos⟩ := exists_vectorFunctional 𝔄 hΩ
     change 0 ≤ ⟪Ω, ((star x * x : 𝔄) : H →L[ℂ] H) Ω⟫_ℂ

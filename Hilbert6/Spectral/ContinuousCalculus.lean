@@ -229,7 +229,7 @@ l ↦ p(l) bundled as a `ContinuousMap`.
 Blueprint: the restricted polynomials of prpstn:hall-8.3
 -/
 noncomputable def polyOn (A : H →L[ℂ] H) (p : Polynomial ℝ) : C(spectrum ℝ A, ℝ) :=
-  ⟨fun l => p.eval (l : ℝ), p.continuous.comp continuous_subtype_val⟩
+  ⟨fun l => p.eval (l : ℝ), p.continuous.comp continuous_subtypeVal⟩
 
 /--
 The real continuous functional calculus f ↦ f(A) of a self-adjoint bounded operator A.
@@ -431,9 +431,8 @@ theorem integral_assocMeasure {A : H →L[ℂ] H} (hA : IsSelfAdjoint A) (ψ : H
           (isSelfAdjoint_realCalculus hA f).isSymmetric ψ ψ
     exact ((Complex.conj_eq_iff_re).mp hconj).symm
   have hint : (∫ l, f l ∂(assocMeasure hA ψ) : ℝ) = (⟪ψ, realCalculus hA f ψ⟫_ℂ).re := by
-    letI : CompactlySupportedContinuousMapClass C(spectrum ℝ A, ℝ) (spectrum ℝ A) ℝ :=
-      CompactlySupportedContinuousMapClass.of_compactSpace C(spectrum ℝ A, ℝ)
-    let g : CompactlySupportedContinuousMap (spectrum ℝ A) ℝ := f
+    let g : CompactlySupportedContinuousMap (spectrum ℝ A) ℝ :=
+      CompactlySupportedContinuousMap.continuousMapEquiv f
     have hg : g.toContinuousMap = f := by
       ext x
       rfl

@@ -109,7 +109,7 @@ theorem unitaryCommutes_of_graph_map_eq (V : H ≃ₗᵢ[ℂ] H) {A : H →ₗ.[
     obtain ⟨p, hp, hpe⟩ := Submodule.mem_map.1 hm
     obtain ⟨⟨z, hz⟩, h1, h2⟩ := (A.mem_graph_iff).1 hp
     obtain ⟨e1, e2⟩ := Prod.ext_iff.1 hpe
-    simp only [LinearMap.prodMap_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.prodMap_apply, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.coe_toLinearEquiv] at e1 e2
     have hz' : V.symm x = z := by rw [← e1, V.symm_apply_apply]; exact h1.symm
     subst hz'

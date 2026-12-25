@@ -135,7 +135,7 @@ Blueprint reference: `lmm:hall-10.22`.
 theorem spectralRadius_mul_le_of_commute {A B : H →L[ℂ] H} (h : Commute A B) :
     spectralRadius ℂ (A * B) ≤ spectralRadius ℂ A * spectralRadius ℂ B := by
   have hfin : ∀ C : H →L[ℂ] H, spectralRadius ℂ C ≠ ⊤ := fun C =>
-    ((spectralRadius_le_nnNorm C).trans_lt ENNReal.coe_lt_top).ne
+    ((spectralRadius_le_nnNorm ℂ C).trans_lt ENNReal.coe_lt_top).ne
   refine le_of_tendsto_of_tendsto' (spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius _)
     (ENNReal.Tendsto.mul (spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius A)
       (Or.inr (hfin B)) (spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius B)
@@ -195,7 +195,7 @@ noncomputable def pvmOperator {Y : Set ℂ} (μ : ProjectionValuedMeasure Y H) :
 theorem coe_mem_bddMeasurable {Y : Set ℂ} (hY : IsCompact Y) :
     (fun y : Y => (y : ℂ)) ∈ BddMeasurable Y := by
   obtain ⟨C, hC⟩ := hY.isBounded.exists_norm_le
-  exact ⟨measurable_subtype_coe, C, fun y => hC y y.2⟩
+  exact ⟨measurable_subtypeVal, C, fun y => hC y y.2⟩
 
 /-- The indicator function of a measurable set is bounded and measurable. -/
 theorem indicator_one_mem_bddMeasurable {X : Type*} [MeasurableSpace X] {E : Set X}
@@ -282,7 +282,7 @@ theorem spectralSubspace_ne_bot {Y : Set ℂ} (hY : IsCompact Y)
   classical
   intro hbot
   set U' : Set Y := {y : Y | (y : ℂ) ∈ U}
-  have hU' : MeasurableSet U' := measurable_subtype_coe hU.measurableSet
+  have hU' : MeasurableSet U' := measurable_subtypeVal hU.measurableSet
   have hμ : μ U' = 0 := by
     ext ψ
     have hmem : μ U' ψ ∈ spectralSubspace μ U' := ⟨ψ, rfl⟩
@@ -296,7 +296,7 @@ theorem spectralSubspace_ne_bot {Y : Set ℂ} (hY : IsCompact Y)
       (⟨measurable_const, ‖lam₀‖, fun _ => le_rfl⟩ : (fun _ : Y => lam₀) ∈ BddMeasurable Y)
   have hg : g ∈ BddMeasurable Y := by
     refine ⟨Measurable.ite hU' measurable_const
-      ((measurable_subtype_coe.sub_const _).inv), ε⁻¹, fun y => ?_⟩
+      ((measurable_subtypeVal.sub_const _).inv), ε⁻¹, fun y => ?_⟩
     by_cases hy : (y : ℂ) ∈ U
     · simp [g, hy, hε.le]
     · have hd : ε ≤ ‖(y : ℂ) - lam₀‖ := by
@@ -966,7 +966,7 @@ Blueprint reference: `thrm:continuous-functional-calculus-normal` (the defining 
 -/
 theorem normalCalculus_mvPolyOn {A : H →L[ℂ] H} (hA : IsStarNormal A)
     (p : MvPolynomial (Fin 2) ℂ) : normalCalculus hA (mvPolyOn A p) = mvApply A p := by
-  set ι : C(spectrum ℂ A, ℂ) := ⟨fun lam => (lam : ℂ), continuous_subtype_val⟩
+  set ι : C(spectrum ℂ A, ℂ) := ⟨fun lam => (lam : ℂ), continuous_subtypeVal⟩
   have h : mvPolyOn A p = ∑ d ∈ p.support, p.coeff d • (ι ^ d 0 * star ι ^ d 1) := by
     ext lam
     simp [mvPolyOn, mvEvalConj, ι, mul_assoc]
@@ -1056,7 +1056,7 @@ Blueprint reference: `thrm:continuous-functional-calculus-normal` (Property 5).
 -/
 theorem normalCalculus_one_and_id {A : H →L[ℂ] H} (hA : IsStarNormal A) :
     normalCalculus hA 1 = 1 ∧
-      normalCalculus hA ⟨fun lam => (lam : ℂ), continuous_subtype_val⟩ = A :=
+      normalCalculus hA ⟨fun lam => (lam : ℂ), continuous_subtypeVal⟩ = A :=
   ⟨map_one _, cfcHom_id hA⟩
 
 /--

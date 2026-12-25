@@ -60,9 +60,11 @@ private theorem fc_indicator_bdd {E : Set X} (hE : MeasurableSet E) :
 
 private theorem fc_memLp_two_iff {F : X → ℂ} (hF : Measurable F) (ν : Measure X) :
     MemLp F 2 ν ↔ ∫⁻ x, ‖F x‖ₑ ^ (2 : ℝ) ∂ν < ∞ :=
-  ⟨fun h => lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top h,
-    fun h => (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top
-        hF.aestronglyMeasurable).2 h⟩
+  ⟨fun h => lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top
+      h.eLpNorm_lt_top,
+    fun h => (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+      ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top
+        hF.aestronglyMeasurable).2 h)⟩
 
 private theorem fc_pmap_congr {f f' : X → ℂ} (e : f = f') {x : H}
     (hx : x ∈ integralDomain μ f) (hx' : x ∈ integralDomain μ f') :

@@ -487,12 +487,13 @@ def integralDomain (f : X → ℂ) : Submodule ℂ H where
     intro φ ψ hφ hψ
     simp only [Set.mem_ofPred_eq] at *
     have hsum : MemLp f 2 (μ.assoc φ + μ.assoc ψ) := by
-      rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero
+      rw [memLp_iff, inhmgELpNorm_eq_eLpNorm one_le_two,
+        eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero
         ENNReal.ofNat_ne_top (hφ.aestronglyMeasurable.add_measure hψ.aestronglyMeasurable),
         lintegral_add_measure]
       exact ENNReal.add_lt_top.2
-        ⟨lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hφ,
-          lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hψ⟩
+        ⟨lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hφ.eLpNorm_lt_top,
+          lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hψ.eLpNorm_lt_top⟩
     exact hsum.of_measure_le_smul (by norm_num) (assoc_add_le μ φ ψ)
   zero_mem' := by simp [assoc_zero]
   smul_mem' := by
@@ -1126,7 +1127,8 @@ theorem pmapIntegral_sub_smul_integral_inv {f : X → ℂ} (hf : Measurable f)
     exact add_le_add_right (mul_le_mul_of_nonneg_left (hgb x) (norm_nonneg c)) 1
   set ψ := μ.integral g η
   have hψ : ψ ∈ integralDomain μ f := by
-    rw [mem_integralDomain, memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero
+    rw [mem_integralDomain, memLp_iff, inhmgELpNorm_eq_eLpNorm one_le_two,
+        eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero
         ENNReal.ofNat_ne_top hf.aestronglyMeasurable,
       lintegral_assoc_integral_apply μ hg η (hf.eNorm.pow_const _)]
     refine lt_of_le_of_lt (lintegral_mono fun x => ?_ :

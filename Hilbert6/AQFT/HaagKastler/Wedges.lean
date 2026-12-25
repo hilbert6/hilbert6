@@ -558,7 +558,7 @@ theorem isContinuousOneParameterSubgroup_wedgeBoost :
   have hc : Continuous fun s : ℝ =>
       LinearMap.toContinuousLinearMap (boostMatrix s : SpacetimeModel →ₗ[ℝ] SpacetimeModel) := by
     refine continuous_clm_apply.2 fun x => ?_
-    simp only [LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_coe, boostMatrix_apply]
+    simp only [LinearMap.coe_toContinuousLinearMap', LinearEquiv.coe_toLinearMap, boostMatrix_apply]
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
     fin_cases i <;>
       simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,

@@ -358,7 +358,7 @@ theorem tomitaOperator_eq_symm_conj_invSqrt {M : Set (H →L[ℂ] H)} {Ω : H}
   · change _ = (modularConjugation hM hΩ C hC).symm ((modularConjugation hM hΩ C hC)
       ((modularOperatorSqrt hM hΩ C hC).inverse ⟨_, h₂⟩))
     rw [LinearIsometryEquiv.symm_apply_apply,
-      LinearPMap.inverse_apply_eq hf (key ψ h₁).symm]
+      LinearPMap.inverse_apply_eq hf h₂ _ (key ψ h₁).symm]
 
 /--
 With `P = J Δ^{-1/2} J⁻¹`, `P` is positive and self-adjoint, `C J⁻¹` is unitary, and

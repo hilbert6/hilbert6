@@ -1,16 +1,19 @@
 name = "hilbert6-web"
 version = "0.1.0"
 defaultTargets = ["Site", "generate-site", "Tutorial", "generate-tutorial", "Manual", "generate-manual"]
+# Verso, Mathlib and hilbert6 mix module-system and non-module files; this suppresses Lake's
+# warning for each such import.
+allowNonModules = true
 
 [[require]]
 name = "verso"
 git = "https://github.com/leanprover/verso.git"
-rev = "v4.36.0"
+rev = "v4.37.0"
 
 [[require]]
 name = "versowebcomponents"
 git = "https://github.com/leanprover/verso-web-components.git"
-rev = "v4.36.0"
+rev = "v4.37.0"
 
 [[require]]
 name = "hilbert6"
