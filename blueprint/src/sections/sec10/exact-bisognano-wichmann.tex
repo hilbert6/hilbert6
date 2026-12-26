@@ -1,0 +1,282 @@
+\section{Exact Bisognano--Wichmann from Passivity}\label{sctn:exact-bw-passivity}
+
+This section proves exact Bisognano--Wichmann for the right wedge, $\Delta_{W_R}^{it} = U(b(-2\pi t))$, from two physical hypotheses on a covariant vacuum representation: the vacuum is unique (Definition~\ref{def:unique-vacuum}), and it is passive for the boosts of the wedge, in the infinitesimal sense of Definition~\ref{def:infinitesimal-passivity}: no small operation inside the wedge lowers the energy of a uniformly accelerated observer below that of the vacuum (Definition~\ref{def:wedge-passivity}). Modular covariance (MC) is not assumed. The theorem (\ref{thrm:exact-bw-passivity}) therefore removes the internal symmetry $Z$ of BW-a (\ref{thrm:bisognano-wichmann-internal}) without the split property and without compactness. The physical idea is that of B.~Kuckert, \emph{Covariant thermodynamics of quantum systems: passivity, semipassivity, and the Unruh effect}, Ann.\ Phys.\ 295 (2002) 216--229, Proposition~6.1.
+
+The proof has four steps. The theorem of Pusz and Woronowicz (\ref{thrm:pusz-woronowicz}) applies to $(R(W_R), \Omega, t \mapsto U(b(t)))$, the uniqueness hypothesis being supplied by the unique vacuum through a Mautner argument (Subsection~\ref{sbsctn:boost-invariant-vectors}). Kuckert obtains this uniqueness instead from the translations along the edge of the wedge and Buchholz--Fredenhagen's Proposition~2.2; the Mautner argument needs only the spectrum condition and the boost--translation relations already in the library. The trivial alternative of Theorem~\ref{thrm:pusz-woronowicz} and the trace ($\beta = 0$) are excluded unless $\mathbf{H} = \mathbb{C}\Omega$ (Subsection~\ref{sbsctn:bw-exclusions}). A KMS state at $\beta > 0$ identifies the modular group with the boosts by Takesaki's uniqueness theorem, and the remaining unitary commutes with $R(W_R)$ and fixes $\Omega$, so it is $\mathbf{1}$. Finally Borchers' theorem, through Theorem~\ref{thrm:wedge-modular-translations}, fixes $\beta = 2\pi$ (Subsection~\ref{sbsctn:bw-from-kms}).
+
+\emph{Setting.} Throughout this section $(\pi, \Omega, U)$ is a covariant vacuum representation (\ref{def:covariant-vacuum-representation}), $\pi$ is weakly additive in the von Neumann sense (\ref{def:weak-additivity-von-neumann}), and $\|\Omega\| = 1$. $\mathcal{M} = R(W_R)$ is the right wedge algebra (\ref{def:region-algebra}), for which $\Omega$ is cyclic and separating (\ref{thrm:wedge-cyclic-separating}); $\Delta^{it} = \Delta_{W_R}^{it}$ and $J = J_{W_R}$ are its modular unitary group and modular conjugation, and $\sigma_t$ its modular automorphisms (\ref{def:modular-automorphism}). $U(a) = U(\mathrm{translationSub}(a))$ for $a \in \mathbb{R}^4$, $b(s) = (\Lambda(s), 0)$ is the boost (\ref{def:wedge-boost}, \ref{def:boost-matrix}), $l_\pm = (1, \pm 1, 0, 0)$, and $e_0, \dots, e_3$ is the standard basis, so $e_0 = \frac{1}{2}(l_+ + l_-)$. $V_b(t) = U(b(t))$, $K_b$ is its generator, and $\alpha^b_t = \mathrm{Ad}\,V_b(t)$ is the flow of Definition~\ref{def:pw-flow} on the modular algebra of $\mathcal{M}$.
+
+\subsection{Unique Vacuum and Wedge Passivity}\label{sbsctn:bw-hypotheses}
+
+\begin{definition}[Unique Vacuum]
+    \label{def:unique-vacuum}
+    \uses{def:covariant-vacuum-representation, def:future-timelike-translation}
+    A covariant vacuum representation $(\pi, \Omega, U)$ has a \emph{unique vacuum} if every $\psi \in \mathbf{H}$ with $U(\mathrm{translationSub}(a))\psi = \psi$ for all $a \in \mathbb{R}^4$ is a scalar multiple of $\Omega$.
+\end{definition}
+
+This is the standard uniqueness of the vacuum. It is a separate predicate, not a field of Definition~\ref{def:covariant-vacuum-representation}, so the results that do not use it (BW-a, Reeh--Schlieder, wedge cyclicity) keep their hypotheses. It involves only $U$ and $\Omega$, and it is not irreducibility of $\pi$; under locality and positive energy the two are equivalent, which is not formalized. Here it supplies the clustering hypothesis of Pusz and Woronowicz (Definition~\ref{def:flow-unique-invariant}).
+
+\begin{lemma}[The Boosts as a Flow on the Wedge Algebra]
+    \label{lmm:boost-flow-setting}
+    \uses{def:covariant-vacuum-representation, def:wedge-boost, def:hall-10.11, def:region-algebra}
+    $V_b$ is a strongly continuous one-parameter unitary group with $V_b(t)\mathcal{M}V_b(t)^* = \mathcal{M}$ and $V_b(t)\Omega = \Omega$ for all $t$. So $(\mathcal{M}, \Omega, V_b)$ satisfies the setting of Section~\ref{sctn:passive-states}.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:boost-group-law, lmm:boost-continuous-subgroup, lmm:translation-unitaries, thrm:region-algebra-covariance, lmm:boost-preserves-wedge, thrm:wedge-cyclic-separating}
+    The group law is Lemma~\ref{lmm:boost-group-law} with the group law of $U$, and $V_b(t)^* = V_b(t)^{-1} = U(b(t)^{-1})$ (\ref{lmm:translation-unitaries}). Strong continuity is the continuity clause for the continuous one-parameter subgroup $b$ (\ref{lmm:boost-continuous-subgroup}). $V_b(t)\mathcal{M}V_b(t)^* = R(b(t)W_R) = \mathcal{M}$ by Theorem~\ref{thrm:region-algebra-covariance} and Lemma~\ref{lmm:boost-preserves-wedge}, and $V_b(t)\Omega = \Omega$ by invariance. $\Omega$ is a cyclic and separating unit vector by Theorem~\ref{thrm:wedge-cyclic-separating}.
+\end{proof}
+
+\begin{definition}[Wedge Passivity]
+    \label{def:wedge-passivity}
+    \uses{def:infinitesimal-passivity, def:covariant-vacuum-representation, def:wedge-boost, def:region-algebra, lmm:boost-flow-setting}
+    $(\pi, \Omega, U)$ is \emph{passive for the right wedge} if $(R(W_R), \Omega, t \mapsto U(b(t)))$ is infinitesimally passive (\ref{def:infinitesimal-passivity}): $\left< A\Omega, K_bA\Omega \right> \ge 0$ for every self-adjoint $A \in R(W_R)$ smooth for $\alpha^b$.
+\end{definition}
+
+The direction of the flow is fixed by the conventions of Definition~\ref{def:boost-matrix}. $\Lambda(t)(0, 1, 0, 0) = (\sinh t, \cosh t, 0, 0)$, so $t \mapsto b(t)$ moves the points of $W_R$ to the future for increasing $t$, and $K_b$ is the energy of the observer accelerated along these orbits. Exact Bisognano--Wichmann reads $\Delta^{it} = U(b(-2\pi t)) = e^{-2\pi itK_b}$, that is $\Delta = e^{-2\pi K_b}$; by Lemma~\ref{lmm:pw-kms-of-line} this is KMS at $\beta = 2\pi$ for $\alpha^b$, which agrees with Takesaki's theorem (\ref{thrm:takesaki-kms}: KMS at $1$ for $t \mapsto \sigma_{-t} = \alpha^b_{2\pi t}$). The joint spectrum then lies on $\lambda = -2\pi\varepsilon$, inside $\Sigma^{\mathrm{passive}}$ (\ref{thrm:pw-spectral-inclusion}). Passivity for the reversed flow $t \mapsto U(b(-t))$ would instead select the left wedge.
+
+\subsection{Boost-Invariant Vectors}\label{sbsctn:boost-invariant-vectors}
+
+\begin{lemma}[A Unitary with $\left< \psi, X\psi \right> = \|\psi\|^2$ Fixes $\psi$]
+    \label{lmm:invariant-of-inner-eq-norm}
+    \uses{def:unitary-operator}
+    If $X$ is unitary and $\left< \psi, X\psi \right> = \|\psi\|^2$, then $X\psi = \psi$.
+\end{lemma}
+\begin{proof}
+    $\|X\psi - \psi\|^2 = \|X\psi\|^2 - 2\operatorname{Re}\left< \psi, X\psi \right> + \|\psi\|^2 = 0$ (\texttt{norm\_sub\_sq}, \texttt{LinearIsometryEquiv.norm\_map}).
+\end{proof}
+
+\begin{lemma}[Dilation-Invariant Continuous Functions are Constant]
+    \label{lmm:dilation-invariant-limit}
+    Let $X$ be a topological space with Hausdorff topology, $f : \mathbb{R} \to X$ continuous at $0$, and $a \in \mathbb{R}$ with $f(a) = f(e^{s}a)$ for every $s \in \mathbb{R}$. Then $f(a) = f(0)$.
+\end{lemma}
+\begin{proof}
+    As $s \to -\infty$, $e^sa \to 0$ (\texttt{Real.tendsto\_exp\_atBot}), so $f(e^sa) \to f(0)$; the left side does not depend on $s$ (\texttt{tendsto\_nhds\_unique}, \texttt{tendsto\_const\_nhds}).
+\end{proof}
+
+\begin{lemma}[Lightlike Correlations of a Boost-Invariant Vector]
+    \label{lmm:boost-invariant-lightlike-correlation}
+    \uses{def:covariant-vacuum-representation, def:wedge-boost}
+    If $V_b(s)\psi = \psi$ for all $s$, then for all $a, s \in \mathbb{R}$,
+    \begin{align}
+        \left< \psi, U(a\,l_+)\psi \right> = \left< \psi, U(e^{-s}a\,l_+)\psi \right>, \qquad \left< \psi, U(a\,l_-)\psi \right> = \left< \psi, U(e^{s}a\,l_-)\psi \right>.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:translation-unitaries, lmm:boost-light-cone}
+    $\left< \psi, U(a\,l_\pm)\psi \right> = \left< V_b(s)\psi, U(a\,l_\pm)V_b(s)\psi \right> = \left< \psi, U(b(-s))U(a\,l_\pm)U(b(-s))^{-1}\psi \right>$, and $U(b(-s))U(a\,l_\pm)U(b(-s))^{-1} = U(\Lambda(-s)a\,l_\pm) = U(e^{\mp s}a\,l_\pm)$ (\ref{lmm:translation-unitaries}, \ref{lmm:boost-light-cone}).
+\end{proof}
+
+\begin{lemma}[Mautner: Boost-Invariant Vectors are Lightlike-Invariant]
+    \label{lmm:mautner-lightlike}
+    \uses{def:covariant-vacuum-representation, def:wedge-boost}
+    If $V_b(s)\psi = \psi$ for all $s$, then $U(a\,l_+)\psi = U(a\,l_-)\psi = \psi$ for all $a \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:boost-invariant-lightlike-correlation, lmm:dilation-invariant-limit, lmm:translation-flow-continuous-subgroup, lmm:translation-unitaries, lmm:invariant-of-inner-eq-norm}
+    $f_\pm(c) = \left< \psi, U(c\,l_\pm)\psi \right>$ is continuous, since $c \mapsto U(c\,l_\pm)\psi = U(\mathrm{translationFlow}(l_\pm)(c))\psi$ is (continuity clause, \ref{lmm:translation-flow-continuous-subgroup}, \ref{lmm:translation-unitaries}). By Lemma~\ref{lmm:boost-invariant-lightlike-correlation}, $f_\pm(a) = f_\pm(e^sa)$ for every $s$ (replacing $s$ by $-s$ for $l_+$), so $f_\pm(a) = f_\pm(0) = \|\psi\|^2$ (\ref{lmm:dilation-invariant-limit}). Lemma~\ref{lmm:invariant-of-inner-eq-norm} concludes.
+\end{proof}
+
+\begin{lemma}[Gluing across the Real Axis]
+    \label{lmm:half-plane-glue-entire}
+    Let $F, G : \mathbb{C} \to \mathbb{C}$ be continuous and bounded on $\{\operatorname{Im}w \ge 0\}$ and holomorphic on $\{\operatorname{Im}w > 0\}$, with $F(t) = G(-t)$ for every $t \in \mathbb{R}$. Then $H(w) = F(w)$ for $\operatorname{Im}w \ge 0$, $H(w) = G(-w)$ for $\operatorname{Im}w < 0$, is entire and bounded.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:horizontal-line-removable, lmm:strip-reflection-continuous}
+    $H$ is continuous, by \texttt{ContinuousOn.if} as in Lemma~\ref{lmm:strip-reflection-continuous}, since the two pieces agree on $\mathbb{R}$. It is holomorphic off $\mathbb{R}$ ($w \mapsto G(-w)$ by \texttt{DifferentiableOn.comp}), hence entire by Lemma~\ref{lmm:horizontal-line-removable} with $\ell = 0$; it is bounded by the bounds of $F$ and $G$.
+\end{proof}
+
+\begin{lemma}[A Liouville Lemma for Two Half-Planes]
+    \label{lmm:half-plane-liouville}
+    \uses{lmm:half-plane-glue-entire}
+    Under the hypotheses of Lemma~\ref{lmm:half-plane-glue-entire}, $F(t) = F(0)$ for every $t \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:half-plane-glue-entire}
+    The glued function $H$ is entire and bounded (\ref{lmm:half-plane-glue-entire}), hence constant by Liouville (\texttt{Differentiable.apply\_eq\_apply\_of\_bounded}), and $H(t) = F(t)$ on $\mathbb{R}$.
+\end{proof}
+
+\begin{lemma}[Reflected Positive-Energy Orbits are Trivial]
+    \label{lmm:positive-energy-reflected-invariant}
+    \uses{def:positive-energy}
+    Let $V_1, V_2$ have positive energy and $\psi \in \mathbf{H}$ with $V_1(t)\psi = V_2(-t)\psi$ for all $t$. Then $V_1(t)\psi = \psi$ for all $t$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:positive-energy-extension-operators, lmm:positive-energy-extension-holomorphic, lmm:positive-energy-extension-strongly-continuous, lmm:half-plane-liouville, lmm:invariant-of-inner-eq-norm}
+    Let $\widetilde V_k$ be the contractive extensions to the closed upper half-plane and $F_k(w) = \left< \psi, \widetilde V_k(w)\psi \right>$: continuous, bounded by $\|\psi\|^2$, holomorphic inside, with $F_k(t) = \left< \psi, V_k(t)\psi \right>$ (\ref{lmm:positive-energy-extension-operators}, \ref{lmm:positive-energy-extension-holomorphic}, \ref{lmm:positive-energy-extension-strongly-continuous}). The hypothesis gives $F_1(t) = F_2(-t)$, so $F_1(t) = F_1(0) = \|\psi\|^2$ (\ref{lmm:half-plane-liouville}), and Lemma~\ref{lmm:invariant-of-inner-eq-norm} concludes.
+\end{proof}
+
+\begin{lemma}[Transverse Lightlike Orbits of a Time-Invariant Vector]
+    \label{lmm:transverse-translation-reflection}
+    \uses{def:covariant-vacuum-representation}
+    Let $k \in \{2, 3\}$, $n = e_0 + e_k$ and $m = e_0 - e_k$. If $U(t\,e_0)\psi = \psi$ for all $t$, then $U(tn)\psi = U(-tm)\psi$ for all $t$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:translation-unitaries}
+    $tn = -tm + 2t\,e_0$, so $U(tn)\psi = U(-tm)U(2t\,e_0)\psi = U(-tm)\psi$ (\ref{lmm:translation-unitaries}).
+\end{proof}
+
+\begin{lemma}[Time-Invariant Vectors are Invariant under Transverse Translations]
+    \label{lmm:time-invariant-transverse}
+    \uses{def:covariant-vacuum-representation, def:positive-energy}
+    If $U(t\,e_0)\psi = \psi$ for all $t$, then $U(t\,e_k)\psi = \psi$ for all $t$ and $k = 2, 3$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:closed-forward-cone-iff-norm, lmm:translation-unitaries, lmm:transverse-translation-reflection, lmm:positive-energy-reflected-invariant}
+    $n = e_0 + e_k$ and $m = e_0 - e_k$ are nonzero and lie in $\overline{V}_+$ (\ref{lmm:closed-forward-cone-iff-norm}), so $t \mapsto U(tn)$ and $t \mapsto U(tm)$ have positive energy (spectrum condition, \ref{lmm:translation-unitaries}). By Lemmas~\ref{lmm:transverse-translation-reflection} and~\ref{lmm:positive-energy-reflected-invariant}, $U(tn)\psi = \psi$, so $U(t\,e_k)\psi = U(tn)U(-t\,e_0)\psi = \psi$.
+\end{proof}
+
+\begin{lemma}[Lightlike-Invariant Vectors are Translation-Invariant]
+    \label{lmm:lightlike-invariant-translation-invariant}
+    \uses{def:covariant-vacuum-representation}
+    If $U(a\,l_+)\psi = U(a\,l_-)\psi = \psi$ for all $a \in \mathbb{R}$, then $U(x)\psi = \psi$ for all $x \in \mathbb{R}^4$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:translation-unitaries, lmm:time-invariant-transverse, lmm:translation-light-cone-factorisation}
+    $U(t\,e_0) = U(\frac{t}{2}l_+)U(\frac{t}{2}l_-)$ (\ref{lmm:translation-unitaries}) fixes $\psi$, so $U(t\,e_2)$ and $U(t\,e_3)$ fix $\psi$ (\ref{lmm:time-invariant-transverse}), and so does $U(x_\perp) = U(x^2e_2)U(x^3e_3)$. Lemma~\ref{lmm:translation-light-cone-factorisation} gives $U(x) = U(\alpha\,l_+)U(\beta\,l_-)U(x_\perp)$.
+\end{proof}
+
+\begin{lemma}[The Vacuum is the Only Boost-Invariant Vector]
+    \label{lmm:boost-unique-invariant}
+    \uses{def:unique-vacuum, def:flow-unique-invariant, lmm:boost-flow-setting}
+    If $(\pi, \Omega, U)$ has a unique vacuum, then $\Omega$ is the unique invariant vector of $V_b$ (\ref{def:flow-unique-invariant}).
+\end{lemma}
+\begin{proof}
+    \uses{lmm:mautner-lightlike, lmm:lightlike-invariant-translation-invariant, def:unique-vacuum}
+    A $V_b$-invariant vector is invariant under the lightlike translations (\ref{lmm:mautner-lightlike}), hence under all translations (\ref{lmm:lightlike-invariant-translation-invariant}), hence a multiple of $\Omega$ (\ref{def:unique-vacuum}).
+\end{proof}
+
+\begin{lemma}[Trivial Lightlike Translations Force $\mathbf{H} = \mathbb{C}\Omega$]
+    \label{lmm:trivial-lightlike-trivial-space}
+    \uses{def:unique-vacuum}
+    If $(\pi, \Omega, U)$ has a unique vacuum and $U(t\,l_+) = U(t\,l_-) = \mathbf{1}$ for all $t$, then $\mathbf{H} = \mathbb{C}\Omega$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:lightlike-invariant-translation-invariant}
+    Every vector is invariant under the lightlike translations, hence under all translations (\ref{lmm:lightlike-invariant-translation-invariant}), hence in $\mathbb{C}\Omega$.
+\end{proof}
+
+\subsection{The Trivial Case and the Exclusion of Traces}\label{sbsctn:bw-exclusions}
+
+\begin{lemma}[The Trivial Case $\mathbf{H} = \mathbb{C}\Omega$]
+    \label{lmm:trivial-space-trivial-modular}
+    \uses{def:covariant-vacuum-representation, def:modular-unitary-group}
+    If $\mathbf{H} = \mathbb{C}\Omega$, then $U(g) = \mathbf{1}$ for every $g$ and $\Delta^{it} = \mathbf{1}$ for every $t$; in particular $\Delta^{it} = U(b(-2\pi t))$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:modular-unitary-group-fixes-omega}
+    A linear operator fixing $\Omega$ is $\mathbf{1}$ on $\mathbb{C}\Omega$. $U(g)\Omega = \Omega$ by invariance, and $\Delta^{it}\Omega = \Omega$ (\ref{lmm:modular-unitary-group-fixes-omega}).
+\end{proof}
+
+\begin{lemma}[A Trivial Modular Group Trivializes the Lightlike Translations]
+    \label{lmm:trivial-modular-trivial-lightlike}
+    \uses{def:modular-unitary-group, def:covariant-vacuum-representation}
+    If $\Delta^{is} = \mathbf{1}$ for all $s$, then $U(t\,l_+) = U(t\,l_-) = \mathbf{1}$ for all $t$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:wedge-modular-translations, lmm:boost-light-cone, lmm:dilation-invariant-limit, lmm:translation-flow-continuous-subgroup, lmm:translation-unitaries}
+    By Theorem~\ref{thrm:wedge-modular-translations} and Lemma~\ref{lmm:boost-light-cone}, $U(t\,l_+) = \Delta^{is}U(t\,l_+)\Delta^{-is} = U(e^{-2\pi s}t\,l_+)$ and $U(t\,l_-) = U(e^{2\pi s}t\,l_-)$ for every $s$. Lemma~\ref{lmm:dilation-invariant-limit} for $c \mapsto U(c\,l_\pm)\psi$, continuous by \ref{lmm:translation-flow-continuous-subgroup} and \ref{lmm:translation-unitaries}, gives $U(t\,l_\pm)\psi = U(0)\psi = \psi$.
+\end{proof}
+
+\begin{lemma}[The Vacuum is not KMS at $\beta = 0$ for the Boosts]
+    \label{lmm:wedge-kms-zero-excluded}
+    \uses{def:unique-vacuum, def:kms-state, lmm:boost-flow-setting, def:vector-state}
+    If $(\pi, \Omega, U)$ has a unique vacuum and $\mathbf{H} \ne \mathbb{C}\Omega$, then $\omega_\Omega$ is not KMS at inverse temperature $0$ for $\alpha^b$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:pw-flow-one-parameter, lmm:trace-modular-trivial, lmm:trivial-modular-trivial-lightlike, lmm:trivial-lightlike-trivial-space}
+    At $\beta = 0$ and $t = 0$ the KMS condition gives $\omega(xy) = F(0) = \omega(yx)$ for all $x, y \in \mathcal{M}$, as $\alpha^b_0 = \mathrm{id}$ (\ref{lmm:pw-flow-one-parameter}). By Lemma~\ref{lmm:trace-modular-trivial}, $\Delta^{is} = \mathbf{1}$; by Lemma~\ref{lmm:trivial-modular-trivial-lightlike} the lightlike translations are trivial; and Lemma~\ref{lmm:trivial-lightlike-trivial-space} gives $\mathbf{H} = \mathbb{C}\Omega$.
+\end{proof}
+
+\subsection{From KMS to the Boosts, and the Temperature}\label{sbsctn:bw-from-kms}
+
+\begin{lemma}[Takesaki's Uniqueness for the Boosts]
+    \label{lmm:wedge-kms-takesaki}
+    \uses{def:kms-state, lmm:boost-flow-setting, def:modular-automorphism}
+    If $\beta > 0$ and $\omega_\Omega$ is KMS at inverse temperature $\beta$ for $\alpha^b$, then $V_b(\beta t)\,x\,V_b(\beta t)^* = \Delta^{-it}x\Delta^{it}$ for every $x \in \mathcal{M}$ and $t \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-time-rescaling, lmm:pw-flow-one-parameter, thrm:takesaki-kms-uniqueness, thrm:wedge-cyclic-separating}
+    By Lemma~\ref{lmm:kms-time-rescaling}, $\omega_\Omega$ is KMS at $1$ for the one-parameter group $t \mapsto \alpha^b_{\beta t}$ (\ref{lmm:pw-flow-one-parameter}). Takesaki's uniqueness theorem (\ref{thrm:takesaki-kms-uniqueness}), applicable by Theorem~\ref{thrm:wedge-cyclic-separating}, gives $\alpha^b_{\beta t} = \sigma_{-t}$.
+\end{proof}
+
+\begin{lemma}[An Operator in the Commutant Fixing $\Omega$ is $\mathbf{1}$]
+    \label{lmm:commutant-fixing-vacuum-trivial}
+    \uses{def:von-neumann-algebra-commutant-convention, def:cyclic-vector}
+    Let $\Omega$ be cyclic for $\mathcal{M}$ and $X \in \mathcal{M}'$ with $X\Omega = \Omega$. Then $X = \mathbf{1}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:agree-on-dense-subspace}
+    $Xx\Omega = xX\Omega = x\Omega$ for $x \in \mathcal{M}$, and $\mathcal{M}\Omega$ is dense (\ref{lmm:agree-on-dense-subspace}).
+\end{proof}
+
+\begin{lemma}[KMS for the Boosts Identifies the Modular Group]
+    \label{lmm:wedge-kms-boost}
+    \uses{def:kms-state, lmm:boost-flow-setting, def:modular-unitary-group}
+    If $\beta > 0$ and $\omega_\Omega$ is KMS at inverse temperature $\beta$ for $\alpha^b$, then $\Delta^{it} = U(b(-\beta t))$ for every $t$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:wedge-kms-takesaki, lmm:commutant-fixing-vacuum-trivial, lmm:modular-unitary-group-props, lmm:modular-unitary-group-fixes-omega, lmm:boost-group-law, lmm:translation-unitaries, thrm:wedge-cyclic-separating}
+    Let $X = \Delta^{it}V_b(\beta t)$, a unitary. By Lemma~\ref{lmm:wedge-kms-takesaki} and $\Delta^{it}\Delta^{-it} = \mathbf{1}$ (\ref{lmm:modular-unitary-group-props}), $XxX^* = x$ for $x \in \mathcal{M}$, so $X \in \mathcal{M}'$; and $X\Omega = \Omega$ (invariance, \ref{lmm:modular-unitary-group-fixes-omega}). By Lemma~\ref{lmm:commutant-fixing-vacuum-trivial}, $X = \mathbf{1}$, so $\Delta^{it} = V_b(\beta t)^{-1} = U(b(-\beta t))$ (\ref{lmm:boost-group-law}, \ref{lmm:translation-unitaries}). No split property, compactness or duality is used.
+\end{proof}
+
+\begin{lemma}[Lightlike Translations Trivial on an Interval are Trivial]
+    \label{lmm:lightlike-trivial-of-interval}
+    \uses{def:covariant-vacuum-representation}
+    Let $l \in \mathbb{R}^4$ and $c_0 \ne 0$ with $U(c\,l) = \mathbf{1}$ for every $c$ between $0$ and $c_0$. Then $U(c\,l) = \mathbf{1}$ for every $c \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:translation-unitaries}
+    $G = \{ c \mid U(c\,l) = \mathbf{1} \}$ is an additive subgroup of $\mathbb{R}$ (\ref{lmm:translation-unitaries}); with inverses it contains $[-|c_0|, |c_0|]$, a neighbourhood of $0$. So $G$ is open (\texttt{AddSubgroup.isOpen\_of\_mem\_nhds}), hence closed (\texttt{AddSubgroup.isClosed\_of\_isOpen}), and nonempty, so $G = \mathbb{R}$ by connectedness (\texttt{IsClopen.eq\_univ}).
+\end{proof}
+
+\begin{lemma}[A Wrong Temperature Trivializes a Lightlike Direction]
+    \label{lmm:wedge-temperature-direction}
+    \uses{def:modular-unitary-group, def:wedge-boost, def:covariant-vacuum-representation}
+    Let $\beta > 0$, $\beta \ne 2\pi$, and $\Delta^{it} = U(b(-\beta t))$ for every $t$. Then $U(c\,l_+) = U(c\,l_-) = \mathbf{1}$ for every $c \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:wedge-modular-translations, lmm:translation-unitaries, lmm:boost-light-cone, lmm:lightlike-trivial-of-interval}
+    By Theorem~\ref{thrm:wedge-modular-translations} and Lemma~\ref{lmm:translation-unitaries}, $U(\Lambda(-2\pi s)a) = \Delta^{is}U(a)\Delta^{-is} = U(\Lambda(-\beta s)a)$ for all $s$ and $a$. With $a = l_\pm$ (\ref{lmm:boost-light-cone}), $U(c_\pm(s)\,l_\pm) = \mathbf{1}$ for $c_\pm(s) = e^{\mp 2\pi s} - e^{\mp\beta s}$. As $\beta \ne 2\pi$, $c_\pm(0) = 0 \ne c_\pm(1)$ (\texttt{Real.exp\_injective}), and by the intermediate value theorem (\texttt{intermediate\_value\_uIcc}) $c_\pm$ takes every value between $0$ and $c_\pm(1)$. Lemma~\ref{lmm:lightlike-trivial-of-interval} concludes.
+\end{proof}
+
+\begin{lemma}[The Temperature is $\beta = 2\pi$]
+    \label{lmm:wedge-temperature}
+    \uses{def:unique-vacuum, def:modular-unitary-group, def:wedge-boost}
+    Let $(\pi, \Omega, U)$ have a unique vacuum, $\mathbf{H} \ne \mathbb{C}\Omega$, $\beta > 0$ and $\Delta^{it} = U(b(-\beta t))$ for every $t$. Then $\beta = 2\pi$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:wedge-temperature-direction, lmm:trivial-lightlike-trivial-space}
+    If $\beta \ne 2\pi$, both lightlike translation groups are trivial (\ref{lmm:wedge-temperature-direction}), and Lemma~\ref{lmm:trivial-lightlike-trivial-space} gives $\mathbf{H} = \mathbb{C}\Omega$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Exact Bisognano--Wichmann from Passivity]
+    \label{thrm:exact-bw-passivity}
+    \uses{def:covariant-vacuum-representation, def:weak-additivity-von-neumann, def:unique-vacuum, def:wedge-passivity, def:region-algebra, def:right-wedge, def:modular-unitary-group, def:wedge-boost, def:kms-state, lmm:wedge-kms-boost}
+    Let $(\pi, \Omega, U)$ be a covariant vacuum representation with $\pi$ weakly additive in the von Neumann sense and $\|\Omega\| = 1$, with a unique vacuum (\ref{def:unique-vacuum}) and passive for the right wedge (\ref{def:wedge-passivity}). Then the modular unitary group of $(R(W_R), \Omega)$ is
+    \begin{align}
+        \Delta_{W_R}^{it} = U(b(-2\pi t)) \qquad (t \in \mathbb{R}).
+    \end{align}
+    In particular $\omega_\Omega$ is KMS at inverse temperature $2\pi$ for the boosts $\alpha^b$ of $W_R$. Conversely, in any covariant vacuum representation as in the setting, KMS at $2\pi$ for $\alpha^b$ implies $\Delta_{W_R}^{it} = U(b(-2\pi t))$ (\ref{lmm:wedge-kms-boost}).
+\end{theorem}
+\begin{proof}
+    \uses{lmm:trivial-space-trivial-modular, lmm:boost-flow-setting, lmm:boost-unique-invariant, thrm:pusz-woronowicz, lmm:wedge-kms-zero-excluded, lmm:wedge-kms-boost, lmm:wedge-temperature, lmm:pw-kms-of-line}
+    If $\mathbf{H} = \mathbb{C}\Omega$, apply Lemma~\ref{lmm:trivial-space-trivial-modular}. Otherwise, by Lemmas~\ref{lmm:boost-flow-setting} and~\ref{lmm:boost-unique-invariant}, Theorem~\ref{thrm:pusz-woronowicz} applies to $(R(W_R), \Omega, V_b)$: either $V_b \equiv \mathbf{1}$, which forces $\mathbf{H} = \mathbb{C}\Omega$, or $\omega_\Omega$ is KMS for $\alpha^b$ at some $\beta \in [0, \infty)$. $\beta = 0$ is excluded by Lemma~\ref{lmm:wedge-kms-zero-excluded}. So $\beta > 0$, $\Delta^{it} = U(b(-\beta t))$ by Lemma~\ref{lmm:wedge-kms-boost}, and $\beta = 2\pi$ by Lemma~\ref{lmm:wedge-temperature}. The KMS statement is Lemma~\ref{lmm:pw-kms-of-line}.
+\end{proof}
+
+The Lean docstring of Theorem~\ref{thrm:exact-bw-passivity} records:
+
+\begin{quote}
+    \textbf{Extension:} Kuckert's Proposition~6.1 assumes passivity of the vacuum for one wedge; here only its second-order consequence (P) for the boosts of $W_R$ is assumed (Definition~\ref{def:wedge-passivity}). That passivity implies (P) is Pusz--Woronowicz's Theorem~2.1 and (3.1)--(3.4) in their norm-continuous setting, which is not formalized.
+\end{quote}
+
+\begin{corollary}[Passivity Trivializes the Wedge Modular Defect]
+    \label{crllr:exact-bw-defect-trivial}
+    \uses{thrm:exact-bw-passivity, def:wedge-modular-defect}
+    Under the hypotheses of Theorem~\ref{thrm:exact-bw-passivity}, for every antiunitary $C$ with $C(C\phi) = \phi$ for all $\phi$, the wedge modular defect $Z(t) = \Delta^{it}U(b(2\pi t))$ formed with the reference conjugation $C$ (\ref{def:wedge-modular-defect}) is $\mathbf{1}$ for every $t$.
+\end{corollary}
+\begin{proof}
+    \uses{thrm:exact-bw-passivity, lmm:boost-group-law, thrm:modular-objects-independent-of-c}
+    $\Delta^{it}$ does not depend on $C$ (\ref{thrm:modular-objects-independent-of-c}), so $Z(t) = U(b(-2\pi t))U(b(2\pi t)) = U(b(0)) = \mathbf{1}$ by Theorem~\ref{thrm:exact-bw-passivity}, Lemma~\ref{lmm:boost-group-law} and the group law of $U$.
+\end{proof}
+
+\emph{Remarks.} Theorem~\ref{thrm:exact-bw-passivity} assumes no modular covariance, no split property and no duality; compare BW-a (\ref{thrm:bisognano-wichmann-internal}), which assumes (MC) and leaves the internal symmetry $Z$. Kuckert's Proposition~6.1 assumes passivity for one wedge with respect to a generator $K_1$ strongly commuting with the momenta along the edge, and obtains uniqueness of the invariant vector from Buchholz--Fredenhagen; here the generator is that of the given boosts, and uniqueness comes from the unique vacuum by the Mautner argument of Subsection~\ref{sbsctn:boost-invariant-vectors}. The temperature $2\pi$ (the Unruh temperature in units of the acceleration) is not assumed: it is forced by Borchers' theorem through Theorem~\ref{thrm:wedge-modular-translations}. Proposition~\ref{prpstn:pw-dichotomy} already gives $\Delta^{it} = V_b(-\beta t)$ inside the proof of Theorem~\ref{thrm:pusz-woronowicz}; the proof above passes through the KMS condition so that its last two steps depend only on KMS for the boosts, whatever its source.

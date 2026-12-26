@@ -1,0 +1,453 @@
+\subsection{Spectral Supports}\label{sbsctn:arveson-support}
+
+The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woronowicz localize operators in the spectrum of the $\mathbb{R}^2$-action $(t, \tau) \mapsto \mathrm{Ad}(U(t)\Delta^{i\tau})$ by Arveson's spectral theory (conditions (a)--(c), p.~288) and use three facts (A)--(C) whose proofs they omit, citing Arveson and Connes. Here the spectral support is defined by the action on spectral subspaces, separately for each of the two commuting groups. With this definition (B) and (C) are immediate, and the work is in (A).
+
+\begin{definition}[Spectral Support]
+    \label{def:arveson-spectral-support}
+    \uses{def:spectral-measure, lmm:modular-log-self-adjoint}
+    Let $A$ be self-adjoint, $C \subseteq \mathbb{R}$ compact and $Q \in \mathcal{B}(\mathbf{H})$. $Q$ has \emph{$A$-spectral support in $C$} if $E_A(T)\,Q\,E_A(S) = 0$ for all Borel sets $S, T \subseteq \mathbb{R}$ that are \emph{$C$-separated}: there is $\delta > 0$ with $|t - s - c| \ge \delta$ for all $t \in T$, $s \in S$, $c \in C$. For compact $C_1, C_2$, $\operatorname{Sp}Q \subseteq C_1 \times C_2$ means that $Q$ has $K$-spectral support in $C_1$ and $L$-spectral support in $C_2$.
+\end{definition}
+
+\begin{lemma}[Bounded Test Sets Suffice]
+    \label{lmm:arveson-support-bounded-test}
+    \uses{def:arveson-spectral-support}
+    If $E_A(T)QE_A(S) = 0$ for all bounded $C$-separated Borel $S, T$, then $Q$ has $A$-spectral support in $C$.
+\end{lemma}
+\begin{proof}
+    \uses{def:projection-valued-measure}
+    $S_n = S \cap [-n, n]$ and $T_n = T \cap [-n, n]$ are bounded and $C$-separated, and $E_A(S_n) \to E_A(S)$, $E_A(T_n) \to E_A(T)$ strongly by countable additivity (\ref{def:projection-valued-measure}). With $E_A(T_n)QE_A(S_n)\psi - E_A(T)QE_A(S)\psi = E_A(T_n)Q(E_A(S_n) - E_A(S))\psi + (E_A(T_n) - E_A(T))QE_A(S)\psi$ the limit is $0$.
+\end{proof}
+
+\begin{lemma}[Fourier Inversion in the Convention of the Setting]
+    \label{lmm:fourier-inversion-convention}
+    For $h \in \mathcal{S}(\mathbb{R})$, $\hat h \in \mathcal{S}(\mathbb{R})$ and $h(y) = \frac{1}{2\pi}\int \hat h(a)\,e^{-iya}\,da$ for every $y$. Conversely, for every $\varphi \in \mathcal{S}(\mathbb{R})$ the function $g(y) = \frac{1}{2\pi}\int \varphi(a)e^{-iya}\,da$ lies in $\mathcal{S}(\mathbb{R})$ and $\hat g = \varphi$.
+\end{lemma}
+\begin{proof}
+    $\hat h = \mathcal{F}h \circ m$ with $m(\lambda) = -\lambda/2\pi$, which is Schwartz (\texttt{SchwartzMap.fourierTransformCLM}, and \texttt{SchwartzMap.compCLMOfContinuousLinearEquiv} for the linear equivalence $m$). Mathlib's inversion theorem (\texttt{Continuous.fourierInv\_fourier\_eq}, \texttt{Continuous.fourier\_fourierInv\_eq}) and the substitution $a = -2\pi\xi$ (\texttt{integral\_comp\_mul\_left}) give both identities.
+\end{proof}
+
+\begin{lemma}[Smooth Bumps]
+    \label{lmm:smooth-bump}
+    For compact $S \subseteq \mathbb{R}$ and $\delta > 0$ there is a smooth $\varphi : \mathbb{R} \to [0, 1]$ with $\varphi = 1$ on $S$ and $\varphi = 0$ off $S^\delta$; in particular $\varphi$ has compact support.
+\end{lemma}
+\begin{proof}
+    The smooth Urysohn lemma (\texttt{exists\_contMDiffMap\_zero\_one\_of\_isClosed}) for the disjoint closed sets $S$ and $\mathbb{R} \setminus S^\delta$ gives $\varphi$. Its support lies in the bounded set $S^\delta$ (\texttt{Bornology.IsBounded.thickening}), so it is compact.
+\end{proof}
+
+\begin{lemma}[Smooth Bumps are Fourier Transforms of Schwartz Functions]
+    \label{lmm:smooth-bump-fourier}
+    For compact $S \subseteq \mathbb{R}$ and $\delta > 0$ there is $g \in \mathcal{S}(\mathbb{R})$ such that $\hat g$ is real, $0 \le \hat g \le 1$, $\hat g = 1$ on $S$ and $\hat g = 0$ off $S^\delta$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:smooth-bump, lmm:fourier-inversion-convention}
+    Let $\varphi$ be the bump of Lemma~\ref{lmm:smooth-bump}; it is smooth with compact support, hence Schwartz (\texttt{HasCompactSupport.toSchwartzMap}). Lemma~\ref{lmm:fourier-inversion-convention} gives $g \in \mathcal{S}(\mathbb{R})$ with $\hat g = \varphi$.
+\end{proof}
+
+\begin{lemma}[The Fourier Kernel as a Double Integral]
+    \label{lmm:fourier-kernel-integral}
+    Let $f, g, h \in \mathcal{S}(\mathbb{R})$ and $\kappa(u, w) = \int h(u - x)f(x)g(x + w)\,dx$. Then
+    \begin{align}
+        \kappa(u, w) = \frac{1}{4\pi^2}\iint \hat h(a)\,\hat g(b)\,\hat f(a - b)\,e^{-i(ua + wb)}\,da\,db.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:fourier-inversion-convention}
+    Insert $h(u - x) = \frac{1}{2\pi}\int \hat h(a)e^{-i(u - x)a}\,da$ and $g(x + w) = \frac{1}{2\pi}\int \hat g(b)e^{-i(x + w)b}\,db$ (\ref{lmm:fourier-inversion-convention}). The triple integrand is bounded by $|\hat h(a)||f(x)||\hat g(b)|$, integrable on $\mathbb{R}^3$, so Fubini (\texttt{integral\_integral\_swap}) moves the $x$-integral inside, where $\int f(x)e^{ix(a - b)}\,dx = \hat f(a - b)$.
+\end{proof}
+
+\begin{lemma}[A Vanishing Fourier Kernel]
+    \label{lmm:fourier-kernel-vanishes}
+    Let $f, g, h \in \mathcal{S}(\mathbb{R})$ with $\hat h(a)\,\hat g(b)\,\hat f(a - b) = 0$ for all $a, b \in \mathbb{R}$. Then $\kappa(u, w) = \int h(u - x)f(x)g(x + w)\,dx = 0$ for all $u, w \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:fourier-kernel-integral}
+    The integrand of Lemma~\ref{lmm:fourier-kernel-integral} vanishes identically (\texttt{integral\_zero}).
+\end{proof}
+
+\begin{lemma}[Separated Supports Kill the Kernel]
+    \label{lmm:separated-kernel-support}
+    \uses{def:arveson-spectral-support}
+    Let $S, T$ be $C$-separated with constant $\delta$, and let $\hat g = 0$ off $\overline S^{\delta/3}$, $\hat h = 0$ off $\overline T^{\delta/3}$ and $\hat f = 0$ off $C$. Then $\hat h(a)\hat g(b)\hat f(a - b) = 0$ for all $a, b$.
+\end{lemma}
+\begin{proof}
+    The closures $\overline S$, $\overline T$ are again $C$-separated with constant $\delta$ (\texttt{closure\_minimal}, continuity of $(t, s) \mapsto |t - s - c|$). If the product were nonzero, then $a - b \in C$, and there would be $t \in \overline T$, $s \in \overline S$ with $|a - t| < \delta/3$, $|b - s| < \delta/3$, so $|t - s - (a - b)| < 2\delta/3 < \delta$.
+\end{proof}
+
+\begin{lemma}[The Sandwich Integrand is Integrable]
+    \label{lmm:flow-smoothing-triple-integrable}
+    \uses{def:hall-10.11}
+    Let $V$ be a strongly continuous one-parameter unitary group, $Q \in \mathcal{B}(\mathbf{H})$, $f, g, h \in \mathcal{S}(\mathbb{R})$ and $\xi \in \mathbf{H}$. Then $(x, y, z) \mapsto h(y)f(x)g(z)\,V(x + y)QV(z - x)\xi$ is Bochner integrable on $\mathbb{R}^3$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:bochner-integral}
+    The integrand is continuous, by strong continuity and boundedness of $V$ and $Q$, hence strongly measurable (\texttt{Continuous.aestronglyMeasurable}). Its norm is at most $\|Q\|\|\xi\|\,|h(y)f(x)g(z)|$, and $(x, y, z) \mapsto f(x)h(y)g(z)$ is integrable as a product of integrable functions (\texttt{MeasureTheory.Integrable.mul\_prod}, twice; Schwartz functions are integrable, \texttt{SchwartzMap.integrable}). Conclude with \texttt{Integrable.mono'}.
+\end{proof}
+
+\begin{lemma}[A Sandwiched Smoothing as a Triple Integral]
+    \label{lmm:flow-smoothing-triple-integral}
+    \uses{def:flow-smoothing, def:hall-10.5, lmm:flow-smoothing-triple-integrable}
+    Let $V(t) = e^{itA}$, $Q \in \mathcal{B}(\mathbf{H})$, $f, g, h \in \mathcal{S}(\mathbb{R})$ and $\xi \in \mathbf{H}$. The integral over $\mathbb{R}^3$ of the integrable map of Lemma~\ref{lmm:flow-smoothing-triple-integrable} is $\hat h(A)\,Q^V_f\,\hat g(A)\xi$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:flow-smoothing-triple-integrable, lmm:fourier-average-fc, thrm:bochner-integral, lmm:unitary-group-inner-adjoint}
+    By Lemma~\ref{lmm:fourier-average-fc}, $\hat g(A)\xi = \int g(z)V(z)\xi\,dz$ and $\hat h(A)\eta = \int h(y)V(y)\eta\,dy$. Passing the bounded operators $V(x)QV(x)^*$ and $V(y)$ through the integrals (\texttt{ContinuousLinearMap.integral\_comp\_comm}) and using $V(x)^*V(z) = V(z - x)$, the iterated integral is the stated one; Fubini (\texttt{integral\_prod}) identifies it with the integral over $\mathbb{R}^3$.
+\end{proof}
+
+\begin{lemma}[The Kernel of a Sandwiched Smoothing]
+    \label{lmm:flow-smoothing-kernel}
+    \uses{def:flow-smoothing, def:hall-10.5, lmm:fourier-kernel-vanishes, lmm:flow-smoothing-triple-integral}
+    In the situation of Lemma~\ref{lmm:flow-smoothing-triple-integral}, with $\kappa$ as in Lemma~\ref{lmm:fourier-kernel-vanishes},
+    \begin{align}
+        \hat h(A)\,Q^V_f\,\hat g(A)\xi = \iint \kappa(u, w)\,V(u)QV(w)\xi\,du\,dw.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:flow-smoothing-triple-integral}
+    The linear map $(x, y, z) \mapsto (x, u, w) = (x, x + y, z - x)$ of $\mathbb{R}^3$ has determinant $1$ and preserves Lebesgue measure (\texttt{MeasureTheory.Measure.map\_linearMap\_addHaar\_eq\_smul\_addHaar}). Changing variables in Lemma~\ref{lmm:flow-smoothing-triple-integral} (\texttt{MeasurePreserving.integral\_comp}) and integrating out $x$ first (\texttt{integral\_prod}) gives the claim, since $h(y)g(z) = h(u - x)g(x + w)$.
+\end{proof}
+
+\begin{lemma}[Smoothings are Spectrally Localized]
+    \label{lmm:flow-smoothing-spectral-support}
+    \uses{def:flow-smoothing, def:arveson-spectral-support}
+    Let $V(t) = e^{itA}$ and $f \in \mathcal{S}(\mathbb{R})$ with $\hat f = 0$ off a compact set $C$. Then $Q^V_f$ has $A$-spectral support in $C$ for every $Q \in \mathcal{B}(\mathbf{H})$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:arveson-support-bounded-test, lmm:smooth-bump-fourier, lmm:separated-kernel-support, lmm:fourier-kernel-vanishes, lmm:flow-smoothing-kernel, lmm:fc-bounded-left-composition}
+    By Lemma~\ref{lmm:arveson-support-bounded-test} let $S, T$ be bounded and $C$-separated with constant $\delta$. Lemma~\ref{lmm:smooth-bump-fourier} for $\overline S$ and $\overline T$ with $\delta/3$ gives $g, h$ with $\hat g = 1$ on $S$ and $\hat h = 1$ on $T$. By Lemmas~\ref{lmm:separated-kernel-support}, \ref{lmm:fourier-kernel-vanishes} and~\ref{lmm:flow-smoothing-kernel}, $\hat h(A)Q^V_f\hat g(A) = 0$. Since $E_A(S) = \hat g(A)E_A(S)$ and $E_A(T) = E_A(T)\hat h(A)$ (\ref{lmm:fc-bounded-left-composition}), $E_A(T)Q^V_fE_A(S) = 0$.
+\end{proof}
+
+\begin{lemma}[Spectral Supports under Commuting Operations]
+    \label{lmm:arveson-support-transport}
+    \uses{def:arveson-spectral-support, def:flow-smoothing}
+    Let $Q$ have $A$-spectral support in $C$, and let $V$ be a strongly continuous one-parameter unitary group whose operators commute with every $E_A(B)$. Then $V(t)QV(t)^*$ and $Q^V_f$ have $A$-spectral support in $C$. In particular, if $\operatorname{Sp}Q \subseteq C_1 \times C_2$, then $\operatorname{Sp}\alpha_t(Q) \subseteq C_1 \times C_2$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:flow-smoothing-commuting, lmm:pw-groups-commute-fc}
+    $E_A(T)V(t)QV(t)^*E_A(S) = V(t)E_A(T)QE_A(S)V(t)^* = 0$, and $E_A(T)Q^V_fE_A(S) = (E_A(T)QE_A(S))^V_f = 0$ by Lemma~\ref{lmm:flow-smoothing-commuting}. $U(t)$ commutes with $E_K(\cdot)$ ($f_t1_I = 1_If_t$) and with $E_L(\cdot)$ (\ref{lmm:pw-groups-commute-fc}).
+\end{proof}
+
+\begin{lemma}[A Vector in a Spectral Box]
+    \label{lmm:arveson-a-vector}
+    \uses{def:pw-joint-spectrum}
+    If $(\varepsilon_0, \lambda_0) \in \Sigma$ and $I \ni \varepsilon_0$, $J' \ni \lambda_0$ are open intervals, then $E_K(I)E_L(J')Q_0\Omega \ne 0$ for some $Q_0 \in \mathcal{M}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:agree-on-dense-subspace, def:pw-joint-spectrum}
+    $E_K(I)E_L(J') \ne 0$ by Definition~\ref{def:pw-joint-spectrum}. If it vanished on the dense subspace $\mathcal{M}\Omega$ ($\Omega$ is cyclic), it would vanish (\ref{lmm:agree-on-dense-subspace}).
+\end{proof}
+
+\begin{lemma}[The Double Smoothing]
+    \label{lmm:arveson-a-double-smoothing}
+    \uses{def:flow-smoothing}
+    Let $Q_0 \in \mathcal{M}$, $f_1, f_2$ integrable, $Q_2 = (Q_0)^{\Delta}_{f_2}$ the smoothing along $\tau \mapsto \Delta^{i\tau} = e^{i\tau L}$, and $Q = (Q_2)^U_{f_1}$. Then $Q \in \mathcal{M}$ and $Q\Omega = \hat f_1(K)\hat f_2(L)Q_0\Omega$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:flow-smoothing-in-algebra, lmm:flow-smoothing-vacuum, thrm:tomita, lmm:modular-unitary-group-props, lmm:modular-unitary-group-fixes-omega}
+    $\tau \mapsto \Delta^{i\tau}$ is a strongly continuous one-parameter unitary group (\ref{lmm:modular-unitary-group-props}) normalizing $\mathcal{M}$ (\ref{thrm:tomita}) and fixing $\Omega$ (\ref{lmm:modular-unitary-group-fixes-omega}); $U$ does so by the setting. Apply Lemmas~\ref{lmm:flow-smoothing-in-algebra} and~\ref{lmm:flow-smoothing-vacuum} twice.
+\end{proof}
+
+\begin{lemma}[Cutting off with Bumps Equal to $1$]
+    \label{lmm:arveson-a-cutoff}
+    \uses{def:hall-10.5, def:spectral-measure}
+    Let $h_1, h_2$ be bounded measurable with $h_1 = 1$ on $I$ and $h_2 = 1$ on $J'$. Then $E_K(I)E_L(J')h_1(K)h_2(L) = E_K(I)E_L(J')$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:pw-projections-commute, lmm:fc-bounded-left-composition}
+    $E_L(J')$ commutes with $h_1(K)$ (\ref{lmm:pw-projections-commute}), so the left side is $E_K(I)h_1(K)\,E_L(J')h_2(L) = (1_Ih_1)(K)(1_{J'}h_2)(L) = E_K(I)E_L(J')$ (\ref{lmm:fc-bounded-left-composition}).
+\end{proof}
+
+\begin{lemma}[The Support of the Double Smoothing]
+    \label{lmm:arveson-a-support}
+    \uses{def:arveson-spectral-support, def:flow-smoothing, lmm:arveson-a-double-smoothing}
+    In Lemma~\ref{lmm:arveson-a-double-smoothing}, if $f_1, f_2 \in \mathcal{S}(\mathbb{R})$ with $\hat f_1 = 0$ off $C_1$ and $\hat f_2 = 0$ off $C_2$, then $\operatorname{Sp}Q \subseteq C_1 \times C_2$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:flow-smoothing-spectral-support, lmm:arveson-support-transport, lmm:arveson-a-double-smoothing}
+    $Q_2$ has $L$-spectral support in $C_2$ and $Q = (Q_2)^U_{f_1}$ has $K$-spectral support in $C_1$ (\ref{lmm:flow-smoothing-spectral-support}); $Q$ keeps the $L$-spectral support of $Q_2$ (\ref{lmm:arveson-support-transport}).
+\end{proof}
+
+\begin{lemma}[Fact (A): Localized Operators Exist]
+    \label{lmm:arveson-fact-a}
+    \uses{def:pw-joint-spectrum, def:arveson-spectral-support}
+    Let $(\varepsilon_0, \lambda_0) \in \Sigma$ and let $C_1, C_2$ be compact intervals with $\varepsilon_0$ and $\lambda_0$ in their interiors. Then there is $Q \in \mathcal{M}$ with $\operatorname{Sp}Q \subseteq C_1 \times C_2$ and $Q\Omega \ne 0$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:arveson-a-vector, lmm:smooth-bump-fourier, lmm:arveson-a-double-smoothing, lmm:arveson-a-cutoff, lmm:arveson-a-support}
+    Choose open intervals $I \ni \varepsilon_0$, $J' \ni \lambda_0$ with $\overline I \subseteq \operatorname{int}C_1$ and $\overline{J'} \subseteq \operatorname{int}C_2$, and $\delta > 0$ below the distances from $\overline I$ to $\mathbb{R} \setminus C_1$ and from $\overline{J'}$ to $\mathbb{R} \setminus C_2$. Lemma~\ref{lmm:smooth-bump-fourier} for $\overline I$ and $\overline{J'}$ with this $\delta$ gives $f_1, f_2$ with $\hat f_1 = 1$ on $I$, $\hat f_1 = 0$ off $C_1$, $\hat f_2 = 1$ on $J'$, $\hat f_2 = 0$ off $C_2$. With $Q_0$ from Lemma~\ref{lmm:arveson-a-vector} and $Q$ from Lemma~\ref{lmm:arveson-a-double-smoothing}, $E_K(I)E_L(J')Q\Omega = E_K(I)E_L(J')Q_0\Omega \ne 0$ (\ref{lmm:arveson-a-cutoff}), and $\operatorname{Sp}Q \subseteq C_1 \times C_2$ (\ref{lmm:arveson-a-support}).
+\end{proof}
+
+\begin{lemma}[Fact (B): Spectral Supports Add under Products]
+    \label{lmm:arveson-fact-b}
+    \uses{def:arveson-spectral-support}
+    If $Q$ has $A$-spectral support in $C$ and $Q'$ in $C'$, then $QQ'$ has $A$-spectral support in $C + C'$. Hence $\operatorname{Sp}Q \subseteq C_1 \times C_2$ and $\operatorname{Sp}Q' \subseteq C_1' \times C_2'$ imply $\operatorname{Sp}(QQ') \subseteq (C_1 + C_1') \times (C_2 + C_2')$.
+\end{lemma}
+\begin{proof}
+    \uses{def:projection-valued-measure}
+    Let $S, T$ be $(C + C')$-separated with constant $\delta$ and $R = (S + C')^{\delta/2}$, an open set. Then $S$ and $\mathbb{R} \setminus R$ are $C'$-separated, so $Q'E_A(S) = E_A(R)Q'E_A(S)$, and $R$ and $T$ are $C$-separated with constant $\delta/2$, so $E_A(T)QE_A(R) = 0$. Hence $E_A(T)QQ'E_A(S) = E_A(T)QE_A(R)Q'E_A(S) = 0$. $C + C'$ is compact (\texttt{IsCompact.add}).
+\end{proof}
+
+\begin{lemma}[A Localized Operator Maps $\Omega$ into its Spectral Subspace]
+    \label{lmm:support-vacuum-localization}
+    \uses{def:arveson-spectral-support}
+    If $Q$ has $A$-spectral support in $C$ and $\Omega = E_A(\{0\})\Omega$, then $Q\Omega = E_A(C)Q\Omega$.
+\end{lemma}
+\begin{proof}
+    \uses{def:projection-valued-measure}
+    For $n \ge 1$, $T = \mathbb{R} \setminus C^{1/n}$ and $S = \{0\}$ are $C$-separated, so $E_A(T)Q\Omega = E_A(T)QE_A(\{0\})\Omega = 0$, that is $Q\Omega = E_A(C^{1/n})Q\Omega$. As $n \to \infty$, $E_A(C^{1/n}) \to E_A(C)$ strongly, since $\bigcap_n C^{1/n} = C$ for closed $C$ (\ref{def:projection-valued-measure}, \texttt{tendsto\_measure\_iInter\_atTop}).
+\end{proof}
+
+\begin{lemma}[Fact (C): Localized Vectors Meet $\Sigma$]
+    \label{lmm:arveson-fact-c}
+    \uses{def:arveson-spectral-support, def:pw-joint-spectrum}
+    If $\operatorname{Sp}Q \subseteq C_1 \times C_2$ and $Q\Omega \ne 0$, then $(C_1 \times C_2) \cap \Sigma \ne \emptyset$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:pw-vacuum-spectral, lmm:support-vacuum-localization, lmm:pw-joint-spectrum-compact-null, lmm:pw-projections-commute}
+    By Lemmas~\ref{lmm:pw-vacuum-spectral} and~\ref{lmm:support-vacuum-localization}, for $K$ and for $L$, $Q\Omega = E_K(C_1)Q\Omega = E_L(C_2)Q\Omega$. So $E_K(C_1)E_L(C_2)Q\Omega = Q\Omega \ne 0$ (\ref{lmm:pw-projections-commute}), and Lemma~\ref{lmm:pw-joint-spectrum-compact-null} concludes.
+\end{proof}
+
+\subsection{Semi-Additivity and the Theorem of Pusz and Woronowicz}\label{sbsctn:pw-theorem}
+
+\begin{lemma}[The Gaussian Damping Tends to the Projection onto $\ker K$]
+    \label{lmm:gaussian-damping-limit}
+    \uses{def:hall-10.5, def:spectral-measure}
+    For every $\phi \in \mathbf{H}$, $\gamma_b(K)\phi \to E_K(\{0\})\phi$ as $b \to 0^+$, where $\gamma_b(\lambda) = e^{-\lambda^2/4b}$.
+\end{lemma}
+\begin{proof}
+    \uses{prpstn:hall-10.1, lmm:functional-calculus-bounded, thrm:projection-valued-measures-associated-measure}
+    $\gamma_b \to 1_{\{0\}}$ pointwise with $|\gamma_b - 1_{\{0\}}| \le 1$, so $\|\gamma_b(K)\phi - E_K(\{0\})\phi\|^2 = \int |\gamma_b - 1_{\{0\}}|^2\,d\mu^K_\phi \to 0$ (\ref{prpstn:hall-10.1}, \ref{lmm:functional-calculus-bounded}; $\mu^K_\phi$ finite, \ref{thrm:projection-valued-measures-associated-measure}; \texttt{tendsto\_integral\_filter\_of\_dominated\_convergence}).
+\end{proof}
+
+\begin{lemma}[The Mean Ergodic Step]
+    \label{lmm:pw-ergodic-mean}
+    \uses{def:flow-unique-invariant}
+    Let $\Omega$ be the unique invariant vector of $U$. If $\psi, \phi \in \mathbf{H}$ satisfy $\left< \psi, U(t)\phi \right> = 0$ for all $t$, then $\left< \psi, \Omega \right>\left< \Omega, \phi \right> = 0$. This is (4.3) of Pusz--Woronowicz, p.~288, for $G = \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:hall-10.15, lmm:gaussian-average-fc, lmm:gaussian-damping-limit, lmm:pw-vacuum-spectral}
+    $U(t) = e^{itK}$ (\ref{thrm:hall-10.15}), so $\left< \psi, \gamma_b(K)\phi \right> = \int k_b(t)\left< \psi, U(t)\phi \right> dt = 0$ for $b > 0$ (\ref{lmm:gaussian-average-fc}, \texttt{integral\_inner}). By Lemma~\ref{lmm:gaussian-damping-limit}, $0 = \left< \psi, E_K(\{0\})\phi \right> = \left< \Omega, \phi \right>\left< \psi, \Omega \right>$ (\ref{lmm:pw-vacuum-spectral}).
+\end{proof}
+
+\begin{lemma}[Products along the Flow do not Annihilate $\Omega$]
+    \label{lmm:pw-product-nonvanishing}
+    \uses{def:flow-unique-invariant, def:pw-flow}
+    Let $\Omega$ be the unique invariant vector of $U$, and $Q', Q'' \in \mathcal{M}$ with $Q'\Omega \ne 0$ and $Q'' \ne 0$. Then $Q'\alpha_t(Q'')\Omega \ne 0$ for some $t$. This is (4.5) of Pusz--Woronowicz, p.~288.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:cyclic-commutant-separating, lmm:pw-ergodic-mean}
+    Suppose $Q'\alpha_t(Q'')\Omega = 0$ for all $t$. Since $\Omega$ is separating (\ref{lmm:cyclic-commutant-separating}), $Q'U(t)Q''U(t)^* = 0$, so $Q'U(t)Q'' = 0$ and $\left< Q'^*Q'\Omega, U(t)Q''Q''^*\Omega \right> = 0$ for all $t$. By Lemma~\ref{lmm:pw-ergodic-mean}, $\|Q'\Omega\|^2\|Q''^*\Omega\|^2 = 0$. So $Q''^*\Omega = 0$, hence $Q''^* = 0$ (\ref{lmm:cyclic-commutant-separating}) and $Q'' = 0$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Choosing Intervals with a Given Sum]
+    \label{lmm:interval-sum-choice}
+    If $I$ is an open interval containing $x' + x''$, there are compact intervals $C' \ni x'$ and $C'' \ni x''$, with $x'$ and $x''$ interior, such that $C' + C'' \subseteq I$.
+\end{lemma}
+\begin{proof}
+    Choose $\eta > 0$ with $(x' + x'' - 2\eta, x' + x'' + 2\eta) \subseteq I$ (\texttt{Metric.isOpen\_iff}) and take $C' = [x' - \eta/2, x' + \eta/2]$, $C'' = [x'' - \eta/2, x'' + \eta/2]$; then $C' + C'' = [x' + x'' - \eta, x' + x'' + \eta]$.
+\end{proof}
+
+\begin{proposition}[$\Sigma$ is Semi-Additive]
+    \label{prpstn:pw-semi-additive}
+    \uses{def:pw-joint-spectrum, def:flow-unique-invariant}
+    If $\Omega$ is the unique invariant vector of $U$ and $p', p'' \in \Sigma$, then $p' + p'' \in \Sigma$. This is Proposition~4.2 of Pusz--Woronowicz (p.~287) with $G = \mathbb{R}$ and $E = \mathbf{1}$.
+\end{proposition}
+\begin{proof}
+    \uses{lmm:interval-sum-choice, lmm:arveson-fact-a, lmm:arveson-fact-b, lmm:arveson-fact-c, lmm:pw-product-nonvanishing, lmm:arveson-support-transport}
+    Let $I \ni \varepsilon' + \varepsilon''$ and $J' \ni \lambda' + \lambda''$ be open intervals, and $C_1', C_1''$, $C_2', C_2''$ the compact intervals of Lemma~\ref{lmm:interval-sum-choice} for $I$ and for $J'$. Fact (A) (\ref{lmm:arveson-fact-a}) gives $Q', Q'' \in \mathcal{M}$ with $\operatorname{Sp}Q' \subseteq C_1' \times C_2'$, $\operatorname{Sp}Q'' \subseteq C_1'' \times C_2''$ and $Q'\Omega \ne 0 \ne Q''\Omega$. By Lemma~\ref{lmm:pw-product-nonvanishing}, $Q'\alpha_t(Q'')\Omega \ne 0$ for some $t$; by Lemma~\ref{lmm:arveson-support-transport} and Fact (B) (\ref{lmm:arveson-fact-b}), $\operatorname{Sp}(Q'\alpha_t(Q'')) \subseteq (C_1' + C_1'') \times (C_2' + C_2'')$. Fact (C) (\ref{lmm:arveson-fact-c}) gives $q \in \Sigma \cap (I \times J')$, so $E_K(I)E_L(J') \ne 0$ by the definition of $\Sigma$ at $q$.
+\end{proof}
+
+\begin{lemma}[Lattices Meet the Open First Quadrant]
+    \label{lmm:lattice-open-quadrant}
+    If $p, q \in \mathbb{R}^2$ are linearly independent, there are $n, m \in \mathbb{Z}$ with both coordinates of $np + mq$ positive.
+\end{lemma}
+\begin{proof}
+    The preimage of the open first quadrant under the linear bijection $(x, y) \mapsto xp + yq$ is a nonempty open cone, so it contains a ball $B(c, r)$, and then $B(Nc, Nr)$ for every $N \ge 1$. For $Nr > 1$ this ball contains a point of $\mathbb{Z}^2$.
+\end{proof}
+
+\begin{lemma}[$\Sigma$ is Closed under Integer Combinations]
+    \label{lmm:pw-joint-spectrum-lattice}
+    \uses{def:pw-joint-spectrum, def:infinitesimal-passivity, def:flow-unique-invariant}
+    Under (P), with $\Omega$ the unique invariant vector of $U$, if $p, q \in \Sigma$ then $np + mq \in \Sigma$ for all $n, m \in \mathbb{Z}$, not both $0$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:pw-spectral-inclusion, prpstn:pw-semi-additive}
+    $-p, -q \in \Sigma$ by symmetry (\ref{thrm:pw-spectral-inclusion}). A sum of $|n|$ copies of $\pm p$ and $|m|$ copies of $\pm q$ lies in $\Sigma$ by induction on $|n| + |m|$, using Proposition~\ref{prpstn:pw-semi-additive}.
+\end{proof}
+
+\begin{lemma}[Points of $\Sigma$ are Pairwise Linearly Dependent]
+    \label{lmm:pw-joint-spectrum-dependent}
+    \uses{def:pw-joint-spectrum, def:infinitesimal-passivity, def:flow-unique-invariant}
+    Under (P), with $\Omega$ the unique invariant vector of $U$, any two points of $\Sigma$ are linearly dependent.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:pw-joint-spectrum-lattice, lmm:lattice-open-quadrant, thrm:pw-spectral-inclusion}
+    If $p, q \in \Sigma$ were independent, Lemmas~\ref{lmm:lattice-open-quadrant} and~\ref{lmm:pw-joint-spectrum-lattice} would give a point of $\Sigma$ with $\varepsilon\lambda > 0$ (the combination is not $(0, 0)$, as its coordinates are positive), contrary to Theorem~\ref{thrm:pw-spectral-inclusion}.
+\end{proof}
+
+\begin{lemma}[Pairwise Dependent Passive Sets Lie on a Line]
+    \label{lmm:dependent-passive-line}
+    Let $P \subseteq \{ (\varepsilon, \lambda) \mid \varepsilon\lambda \le 0 \}$ have pairwise linearly dependent points. Then $P \subseteq \{0\} \times \mathbb{R}$, or there is $\beta \ge 0$ with $P \subseteq \{ (\varepsilon, -\beta\varepsilon) \mid \varepsilon \in \mathbb{R} \}$.
+\end{lemma}
+\begin{proof}
+    If some $(\varepsilon_0, \lambda_0) \in P$ has $\varepsilon_0 \ne 0$, every point of $P$ is a multiple of it, so lies on $\lambda = -\beta\varepsilon$ with $\beta = -\lambda_0/\varepsilon_0$, and $\beta \ge 0$ since $\varepsilon_0\lambda_0 \le 0$.
+\end{proof}
+
+\begin{lemma}[$\Sigma$ Lies on a Line]
+    \label{lmm:pw-joint-spectrum-line}
+    \uses{def:pw-joint-spectrum, def:infinitesimal-passivity, def:flow-unique-invariant}
+    Under (P), with $\Omega$ the unique invariant vector of $U$, either $\Sigma \subseteq \{0\} \times \mathbb{R}$ or there is $\beta \ge 0$ with $\Sigma \subseteq \{ (\varepsilon, -\beta\varepsilon) \mid \varepsilon \in \mathbb{R} \}$. This is case~1 of the proof of Lemma~4.1 of Pusz--Woronowicz, p.~287.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:dependent-passive-line, lmm:pw-joint-spectrum-dependent, thrm:pw-spectral-inclusion}
+    Lemma~\ref{lmm:dependent-passive-line} for $P = \Sigma$, by Theorem~\ref{thrm:pw-spectral-inclusion} and Lemma~\ref{lmm:pw-joint-spectrum-dependent}.
+\end{proof}
+
+\begin{lemma}[A Vertical Joint Spectrum Gives a Trivial Flow]
+    \label{lmm:pw-joint-spectrum-vertical}
+    \uses{def:pw-joint-spectrum}
+    If $\Sigma \subseteq \{0\} \times \mathbb{R}$, then $U(t) = \mathbf{1}$ for every $t$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:pw-joint-spectrum-compact-null, def:projection-valued-measure, lmm:fc-bounded-left-composition}
+    For compact $C_1 \subseteq \mathbb{R} \setminus \{0\}$, $E_K(C_1)E_L([-n, n]) = 0$ for every $n$ (\ref{lmm:pw-joint-spectrum-compact-null}), and $E_L([-n, n]) \to \mathbf{1}$ strongly, so $E_K(C_1) = 0$. By countable additivity $E_K(\mathbb{R} \setminus \{0\}) = 0$, so $U(t) = (f_t1_{\{0\}})(K) = E_K(\{0\}) = \mathbf{1}$ (\ref{lmm:fc-bounded-left-composition}).
+\end{proof}
+
+\begin{lemma}[Approximate Eigenvectors]
+    \label{lmm:approximate-eigenvector}
+    \uses{def:exp-unitary-group, def:spectral-measure}
+    Let $A$ be self-adjoint, $c \in \mathbb{R}$, $\delta > 0$ and $\psi = E_A(I)\psi$ for a Borel $I \subseteq [c - \delta, c + \delta]$. Then $\|e^{itA}\psi - e^{itc}\psi\| \le |t|\delta\|\psi\|$.
+\end{lemma}
+\begin{proof}
+    \uses{prpstn:hall-10.1, lmm:functional-calculus-bounded}
+    $\|e^{itA}\psi - e^{itc}\psi\|^2 = \int_I |e^{it\lambda} - e^{itc}|^2\,d\mu^A_\psi \le t^2\delta^2\|\psi\|^2$ (\ref{prpstn:hall-10.1}; \texttt{Complex.norm\_exp\_I\_mul\_ofReal\_sub\_one\_le}).
+\end{proof}
+
+\begin{lemma}[The Cell Estimate]
+    \label{lmm:pw-cell-estimate}
+    \uses{def:pw-joint-spectrum, def:modular-unitary-group}
+    Let $\beta \ge 0$ with $\Sigma \subseteq \{ (\varepsilon, -\beta\varepsilon) \}$, $\tau \in \mathbb{R}$, $X = \Delta^{i\tau} - U(-\beta\tau)$, and $I, J'$ half-open intervals of length $\delta$. Then $\|X\psi\| \le (1 + \beta)|\tau|\delta\|\psi\|$ for every $\psi = E_K(I)E_L(J')\psi$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:pw-joint-spectrum-compact-null, lmm:approximate-eigenvector, lmm:pw-projections-commute}
+    If $(\overline I \times \overline{J'}) \cap \Sigma = \emptyset$, then $\psi = 0$ (\ref{lmm:pw-joint-spectrum-compact-null}). Otherwise some $(\varepsilon', -\beta\varepsilon')$ lies in $\overline I \times \overline{J'}$, so $I \subseteq [\varepsilon' - \delta, \varepsilon' + \delta]$ and $J' \subseteq [-\beta\varepsilon' - \delta, -\beta\varepsilon' + \delta]$. As $\psi = E_K(I)\psi = E_L(J')\psi$ (\ref{lmm:pw-projections-commute}), Lemma~\ref{lmm:approximate-eigenvector} for $L$ and for $K$, with the common phase $e^{-i\tau\beta\varepsilon'}$, gives $\|\Delta^{i\tau}\psi - e^{-i\tau\beta\varepsilon'}\psi\| \le |\tau|\delta\|\psi\|$ and $\|U(-\beta\tau)\psi - e^{-i\tau\beta\varepsilon'}\psi\| \le \beta|\tau|\delta\|\psi\|$.
+\end{proof}
+
+\begin{lemma}[The Grid Estimate]
+    \label{lmm:pw-grid-estimate}
+    \uses{def:spectral-measure}
+    Let $X \in \mathcal{B}(\mathbf{H})$ commute with every $E_K(I)$ and $E_L(J')$, and let $c \ge 0$, $n \ge 1$, $\delta = 1/n$ with $\|X\psi\| \le c\delta\|\psi\|$ whenever $\psi = E_K(I)E_L(J')\psi$ for half-open intervals $I, J'$ of length $\delta$. Then $\|XE_K([-N, N))E_L([-N, N))\phi\| \le c\delta\|\phi\|$ for all $N \ge 1$ and $\phi$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:pw-projections-commute, def:projection-valued-measure}
+    Cut $[-N, N)$ into the half-open intervals $I_i$ of length $\delta$ and let $\psi_{ik} = E_K(I_i)E_L(I_k)\phi$. These are mutually orthogonal with sum $\phi_N = E_K([-N,N))E_L([-N,N))\phi$ (\ref{lmm:pw-projections-commute}, \ref{def:projection-valued-measure}), and so are the $X\psi_{ik} = E_K(I_i)E_L(I_k)X\psi_{ik}$. By Pythagoras (\texttt{OrthogonalFamily.norm\_sum} for the family of ranges, or induction with \texttt{norm\_add\_sq\_eq\_norm\_sq\_add\_norm\_sq\_of\_inner\_eq\_zero}), $\|X\phi_N\|^2 = \sum\|X\psi_{ik}\|^2 \le c^2\delta^2\sum\|\psi_{ik}\|^2 = c^2\delta^2\|\phi_N\|^2 \le c^2\delta^2\|\phi\|^2$.
+\end{proof}
+
+\begin{lemma}[A Joint Spectrum on a Line Gives $\Delta^{i\tau} = U(-\beta\tau)$]
+    \label{lmm:pw-joint-spectrum-line-group}
+    \uses{def:pw-joint-spectrum, def:modular-unitary-group}
+    If $\beta \ge 0$ and $\Sigma \subseteq \{ (\varepsilon, -\beta\varepsilon) \mid \varepsilon \in \mathbb{R} \}$, then $\Delta^{i\tau} = U(-\beta\tau)$ for every $\tau$, that is, $\Delta = e^{-\beta K}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:pw-cell-estimate, lmm:pw-grid-estimate, lmm:pw-groups-commute-fc, def:projection-valued-measure}
+    Fix $\tau$ and $X = \Delta^{i\tau} - U(-\beta\tau)$, which commutes with every $E_K(I)$ and $E_L(J')$ (\ref{lmm:pw-groups-commute-fc}). By Lemmas~\ref{lmm:pw-cell-estimate} and~\ref{lmm:pw-grid-estimate} with $c = (1 + \beta)|\tau|$, $\|X\phi_N\| \le c\|\phi\|/n$ for every $n$, so $X\phi_N = 0$. As $N \to \infty$, $\phi_N \to \phi$ ($E_K([-N, N)) \to \mathbf{1}$ and $E_L([-N, N)) \to \mathbf{1}$ strongly), so $X\phi = 0$.
+\end{proof}
+
+\begin{proposition}[The Spectral Dichotomy]
+    \label{prpstn:pw-dichotomy}
+    \uses{def:infinitesimal-passivity, def:flow-unique-invariant, def:modular-unitary-group}
+    Under (P), with $\Omega$ the unique invariant vector of $U$: either $U(t) = \mathbf{1}$ for all $t$, or there is $\beta \ge 0$ with $\Delta^{i\tau} = U(-\beta\tau)$ for all $\tau \in \mathbb{R}$.
+\end{proposition}
+\begin{proof}
+    \uses{lmm:pw-joint-spectrum-line, lmm:pw-joint-spectrum-vertical, lmm:pw-joint-spectrum-line-group}
+    Lemmas~\ref{lmm:pw-joint-spectrum-line}, \ref{lmm:pw-joint-spectrum-vertical} and~\ref{lmm:pw-joint-spectrum-line-group}. This is the conclusion $\Delta = e^{-\beta H}$ of Lemma~4.1 of Pusz--Woronowicz, p.~287.
+\end{proof}
+
+\begin{lemma}[Speeding up a KMS Flow]
+    \label{lmm:kms-rescale-one-way}
+    \uses{def:kms-state, def:one-parameter-aut}
+    Let $\gamma$ be a one-parameter group of $*$-automorphisms of a C$^*$-algebra, $\omega$ a state, $\beta \ge 0$ and $c > 0$. If $\omega$ is KMS at inverse temperature $\beta$ for $\gamma$, then it is KMS at inverse temperature $\beta/c$ for $t \mapsto \gamma_{ct}$.
+\end{lemma}
+\begin{proof}
+    If $F$ is a KMS function for $(a, b)$, let $G(z) = F(cz)$. The map $z \mapsto cz$ sends the strip of width $\beta/c$ onto that of width $\beta$, and its interior onto the interior, so $G$ is continuous, bounded and holomorphic there (\texttt{ContinuousOn.comp}, \texttt{DifferentiableOn.comp}), with $G(t) = \omega(a\gamma_{ct}(b))$ and $G(t + i\beta/c) = F(ct + i\beta) = \omega(\gamma_{ct}(b)a)$.
+\end{proof}
+
+\begin{lemma}[Rescaling the KMS Condition]
+    \label{lmm:kms-time-rescaling}
+    \uses{def:kms-state, lmm:pw-flow-one-parameter}
+    Let $\gamma$ be a one-parameter group of $*$-automorphisms of a C$^*$-algebra, $\omega$ a state and $\beta > 0$. Then $\omega$ is KMS at inverse temperature $\beta$ for $\gamma$ if and only if it is KMS at inverse temperature $1$ for $t \mapsto \gamma_{\beta t}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:kms-rescale-one-way}
+    Lemma~\ref{lmm:kms-rescale-one-way} with $c = \beta$ for $\Rightarrow$, and with $c = 1/\beta$ applied to $t \mapsto \gamma_{\beta t}$ at inverse temperature $1$ for $\Leftarrow$.
+\end{proof}
+
+\begin{lemma}[$\Delta^{i\tau} = U(-\beta\tau)$ Gives KMS at $\beta$]
+    \label{lmm:pw-kms-of-line}
+    \uses{def:kms-state, def:pw-flow, def:vector-state}
+    If $\beta > 0$ and $\Delta^{i\tau} = U(-\beta\tau)$ for all $\tau$, then $\omega$ is KMS at inverse temperature $\beta$ for $\alpha$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:takesaki-kms, def:modular-automorphism, lmm:kms-time-rescaling, lmm:pw-flow-one-parameter}
+    $\alpha_{\beta t}(x) = U(\beta t)xU(\beta t)^* = \Delta^{-it}x\Delta^{it} = \sigma_{-t}(x)$ (\ref{def:modular-automorphism}), so $\omega$ is KMS at $1$ for $t \mapsto \alpha_{\beta t}$ by Takesaki's theorem (\ref{thrm:takesaki-kms}), and at $\beta$ for $\alpha$ by Lemma~\ref{lmm:kms-time-rescaling}.
+\end{proof}
+
+\begin{lemma}[A Trivial Modular Group Gives a Trace]
+    \label{lmm:trivial-modular-trace}
+    \uses{def:modular-unitary-group, def:vector-state}
+    If $\Delta^{i\tau} = \mathbf{1}$ for all $\tau$, then $\omega(xy) = \omega(yx)$ for all $x, y \in \mathcal{M}$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:takesaki-kms, lmm:strip-edge-vanishing}
+    Now $\sigma_{-t} = \mathrm{id}$, so Takesaki's theorem (\ref{thrm:takesaki-kms}) gives $F$, continuous on $\Sigma_1$ and holomorphic inside, with $F(t) = \omega(xy)$ and $F(t + i) = \omega(yx)$ for real $t$. Lemma~\ref{lmm:strip-edge-vanishing} applied to $F - \omega(xy)$ gives $F = \omega(xy)$ on $\Sigma_1$, so $\omega(yx) = F(i) = \omega(xy)$.
+\end{proof}
+
+\begin{lemma}[$\Delta^{1/2} = \mathbf{1}$ Gives a Trivial Modular Group]
+    \label{lmm:modular-sqrt-one-trivial}
+    \uses{def:modular-unitary-group, def:modular-operator}
+    If $\Delta^{1/2} = \mathbf{1}$, then $\Delta^{it} = \mathbf{1}$ for every $t$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:modular-unitary-group-via-sqrt, lmm:spectral-eigenvector-bounded-fc}
+    $\Delta^{-it} = (f_t \circ \ell_2)(\Delta^{1/2}) = (f_t \circ \ell_2)(\mathbf{1})$ (\ref{lmm:modular-unitary-group-via-sqrt}), and every vector is an eigenvector of $\mathbf{1}$ with eigenvalue $1$, so this is $f_t(\ell_2(1))\mathbf{1} = f_t(0)\mathbf{1} = \mathbf{1}$ (\ref{lmm:spectral-eigenvector-bounded-fc}).
+\end{proof}
+
+\begin{lemma}[A Tracial Vector State has a Trivial Modular Group]
+    \label{lmm:trace-modular-trivial}
+    \uses{def:modular-unitary-group, def:vector-state}
+    If $\omega(xy) = \omega(yx)$ for all $x, y \in \mathcal{M}$, then $\Delta^{1/2} = \mathbf{1}$ and $\Delta^{it} = \mathbf{1}$ for every $t$. This lemma uses only $\mathcal{M}$ and $\Omega$, not $U$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:modular-sqrt-on-algebra, lmm:antiunitary-isometric, lmm:algebra-core-modular-sqrt, lmm:positive-equal-on-core, thrm:modular-operator-properties, lmm:modular-sqrt-one-trivial}
+    For $x \in \mathcal{M}$, $\|\Delta^{1/2}x\Omega\| = \|Jx^*\Omega\| = \|x^*\Omega\|$ (\ref{lmm:modular-sqrt-on-algebra}, \ref{lmm:antiunitary-isometric}), and $\|x^*\Omega\|^2 = \omega(xx^*) = \omega(x^*x) = \|x\Omega\|^2$. $\mathcal{M}\Omega$ is a core for $\Delta^{1/2}$ (\ref{lmm:algebra-core-modular-sqrt}) and, being dense, for $\mathbf{1}$; both are positive and self-adjoint (\ref{thrm:modular-operator-properties}), so $\Delta^{1/2} = \mathbf{1}$ (\ref{lmm:positive-equal-on-core}). Lemma~\ref{lmm:modular-sqrt-one-trivial} concludes.
+\end{proof}
+
+\begin{lemma}[A Trace is KMS at $\beta = 0$]
+    \label{lmm:trace-kms-zero}
+    \uses{def:kms-state, def:pw-flow, def:vector-state}
+    If $\omega(xy) = \omega(yx)$ for all $x, y \in \mathcal{M}$, then $\omega$ is KMS at inverse temperature $0$ for $\alpha$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:unitary-group-inner-adjoint}
+    At $\beta = 0$ the strip is $\mathbb{R}$ and its interior is empty. Take $F(z) = \omega(a\,\alpha_{\operatorname{Re}z}(b))$. On $\mathbb{R}$, $F(t) = \left< a^*\Omega, U(t)b\Omega \right>$ is continuous by strong continuity, $|F| \le \|a\|\|b\|$, and $F(t) = \omega(\alpha_t(b)a)$ by the trace property, since $\alpha_t(b) \in \mathcal{M}$.
+\end{proof}
+
+\begin{theorem}[The Theorem of Pusz and Woronowicz]
+    \label{thrm:pusz-woronowicz}
+    \uses{def:infinitesimal-passivity, def:flow-unique-invariant, def:kms-state, def:pw-flow, def:vector-state, def:modular-algebra}
+    Let $\mathcal{M}$ be a von Neumann algebra on $\mathbf{H}$ with a cyclic and separating unit vector $\Omega$, and $U$ a strongly continuous one-parameter unitary group with $U(t)\mathcal{M}U(t)^* = \mathcal{M}$ and $U(t)\Omega = \Omega$, with generator $K$ and flow $\alpha_t = \mathrm{Ad}\,U(t)$ on the modular algebra. Assume (P) (\ref{def:infinitesimal-passivity}) and that $\Omega$ is the unique invariant vector of $U$ (\ref{def:flow-unique-invariant}). Then either
+    \begin{enumerate}
+        \item the vector state $\omega_\Omega$ is KMS (\ref{def:kms-state}) for $\alpha$ at some inverse temperature $\beta \in [0, \infty)$, or
+        \item $U(t) = \mathbf{1}$ for every $t$; then every vector is invariant, so $\mathbf{H} = \mathbb{C}\Omega$.
+    \end{enumerate}
+    This is Theorem~1.3 of Pusz--Woronowicz (p.~277) in the setting of Section~\ref{sctn:passive-states}. Their ground-state alternative ($K \ge 0$) reduces here to the trivial flow.
+\end{theorem}
+\begin{proof}
+    \uses{prpstn:pw-dichotomy, lmm:pw-kms-of-line, lmm:trivial-modular-trace, lmm:trace-kms-zero, def:flow-unique-invariant}
+    By Proposition~\ref{prpstn:pw-dichotomy}, either $U \equiv \mathbf{1}$, and then every vector is invariant, hence in $\mathbb{C}\Omega$ (\ref{def:flow-unique-invariant}); or $\Delta^{i\tau} = U(-\beta\tau)$ with $\beta \ge 0$. For $\beta > 0$ apply Lemma~\ref{lmm:pw-kms-of-line}. For $\beta = 0$, $\Delta^{i\tau} = \mathbf{1}$, and Lemmas~\ref{lmm:trivial-modular-trace} and~\ref{lmm:trace-kms-zero} give KMS at $0$.
+\end{proof}
+
+The Lean docstring of Theorem~\ref{thrm:pusz-woronowicz} records:
+
+\begin{quote}
+    \textbf{Extension:} Pusz--Woronowicz's Theorem~1.3 assumes passivity (Definition~1.1, equivalently Theorem~2.1); here only its second-order consequence (3.4) on smooth self-adjoint elements, condition (P), is assumed. That passivity implies (P) is their Theorem~2.1 and expansion (3.1)--(3.4) in their norm-continuous setting, which is not formalized.
+\end{quote}
