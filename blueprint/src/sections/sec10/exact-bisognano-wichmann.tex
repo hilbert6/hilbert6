@@ -10,7 +10,9 @@ The proof has four steps. The theorem of Pusz and Woronowicz (\ref{thrm:pusz-wor
 
 \begin{definition}[Unique Vacuum]
     \label{def:unique-vacuum}
+    \lean{Hilbert6.AQFT.HaagKastler.HasUniqueVacuum}
     \uses{def:covariant-vacuum-representation, def:future-timelike-translation}
+    \leanok
     A covariant vacuum representation $(\pi, \Omega, U)$ has a \emph{unique vacuum} if every $\psi \in \mathbf{H}$ with $U(\mathrm{translationSub}(a))\psi = \psi$ for all $a \in \mathbb{R}^4$ is a scalar multiple of $\Omega$.
 \end{definition}
 
@@ -18,7 +20,9 @@ This is the standard uniqueness of the vacuum. It is a separate predicate, not a
 
 \begin{lemma}[The Boosts as a Flow on the Wedge Algebra]
     \label{lmm:boost-flow-setting}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.boostFlow_setting,Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.conj_image_wedgeBoost_rightWedge}
     \uses{def:covariant-vacuum-representation, def:wedge-boost, def:hall-10.11, def:region-algebra}
+    \leanok
     $V_b$ is a strongly continuous one-parameter unitary group with $V_b(t)\mathcal{M}V_b(t)^* = \mathcal{M}$ and $V_b(t)\Omega = \Omega$ for all $t$. So $(\mathcal{M}, \Omega, V_b)$ satisfies the setting of Section~\ref{sctn:passive-states}.
 \end{lemma}
 \begin{proof}
@@ -28,7 +32,9 @@ This is the standard uniqueness of the vacuum. It is a separate predicate, not a
 
 \begin{definition}[Wedge Passivity]
     \label{def:wedge-passivity}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsWedgePassive}
     \uses{def:infinitesimal-passivity, def:covariant-vacuum-representation, def:wedge-boost, def:region-algebra, lmm:boost-flow-setting}
+    \leanok
     $(\pi, \Omega, U)$ is \emph{passive for the right wedge} if $(R(W_R), \Omega, t \mapsto U(b(t)))$ is infinitesimally passive (\ref{def:infinitesimal-passivity}): $\left< A\Omega, K_bA\Omega \right> \ge 0$ for every self-adjoint $A \in R(W_R)$ smooth for $\alpha^b$.
 \end{definition}
 
@@ -38,7 +44,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[A Unitary with $\left< \psi, X\psi \right> = \|\psi\|^2$ Fixes $\psi$]
     \label{lmm:invariant-of-inner-eq-norm}
+    \lean{Hilbert6.eq_of_inner_apply_eq_norm_sq}
     \uses{def:unitary-operator}
+    \leanok
     If $X$ is unitary and $\left< \psi, X\psi \right> = \|\psi\|^2$, then $X\psi = \psi$.
 \end{lemma}
 \begin{proof}
@@ -47,6 +55,8 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Dilation-Invariant Continuous Functions are Constant]
     \label{lmm:dilation-invariant-limit}
+    \lean{Hilbert6.apply_eq_apply_zero_of_dilation_invariant}
+    \leanok
     Let $X$ be a topological space with Hausdorff topology, $f : \mathbb{R} \to X$ continuous at $0$, and $a \in \mathbb{R}$ with $f(a) = f(e^{s}a)$ for every $s \in \mathbb{R}$. Then $f(a) = f(0)$.
 \end{lemma}
 \begin{proof}
@@ -55,7 +65,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Lightlike Correlations of a Boost-Invariant Vector]
     \label{lmm:boost-invariant-lightlike-correlation}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.inner_lightlike_of_boost_invariant}
     \uses{def:covariant-vacuum-representation, def:wedge-boost}
+    \leanok
     If $V_b(s)\psi = \psi$ for all $s$, then for all $a, s \in \mathbb{R}$,
     \begin{align}
         \left< \psi, U(a\,l_+)\psi \right> = \left< \psi, U(e^{-s}a\,l_+)\psi \right>, \qquad \left< \psi, U(a\,l_-)\psi \right> = \left< \psi, U(e^{s}a\,l_-)\psi \right>.
@@ -68,7 +80,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Mautner: Boost-Invariant Vectors are Lightlike-Invariant]
     \label{lmm:mautner-lightlike}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.lightlike_invariant_of_boost_invariant}
     \uses{def:covariant-vacuum-representation, def:wedge-boost}
+    \leanok
     If $V_b(s)\psi = \psi$ for all $s$, then $U(a\,l_+)\psi = U(a\,l_-)\psi = \psi$ for all $a \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -78,6 +92,8 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Gluing across the Real Axis]
     \label{lmm:half-plane-glue-entire}
+    \lean{Hilbert6.differentiable_bounded_halfPlaneGlue}
+    \leanok
     Let $F, G : \mathbb{C} \to \mathbb{C}$ be continuous and bounded on $\{\operatorname{Im}w \ge 0\}$ and holomorphic on $\{\operatorname{Im}w > 0\}$, with $F(t) = G(-t)$ for every $t \in \mathbb{R}$. Then $H(w) = F(w)$ for $\operatorname{Im}w \ge 0$, $H(w) = G(-w)$ for $\operatorname{Im}w < 0$, is entire and bounded.
 \end{lemma}
 \begin{proof}
@@ -87,7 +103,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[A Liouville Lemma for Two Half-Planes]
     \label{lmm:half-plane-liouville}
+    \lean{Hilbert6.halfPlane_liouville}
     \uses{lmm:half-plane-glue-entire}
+    \leanok
     Under the hypotheses of Lemma~\ref{lmm:half-plane-glue-entire}, $F(t) = F(0)$ for every $t \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -97,7 +115,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Reflected Positive-Energy Orbits are Trivial]
     \label{lmm:positive-energy-reflected-invariant}
+    \lean{Hilbert6.AQFT.IsPositiveEnergy.apply_eq_self_of_apply_eq_apply_neg}
     \uses{def:positive-energy}
+    \leanok
     Let $V_1, V_2$ have positive energy and $\psi \in \mathbf{H}$ with $V_1(t)\psi = V_2(-t)\psi$ for all $t$. Then $V_1(t)\psi = \psi$ for all $t$.
 \end{lemma}
 \begin{proof}
@@ -107,7 +127,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Transverse Lightlike Orbits of a Time-Invariant Vector]
     \label{lmm:transverse-translation-reflection}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.transverse_translation_reflection}
     \uses{def:covariant-vacuum-representation}
+    \leanok
     Let $k \in \{2, 3\}$, $n = e_0 + e_k$ and $m = e_0 - e_k$. If $U(t\,e_0)\psi = \psi$ for all $t$, then $U(tn)\psi = U(-tm)\psi$ for all $t$.
 \end{lemma}
 \begin{proof}
@@ -117,7 +139,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Time-Invariant Vectors are Invariant under Transverse Translations]
     \label{lmm:time-invariant-transverse}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.transverse_invariant_of_time_invariant}
     \uses{def:covariant-vacuum-representation, def:positive-energy}
+    \leanok
     If $U(t\,e_0)\psi = \psi$ for all $t$, then $U(t\,e_k)\psi = \psi$ for all $t$ and $k = 2, 3$.
 \end{lemma}
 \begin{proof}
@@ -127,7 +151,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Lightlike-Invariant Vectors are Translation-Invariant]
     \label{lmm:lightlike-invariant-translation-invariant}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.translation_invariant_of_lightlike_invariant}
     \uses{def:covariant-vacuum-representation}
+    \leanok
     If $U(a\,l_+)\psi = U(a\,l_-)\psi = \psi$ for all $a \in \mathbb{R}$, then $U(x)\psi = \psi$ for all $x \in \mathbb{R}^4$.
 \end{lemma}
 \begin{proof}
@@ -137,7 +163,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[The Vacuum is the Only Boost-Invariant Vector]
     \label{lmm:boost-unique-invariant}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.isUniqueInvariantVector_wedgeBoost}
     \uses{def:unique-vacuum, def:flow-unique-invariant, lmm:boost-flow-setting}
+    \leanok
     If $(\pi, \Omega, U)$ has a unique vacuum, then $\Omega$ is the unique invariant vector of $V_b$ (\ref{def:flow-unique-invariant}).
 \end{lemma}
 \begin{proof}
@@ -147,7 +175,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Trivial Lightlike Translations Force $\mathbf{H} = \mathbb{C}\Omega$]
     \label{lmm:trivial-lightlike-trivial-space}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.eq_smul_of_lightlike_trivial}
     \uses{def:unique-vacuum}
+    \leanok
     If $(\pi, \Omega, U)$ has a unique vacuum and $U(t\,l_+) = U(t\,l_-) = \mathbf{1}$ for all $t$, then $\mathbf{H} = \mathbb{C}\Omega$.
 \end{lemma}
 \begin{proof}
@@ -159,7 +189,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[The Trivial Case $\mathbf{H} = \mathbb{C}\Omega$]
     \label{lmm:trivial-space-trivial-modular}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.trivial_of_eq_smul}
     \uses{def:covariant-vacuum-representation, def:modular-unitary-group}
+    \leanok
     If $\mathbf{H} = \mathbb{C}\Omega$, then $U(g) = \mathbf{1}$ for every $g$ and $\Delta^{it} = \mathbf{1}$ for every $t$; in particular $\Delta^{it} = U(b(-2\pi t))$.
 \end{lemma}
 \begin{proof}
@@ -169,7 +201,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[A Trivial Modular Group Trivializes the Lightlike Translations]
     \label{lmm:trivial-modular-trivial-lightlike}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.lightlike_trivial_of_modular_trivial}
     \uses{def:modular-unitary-group, def:covariant-vacuum-representation}
+    \leanok
     If $\Delta^{is} = \mathbf{1}$ for all $s$, then $U(t\,l_+) = U(t\,l_-) = \mathbf{1}$ for all $t$.
 \end{lemma}
 \begin{proof}
@@ -179,7 +213,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[The Vacuum is not KMS at $\beta = 0$ for the Boosts]
     \label{lmm:wedge-kms-zero-excluded}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.not_isKMSState_zero_wedgeBoost}
     \uses{def:unique-vacuum, def:kms-state, lmm:boost-flow-setting, def:vector-state}
+    \leanok
     If $(\pi, \Omega, U)$ has a unique vacuum and $\mathbf{H} \ne \mathbb{C}\Omega$, then $\omega_\Omega$ is not KMS at inverse temperature $0$ for $\alpha^b$.
 \end{lemma}
 \begin{proof}
@@ -191,7 +227,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Takesaki's Uniqueness for the Boosts]
     \label{lmm:wedge-kms-takesaki}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.conj_wedgeBoost_eq_of_isKMSState}
     \uses{def:kms-state, lmm:boost-flow-setting, def:modular-automorphism}
+    \leanok
     If $\beta > 0$ and $\omega_\Omega$ is KMS at inverse temperature $\beta$ for $\alpha^b$, then $V_b(\beta t)\,x\,V_b(\beta t)^* = \Delta^{-it}x\Delta^{it}$ for every $x \in \mathcal{M}$ and $t \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -201,7 +239,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[An Operator in the Commutant Fixing $\Omega$ is $\mathbf{1}$]
     \label{lmm:commutant-fixing-vacuum-trivial}
+    \lean{Hilbert6.Modular.eq_one_of_mem_centralizer_of_apply_eq}
     \uses{def:von-neumann-algebra-commutant-convention, def:cyclic-vector}
+    \leanok
     Let $\Omega$ be cyclic for $\mathcal{M}$ and $X \in \mathcal{M}'$ with $X\Omega = \Omega$. Then $X = \mathbf{1}$.
 \end{lemma}
 \begin{proof}
@@ -211,7 +251,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[KMS for the Boosts Identifies the Modular Group]
     \label{lmm:wedge-kms-boost}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.modularUnitaryGroup_eq_wedgeBoost_of_isKMSState}
     \uses{def:kms-state, lmm:boost-flow-setting, def:modular-unitary-group}
+    \leanok
     If $\beta > 0$ and $\omega_\Omega$ is KMS at inverse temperature $\beta$ for $\alpha^b$, then $\Delta^{it} = U(b(-\beta t))$ for every $t$.
 \end{lemma}
 \begin{proof}
@@ -221,7 +263,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[Lightlike Translations Trivial on an Interval are Trivial]
     \label{lmm:lightlike-trivial-of-interval}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.translation_eq_refl_of_uIcc}
     \uses{def:covariant-vacuum-representation}
+    \leanok
     Let $l \in \mathbb{R}^4$ and $c_0 \ne 0$ with $U(c\,l) = \mathbf{1}$ for every $c$ between $0$ and $c_0$. Then $U(c\,l) = \mathbf{1}$ for every $c \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -231,7 +275,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[A Wrong Temperature Trivializes a Lightlike Direction]
     \label{lmm:wedge-temperature-direction}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.lightlike_trivial_of_temperature_ne}
     \uses{def:modular-unitary-group, def:wedge-boost, def:covariant-vacuum-representation}
+    \leanok
     Let $\beta > 0$, $\beta \ne 2\pi$, and $\Delta^{it} = U(b(-\beta t))$ for every $t$. Then $U(c\,l_+) = U(c\,l_-) = \mathbf{1}$ for every $c \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -241,7 +287,9 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{lemma}[The Temperature is $\beta = 2\pi$]
     \label{lmm:wedge-temperature}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.temperature_eq_two_pi}
     \uses{def:unique-vacuum, def:modular-unitary-group, def:wedge-boost}
+    \leanok
     Let $(\pi, \Omega, U)$ have a unique vacuum, $\mathbf{H} \ne \mathbb{C}\Omega$, $\beta > 0$ and $\Delta^{it} = U(b(-\beta t))$ for every $t$. Then $\beta = 2\pi$.
 \end{lemma}
 \begin{proof}
@@ -251,17 +299,21 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
 
 \begin{theorem}[Exact Bisognano--Wichmann from Passivity]
     \label{thrm:exact-bw-passivity}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.exactBisognanoWichmann}
     \uses{def:covariant-vacuum-representation, def:weak-additivity-von-neumann, def:unique-vacuum, def:wedge-passivity, def:region-algebra, def:right-wedge, def:modular-unitary-group, def:wedge-boost, def:kms-state, lmm:wedge-kms-boost}
+    \leanok
     Let $(\pi, \Omega, U)$ be a covariant vacuum representation with $\pi$ weakly additive in the von Neumann sense and $\|\Omega\| = 1$, with a unique vacuum (\ref{def:unique-vacuum}) and passive for the right wedge (\ref{def:wedge-passivity}). Then the modular unitary group of $(R(W_R), \Omega)$ is
     \begin{align}
         \Delta_{W_R}^{it} = U(b(-2\pi t)) \qquad (t \in \mathbb{R}).
     \end{align}
-    In particular $\omega_\Omega$ is KMS at inverse temperature $2\pi$ for the boosts $\alpha^b$ of $W_R$. Conversely, in any covariant vacuum representation as in the setting, KMS at $2\pi$ for $\alpha^b$ implies $\Delta_{W_R}^{it} = U(b(-2\pi t))$ (\ref{lmm:wedge-kms-boost}).
+    In particular $\omega_\Omega$ is KMS at inverse temperature $2\pi$ for the boosts $\alpha^b$ of $W_R$.
 \end{theorem}
 \begin{proof}
     \uses{lmm:trivial-space-trivial-modular, lmm:boost-flow-setting, lmm:boost-unique-invariant, thrm:pusz-woronowicz, lmm:wedge-kms-zero-excluded, lmm:wedge-kms-boost, lmm:wedge-temperature, lmm:pw-kms-of-line}
     If $\mathbf{H} = \mathbb{C}\Omega$, apply Lemma~\ref{lmm:trivial-space-trivial-modular}. Otherwise, by Lemmas~\ref{lmm:boost-flow-setting} and~\ref{lmm:boost-unique-invariant}, Theorem~\ref{thrm:pusz-woronowicz} applies to $(R(W_R), \Omega, V_b)$: either $V_b \equiv \mathbf{1}$, which forces $\mathbf{H} = \mathbb{C}\Omega$, or $\omega_\Omega$ is KMS for $\alpha^b$ at some $\beta \in [0, \infty)$. $\beta = 0$ is excluded by Lemma~\ref{lmm:wedge-kms-zero-excluded}. So $\beta > 0$, $\Delta^{it} = U(b(-\beta t))$ by Lemma~\ref{lmm:wedge-kms-boost}, and $\beta = 2\pi$ by Lemma~\ref{lmm:wedge-temperature}. The KMS statement is Lemma~\ref{lmm:pw-kms-of-line}.
 \end{proof}
+
+Conversely, in any covariant vacuum representation as in the setting, without a unique vacuum or passivity, KMS at $2\pi$ for $\alpha^b$ implies $\Delta_{W_R}^{it} = U(b(-2\pi t))$; this is Lemma~\ref{lmm:wedge-kms-boost} at $\beta = 2\pi$.
 
 The Lean docstring of Theorem~\ref{thrm:exact-bw-passivity} records:
 
@@ -271,7 +323,9 @@ The Lean docstring of Theorem~\ref{thrm:exact-bw-passivity} records:
 
 \begin{corollary}[Passivity Trivializes the Wedge Modular Defect]
     \label{crllr:exact-bw-defect-trivial}
+    \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.wedgeModularDefect_eq_refl_of_isWedgePassive}
     \uses{thrm:exact-bw-passivity, def:wedge-modular-defect}
+    \leanok
     Under the hypotheses of Theorem~\ref{thrm:exact-bw-passivity}, for every antiunitary $C$ with $C(C\phi) = \phi$ for all $\phi$, the wedge modular defect $Z(t) = \Delta^{it}U(b(2\pi t))$ formed with the reference conjugation $C$ (\ref{def:wedge-modular-defect}) is $\mathbf{1}$ for every $t$.
 \end{corollary}
 \begin{proof}

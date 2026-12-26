@@ -3,6 +3,7 @@ import Hilbert6.AQFT.HaagKastler.BisognanoWichmann
 import Hilbert6.AQFT.HaagKastler.CovariantState
 import Hilbert6.AQFT.HaagKastler.CovariantVacuum
 import Hilbert6.AQFT.HaagKastler.EinsteinCausality
+import Hilbert6.AQFT.HaagKastler.ExactBisognanoWichmann
 import Hilbert6.AQFT.HaagKastler.GeometricCovariance
 import Hilbert6.AQFT.HaagKastler.Isotony
 import Hilbert6.AQFT.HaagKastler.LocalAlgebras
@@ -85,6 +86,7 @@ import Hilbert6.Operators.LpDiagonal
 import Hilbert6.Operators.Modular.Antiunitary
 import Hilbert6.Operators.Modular.Intertwining
 import Hilbert6.Operators.Modular.Modular
+import Hilbert6.Operators.Modular.Passive
 import Hilbert6.Operators.Modular.Takesaki
 import Hilbert6.Operators.Modular.TakesakiKMS
 import Hilbert6.Operators.Modular.TakesakiUniqueness

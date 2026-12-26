@@ -4,13 +4,17 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{definition}[Spectral Support]
     \label{def:arveson-spectral-support}
+    \lean{Hilbert6.Modular.IsSpectrallySeparated, Hilbert6.Modular.HasSpectralSupportIn}
     \uses{def:spectral-measure, lmm:modular-log-self-adjoint}
+    \leanok
     Let $A$ be self-adjoint, $C \subseteq \mathbb{R}$ compact and $Q \in \mathcal{B}(\mathbf{H})$. $Q$ has \emph{$A$-spectral support in $C$} if $E_A(T)\,Q\,E_A(S) = 0$ for all Borel sets $S, T \subseteq \mathbb{R}$ that are \emph{$C$-separated}: there is $\delta > 0$ with $|t - s - c| \ge \delta$ for all $t \in T$, $s \in S$, $c \in C$. For compact $C_1, C_2$, $\operatorname{Sp}Q \subseteq C_1 \times C_2$ means that $Q$ has $K$-spectral support in $C_1$ and $L$-spectral support in $C_2$.
 \end{definition}
 
 \begin{lemma}[Bounded Test Sets Suffice]
     \label{lmm:arveson-support-bounded-test}
+    \lean{Hilbert6.Modular.hasSpectralSupportIn_of_isBounded}
     \uses{def:arveson-spectral-support}
+    \leanok
     If $E_A(T)QE_A(S) = 0$ for all bounded $C$-separated Borel $S, T$, then $Q$ has $A$-spectral support in $C$.
 \end{lemma}
 \begin{proof}
@@ -20,6 +24,8 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Fourier Inversion in the Convention of the Setting]
     \label{lmm:fourier-inversion-convention}
+    \lean{Hilbert6.fourierAverage_inversion}
+    \leanok
     For $h \in \mathcal{S}(\mathbb{R})$, $\hat h \in \mathcal{S}(\mathbb{R})$ and $h(y) = \frac{1}{2\pi}\int \hat h(a)\,e^{-iya}\,da$ for every $y$. Conversely, for every $\varphi \in \mathcal{S}(\mathbb{R})$ the function $g(y) = \frac{1}{2\pi}\int \varphi(a)e^{-iya}\,da$ lies in $\mathcal{S}(\mathbb{R})$ and $\hat g = \varphi$.
 \end{lemma}
 \begin{proof}
@@ -28,6 +34,8 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Smooth Bumps]
     \label{lmm:smooth-bump}
+    \lean{Hilbert6.exists_contDiff_bump_thickening}
+    \leanok
     For compact $S \subseteq \mathbb{R}$ and $\delta > 0$ there is a smooth $\varphi : \mathbb{R} \to [0, 1]$ with $\varphi = 1$ on $S$ and $\varphi = 0$ off $S^\delta$; in particular $\varphi$ has compact support.
 \end{lemma}
 \begin{proof}
@@ -36,6 +44,8 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Smooth Bumps are Fourier Transforms of Schwartz Functions]
     \label{lmm:smooth-bump-fourier}
+    \lean{Hilbert6.exists_schwartz_fourierAverage_bump}
+    \leanok
     For compact $S \subseteq \mathbb{R}$ and $\delta > 0$ there is $g \in \mathcal{S}(\mathbb{R})$ such that $\hat g$ is real, $0 \le \hat g \le 1$, $\hat g = 1$ on $S$ and $\hat g = 0$ off $S^\delta$.
 \end{lemma}
 \begin{proof}
@@ -45,6 +55,8 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[The Fourier Kernel as a Double Integral]
     \label{lmm:fourier-kernel-integral}
+    \lean{Hilbert6.integral_fourierKernel_eq}
+    \leanok
     Let $f, g, h \in \mathcal{S}(\mathbb{R})$ and $\kappa(u, w) = \int h(u - x)f(x)g(x + w)\,dx$. Then
     \begin{align}
         \kappa(u, w) = \frac{1}{4\pi^2}\iint \hat h(a)\,\hat g(b)\,\hat f(a - b)\,e^{-i(ua + wb)}\,da\,db.
@@ -57,6 +69,8 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[A Vanishing Fourier Kernel]
     \label{lmm:fourier-kernel-vanishes}
+    \lean{Hilbert6.integral_fourierKernel_eq_zero}
+    \leanok
     Let $f, g, h \in \mathcal{S}(\mathbb{R})$ with $\hat h(a)\,\hat g(b)\,\hat f(a - b) = 0$ for all $a, b \in \mathbb{R}$. Then $\kappa(u, w) = \int h(u - x)f(x)g(x + w)\,dx = 0$ for all $u, w \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -66,7 +80,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Separated Supports Kill the Kernel]
     \label{lmm:separated-kernel-support}
+    \lean{Hilbert6.fourierAverage_mul_eq_zero_of_separated}
     \uses{def:arveson-spectral-support}
+    \leanok
     Let $S, T$ be $C$-separated with constant $\delta$, and let $\hat g = 0$ off $\overline S^{\delta/3}$, $\hat h = 0$ off $\overline T^{\delta/3}$ and $\hat f = 0$ off $C$. Then $\hat h(a)\hat g(b)\hat f(a - b) = 0$ for all $a, b$.
 \end{lemma}
 \begin{proof}
@@ -75,7 +91,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[The Sandwich Integrand is Integrable]
     \label{lmm:flow-smoothing-triple-integrable}
+    \lean{Hilbert6.Modular.integrable_flowSmoothing_sandwich}
     \uses{def:hall-10.11}
+    \leanok
     Let $V$ be a strongly continuous one-parameter unitary group, $Q \in \mathcal{B}(\mathbf{H})$, $f, g, h \in \mathcal{S}(\mathbb{R})$ and $\xi \in \mathbf{H}$. Then $(x, y, z) \mapsto h(y)f(x)g(z)\,V(x + y)QV(z - x)\xi$ is Bochner integrable on $\mathbb{R}^3$.
 \end{lemma}
 \begin{proof}
@@ -85,7 +103,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[A Sandwiched Smoothing as a Triple Integral]
     \label{lmm:flow-smoothing-triple-integral}
+    \lean{Hilbert6.Modular.integral_flowSmoothing_sandwich}
     \uses{def:flow-smoothing, def:hall-10.5, lmm:flow-smoothing-triple-integrable}
+    \leanok
     Let $V(t) = e^{itA}$, $Q \in \mathcal{B}(\mathbf{H})$, $f, g, h \in \mathcal{S}(\mathbb{R})$ and $\xi \in \mathbf{H}$. The integral over $\mathbb{R}^3$ of the integrable map of Lemma~\ref{lmm:flow-smoothing-triple-integrable} is $\hat h(A)\,Q^V_f\,\hat g(A)\xi$.
 \end{lemma}
 \begin{proof}
@@ -95,7 +115,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[The Kernel of a Sandwiched Smoothing]
     \label{lmm:flow-smoothing-kernel}
+    \lean{Hilbert6.Modular.fourierAverage_flowSmoothing_eq_integral_kernel}
     \uses{def:flow-smoothing, def:hall-10.5, lmm:fourier-kernel-vanishes, lmm:flow-smoothing-triple-integral}
+    \leanok
     In the situation of Lemma~\ref{lmm:flow-smoothing-triple-integral}, with $\kappa$ as in Lemma~\ref{lmm:fourier-kernel-vanishes},
     \begin{align}
         \hat h(A)\,Q^V_f\,\hat g(A)\xi = \iint \kappa(u, w)\,V(u)QV(w)\xi\,du\,dw.
@@ -108,7 +130,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Smoothings are Spectrally Localized]
     \label{lmm:flow-smoothing-spectral-support}
+    \lean{Hilbert6.Modular.hasSpectralSupportIn_flowSmoothing}
     \uses{def:flow-smoothing, def:arveson-spectral-support}
+    \leanok
     Let $V(t) = e^{itA}$ and $f \in \mathcal{S}(\mathbb{R})$ with $\hat f = 0$ off a compact set $C$. Then $Q^V_f$ has $A$-spectral support in $C$ for every $Q \in \mathcal{B}(\mathbf{H})$.
 \end{lemma}
 \begin{proof}
@@ -118,7 +142,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Spectral Supports under Commuting Operations]
     \label{lmm:arveson-support-transport}
+    \lean{Hilbert6.Modular.HasSpectralSupportIn.conj_flowSmoothing, Hilbert6.Modular.hasSpectralSupportIn_conj_implementedFlow}
     \uses{def:arveson-spectral-support, def:flow-smoothing}
+    \leanok
     Let $Q$ have $A$-spectral support in $C$, and let $V$ be a strongly continuous one-parameter unitary group whose operators commute with every $E_A(B)$. Then $V(t)QV(t)^*$ and $Q^V_f$ have $A$-spectral support in $C$. In particular, if $\operatorname{Sp}Q \subseteq C_1 \times C_2$, then $\operatorname{Sp}\alpha_t(Q) \subseteq C_1 \times C_2$.
 \end{lemma}
 \begin{proof}
@@ -128,7 +154,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[A Vector in a Spectral Box]
     \label{lmm:arveson-a-vector}
+    \lean{Hilbert6.Modular.exists_mem_spectralMeasure_apply_ne_zero}
     \uses{def:pw-joint-spectrum}
+    \leanok
     If $(\varepsilon_0, \lambda_0) \in \Sigma$ and $I \ni \varepsilon_0$, $J' \ni \lambda_0$ are open intervals, then $E_K(I)E_L(J')Q_0\Omega \ne 0$ for some $Q_0 \in \mathcal{M}$.
 \end{lemma}
 \begin{proof}
@@ -138,7 +166,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[The Double Smoothing]
     \label{lmm:arveson-a-double-smoothing}
+    \lean{Hilbert6.Modular.flowSmoothing_flowSmoothing_mem_apply}
     \uses{def:flow-smoothing}
+    \leanok
     Let $Q_0 \in \mathcal{M}$, $f_1, f_2$ integrable, $Q_2 = (Q_0)^{\Delta}_{f_2}$ the smoothing along $\tau \mapsto \Delta^{i\tau} = e^{i\tau L}$, and $Q = (Q_2)^U_{f_1}$. Then $Q \in \mathcal{M}$ and $Q\Omega = \hat f_1(K)\hat f_2(L)Q_0\Omega$.
 \end{lemma}
 \begin{proof}
@@ -148,7 +178,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Cutting off with Bumps Equal to $1$]
     \label{lmm:arveson-a-cutoff}
+    \lean{Hilbert6.Modular.spectralMeasure_mul_integral_eq_of_eqOn_one}
     \uses{def:hall-10.5, def:spectral-measure}
+    \leanok
     Let $h_1, h_2$ be bounded measurable with $h_1 = 1$ on $I$ and $h_2 = 1$ on $J'$. Then $E_K(I)E_L(J')h_1(K)h_2(L) = E_K(I)E_L(J')$.
 \end{lemma}
 \begin{proof}
@@ -158,7 +190,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[The Support of the Double Smoothing]
     \label{lmm:arveson-a-support}
+    \lean{Hilbert6.Modular.hasSpectralSupportIn_flowSmoothing_flowSmoothing}
     \uses{def:arveson-spectral-support, def:flow-smoothing, lmm:arveson-a-double-smoothing}
+    \leanok
     In Lemma~\ref{lmm:arveson-a-double-smoothing}, if $f_1, f_2 \in \mathcal{S}(\mathbb{R})$ with $\hat f_1 = 0$ off $C_1$ and $\hat f_2 = 0$ off $C_2$, then $\operatorname{Sp}Q \subseteq C_1 \times C_2$.
 \end{lemma}
 \begin{proof}
@@ -168,7 +202,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Fact (A): Localized Operators Exist]
     \label{lmm:arveson-fact-a}
+    \lean{Hilbert6.Modular.exists_mem_hasSpectralSupportIn_apply_ne_zero}
     \uses{def:pw-joint-spectrum, def:arveson-spectral-support}
+    \leanok
     Let $(\varepsilon_0, \lambda_0) \in \Sigma$ and let $C_1, C_2$ be compact intervals with $\varepsilon_0$ and $\lambda_0$ in their interiors. Then there is $Q \in \mathcal{M}$ with $\operatorname{Sp}Q \subseteq C_1 \times C_2$ and $Q\Omega \ne 0$.
 \end{lemma}
 \begin{proof}
@@ -178,7 +214,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Fact (B): Spectral Supports Add under Products]
     \label{lmm:arveson-fact-b}
+    \lean{Hilbert6.Modular.HasSpectralSupportIn.mul}
     \uses{def:arveson-spectral-support}
+    \leanok
     If $Q$ has $A$-spectral support in $C$ and $Q'$ in $C'$, then $QQ'$ has $A$-spectral support in $C + C'$. Hence $\operatorname{Sp}Q \subseteq C_1 \times C_2$ and $\operatorname{Sp}Q' \subseteq C_1' \times C_2'$ imply $\operatorname{Sp}(QQ') \subseteq (C_1 + C_1') \times (C_2 + C_2')$.
 \end{lemma}
 \begin{proof}
@@ -188,7 +226,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[A Localized Operator Maps $\Omega$ into its Spectral Subspace]
     \label{lmm:support-vacuum-localization}
+    \lean{Hilbert6.Modular.HasSpectralSupportIn.apply_eq_spectralMeasure}
     \uses{def:arveson-spectral-support}
+    \leanok
     If $Q$ has $A$-spectral support in $C$ and $\Omega = E_A(\{0\})\Omega$, then $Q\Omega = E_A(C)Q\Omega$.
 \end{lemma}
 \begin{proof}
@@ -198,7 +238,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Fact (C): Localized Vectors Meet $\Sigma$]
     \label{lmm:arveson-fact-c}
+    \lean{Hilbert6.Modular.inter_jointSpectrum_nonempty_of_hasSpectralSupportIn}
     \uses{def:arveson-spectral-support, def:pw-joint-spectrum}
+    \leanok
     If $\operatorname{Sp}Q \subseteq C_1 \times C_2$ and $Q\Omega \ne 0$, then $(C_1 \times C_2) \cap \Sigma \ne \emptyset$.
 \end{lemma}
 \begin{proof}
@@ -210,7 +252,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[The Gaussian Damping Tends to the Projection onto $\ker K$]
     \label{lmm:gaussian-damping-limit}
+    \lean{Hilbert6.Spectral.Unbounded.tendsto_integral_gaussianDamping}
     \uses{def:hall-10.5, def:spectral-measure}
+    \leanok
     For every $\phi \in \mathbf{H}$, $\gamma_b(K)\phi \to E_K(\{0\})\phi$ as $b \to 0^+$, where $\gamma_b(\lambda) = e^{-\lambda^2/4b}$.
 \end{lemma}
 \begin{proof}
@@ -220,7 +264,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[The Mean Ergodic Step]
     \label{lmm:pw-ergodic-mean}
+    \lean{Hilbert6.Modular.inner_mul_inner_eq_zero_of_forall_inner_eq_zero}
     \uses{def:flow-unique-invariant}
+    \leanok
     Let $\Omega$ be the unique invariant vector of $U$. If $\psi, \phi \in \mathbf{H}$ satisfy $\left< \psi, U(t)\phi \right> = 0$ for all $t$, then $\left< \psi, \Omega \right>\left< \Omega, \phi \right> = 0$. This is (4.3) of Pusz--Woronowicz, p.~288, for $G = \mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -230,7 +276,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Products along the Flow do not Annihilate $\Omega$]
     \label{lmm:pw-product-nonvanishing}
+    \lean{Hilbert6.Modular.exists_apply_conj_apply_ne_zero}
     \uses{def:flow-unique-invariant, def:pw-flow}
+    \leanok
     Let $\Omega$ be the unique invariant vector of $U$, and $Q', Q'' \in \mathcal{M}$ with $Q'\Omega \ne 0$ and $Q'' \ne 0$. Then $Q'\alpha_t(Q'')\Omega \ne 0$ for some $t$. This is (4.5) of Pusz--Woronowicz, p.~288.
 \end{lemma}
 \begin{proof}
@@ -240,6 +288,8 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Choosing Intervals with a Given Sum]
     \label{lmm:interval-sum-choice}
+    \lean{Hilbert6.exists_Icc_add_Icc_subset_Ioo}
+    \leanok
     If $I$ is an open interval containing $x' + x''$, there are compact intervals $C' \ni x'$ and $C'' \ni x''$, with $x'$ and $x''$ interior, such that $C' + C'' \subseteq I$.
 \end{lemma}
 \begin{proof}
@@ -248,7 +298,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{proposition}[$\Sigma$ is Semi-Additive]
     \label{prpstn:pw-semi-additive}
+    \lean{Hilbert6.Modular.add_mem_jointSpectrum}
     \uses{def:pw-joint-spectrum, def:flow-unique-invariant}
+    \leanok
     If $\Omega$ is the unique invariant vector of $U$ and $p', p'' \in \Sigma$, then $p' + p'' \in \Sigma$. This is Proposition~4.2 of Pusz--Woronowicz (p.~287) with $G = \mathbb{R}$ and $E = \mathbf{1}$.
 \end{proposition}
 \begin{proof}
@@ -258,6 +310,8 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Lattices Meet the Open First Quadrant]
     \label{lmm:lattice-open-quadrant}
+    \lean{Hilbert6.exists_int_smul_add_int_smul_pos}
+    \leanok
     If $p, q \in \mathbb{R}^2$ are linearly independent, there are $n, m \in \mathbb{Z}$ with both coordinates of $np + mq$ positive.
 \end{lemma}
 \begin{proof}
@@ -266,8 +320,10 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[$\Sigma$ is Closed under Integer Combinations]
     \label{lmm:pw-joint-spectrum-lattice}
-    \uses{def:pw-joint-spectrum, def:infinitesimal-passivity, def:flow-unique-invariant}
-    Under (P), with $\Omega$ the unique invariant vector of $U$, if $p, q \in \Sigma$ then $np + mq \in \Sigma$ for all $n, m \in \mathbb{Z}$, not both $0$.
+    \lean{Hilbert6.Modular.int_smul_add_int_smul_mem_jointSpectrum}
+    \uses{def:pw-joint-spectrum, def:flow-unique-invariant}
+    \leanok
+    With $\Omega$ the unique invariant vector of $U$, if $p, q \in \Sigma$ then $np + mq \in \Sigma$ for all $n, m \in \mathbb{Z}$, not both $0$.
 \end{lemma}
 \begin{proof}
     \uses{thrm:pw-spectral-inclusion, prpstn:pw-semi-additive}
@@ -276,7 +332,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Points of $\Sigma$ are Pairwise Linearly Dependent]
     \label{lmm:pw-joint-spectrum-dependent}
+    \lean{Hilbert6.Modular.not_linearIndependent_of_mem_jointSpectrum}
     \uses{def:pw-joint-spectrum, def:infinitesimal-passivity, def:flow-unique-invariant}
+    \leanok
     Under (P), with $\Omega$ the unique invariant vector of $U$, any two points of $\Sigma$ are linearly dependent.
 \end{lemma}
 \begin{proof}
@@ -286,6 +344,8 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Pairwise Dependent Passive Sets Lie on a Line]
     \label{lmm:dependent-passive-line}
+    \lean{Hilbert6.subset_line_of_not_linearIndependent}
+    \leanok
     Let $P \subseteq \{ (\varepsilon, \lambda) \mid \varepsilon\lambda \le 0 \}$ have pairwise linearly dependent points. Then $P \subseteq \{0\} \times \mathbb{R}$, or there is $\beta \ge 0$ with $P \subseteq \{ (\varepsilon, -\beta\varepsilon) \mid \varepsilon \in \mathbb{R} \}$.
 \end{lemma}
 \begin{proof}
@@ -294,7 +354,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[$\Sigma$ Lies on a Line]
     \label{lmm:pw-joint-spectrum-line}
+    \lean{Hilbert6.Modular.jointSpectrum_subset_line}
     \uses{def:pw-joint-spectrum, def:infinitesimal-passivity, def:flow-unique-invariant}
+    \leanok
     Under (P), with $\Omega$ the unique invariant vector of $U$, either $\Sigma \subseteq \{0\} \times \mathbb{R}$ or there is $\beta \ge 0$ with $\Sigma \subseteq \{ (\varepsilon, -\beta\varepsilon) \mid \varepsilon \in \mathbb{R} \}$. This is case~1 of the proof of Lemma~4.1 of Pusz--Woronowicz, p.~287.
 \end{lemma}
 \begin{proof}
@@ -304,7 +366,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[A Vertical Joint Spectrum Gives a Trivial Flow]
     \label{lmm:pw-joint-spectrum-vertical}
+    \lean{Hilbert6.Modular.eq_refl_of_jointSpectrum_subset_vertical}
     \uses{def:pw-joint-spectrum}
+    \leanok
     If $\Sigma \subseteq \{0\} \times \mathbb{R}$, then $U(t) = \mathbf{1}$ for every $t$.
 \end{lemma}
 \begin{proof}
@@ -314,7 +378,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Approximate Eigenvectors]
     \label{lmm:approximate-eigenvector}
+    \lean{Hilbert6.Spectral.Unbounded.norm_expUnitary_sub_le}
     \uses{def:exp-unitary-group, def:spectral-measure}
+    \leanok
     Let $A$ be self-adjoint, $c \in \mathbb{R}$, $\delta > 0$ and $\psi = E_A(I)\psi$ for a Borel $I \subseteq [c - \delta, c + \delta]$. Then $\|e^{itA}\psi - e^{itc}\psi\| \le |t|\delta\|\psi\|$.
 \end{lemma}
 \begin{proof}
@@ -324,7 +390,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[The Cell Estimate]
     \label{lmm:pw-cell-estimate}
+    \lean{Hilbert6.Modular.norm_modularUnitaryGroup_sub_le_of_mem_cell}
     \uses{def:pw-joint-spectrum, def:modular-unitary-group}
+    \leanok
     Let $\beta \ge 0$ with $\Sigma \subseteq \{ (\varepsilon, -\beta\varepsilon) \}$, $\tau \in \mathbb{R}$, $X = \Delta^{i\tau} - U(-\beta\tau)$, and $I, J'$ half-open intervals of length $\delta$. Then $\|X\psi\| \le (1 + \beta)|\tau|\delta\|\psi\|$ for every $\psi = E_K(I)E_L(J')\psi$.
 \end{lemma}
 \begin{proof}
@@ -334,7 +402,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[The Grid Estimate]
     \label{lmm:pw-grid-estimate}
+    \lean{Hilbert6.Modular.norm_apply_spectralMeasure_Ico_le}
     \uses{def:spectral-measure}
+    \leanok
     Let $X \in \mathcal{B}(\mathbf{H})$ commute with every $E_K(I)$ and $E_L(J')$, and let $c \ge 0$, $n \ge 1$, $\delta = 1/n$ with $\|X\psi\| \le c\delta\|\psi\|$ whenever $\psi = E_K(I)E_L(J')\psi$ for half-open intervals $I, J'$ of length $\delta$. Then $\|XE_K([-N, N))E_L([-N, N))\phi\| \le c\delta\|\phi\|$ for all $N \ge 1$ and $\phi$.
 \end{lemma}
 \begin{proof}
@@ -344,7 +414,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[A Joint Spectrum on a Line Gives $\Delta^{i\tau} = U(-\beta\tau)$]
     \label{lmm:pw-joint-spectrum-line-group}
+    \lean{Hilbert6.Modular.modularUnitaryGroup_eq_of_jointSpectrum_subset_line}
     \uses{def:pw-joint-spectrum, def:modular-unitary-group}
+    \leanok
     If $\beta \ge 0$ and $\Sigma \subseteq \{ (\varepsilon, -\beta\varepsilon) \mid \varepsilon \in \mathbb{R} \}$, then $\Delta^{i\tau} = U(-\beta\tau)$ for every $\tau$, that is, $\Delta = e^{-\beta K}$.
 \end{lemma}
 \begin{proof}
@@ -354,7 +426,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{proposition}[The Spectral Dichotomy]
     \label{prpstn:pw-dichotomy}
+    \lean{Hilbert6.Modular.eq_refl_or_modularUnitaryGroup_eq_of_isInfinitesimallyPassive}
     \uses{def:infinitesimal-passivity, def:flow-unique-invariant, def:modular-unitary-group}
+    \leanok
     Under (P), with $\Omega$ the unique invariant vector of $U$: either $U(t) = \mathbf{1}$ for all $t$, or there is $\beta \ge 0$ with $\Delta^{i\tau} = U(-\beta\tau)$ for all $\tau \in \mathbb{R}$.
 \end{proposition}
 \begin{proof}
@@ -364,7 +438,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Speeding up a KMS Flow]
     \label{lmm:kms-rescale-one-way}
+    \lean{Hilbert6.AQFT.IsKMSState.comp_mul}
     \uses{def:kms-state, def:one-parameter-aut}
+    \leanok
     Let $\gamma$ be a one-parameter group of $*$-automorphisms of a C$^*$-algebra, $\omega$ a state, $\beta \ge 0$ and $c > 0$. If $\omega$ is KMS at inverse temperature $\beta$ for $\gamma$, then it is KMS at inverse temperature $\beta/c$ for $t \mapsto \gamma_{ct}$.
 \end{lemma}
 \begin{proof}
@@ -373,7 +449,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[Rescaling the KMS Condition]
     \label{lmm:kms-time-rescaling}
+    \lean{Hilbert6.AQFT.isKMSState_iff_comp_mul}
     \uses{def:kms-state, lmm:pw-flow-one-parameter}
+    \leanok
     Let $\gamma$ be a one-parameter group of $*$-automorphisms of a C$^*$-algebra, $\omega$ a state and $\beta > 0$. Then $\omega$ is KMS at inverse temperature $\beta$ for $\gamma$ if and only if it is KMS at inverse temperature $1$ for $t \mapsto \gamma_{\beta t}$.
 \end{lemma}
 \begin{proof}
@@ -383,7 +461,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[$\Delta^{i\tau} = U(-\beta\tau)$ Gives KMS at $\beta$]
     \label{lmm:pw-kms-of-line}
+    \lean{Hilbert6.Modular.isKMSState_implementedFlow_of_modularUnitaryGroup_eq}
     \uses{def:kms-state, def:pw-flow, def:vector-state}
+    \leanok
     If $\beta > 0$ and $\Delta^{i\tau} = U(-\beta\tau)$ for all $\tau$, then $\omega$ is KMS at inverse temperature $\beta$ for $\alpha$.
 \end{lemma}
 \begin{proof}
@@ -393,7 +473,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[A Trivial Modular Group Gives a Trace]
     \label{lmm:trivial-modular-trace}
+    \lean{Hilbert6.Modular.vectorState_mul_comm_of_modularUnitaryGroup_eq_refl}
     \uses{def:modular-unitary-group, def:vector-state}
+    \leanok
     If $\Delta^{i\tau} = \mathbf{1}$ for all $\tau$, then $\omega(xy) = \omega(yx)$ for all $x, y \in \mathcal{M}$.
 \end{lemma}
 \begin{proof}
@@ -403,7 +485,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[$\Delta^{1/2} = \mathbf{1}$ Gives a Trivial Modular Group]
     \label{lmm:modular-sqrt-one-trivial}
+    \lean{Hilbert6.Modular.modularUnitaryGroup_eq_refl_of_modularOperatorSqrt_eq_id}
     \uses{def:modular-unitary-group, def:modular-operator}
+    \leanok
     If $\Delta^{1/2} = \mathbf{1}$, then $\Delta^{it} = \mathbf{1}$ for every $t$.
 \end{lemma}
 \begin{proof}
@@ -413,7 +497,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[A Tracial Vector State has a Trivial Modular Group]
     \label{lmm:trace-modular-trivial}
+    \lean{Hilbert6.Modular.modularOperatorSqrt_eq_id_of_vectorState_mul_comm}
     \uses{def:modular-unitary-group, def:vector-state}
+    \leanok
     If $\omega(xy) = \omega(yx)$ for all $x, y \in \mathcal{M}$, then $\Delta^{1/2} = \mathbf{1}$ and $\Delta^{it} = \mathbf{1}$ for every $t$. This lemma uses only $\mathcal{M}$ and $\Omega$, not $U$.
 \end{lemma}
 \begin{proof}
@@ -423,7 +509,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{lemma}[A Trace is KMS at $\beta = 0$]
     \label{lmm:trace-kms-zero}
+    \lean{Hilbert6.Modular.isKMSState_zero_implementedFlow_of_vectorState_mul_comm}
     \uses{def:kms-state, def:pw-flow, def:vector-state}
+    \leanok
     If $\omega(xy) = \omega(yx)$ for all $x, y \in \mathcal{M}$, then $\omega$ is KMS at inverse temperature $0$ for $\alpha$.
 \end{lemma}
 \begin{proof}
@@ -433,7 +521,9 @@ The setting of Section~\ref{sctn:passive-states} remains in force. Pusz and Woro
 
 \begin{theorem}[The Theorem of Pusz and Woronowicz]
     \label{thrm:pusz-woronowicz}
+    \lean{Hilbert6.Modular.isKMSState_or_trivial_of_isInfinitesimallyPassive}
     \uses{def:infinitesimal-passivity, def:flow-unique-invariant, def:kms-state, def:pw-flow, def:vector-state, def:modular-algebra}
+    \leanok
     Let $\mathcal{M}$ be a von Neumann algebra on $\mathbf{H}$ with a cyclic and separating unit vector $\Omega$, and $U$ a strongly continuous one-parameter unitary group with $U(t)\mathcal{M}U(t)^* = \mathcal{M}$ and $U(t)\Omega = \Omega$, with generator $K$ and flow $\alpha_t = \mathrm{Ad}\,U(t)$ on the modular algebra. Assume (P) (\ref{def:infinitesimal-passivity}) and that $\Omega$ is the unique invariant vector of $U$ (\ref{def:flow-unique-invariant}). Then either
     \begin{enumerate}
         \item the vector state $\omega_\Omega$ is KMS (\ref{def:kms-state}) for $\alpha$ at some inverse temperature $\beta \in [0, \infty)$, or

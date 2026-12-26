@@ -14,13 +14,17 @@ $E_K = \mu^K$ and $E_L = \mu^L$ are the spectral measures of $K$ and $L$ (\ref{d
 
 \begin{definition}[The Implemented Flow]
     \label{def:pw-flow}
+    \lean{Hilbert6.Modular.implementedFlow, Hilbert6.Modular.coe_implementedFlow_apply}
     \uses{def:modular-algebra, lmm:modular-algebra-closed, def:hall-10.11, def:unitary-conjugation}
+    \leanok
     For $t \in \mathbb{R}$, $\alpha_t$ is the $*$-automorphism $x \mapsto U(t)\,x\,U(t)^*$ of the modular algebra of $\mathcal{M}$ (\ref{def:modular-algebra}). It is well defined because the underlying set of the modular algebra is $\mathcal{M}$ (\ref{lmm:modular-algebra-closed}), $U(t)\mathcal{M}U(t)^* = \mathcal{M}$, and conjugation by a unitary is a $*$-automorphism of $\mathcal{B}(\mathbf{H})$ (\ref{def:unitary-conjugation}). No continuity of $t \mapsto \alpha_t$ is part of the definition.
 \end{definition}
 
 \begin{lemma}[The Flow is a One-Parameter Automorphism Group]
     \label{lmm:pw-flow-one-parameter}
+    \lean{Hilbert6.Modular.isOneParameterAut_implementedFlow}
     \uses{def:pw-flow, def:one-parameter-aut}
+    \leanok
     $t \mapsto \alpha_t$ is a one-parameter group of $*$-automorphisms of the modular algebra (\ref{def:one-parameter-aut}), and so is $t \mapsto \alpha_{ct}$ for every $c \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -30,13 +34,17 @@ $E_K = \mu^K$ and $E_L = \mu^L$ are the spectral measures of $K$ and $L$ (\ref{d
 
 \begin{definition}[Smooth Elements]
     \label{def:pw-smooth}
+    \lean{Hilbert6.Modular.IsFlowSmooth, Hilbert6.Modular.flowDerivation}
     \uses{def:pw-flow}
+    \leanok
     $A \in \mathcal{M}$ is \emph{smooth for $\alpha$} if $t \mapsto \alpha_t(A) = U(t)AU(t)^*$, a map $\mathbb{R} \to \mathcal{B}(\mathbf{H})$, is differentiable at every $t$ for the operator norm. Its derivative at $0$ is written $\delta(A)$.
 \end{definition}
 
 \begin{lemma}[Smooth Elements Map $\Omega$ into the Domain of $K$]
     \label{lmm:pw-smooth-generator}
+    \lean{Hilbert6.Modular.flowSmooth_apply_mem_generator_domain}
     \uses{def:pw-smooth, def:hall-10.13}
+    \leanok
     If $A$ is smooth for $\alpha$, then $A\Omega \in \text{Dom}(K)$ and $KA\Omega = -i\,\delta(A)\Omega$.
 \end{lemma}
 \begin{proof}
@@ -46,7 +54,9 @@ $E_K = \mu^K$ and $E_L = \mu^L$ are the spectral measures of $K$ and $L$ (\ref{d
 
 \begin{lemma}[Real and Imaginary Parts of Smooth Elements]
     \label{lmm:pw-smooth-parts}
+    \lean{Hilbert6.Modular.IsFlowSmooth.star_re_im}
     \uses{def:pw-smooth}
+    \leanok
     If $B$ is smooth for $\alpha$, then so are $B^*$, $A_1 = \frac{1}{2}(B + B^*)$ and $A_2 = \frac{1}{2i}(B - B^*)$; $A_1$ and $A_2$ are self-adjoint, $B = A_1 + iA_2$ and $B^* = A_1 - iA_2$.
 \end{lemma}
 \begin{proof}
@@ -56,7 +66,9 @@ $E_K = \mu^K$ and $E_L = \mu^L$ are the spectral measures of $K$ and $L$ (\ref{d
 
 \begin{definition}[Infinitesimal Passivity (P)]
     \label{def:infinitesimal-passivity}
+    \lean{Hilbert6.Modular.IsInfinitesimallyPassive}
     \uses{def:pw-smooth, lmm:pw-smooth-generator, def:hall-10.13}
+    \leanok
     $(\mathcal{M}, \Omega, U)$ is \emph{infinitesimally passive} if
     \begin{align}
         \left< A\Omega, KA\Omega \right> \ge 0
@@ -68,7 +80,9 @@ Condition (P) is (3.4) of Pusz--Woronowicz (p.~283) in Hilbert-space form, via $
 
 \begin{definition}[The Vacuum is the Unique Invariant Vector]
     \label{def:flow-unique-invariant}
+    \lean{Hilbert6.Modular.IsUniqueInvariantVector}
     \uses{def:hall-10.11}
+    \leanok
     $\Omega$ is the \emph{unique invariant vector} of $U$ if every $\psi \in \mathbf{H}$ with $U(t)\psi = \psi$ for all $t \in \mathbb{R}$ is a scalar multiple of $\Omega$.
 \end{definition}
 
@@ -82,7 +96,9 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
 
 \begin{lemma}[The Polarized Passivity Inequality]
     \label{lmm:pw-polarized}
+    \lean{Hilbert6.Modular.inner_generator_add_inner_generator_star_nonneg}
     \uses{def:infinitesimal-passivity}
+    \leanok
     Under (P), for every $B \in \mathcal{M}$ smooth for $\alpha$,
     \begin{align}
         \left< B\Omega, KB\Omega \right> + \left< B^*\Omega, KB^*\Omega \right> \ge 0.
@@ -96,7 +112,9 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
 
 \begin{definition}[Smoothing along a Unitary Group]
     \label{def:flow-smoothing}
+    \lean{Hilbert6.Modular.flowSmoothing}
     \uses{def:hall-10.11, thrm:bochner-integral}
+    \leanok
     Let $V$ be a strongly continuous one-parameter unitary group on $\mathbf{H}$, $Q \in \mathcal{B}(\mathbf{H})$ and $f : \mathbb{R} \to \mathbb{C}$ integrable. The \emph{smoothing} of $Q$ by $f$ along $V$ is the operator
     \begin{align}
         Q^V_f\,\psi = \int_{\mathbb{R}} f(t)\,V(t)QV(t)^*\psi\,dt \qquad (\psi \in \mathbf{H}),
@@ -106,7 +124,9 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
 
 \begin{lemma}[Smoothings are Bounded]
     \label{lmm:flow-smoothing-bounded}
+    \lean{Hilbert6.Modular.flowSmoothing_bounded}
     \uses{def:flow-smoothing}
+    \leanok
     $Q^V_f$ is a bounded operator with $\|Q^V_f\| \le \|f\|_1\|Q\|$, and $f \mapsto Q^V_f$ is linear.
 \end{lemma}
 \begin{proof}
@@ -115,7 +135,9 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
 
 \begin{lemma}[Smoothings Stay in the Algebra]
     \label{lmm:flow-smoothing-in-algebra}
+    \lean{Hilbert6.Modular.flowSmoothing_mem}
     \uses{def:flow-smoothing, def:von-neumann-algebra-commutant-convention}
+    \leanok
     If $V(t)\mathcal{M}V(t)^* \subseteq \mathcal{M}$ for every $t$ and $Q \in \mathcal{M}$, then $Q^V_f \in \mathcal{M}$.
 \end{lemma}
 \begin{proof}
@@ -125,7 +147,9 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
 
 \begin{lemma}[The Adjoint of a Smoothing]
     \label{lmm:flow-smoothing-adjoint}
+    \lean{Hilbert6.Modular.star_flowSmoothing}
     \uses{def:flow-smoothing}
+    \leanok
     $(Q^V_f)^* = (Q^*)^V_{\overline{f}}$. In particular $(Q^V_f)^* = (Q^*)^V_f$ for real $f$.
 \end{lemma}
 \begin{proof}
@@ -134,7 +158,9 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
 
 \begin{lemma}[Smoothing Commutes with Commuting Operators]
     \label{lmm:flow-smoothing-commuting}
+    \lean{Hilbert6.Modular.flowSmoothing_comm}
     \uses{def:flow-smoothing}
+    \leanok
     Let $X, Y \in \mathcal{B}(\mathbf{H})$ commute with every $V(t)$. Then $X\,Q^V_f\,Y = (XQY)^V_f$. In particular, if $W$ is a unitary commuting with every $V(t)$, then $W Q^V_f W^* = (WQW^*)^V_f$.
 \end{lemma}
 \begin{proof}
@@ -144,7 +170,9 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
 
 \begin{lemma}[Translating a Smoothing]
     \label{lmm:flow-smoothing-translate}
+    \lean{Hilbert6.Modular.flowSmoothing_translate}
     \uses{def:flow-smoothing}
+    \leanok
     For $s \in \mathbb{R}$, $V(s)\,Q^V_f\,V(s)^* = Q^V_{f(\cdot - s)}$.
 \end{lemma}
 \begin{proof}
@@ -154,7 +182,9 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
 
 \begin{lemma}[Fourier Averages of a Unitary Group]
     \label{lmm:fourier-average-fc}
+    \lean{Hilbert6.Spectral.Unbounded.integral_smul_expUnitary}
     \uses{def:exp-unitary-group, def:hall-10.5}
+    \leanok
     Let $A$ be self-adjoint and $f$ integrable. Then $\int f(t)\,e^{itA}\psi\,dt = \hat f(A)\psi$ for every $\psi \in \mathbf{H}$.
 \end{lemma}
 \begin{proof}
@@ -164,7 +194,9 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
 
 \begin{lemma}[Smoothings on the Vacuum]
     \label{lmm:flow-smoothing-vacuum}
+    \lean{Hilbert6.Modular.flowSmoothing_expUnitary_apply_vector}
     \uses{def:flow-smoothing, def:hall-10.5}
+    \leanok
     If $V(t) = e^{itA}$ and $V(t)\Omega = \Omega$ for all $t$, then $Q^V_f\Omega = \hat f(A)Q\Omega$.
 \end{lemma}
 \begin{proof}
@@ -176,7 +208,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[A Pointwise Bound for Gaussian Difference Quotients]
     \label{lmm:gaussian-difference-quotient-bound}
+    \lean{Hilbert6.gaussianKernel_differenceQuotient_bound}
     \uses{lmm:gaussian-kernel}
+    \leanok
     There is $c > 0$ such that for all $u \in \mathbb{R}$ and $0 < |h| \le 1$, $\big| \tfrac{1}{h}(g(u - h) - g(u)) + g'(u) \big| \le c\,|h|\,e^{-u^2/4}$.
 \end{lemma}
 \begin{proof}
@@ -185,7 +219,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[Difference Quotients of the Gaussian in $L^1$]
     \label{lmm:gaussian-translate-l1}
+    \lean{Hilbert6.tendsto_integral_gaussianKernel_differenceQuotient}
     \uses{lmm:gaussian-kernel}
+    \leanok
     $\int_{\mathbb{R}} \big| \tfrac{1}{h}(g(u - h) - g(u)) + g'(u) \big|\,du \to 0$ as $h \to 0$.
 \end{lemma}
 \begin{proof}
@@ -195,7 +231,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[Gaussian Smoothings are Smooth]
     \label{lmm:gaussian-smoothing-smooth}
+    \lean{Hilbert6.Modular.flowSmoothing_gaussianKernel_mem_isFlowSmooth}
     \uses{def:flow-smoothing, def:pw-smooth}
+    \leanok
     For every $Q \in \mathcal{M}$, $Q^U_g \in \mathcal{M}$ and $Q^U_g$ is smooth for $\alpha$.
 \end{lemma}
 \begin{proof}
@@ -209,7 +247,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[The Damped Energy Form]
     \label{lmm:gaussian-damped-energy-form}
+    \lean{Hilbert6.Spectral.Unbounded.inner_gaussianDamping_apply_eq}
     \uses{def:hall-10.5, def:hall-10.13}
+    \leanok
     For every $\psi \in \mathbf{H}$, $\gamma_1(K)\psi \in \text{Dom}(K)$ and $\left< \gamma_1(K)\psi, K\gamma_1(K)\psi \right> = \left< \psi, F(K)\psi \right>$.
 \end{lemma}
 \begin{proof}
@@ -219,7 +259,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[The Passivity Inequality on the Whole Algebra]
     \label{lmm:pw-smoothed-inequality}
+    \lean{Hilbert6.Modular.inner_passivityFunction_add_star_nonneg}
     \uses{def:infinitesimal-passivity, def:hall-10.5}
+    \leanok
     Under (P), for every $Q \in \mathcal{M}$,
     \begin{align}
         \left< Q\Omega, F(K)Q\Omega \right> + \left< Q^*\Omega, F(K)Q^*\Omega \right> \ge 0, \qquad F(\lambda) = \lambda e^{-\lambda^2/2}.
@@ -235,7 +277,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[An Antiunitary Commuting with a Group Reverses its Generator]
     \label{lmm:generator-antiunitary-conj}
+    \lean{Hilbert6.Spectral.Stone.antiunitaryConj_generator_of_commute}
     \uses{def:hall-10.13, def:antiunitary-operator, def:product-of-unbounded-operators}
+    \leanok
     Let $V$ be a one-parameter unitary group with generator $A$ and $W$ an antiunitary operator with $WV(t) = V(t)W$ for all $t$. Then $WAW^{-1} = -A$, including domains.
 \end{lemma}
 \begin{proof}
@@ -245,7 +289,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[A Unitary Commuting with $e^{itA}$ Commutes with $f(A)$]
     \label{lmm:unitary-commutes-group-fc}
+    \lean{Hilbert6.Spectral.Unbounded.unitaryCommutes_of_commute_expUnitary}
     \uses{def:exp-unitary-group, def:hall-10.5, def:product-of-unbounded-operators}
+    \leanok
     Let $A$ be self-adjoint and $X$ a unitary with $Xe^{itA} = e^{itA}X$ for all $t$. Then $XAX^{-1} = A$ and $Xf(A)X^{-1} = f(A)$, including domains, for every real measurable $f$, and $Xh(A) = h(A)X$ for every bounded measurable $h : \mathbb{R} \to \mathbb{C}$.
 \end{lemma}
 \begin{proof}
@@ -255,7 +301,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[The Flow Commutes with the Modular Objects]
     \label{lmm:pw-flow-modular-commute}
+    \lean{Hilbert6.Modular.implementedFlow_modular_commute}
     \uses{def:modular-unitary-group, def:modular-conjugation, def:product-of-unbounded-operators}
+    \leanok
     For all $t, \tau \in \mathbb{R}$, $U(t)\Delta^{i\tau} = \Delta^{i\tau}U(t)$ and $U(t)J = JU(t)$. Moreover $JKJ = -K$ and $JLJ = -L$, including domains.
 \end{lemma}
 \begin{proof}
@@ -265,7 +313,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[Each Group Commutes with the Functional Calculus of the Other]
     \label{lmm:pw-groups-commute-fc}
+    \lean{Hilbert6.Modular.implementedFlow_groups_commute_fc}
     \uses{def:hall-10.5, def:modular-unitary-group}
+    \leanok
     For all $t, \tau \in \mathbb{R}$ and bounded measurable $h : \mathbb{R} \to \mathbb{C}$, $U(t)h(L) = h(L)U(t)$ and $\Delta^{i\tau}h(K) = h(K)\Delta^{i\tau}$. In particular $U(t)$ commutes with every $E_L(J')$ and $\Delta^{i\tau}$ with every $E_K(I)$.
 \end{lemma}
 \begin{proof}
@@ -275,7 +325,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[The Spectral Projections of $K$ and $L$ Commute]
     \label{lmm:pw-projections-commute}
+    \lean{Hilbert6.Modular.spectralMeasure_generator_comm_log}
     \uses{def:spectral-measure}
+    \leanok
     For all Borel sets $I, J' \subseteq \mathbb{R}$, $E_K(I)E_L(J') = E_L(J')E_K(I)$. Moreover $E_L(J')$ commutes with $h(K)$ for every bounded measurable $h$.
 \end{lemma}
 \begin{proof}
@@ -285,7 +337,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[$\Delta^{1/2}$ as a Function of $L$]
     \label{lmm:modular-sqrt-exp-log}
+    \lean{Hilbert6.Modular.modularOperatorSqrt_eq_functionalCalculus_log}
     \uses{def:modular-operator, def:hall-10.5, lmm:modular-log-self-adjoint}
+    \leanok
     $\Delta^{1/2} = r(L)$ with $r(\lambda) = e^{\lambda/2}$, including domains.
 \end{lemma}
 \begin{proof}
@@ -295,7 +349,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[$\Delta^{1/2}$ on the Spectral Subspaces of $L$]
     \label{lmm:modular-sqrt-log-bounds}
+    \lean{Hilbert6.Modular.modularOperatorSqrt_spectralMeasure_log_bounds}
     \uses{def:modular-operator, def:spectral-measure}
+    \leanok
     If $J' \subseteq [b, b']$ is Borel and $\psi = E_L(J')\psi$, then $\psi \in \text{Dom}(\Delta^{1/2})$, $\Delta^{1/2}\psi = E_L(J')\Delta^{1/2}\psi$ and $e^{b}\|\psi\|^2 \le \|\Delta^{1/2}\psi\|^2 \le e^{b'}\|\psi\|^2$.
 \end{lemma}
 \begin{proof}
@@ -305,7 +361,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[The Spectral Projections of $K$ Commute with $\Delta^{1/2}$]
     \label{lmm:pw-projections-commute-modular-sqrt}
+    \lean{Hilbert6.Modular.spectralMeasure_generator_comm_modularOperatorSqrt}
     \uses{def:spectral-measure, def:modular-operator}
+    \leanok
     For every Borel $I$, $E_K(I)$ maps $\text{Dom}(\Delta^{1/2})$ into itself, with $\Delta^{1/2}E_K(I)\psi = E_K(I)\Delta^{1/2}\psi$.
 \end{lemma}
 \begin{proof}
@@ -315,7 +373,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[$J$ Reflects the Spectral Projections]
     \label{lmm:pw-conjugation-reflects}
+    \lean{Hilbert6.Modular.modularConjugation_reflects_spectralMeasure}
     \uses{def:modular-conjugation, def:hall-10.5}
+    \leanok
     For every real measurable $f$, $Jf(K)J = \check f(K)$ and $Jf(L)J = \check f(L)$, where $\check f(\lambda) = f(-\lambda)$. In particular $JE_K(I)J = E_K(-I)$, $JE_L(J')J = E_L(-J')$ and $JF(K)J = -F(K)$.
 \end{lemma}
 \begin{proof}
@@ -325,7 +385,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{lemma}[The Vacuum in the Spectral Decomposition]
     \label{lmm:pw-vacuum-spectral}
+    \lean{Hilbert6.Modular.spectralMeasure_zero_apply_vector}
     \uses{def:spectral-measure, def:flow-unique-invariant}
+    \leanok
     $E_K(\{0\})\Omega = \Omega$ and $E_L(\{0\})\Omega = \Omega$. If $\Omega$ is the unique invariant vector of $U$ (\ref{def:flow-unique-invariant}), then $E_K(\{0\})\phi = \left< \Omega, \phi \right>\Omega$ for every $\phi \in \mathbf{H}$.
 \end{lemma}
 \begin{proof}
@@ -337,7 +399,9 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
 
 \begin{definition}[The Joint Spectrum of $K$ and $\log\Delta$]
     \label{def:pw-joint-spectrum}
+    \lean{Hilbert6.Modular.jointSpectrum}
     \uses{def:spectral-measure, lmm:modular-log-self-adjoint}
+    \leanok
     $\Sigma$ is the set of $(\varepsilon, \lambda) \in \mathbb{R}^2$ such that $E_K(I)E_L(J') \ne 0$ for all open intervals $I \ni \varepsilon$ and $J' \ni \lambda$.
 \end{definition}
 
@@ -345,7 +409,9 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{lemma}[$\Sigma$ is Closed]
     \label{lmm:pw-joint-spectrum-closed}
+    \lean{Hilbert6.Modular.isClosed_jointSpectrum}
     \uses{def:pw-joint-spectrum}
+    \leanok
     $\Sigma$ is closed in $\mathbb{R}^2$.
 \end{lemma}
 \begin{proof}
@@ -354,6 +420,8 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{lemma}[Small Borel Partitions of a Compact Set]
     \label{lmm:compact-small-partition}
+    \lean{Hilbert6.exists_measurableSet_partition_diam_lt}
+    \leanok
     Let $C \subseteq \mathbb{R}$ be compact and $\delta > 0$. Then $C$ is the disjoint union of finitely many Borel sets of diameter $< \delta$.
 \end{lemma}
 \begin{proof}
@@ -362,7 +430,9 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{lemma}[Compact Rectangles off $\Sigma$ are Null]
     \label{lmm:pw-joint-spectrum-compact-null}
+    \lean{Hilbert6.Modular.spectralMeasure_mul_eq_zero_of_disjoint_jointSpectrum}
     \uses{def:pw-joint-spectrum, def:projection-valued-measure}
+    \leanok
     If $C_1, C_2 \subseteq \mathbb{R}$ are compact and $(C_1 \times C_2) \cap \Sigma = \emptyset$, then $E_K(C_1)E_L(C_2) = 0$.
 \end{lemma}
 \begin{proof}
@@ -372,7 +442,9 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{lemma}[$\Sigma$ is Symmetric]
     \label{lmm:pw-joint-spectrum-symmetric}
+    \lean{Hilbert6.Modular.neg_mem_jointSpectrum}
     \uses{def:pw-joint-spectrum}
+    \leanok
     If $(\varepsilon, \lambda) \in \Sigma$, then $(-\varepsilon, -\lambda) \in \Sigma$.
 \end{lemma}
 \begin{proof}
@@ -382,7 +454,9 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{lemma}[The Modular Form of the Inequality on $\mathcal{M}\Omega$]
     \label{lmm:pw-modular-inequality-algebra}
+    \lean{Hilbert6.Modular.inner_passivityFunction_modularOperatorSqrt_le_of_mem}
     \uses{def:infinitesimal-passivity, def:modular-operator}
+    \leanok
     Under (P), $\left< \psi, F(K)\psi \right> \ge \left< \Delta^{1/2}\psi, F(K)\Delta^{1/2}\psi \right>$ for every $\psi \in \mathcal{M}\Omega$.
 \end{lemma}
 \begin{proof}
@@ -392,7 +466,9 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{lemma}[The Modular Form of the Inequality]
     \label{lmm:pw-modular-inequality}
+    \lean{Hilbert6.Modular.inner_passivityFunction_modularOperatorSqrt_le}
     \uses{def:infinitesimal-passivity, def:modular-operator}
+    \leanok
     Under (P), $\left< \psi, F(K)\psi \right> \ge \left< \Delta^{1/2}\psi, F(K)\Delta^{1/2}\psi \right>$ for every $\psi \in \text{Dom}(\Delta^{1/2})$.
 \end{lemma}
 \begin{proof}
@@ -402,8 +478,10 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{lemma}[$F(K)$ on a Spectral Subspace of $K$]
     \label{lmm:pw-quadratic-bounds}
+    \lean{Hilbert6.Spectral.Unbounded.inner_passivityFunction_bounds}
     \uses{def:hall-10.5, def:spectral-measure}
-    Let $I$ be a bounded Borel set, $m = \inf_I F$ and $M = \sup_I F$. If $\xi = E_K(I)\xi$, then the real number $\operatorname{Re}\left< \xi, F(K)\xi \right> = \left< \xi, F(K)\xi \right>$ satisfies $m\|\xi\|^2 \le \left< \xi, F(K)\xi \right> \le M\|\xi\|^2$.
+    \leanok
+    Let $I$ be a Borel set, $m = \inf_I F$ and $M = \sup_I F$. If $\xi = E_K(I)\xi$, then the real number $\operatorname{Re}\left< \xi, F(K)\xi \right> = \left< \xi, F(K)\xi \right>$ satisfies $m\|\xi\|^2 \le \left< \xi, F(K)\xi \right> \le M\|\xi\|^2$.
 \end{lemma}
 \begin{proof}
     \uses{prpstn:hall-10.1, thrm:projection-valued-measures-associated-measure}
@@ -412,6 +490,8 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{lemma}[An Interval where $F$ Varies Little]
     \label{lmm:pw-ratio-interval}
+    \lean{Hilbert6.exists_sSup_passivityFunction_lt}
+    \leanok
     For $\varepsilon_0 > 0$ and $b > 0$ there is $\delta \in (0, \varepsilon_0)$ such that $\sup_I F < e^b\inf_I F$ on $I = (\varepsilon_0 - \delta, \varepsilon_0 + \delta)$.
 \end{lemma}
 \begin{proof}
@@ -420,7 +500,9 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{lemma}[$\Sigma$ Misses the Open First Quadrant]
     \label{lmm:pw-passive-quadrant}
+    \lean{Hilbert6.Modular.not_mem_jointSpectrum_of_pos}
     \uses{def:pw-joint-spectrum, def:infinitesimal-passivity}
+    \leanok
     Under (P), no $(\varepsilon_0, \lambda_0)$ with $\varepsilon_0 > 0$ and $\lambda_0 > 0$ lies in $\Sigma$.
 \end{lemma}
 \begin{proof}
@@ -430,7 +512,9 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
 
 \begin{theorem}[The Spectral Inclusion]
     \label{thrm:pw-spectral-inclusion}
+    \lean{Hilbert6.Modular.jointSpectrum_subset_passive}
     \uses{def:pw-joint-spectrum, def:infinitesimal-passivity}
+    \leanok
     Under (P), $\Sigma \subseteq \Sigma^{\mathrm{passive}} = \{ (\varepsilon, \lambda) \mid \varepsilon\lambda \le 0 \}$, and $\Sigma$ is invariant under $(\varepsilon, \lambda) \mapsto (-\varepsilon, -\lambda)$. This is Theorem~3.1 of Pusz--Woronowicz (p.~285) with $E = \mathbf{1}$.
 \end{theorem}
 \begin{proof}
