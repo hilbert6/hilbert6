@@ -38,6 +38,10 @@ The first release, 1.0, is in preparation.
 
   All declarations are proved, with no `sorry`; hypotheses the proofs do not use are dropped from
   both the Lean statements and the blueprint.
+- The reference manual has a chapter "Passive states and exact Bisognano–Wichmann" for Sections
+  10.12 and 10.13, and the Tomita–Takesaki chapter covers Takesaki's uniqueness theorem. The
+  landing page's "Structural theorems" rail has a card for exact Bisognano–Wichmann from
+  passivity.
 - The blueprint has a Chapter 11, "Quantum Mechanics Axioms", stating the density-matrix axioms of
   Hall's *Quantum Theory for Mathematicians* (Section 19.4) in state form, with ħ = 1:
   - states are Hall's families of expectation values (Definition 19.6);

@@ -72,6 +72,8 @@ Exact Bisognano–Wichmann for the canonical representation of the Poincaré cov
 wedge modular groups is the theorem of Brunetti, Guido and Longo (_Rev. Math. Phys._ 7 (1995)
 57–71, arXiv:funct-an/9401002, Theorem 2.3). Its proof rests on the measurable cohomology of
 Polish group extensions, and it is not formalized; BW-a records it in a `**Restriction:**` line.
+For a unique vacuum that is passive for the wedge boosts, the {ref "passivity-bw"}[next chapter]
+proves exact Bisognano–Wichmann, $`Z \equiv \mathbf{1}`, without modular covariance.
 In nets with a global gauge group, $`Z(t)` may lie in that group, so BW-a excludes no theory with
 internal symmetries.
 

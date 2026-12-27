@@ -2,6 +2,7 @@ import VersoManual
 import Book.Meta
 import Hilbert6.Operators.Modular.VanDaele
 import Hilbert6.Operators.Modular.TakesakiKMS
+import Hilbert6.Operators.Modular.TakesakiUniqueness
 
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
@@ -19,7 +20,8 @@ file := "Tomita-Takesaki-theory"
 
 This chapter describes how the library constructs the modular operator and the modular
 conjugation of a von Neumann algebra with a cyclic and separating vector, and how it proves
-Tomita's theorem and Takesaki's KMS theorem. It corresponds to
+Tomita's theorem, Takesaki's KMS theorem and its converse, Takesaki's uniqueness theorem. It
+corresponds to
 [Section 10.10](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:tomita-takesaki)
 of the blueprint. The section is pure operator algebra and involves no net. It builds on the
 {ref "unbounded"}[chapter on unbounded operators], which supplies closures, adjoints, the spectral
@@ -69,11 +71,13 @@ The library proves the first, Takesaki's theorem, as the last result of the sect
 Bisognano–Wichmann theorem in this form; for Haag–Kastler nets, where it is false in general, the
 {ref "borchers-wedges"}[next chapter] proves Borchers' theorem, its corollary for the wedge
 modular group, and the Bisognano–Wichmann theorem up to an internal symmetry under modular
-covariance. What the library proves is everything of Section 10.10, with no `sorry`: the construction of $`S`, $`\Delta` and
+covariance, and the {ref "passivity-bw"}[chapter on passivity] proves the exact theorem for a
+passive vacuum. What the library proves is everything of Section 10.10, with no `sorry`: the construction of $`S`, $`\Delta` and
 $`J`, their basic properties, Takesaki's lemma, the description $`S^* = \overline{F_0}` of the
 adjoint of the Tomita operator, the modular objects of the commutant, a strip formula for bounded
 holomorphic functions, the uniqueness of Fourier transforms, Tomita's theorem,
-`tomita_theorem`, and Takesaki's theorem, `isKMSState_modularAutomorphism`. The modular theory is in the namespace `Hilbert6.Modular`, the general
+`tomita_theorem`, Takesaki's theorem, `isKMSState_modularAutomorphism`, and Takesaki's
+uniqueness theorem, `eq_modularAutomorphism_of_isKMSState`. The modular theory is in the namespace `Hilbert6.Modular`, the general
 results on unbounded operators it needs in `Hilbert6.Spectral.Unbounded`, and the strip formula
 in `Hilbert6`.
 
@@ -568,6 +572,44 @@ $`\omega(\sigma_{-t}(b)a)`.
 [bp-maut]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:modular-automorphism
 [bp-tkms]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#thrm:takesaki-kms
 
+## Takesaki's uniqueness theorem
+%%%
+tag := "tomita-takesaki-uniqueness"
+%%%
+
+The converse of Takesaki's theorem ([thrm:takesaki-kms-uniqueness][bp-tku]; Takesaki, _Theory of
+Operator Algebras II_, Theorem VIII.1.2) says that the KMS condition determines the dynamics: a
+one-parameter group $`\alpha` of `*`-automorphisms of the modular algebra for which $`\omega_\Omega`
+is a KMS state at inverse temperature $`1` is the reversed modular flow, $`\alpha_t = \sigma_{-t}`.
+As everywhere in the library, `IsOneParameterAut` and `IsKMSState` assume no continuity of the
+flow; continuity is a consequence.
+
+```lean (name := checkTakesakiUniq)
+open Hilbert6 Modular in
+#check eq_modularAutomorphism_of_isKMSState
+```
+
+```leanOutput checkTakesakiUniq
+Hilbert6.Modular.eq_modularAutomorphism_of_isKMSState.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {M : Set (H →L[ℂ] H)} {Ω : H} (hM : IsVonNeumannSet M)
+  (hΩ : IsCyclicSeparatingVector M Ω) (C : H ≃ₗᵢ⋆[ℂ] H) (hC : ∀ (x : H), C (C x) = x) (hΩ1 : ‖Ω‖ = 1)
+  {α : ℝ → ↥(modularAlgebra M) ≃⋆ₐ[ℂ] ↥(modularAlgebra M)} (hα : AQFT.IsOneParameterAut α)
+  (hKMS : AQFT.IsKMSState α 1 (GNS.vectorState (modularAlgebra M) Ω hΩ1)) :
+  α = fun t => modularAutomorphism hM hΩ C hC (-t)
+```
+
+The proof implements $`\alpha` by the unitary group $`V(t)a\Omega = \alpha_t(a)\Omega`
+({apiDocs Hilbert6.Modular.kmsUnitaryGroup}[`kmsUnitaryGroup`]), which the continuity of the KMS
+functions makes strongly continuous, and writes $`V(t) = e^{itH}` by Stone's theorem. The KMS
+function of $`b^*` and $`b` at $`i` is $`\int e^{-\lambda}\,d\mu(\lambda)` for the spectral
+measure $`\mu` of $`H` in $`b\Omega`; Gaussian smoothing on the strip
+(`Hilbert6/Analysis/GaussianStrip.lean`) proves this without any growth assumption beyond
+boundedness. It gives $`\|e^{-H/2}b\Omega\| = \|b^*\Omega\| = \|\Delta^{1/2}b\Omega\|`, and
+since $`\mathcal{M}\Omega` is a core for both positive operators, $`e^{-H/2} = \Delta^{1/2}`,
+hence $`V(t) = \Delta^{-it}` and $`\alpha_t = \sigma_{-t}`.
+
+[bp-tku]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#thrm:takesaki-kms-uniqueness
+
 ## A tour of the proof
 
 The proof of Tomita's theorem follows Jones's Chapter 13 in five steps.
@@ -646,7 +688,7 @@ $`\Delta^{it}x\Delta^{-it} \in \mathcal{M}`; the group law gives the reverse inc
 tag := "tomita-takesaki-files"
 %%%
 
-The modular theory is in `Hilbert6/Operators/Modular/`, in seven files listed in dependency
+The modular theory is in `Hilbert6/Operators/Modular/`, in eight files listed in dependency
 order. Each entry links to the API documentation of a representative declaration.
 
 * `Antiunitary.lean`: antiunitary operators and closability from a densely defined adjoint,
@@ -668,6 +710,9 @@ order. Each entry links to the API documentation of a representative declaration
 * `TakesakiKMS.lean`: the modular algebra, the modular automorphism group, the KMS function and
   Takesaki's theorem,
   {apiDocs Hilbert6.Modular.isKMSState_modularAutomorphism}[`isKMSState_modularAutomorphism`].
+* `TakesakiUniqueness.lean`: the unitary group implementing a KMS flow and Takesaki's uniqueness
+  theorem,
+  {apiDocs Hilbert6.Modular.eq_modularAutomorphism_of_isKMSState}[`eq_modularAutomorphism_of_isKMSState`].
 
 The vector state is in `Hilbert6/GNS/VectorState.lean`,
 {apiDocs Hilbert6.GNS.vectorState}[`vectorState`].
@@ -687,7 +732,9 @@ The general results on unbounded operators are in four files of `Hilbert6/Spectr
   {apiDocs Hilbert6.Spectral.Unbounded.spectralMeasure_integral_apply_of_eigenvector}[`spectralMeasure_integral_apply_of_eigenvector`].
 
 The strip formula and Fourier uniqueness are in `Hilbert6/Analysis/StripFormula.lean`,
-{apiDocs Hilbert6.strip_formula}[`strip_formula`].
+{apiDocs Hilbert6.strip_formula}[`strip_formula`], and the Gaussian smoothing of bounded
+holomorphic functions on a strip in `Hilbert6/Analysis/GaussianStrip.lean`,
+{apiDocs Hilbert6.fourierStieltjes_strip}[`fourierStieltjes_strip`].
 
 The blueprint section is
 [Section 10.10](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:tomita-takesaki),

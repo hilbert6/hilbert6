@@ -358,6 +358,33 @@ def card_density() -> list[str]:
     body.append(g("a1", [dot(x, y, 3.4) for x, y in pure]))
     return body
 
+def card_bw_exact() -> list[str]:
+    """The right wedge with a boost orbit (warm) and the Euclidean rotation by 2π (cool) that
+    the KMS condition at β = 2π continues it to."""
+    cx, cy = 70, 70
+    reach = 66
+    body = [path(poly([(cx, cy), (cx + reach, cy - reach), (cx + 170, cy - reach),
+                       (cx + 170, cy + reach), (cx + reach, cy + reach)], closed=True),
+                 w=0, op=0, fill=0.08),
+            path(poly([(cx - 50, cy + 50), (cx + reach, cy - reach)]), w=1.3),
+            path(poly([(cx - 50, cy - 50), (cx + reach, cy + reach)]), w=1.3)]
+    orbits = []
+    for k, a in enumerate((48.0, 96.0)):
+        orbits.append(path(poly(hyperbola_space(cx, cy, a * a, 1, reach, 48)), w=1.5,
+                           op=1.0 - 0.3 * k))
+    body.append(g("a1", orbits))
+    r = 34
+    n = 60
+    arc = [(cx + r * math.cos(2 * math.pi * i / n * 0.92 + 0.3),
+            cy - r * math.sin(2 * math.pi * i / n * 0.92 + 0.3)) for i in range(n + 1)]
+    ex, ey = arc[-1]
+    px, py = arc[-3]
+    body.append(g("a2", [path(poly(arc), w=1.6, dash="5 3"),
+                         arrow(px, py, ex, ey, w=1.6, head=6)]))
+    body.append(dot(cx, cy, 3))
+    return body
+
+
 CARD_DRAWINGS = {
     "gns": (card_gns, "A vector and its cyclic orbit"),
     "spectral-bounded": (card_bounded, "A bounded spectrum with spectral projections"),
@@ -370,6 +397,8 @@ CARD_DRAWINGS = {
     "borchers": (card_borchers, "The strip and a dilation"),
     "reeh-schlieder": (card_reeh, "A small diamond whose reach fills the plane"),
     "bisognano-wichmann": (card_bw, "A wedge with its boost orbits"),
+    "exact-bisognano-wichmann": (card_bw_exact,
+                                 "A wedge with boost orbits and a rotation by 2π"),
     "density-matrix": (card_density, "Pure states on the Bloch sphere and a mixed state inside"),
 }
 
