@@ -240,42 +240,55 @@ def gallery : DirectiveExpanderOf Unit
     let contents ← stxs.mapM elabBlock
     ``(Verso.Web.Components.codeGallery #[ $contents,* ])
 
-/-- The groups of feature cards, in the order of the rails on the landing page. -/
-inductive FeatureGroup where
-  | operators
-  | spacetime
-  | modular
-  | structural
+/-- The axiom systems of the landing page, one tab each, in the order of the tabs. -/
+inductive AxiomSystem where
+  | minkowski
+  | curved
   | quantum
   deriving BEq
 
-/-- The heading of a rail of feature cards. -/
-def FeatureGroup.heading : FeatureGroup → String
-  | .operators => "Operator algebra and spectral theory"
-  | .spacetime => "Spacetime and axioms"
-  | .modular => "Modular theory"
-  | .structural => "Structural theorems"
+/-- The label of an axiom system's tab. -/
+def AxiomSystem.label : AxiomSystem → String
+  | .minkowski => "Haag–Kastler, Minkowski spacetime"
+  | .curved => "Haag–Kastler, curved spacetime"
   | .quantum => "Quantum mechanics"
 
-/-- The anchor of a rail of feature cards. -/
-def FeatureGroup.anchor : FeatureGroup → String
-  | .operators => "rail-operators"
-  | .spacetime => "rail-spacetime"
-  | .modular => "rail-modular"
-  | .structural => "rail-structural"
-  | .quantum => "rail-quantum"
+/-- The anchor of an axiom system's tab panel; a link to `#anchor` opens that tab. -/
+def AxiomSystem.anchor : AxiomSystem → String
+  | .minkowski => "formalised-minkowski"
+  | .curved => "formalised-curved"
+  | .quantum => "formalised-quantum"
 
-/-- The groups of feature cards, in order. -/
-def featureGroups : Array FeatureGroup :=
-  #[.operators, .spacetime, .modular, .structural, .quantum]
+/-- The axiom systems, in the order of the tabs. The first tab, the one with the most cards, is
+selected by default. -/
+def axiomSystems : Array AxiomSystem := #[.minkowski, .curved, .quantum]
+
+/-- The two rows of cards in each tab: the axioms and headline theorems of the axiom system, and
+the mathematical foundations it shares with others. -/
+inductive CardRow where
+  | headline
+  | foundation
+  deriving BEq
+
+/-- The heading of a row of cards. -/
+def CardRow.heading : CardRow → String
+  | .headline => "Axioms and headline theorems"
+  | .foundation => "Mathematical foundations"
+
+/-- The suffix of a row's anchor, after the anchor of its tab. -/
+def CardRow.suffix : CardRow → String
+  | .headline => "headline"
+  | .foundation => "foundations"
 
 /--
-One feature card: its group, title, description (at most two lines on the card), blueprint
-sections, link, and illustration, the name of a drawing in `Site.cardArt` (written by
-`scripts/gen_hero_background.py`).
+One feature card: the axiom systems whose tabs show it, its row there, title, description (at
+most two lines on the card), blueprint sections, link, and illustration, the name of a drawing in
+`Site.cardArt` (written by `scripts/gen_hero_background.py`). A foundation card appears in the
+tab of every axiom system that uses it.
 -/
 structure FeatureCard where
-  group : FeatureGroup
+  systems : Array AxiomSystem
+  row : CardRow
   title : String
   desc : String
   sections : Array String
@@ -285,96 +298,121 @@ structure FeatureCard where
 /-- The feature cards, one per area of the formalisation, linking to the matching
 reference-manual chapter or section. A card is a single link, so its section tags are not links. -/
 def featureCards : Array FeatureCard := #[
-  { group := .operators
-    title := "The GNS construction"
-    desc := "From a state on a C*-algebra to a cyclic representation, unique up to unitary equivalence."
-    sections := #["§10.1"]
-    url := manualChapterUrl "The-GNS-construction"
-    image := "gns" },
-  { group := .operators
-    title := "The bounded spectral theorem"
-    desc := "Projection-valued measures and the functional calculus of bounded normal operators."
-    sections := #["§10.2"]
-    url := manualChapterUrl "Bounded-spectral-theory"
-    image := "spectral-bounded" },
-  { group := .operators
-    title := "The unbounded spectral theorem"
-    desc := "Closed and self-adjoint operators, their spectral measures and functional calculus."
-    sections := #["§10.3"]
-    url := manualChapterUrl "Unbounded-operators-and-their-spectral-theorem"
-    image := "spectral-unbounded" },
-  { group := .operators
-    title := "Stone's theorem"
-    desc := "Every strongly continuous unitary group is U(t) = exp(itA) for a unique self-adjoint A."
-    sections := #["§10.4"]
-    url := manualChapterUrl "Stones-theorem"
-    image := "stone" },
-  { group := .spacetime
-    title := "Spacetime geometry"
-    desc := "Causal structure, the Levi-Civita connection and geodesics on Lorentzian manifolds."
-    sections := #["§10.5"]
-    url := manualChapterUrl "Spacetime-and-geometry"
-    image := "spacetime" },
-  { group := .spacetime
+  { systems := #[.minkowski]
+    row := .headline
     title := "Haag–Kastler axioms in Minkowski spacetime"
     desc := "Local C*-algebras on causal diamonds: isotony, local commutativity, Lorentz covariance."
     sections := #["§10.6"]
     url := manualChapterUrl "Haag-Kastler-axioms-in-Minkowski-spacetime"
     image := "haag-kastler" },
-  { group := .spacetime
-    title := "The axioms in curved spacetime"
-    desc := "The same axioms on a Lorentzian spacetime, with isometric and general covariance."
-    sections := #["§10.7", "§10.8"]
-    url := manualChapterUrl "The-axioms-in-curved-spacetime-and-general-covariance"
-    image := "curved" },
-  { group := .modular
-    title := "Tomita–Takesaki theory"
-    desc := "The modular operator and conjugation, Tomita's theorem and Takesaki's KMS theorem."
-    sections := #["§10.10"]
-    url := manualChapterUrl "Tomita-Takesaki-theory"
-    image := "tomita-takesaki" },
-  { group := .modular
-    title := "Borchers' theorem and the wedge modular group"
-    desc := "The modular group dilates half-sided translations; for a wedge it acts on them as boosts."
-    sections := #["§10.11"]
-    url := manualChapterUrl "Borchers-theorem-and-the-wedge-modular-group"
-    image := "borchers" },
-  { group := .structural
+  { systems := #[.minkowski]
+    row := .headline
     title := "The Reeh–Schlieder theorem"
     desc := "The vacuum is cyclic for every nonempty diamond, and separating where there is spacelike room."
     sections := #["§10.9"]
     url := manualChapterUrl "The-Reeh-Schlieder-theorem"
     image := "reeh-schlieder" },
-  { group := .structural
+  { systems := #[.minkowski]
+    row := .headline
+    title := "Borchers' theorem and the wedge modular group"
+    desc := "The modular group dilates half-sided translations; for a wedge it acts on them as boosts."
+    sections := #["§10.11"]
+    url := manualChapterUrl "Borchers-theorem-and-the-wedge-modular-group"
+    image := "borchers" },
+  { systems := #[.minkowski]
+    row := .headline
     title := "Bisognano–Wichmann up to an internal symmetry"
     desc := "Under modular covariance, the wedge modular group is the boost group up to an internal symmetry."
     sections := #["§10.11"]
     url := manualChapterUrl "Borchers-theorem-and-the-wedge-modular-group" ++
       "#borchers-wedges-bw-internal"
     image := "bisognano-wichmann" },
-  { group := .structural
+  { systems := #[.minkowski]
+    row := .headline
     title := "Exact Bisognano–Wichmann from passivity"
-    desc := "A passive vacuum is thermal: at β = 2π for wedge boosts, at 2π/κ for Killing flows in curved spacetime."
-    sections := #["§10.12", "§10.13", "§10.14"]
+    desc := "A passive vacuum is thermal for the wedge boosts at β = 2π: the modular group is the boost group."
+    sections := #["§10.12", "§10.13"]
     url := manualChapterUrl "Passive-states-and-exact-Bisognano-Wichmann"
     image := "exact-bisognano-wichmann" },
-  { group := .quantum
+  { systems := #[.curved]
+    row := .headline
+    title := "The axioms in curved spacetime"
+    desc := "The same axioms on a Lorentzian spacetime, with isometric and general covariance."
+    sections := #["§10.7", "§10.8"]
+    url := manualChapterUrl "The-axioms-in-curved-spacetime-and-general-covariance"
+    image := "curved" },
+  { systems := #[.curved]
+    row := .headline
+    title := "Exact Bisognano–Wichmann in curved spacetime"
+    desc := "A passive vacuum is thermal for a Killing flow, at the temperature 2π/κ set by the surface gravity."
+    sections := #["§10.14"]
+    url := manualChapterUrl "Passive-states-and-exact-Bisognano-Wichmann" ++ "#passivity-bw-curved"
+    image := "curved-bisognano-wichmann" },
+  { systems := #[.quantum]
+    row := .headline
     title := "The density-matrix axioms"
     desc := "Hall's axioms with states as expectation families: Born rule, collapse, dynamics, composites."
     sections := #["§11.1", "§11.2", "§11.3"]
     url := manualChapterUrl "The-quantum-mechanics-axioms"
-    image := "density-matrix" }
+    image := "density-matrix" },
+  { systems := #[.minkowski, .curved]
+    row := .foundation
+    title := "The GNS construction"
+    desc := "From a state on a C*-algebra to a cyclic representation, unique up to unitary equivalence."
+    sections := #["§10.1"]
+    url := manualChapterUrl "The-GNS-construction"
+    image := "gns" },
+  { systems := #[.minkowski, .curved, .quantum]
+    row := .foundation
+    title := "The bounded spectral theorem"
+    desc := "Projection-valued measures and the functional calculus of bounded normal operators."
+    sections := #["§10.2"]
+    url := manualChapterUrl "Bounded-spectral-theory"
+    image := "spectral-bounded" },
+  { systems := #[.minkowski, .curved, .quantum]
+    row := .foundation
+    title := "The unbounded spectral theorem"
+    desc := "Closed and self-adjoint operators, their spectral measures and functional calculus."
+    sections := #["§10.3"]
+    url := manualChapterUrl "Unbounded-operators-and-their-spectral-theorem"
+    image := "spectral-unbounded" },
+  { systems := #[.minkowski, .curved, .quantum]
+    row := .foundation
+    title := "Stone's theorem"
+    desc := "Every strongly continuous unitary group is U(t) = exp(itA) for a unique self-adjoint A."
+    sections := #["§10.4"]
+    url := manualChapterUrl "Stones-theorem"
+    image := "stone" },
+  { systems := #[.minkowski, .curved]
+    row := .foundation
+    title := "Spacetime geometry"
+    desc := "Causal structure, the Levi-Civita connection and geodesics on Lorentzian manifolds."
+    sections := #["§10.5"]
+    url := manualChapterUrl "Spacetime-and-geometry"
+    image := "spacetime" },
+  { systems := #[.minkowski, .curved]
+    row := .foundation
+    title := "Tomita–Takesaki theory"
+    desc := "The modular operator and conjugation, Tomita's theorem and Takesaki's KMS theorem."
+    sections := #["§10.10"]
+    url := manualChapterUrl "Tomita-Takesaki-theory"
+    image := "tomita-takesaki" }
 ]
 
 /--
-The script of the rails, run once the page is loaded (Verso puts the scripts of components in the
-`<head>`): it shows each rail's previous and next buttons (hidden without
-JavaScript, when the rail is a plain scrollable row), scrolls the rail by one card per click, and
-disables a button at the matching end of the rail. Rails whose cards all fit hide their buttons.
+The script of the rails and the tabs, run once the page is loaded (Verso puts the scripts of
+components in the `<head>`).
+
+* Each rail's previous and next buttons (hidden without JavaScript, when the rail is a plain
+  scrollable row) scroll the rail by one card per click, and a button is disabled at the matching
+  end of the rail. Rails whose cards all fit hide their buttons.
+* The tabs (hidden without JavaScript, when the panels are shown one after another with their
+  headings) show one panel at a time. A tab is selected by a click, by the arrow, Home and End
+  keys, or by a link to its panel's anchor; selecting a tab updates the address without scrolling.
 -/
 def railScript : String := "
 document.addEventListener('DOMContentLoaded', function () {
-document.querySelectorAll('.feature-rail').forEach(function (rail) {
+function setupRail(rail) {
   var track = rail.querySelector('.feature-rail-track');
   var controls = rail.querySelector('.feature-rail-controls');
   var prev = rail.querySelector('.feature-rail-prev');
@@ -395,7 +433,50 @@ document.querySelectorAll('.feature-rail').forEach(function (rail) {
   next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
   track.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
+  rail.addEventListener('rail-update', update);
   update();
+}
+document.querySelectorAll('.feature-rail').forEach(setupRail);
+document.querySelectorAll('.axiom-tabs').forEach(function (box) {
+  var list = box.querySelector('.axiom-tab-list');
+  var tabs = Array.from(box.querySelectorAll('.axiom-tab'));
+  var panels = Array.from(box.querySelectorAll('.axiom-panel'));
+  if (!list || tabs.length === 0) return;
+  box.classList.add('axiom-tabs-js');
+  list.hidden = false;
+  function select(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = i === j;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+    panels[i].querySelectorAll('.feature-rail').forEach(function (r) {
+      r.dispatchEvent(new Event('rail-update'));
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      select(i, false);
+      history.replaceState(null, '', '#' + panels[i].id);
+    });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, n = tabs.length, j = -1;
+      if (k === 'ArrowRight') j = (i + 1) % n;
+      else if (k === 'ArrowLeft') j = (i - 1 + n) % n;
+      else if (k === 'Home') j = 0;
+      else if (k === 'End') j = n - 1;
+      if (j >= 0) { e.preventDefault(); select(j, true); }
+    });
+  });
+  function fromHash() {
+    var i = panels.findIndex(function (p) { return '#' + p.id === location.hash; });
+    select(i >= 0 ? i : 0, false);
+    if (i >= 0) box.scrollIntoView();
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 });
 });
 "
@@ -420,30 +501,56 @@ def featureCardHtml (c : FeatureCard) : Html :=
     </a>
   }
 
+/-- One rail: a heading and a horizontally scrolling, scroll-snapping row of cards. -/
+def railHtml (anchor heading : String) (cards : Array FeatureCard) : Html := html%{
+  <section class="feature-rail" aria-labelledby={anchor}>
+    <div class="feature-rail-head">
+      <h4 class="feature-rail-heading" id={anchor}>{heading}</h4>
+      <div class="feature-rail-controls" hidden="">
+        <button type="button" class="feature-rail-button feature-rail-prev" aria-label={s!"Previous cards: {heading}"}>←</button>
+        <button type="button" class="feature-rail-button feature-rail-next" aria-label={s!"Next cards: {heading}"}>→</button>
+      </div>
+    </div>
+    <div class="feature-rail-track" role="list" tabindex="0" aria-label={heading}>
+      {cards.map fun c =>
+          (html%{ <div class="feature-rail-item" role="listitem">{featureCardHtml c}</div> } : Html)}
+    </div>
+  </section>
+}
+
 /--
-The feature cards in five rails, one per `FeatureGroup`, each with a heading and a horizontally
-scrolling, scroll-snapping row of cards. The markup is this site's own (`verso-web-components`'
-`learnCard` has a fixed "OPEN" label); the styles are in `Site.Theme.siteCss`. Without JavaScript a
-rail is a scrollable row; with it, `railScript` adds previous and next buttons.
+The feature cards in one tab per axiom system (`AxiomSystem`), each tab with two rails, the
+axioms and headline theorems and the mathematical foundations (`CardRow`). The markup is this
+site's own (`verso-web-components`' `learnCard` has a fixed "OPEN" label); the styles are in
+`Site.Theme.siteCss`. Without JavaScript the tab list is hidden and the panels follow one another,
+each under its own heading; with it, `railScript` shows one panel at a time and adds the rails'
+previous and next buttons.
 -/
 block_component +directive features where
   toHtml _ _ _ _ _ := do
     saveJs railScript
-    let rail (g : FeatureGroup) : Html := html%{
-      <section class="feature-rail" aria-labelledby={g.anchor}>
-        <div class="feature-rail-head">
-          <h3 class="feature-rail-heading" id={g.anchor}>{g.heading}</h3>
-          <div class="feature-rail-controls" hidden="">
-            <button type="button" class="feature-rail-button feature-rail-prev" aria-label={s!"Previous cards: {g.heading}"}>←</button>
-            <button type="button" class="feature-rail-button feature-rail-next" aria-label={s!"Next cards: {g.heading}"}>→</button>
-          </div>
-        </div>
-        <div class="feature-rail-track" role="list" tabindex="0" aria-label={g.heading}>
-          {(featureCards.filter (·.group == g)).map fun c =>
-              (html%{ <div class="feature-rail-item" role="listitem">{featureCardHtml c}</div> } : Html)}
-        </div>
-      </section>
+    let tab (i : Nat) (a : AxiomSystem) : Html := html%{
+      <button type="button" class="axiom-tab" role="tab" id={s!"{a.anchor}-tab"}
+          aria-controls={a.anchor} aria-selected={if i == 0 then "true" else "false"}
+          tabindex={if i == 0 then "0" else "-1"}>{a.label}</button>
     }
-    return html%{ <div class="feature-rails">{featureGroups.map rail}</div> }
+    let panel (a : AxiomSystem) : Html :=
+      let cards := featureCards.filter (·.systems.contains a)
+      let rail (r : CardRow) : Html :=
+        railHtml s!"{a.anchor}-{r.suffix}" r.heading (cards.filter (·.row == r))
+      html%{
+        <section class="axiom-panel" id={a.anchor} role="tabpanel" aria-labelledby={s!"{a.anchor}-tab"}>
+          <h3 class="axiom-panel-heading">{a.label}</h3>
+          <div class="feature-rails">{rail .headline}{rail .foundation}</div>
+        </section>
+      }
+    return html%{
+      <div class="axiom-tabs">
+        <div class="axiom-tab-list" role="tablist" aria-label="Axiom systems" hidden="">
+          {axiomSystems.mapIdx tab}
+        </div>
+        {axiomSystems.map panel}
+      </div>
+    }
 
 end Site

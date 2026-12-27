@@ -57,6 +57,13 @@ The first release, 1.0, is in preparation.
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
   split property (Doplicher–Longo); and Yngvason's examples, in which modular covariance fails.
+- The landing page's "What is currently formalised" section has one tab per axiom system:
+  Haag–Kastler in Minkowski spacetime (selected by default), Haag–Kastler in curved spacetime, and
+  quantum mechanics. Each tab has a row of axioms and headline theorems and a row of the
+  mathematical foundations it uses, and a link to a tab's anchor opens that tab. Exact
+  Bisognano–Wichmann has one card in Minkowski spacetime and one in curved spacetime. The
+  "Checked by Lean" gallery has four examples: exact Bisognano–Wichmann, the horizon temperature
+  `2π/κ`, the Born rule for a pure state, and Tomita's theorem.
 - The reference manual has a chapter "Passive states and exact Bisognano–Wichmann" for Sections
   10.12 and 10.13, and the Tomita–Takesaki chapter covers Takesaki's uniqueness theorem. The
   landing page's "Structural theorems" rail has a card for exact Bisognano–Wichmann from
