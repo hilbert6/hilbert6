@@ -38,10 +38,32 @@ The first release, 1.0, is in preparation.
 
   All declarations are proved, with no `sorry`; hypotheses the proofs do not use are dropped from
   both the Lean statements and the blueprint.
+- The blueprint has a Section 10.14, "Exact Bisognano–Wichmann in Curved Spacetime", stating stage 1
+  of curved-spacetime Route P: representations of the curved net and their region algebras,
+  covariance for a Killing flow, algebras that are not finite, and exact Bisognano–Wichmann up to
+  scale, `Δ_W^{it} = V(−βt)` for some `β > 0`, for a passive vacuum on any flow-invariant region.
+  Its 20 declarations are proved in Lean, with no `sorry`, in
+  `Hilbert6/AQFT/HaagKastlerCurved/NetRepresentation.lean` and
+  `Hilbert6/AQFT/HaagKastlerCurved/ExactBisognanoWichmann.lean`.
+  The reference manual's chapter "Passive states and exact Bisognano–Wichmann" has a section on
+  the curved theorem and its temperature `β = 2π/κ`, and its appendix lists the derivation of the
+  interface hypothesis from local stability as not proved. The landing-page card for exact
+  Bisognano–Wichmann covers §10.14.
+  Section 10.14 has a subsection, "The Temperature", stating stage 2: the surface gravity `κ` of
+  a Killing flow at a fixed point, defined through its differential, an interface hypothesis on
+  the tangent Minkowski theory, and `β = 2π/κ`. Its six declarations are proved in Lean, with no
+  `sorry`, in `Hilbert6/AQFT/HaagKastlerCurved/Temperature.lean`.
 - Section 10.11 of the blueprint ends with a subsection, "Why Exact Bisognano–Wichmann Needs a
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
   split property (Doplicher–Longo); and Yngvason's examples, in which modular covariance fails.
+- The landing page's "What is currently formalised" section has one tab per axiom system:
+  Haag–Kastler in Minkowski spacetime (selected by default), Haag–Kastler in curved spacetime, and
+  quantum mechanics. Each tab has a row of axioms and headline theorems and a row of the
+  mathematical foundations it uses, and a link to a tab's anchor opens that tab. Exact
+  Bisognano–Wichmann has one card in Minkowski spacetime and one in curved spacetime. The
+  "Checked by Lean" gallery has four examples: exact Bisognano–Wichmann, the horizon temperature
+  `2π/κ`, the Born rule for a pure state, and Tomita's theorem.
 - The reference manual has a chapter "Passive states and exact Bisognano–Wichmann" for Sections
   10.12 and 10.13, and the Tomita–Takesaki chapter covers Takesaki's uniqueness theorem. The
   landing page's "Structural theorems" rail has a card for exact Bisognano–Wichmann from

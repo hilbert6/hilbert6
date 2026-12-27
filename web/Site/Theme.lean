@@ -272,6 +272,18 @@ a.feature-card:hover { border-color: var(--color-primary); box-shadow: 0 6px 18p
 a.feature-card:hover .feature-card-more { transform: translateX(3px); }
 
 .feature-rails { display: flex; flex-direction: column; gap: var(--space-10); margin-top: var(--space-2); }
+.axiom-tab-list { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--color-border); margin: var(--space-2) 0 var(--space-6); }
+.axiom-tab-list[hidden] { display: none; }
+.axiom-tab { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -2px; padding: var(--space-3) var(--space-5);
+  font: inherit; font-weight: 600; color: var(--color-text-light); cursor: pointer; white-space: nowrap; }
+.axiom-tab:hover { color: var(--color-text); }
+.axiom-tab[aria-selected=\"true\"] { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.axiom-tab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.axiom-panel[hidden] { display: none; }
+.axiom-panel + .axiom-panel { margin-top: var(--space-12); }
+.axiom-panel-heading { margin: 0 0 var(--space-4); font-size: var(--fs-xl); font-weight: 700; color: var(--color-text); text-align: left; }
+.axiom-tabs-js .axiom-panel + .axiom-panel { margin-top: 0; }
+.axiom-tabs-js .axiom-panel-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .feature-rail-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
 .feature-rail-heading { margin: 0; font-size: var(--fs-lg); font-weight: 600; color: var(--color-text); text-align: left; }
 .feature-rail-controls { display: flex; gap: var(--space-2); }

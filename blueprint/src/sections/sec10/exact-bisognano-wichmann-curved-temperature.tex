@@ -1,0 +1,129 @@
+\subsection{The Temperature}\label{sbsctn:curved-bw-temperature}
+
+Theorem~\ref{thrm:exact-bw-curved} fixes the modular group of $(R(W), \Omega)$ only up to the speed $\beta$ of the flow. This subsection fixes the value, $\beta = 2\pi/\kappa$, with $\kappa$ the surface gravity of the flow at a fixed point $p$. The argument is that of Haag, Narnhofer and Stein: the temperature is constrained only at a point of the bifurcation surface, where the flow fixes $p$ and acts on the tangent space $T_pM$ as a boost of rapidity $\kappa t$, and where local stability makes the short-distance limit of the theory a Minkowski vacuum theory on $T_pM$. That limit theory is KMS at $\beta$ for the differential of the flow, hence at $\beta\kappa$ for the unit boosts, and the Minkowski temperature lemma (\ref{lmm:wedge-temperature}) gives $\beta\kappa = 2\pi$.
+
+The surface gravity is defined through the differential $d\varphi_t|_p$ at a fixed point (Definition~\ref{def:surface-gravity}); no Killing vector field, connection or flow of a vector field enters. The scaling limit at $p$ enters as an interface hypothesis (Definition~\ref{def:tangent-vacuum-kms}): it states, for a given Minkowski covariant vacuum representation, what the scaling-limit argument delivers, namely that its vacuum is KMS at the curved $\beta$ for the flow of the transported differential $e \circ d\varphi_t|_p \circ e^{-1}$. The region $W$ is, as in Theorem~\ref{thrm:exact-bw-curved}, any region with $\varphi_tW = W$; it is related to $p$ only through this hypothesis, and no geometric condition ties $p$ to the boundary of $W$.
+
+\emph{Setting.} Throughout this subsection $L$ is a geometric Lorentzian spacetime (\ref{def:lorentzian-spacetime}) with metric $g$ of signature $(-,+,+,+)$ (\ref{def:spacetime}), and $M = L.\mathtt{toAbstractIdentityComponent}$ is the abstract spacetime of the concrete bridge (\ref{def:abstract-lorentzian-spacetime-interface}), whose group $\mathrm{Isom}(M)$ is the oriented identity component of the isometries of $L$. $\mathfrak{U}$ is a Haag--Kastler net over $M$, and $\varphi : \mathbb{R} \to \mathrm{Isom}(M)$ is a one-parameter subgroup, as in Subsection~\ref{sbsctn:curved-flow-covariance}. Each $\varphi_t$ is an isometry of $L$ (\ref{lmm:isometry-preserves-classification}): a smooth diffeomorphism with $g_{\varphi_t(x)}(d\varphi_t|_x v, d\varphi_t|_x w) = g_x(v, w)$, where $d\varphi_t|_x : T_xL \to T_{\varphi_t(x)}L$ is its differential, a linear isomorphism (\ref{lmm:mfderiv-diffeo-linear-equiv}). $\eta$ is the Minkowski form on $\mathbb{R}^4$ (\ref{def:lorentz-transformation}), $\Lambda(s)$ the boost matrix (\ref{def:boost-matrix}) and $b(s) = (\Lambda(s), 0)$ the boost of the right wedge (\ref{def:wedge-boost}). For a Minkowski covariant vacuum representation $(\pi_0, \Omega_0, U_0)$ on $\mathbf{H}_0$, $R_0(W_R)$ is the right wedge algebra (\ref{def:region-algebra}, \ref{def:right-wedge}), $\omega_0$ the vector state of $\Omega_0$ on its modular algebra when $\|\Omega_0\| = 1$ (\ref{def:vector-state}), and $\alpha^b_t = \mathrm{Ad}\,U_0(b(t))$ the boost flow on that algebra (\ref{def:pw-flow}, \ref{lmm:boost-flow-setting}).
+
+\begin{definition}[Surface Gravity at a Fixed Point]
+    \label{def:surface-gravity}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.IsSurfaceGravityFrame, Hilbert6.AQFT.HaagKastlerCurved.HasSurfaceGravity, Hilbert6.AQFT.HaagKastlerCurved.transportedDifferential}
+    \uses{def:lorentzian-spacetime, def:spacetime, def:abstract-lorentzian-spacetime-interface, lmm:isometry-preserves-classification, lmm:mfderiv-diffeo-linear-equiv, def:lorentz-transformation, def:boost-matrix}
+    \leanok
+    Let $p \in L$ and $\kappa \in \mathbb{R}$. A \emph{surface-gravity frame} for $(\varphi, p, \kappa)$ is a linear isomorphism $e : T_pL \to \mathbb{R}^4$ such that:
+    \begin{enumerate}
+        \item \emph{fixed point}: $\varphi_t(p) = p$ for every $t \in \mathbb{R}$;
+        \item \emph{isometry}: $\eta(ev, ew) = g_p(v, w)$ for all $v, w \in T_pL$, so that $e$ is a linear isometry $(T_pL, g_p) \to (\mathbb{R}^4, \eta)$;
+        \item \emph{boost form}: for every $t \in \mathbb{R}$,
+        \begin{align}
+            e \circ d\varphi_t|_p \circ e^{-1} = \Lambda(\kappa t),
+        \end{align}
+        where $d\varphi_t|_p$ is read, by (1), as a linear map of $T_pL$ to itself.
+    \end{enumerate}
+    The flow $\varphi$ \emph{has surface gravity $\kappa$ at $p$} if a surface-gravity frame for $(\varphi, p, \kappa)$ exists. No frame is chosen, and the sign of $\kappa$ is not part of the definition.
+\end{definition}
+
+The definition reads the surface gravity off the differential of the flow at a fixed point, as the rapidity per unit flow parameter of the boost that $d\varphi_t|_p$ performs. On the bifurcation surface $\Sigma$ of a bifurcate Killing horizon the Killing field vanishes, so every $p \in \Sigma$ is fixed by its flow, and $d\varphi_t|_p$ is the boost of rapidity $\kappa t$ in the normal plane of $\Sigma$ and the identity on $T_p\Sigma$; in a frame adapted to that splitting it is $\Lambda(\kappa t)$. The boost form is a hypothesis rather than a consequence of the group law of $t \mapsto d\varphi_t|_p$, because the flow carries no continuity in $t$ and the continuous one-parameter subgroups of the Lorentz group are not classified in the library or in Mathlib. Frames satisfying (2) exist at every point: a basis $(b_i)$ of $T_pL$ with $g_p(b_i, b_j) = \mathrm{diag}(-1, 1, 1, 1)_{ij}$ (\ref{def:spacetime}) is sent to the standard basis of $\mathbb{R}^4$. In Lean every tangent space of $L$ is the model space $\mathbb{R}^4$ (\texttt{TangentSpace} of the model is \texttt{SpacetimeModel}), so the composite in (3) is well typed as it stands; condition (1) is what makes it the transported differential.
+
+\emph{Sign.} $\Lambda(s)$ moves the points of the right wedge $W_R$ to the future as $s$ increases (\ref{def:boost-matrix}: $\Lambda(s)l_+ = e^{s}l_+$ and $\Lambda(s)l_- = e^{-s}l_-$), so for $\kappa > 0$ the flow is future-directed on the tangent wedge that $e$ identifies with $W_R$. A frame for $\kappa$ gives one for $-\kappa$: with $P = \mathrm{diag}(1, -1, 1, 1)$, which preserves $\eta$, $Pe$ satisfies (2), and $P\Lambda(s)P = \Lambda(-s)$. The theorems below assume $\kappa > 0$; this fixes the sign and is not a restriction.
+
+\emph{Examples.} In Minkowski spacetime the boost flow $\varphi_t = b(t)$ of the right wedge fixes the origin, its differential there is $\Lambda(t)$, and the identity frame is a surface-gravity frame with $\kappa = 1$. Rescaling the flow, $\varphi_t \mapsto \varphi_{ct}$ with $c > 0$, rescales $\kappa$ to $c\kappa$; by the remark after Theorem~\ref{thrm:exact-bw-curved} it rescales $\beta$ to $\beta/c$, so the product $\beta\kappa$ does not depend on the normalisation of the flow.
+
+\begin{lemma}[The Transported Differential is a Boost]
+    \label{lmm:surface-gravity-transported-boost}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.wedgeBoost_linear_eq_transportedDifferential}
+    \uses{def:surface-gravity, def:wedge-boost, def:inhomogeneous-lorentz-group}
+    \leanok
+    Let $e$ be a surface-gravity frame for $(\varphi, p, \kappa)$. Then, for every $t \in \mathbb{R}$, the boost $b(\kappa t)$ is an element of the inhomogeneous Lorentz group (\ref{def:inhomogeneous-lorentz-group}) with linear part $e \circ d\varphi_t|_p \circ e^{-1}$ and translation $0$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:surface-gravity, def:wedge-boost}
+    By Definition~\ref{def:wedge-boost}, $b(\kappa t) = (\Lambda(\kappa t), 0)$, and $\Lambda(\kappa t) = e \circ d\varphi_t|_p \circ e^{-1}$ is the boost form (3) of Definition~\ref{def:surface-gravity}.
+\end{proof}
+
+An element of the inhomogeneous Lorentz group is determined by its linear part and its translation (Lean \texttt{InhomogeneousLorentzGroup.ext}), so $b(\kappa t)$ is the only element with the properties of the lemma. For any frame $e$ with (1) and (2), the transported differential $e \circ d\varphi_t|_p \circ e^{-1}$ is Lorentz, by the isometry property of $\varphi_t$. Whether it is proper and orthochronous, and so the linear part of an element of the group, does not depend on the frame: conjugation by a linear isometry $(T_pL, g_p) \to (\mathbb{R}^4, \eta)$ preserves the determinant and the property of preserving each time cone. $\varphi_t$ lies in the oriented identity component and fixes $p$, so $d\varphi_t|_p$ maps the future cone of $T_pL$ to itself, and the transported differential is orthochronous. Only the intrinsic sign $\det d\varphi_t|_p = \pm 1$ remains open in general; under the boost form the transported differential is $\Lambda(\kappa t)$, which is proper and orthochronous (\ref{lmm:boost-matrix-proper}, \ref{lmm:boost-matrix-orthochronous}).
+
+\begin{definition}[A Tangent Vacuum KMS for the Differential of the Flow]
+    \label{def:tangent-vacuum-kms}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.IsTangentVacuumKMS}
+    \uses{def:lorentzian-spacetime, lmm:mfderiv-diffeo-linear-equiv, def:lorentz-transformation, def:haag-kastler-net, def:covariant-vacuum-representation, def:unique-vacuum, def:region-algebra, def:right-wedge, def:cyclic-separating-vector, def:inhomogeneous-lorentz-group, def:pw-flow, def:kms-state, def:vector-state, def:modular-algebra}
+    \leanok
+    Let $p \in L$, let $e : T_pL \to \mathbb{R}^4$ be a linear isomorphism, and let $\beta \in \mathbb{R}$. Let $\mathfrak{U}_0$ be a Haag--Kastler net in Minkowski spacetime (\ref{def:haag-kastler-net}) and $(\pi_0, \Omega_0, U_0)$ a triple of a representation of its quasilocal algebra on a Hilbert space $\mathbf{H}_0$, a vector $\Omega_0 \in \mathbf{H}_0$ and a map $U_0$ from the inhomogeneous Lorentz group to the unitaries of $\mathbf{H}_0$. $(\pi_0, \Omega_0, U_0)$ is a \emph{tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$}, if:
+    \begin{enumerate}
+        \item $(\pi_0, \Omega_0, U_0)$ is a covariant vacuum representation of $\mathfrak{U}_0$ (\ref{def:covariant-vacuum-representation});
+        \item it has a unique vacuum (\ref{def:unique-vacuum});
+        \item $\mathbf{H}_0 \ne \mathbb{C}\Omega_0$: some $\psi \in \mathbf{H}_0$ is not a scalar multiple of $\Omega_0$;
+        \item $\|\Omega_0\| = 1$, and $\Omega_0$ is cyclic and separating for the right wedge algebra $R_0(W_R)$ (\ref{def:region-algebra}, \ref{def:right-wedge}, \ref{def:cyclic-separating-vector});
+        \item \emph{KMS for the transported differential}: for every map $t \mapsto g_t$ from $\mathbb{R}$ to the inhomogeneous Lorentz group (\ref{def:inhomogeneous-lorentz-group}) such that, for every $t$, $g_t$ has linear part $e \circ d\varphi_t|_p \circ e^{-1}$ and translation $0$, and $U_0(g_t)\,R_0(W_R)\,U_0(g_t)^{-1} = R_0(W_R)$, the vector state $\omega_0$ of $\Omega_0$ on the modular algebra of $R_0(W_R)$ (\ref{def:vector-state}) is KMS at inverse temperature $\beta$ (\ref{def:kms-state}) for the implemented flow $t \mapsto \mathrm{Ad}\,U_0(g_t)$ (\ref{def:pw-flow}).
+    \end{enumerate}
+\end{definition}
+
+The definition is meant for a surface-gravity frame $e$ (\ref{def:surface-gravity}), for which $\varphi_t(p) = p$ and $\eta(ev, ew) = g_p(v, w)$ hold; it does not assume them, since no clause uses them. The triple is the scaling-limit theory at $p$, with $\mathbb{R}^4$ identified with $T_pL$ by $e$. Clauses (1) to (4) are properties of a non-trivial scaling limit in Minkowski spacetime established by Buchholz and Verch: their Lemma~4.3 and Proposition~4.4 give a pure vacuum with the spectrum condition, from which the unique vacuum follows, and their Lemma~6.1 gives $\Omega_0$ cyclic and separating for the wedge algebras. Local stability, in Verch's sense, postulates such a limit at a point of a curved spacetime. Clause (5) transplants the argument of their Lemma~6.2 to a scaling algebra at $p$. That lemma is stated for $\beta = 2\pi$: geometric modular action, KMS at $2\pi$ for the boosts of the wedge, passes to every scaling limit. Its proof does not use the value of $\beta$, and in the curved setting the flow acts on the limit through its differential at $p$ (Fredenhagen and Haag 1987, (3.23)--(3.24)). The map $t \mapsto g_t$ in (5) is unique when it exists, by the remark after Lemma~\ref{lmm:surface-gravity-transported-boost}. For a frame with $\varphi_t(p) = p$ and the isometry property, the transported differential is orthochronous, by the same remark. So clause (5) could be vacuous only if $\det d\varphi_t|_p = -1$ for some $t$, and then it would be vacuous for every such frame at once. For a surface-gravity frame it is not vacuous (Lemma~\ref{lmm:tangent-vacuum-kms-unit-boosts}). The definition uses only the differential of the flow at $p$, the frame and $\beta$; it involves neither $W$ nor the curved net.
+
+The Lean docstring of Definition~\ref{def:tangent-vacuum-kms} records:
+
+\begin{quote}
+    \textbf{Restriction:} the hypothesis is the conclusion of the scaling-limit argument; the intended form assumes local stability at a point of the bifurcation surface, in a curved-spacetime scaling algebra carrying the Killing flow, and derives this, and is waiting on that scaling algebra.
+\end{quote}
+
+\begin{lemma}[The Tangent Vacuum is KMS at $\beta\kappa$ for the Unit Boosts]
+    \label{lmm:tangent-vacuum-kms-unit-boosts}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.IsTangentVacuumKMS.isKMSState_wedgeBoost}
+    \uses{def:surface-gravity, def:tangent-vacuum-kms, def:kms-state, def:pw-flow, def:wedge-boost, lmm:boost-flow-setting}
+    \leanok
+    Let $\kappa > 0$, let $e$ be a surface-gravity frame for $(\varphi, p, \kappa)$, and let $(\pi_0, \Omega_0, U_0)$ be a tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$ (\ref{def:tangent-vacuum-kms}). Then $\omega_0$ is KMS at inverse temperature $\beta\kappa$ for the boost flow $\alpha^b$ on the modular algebra of $R_0(W_R)$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:surface-gravity-transported-boost, lmm:boost-flow-setting, lmm:kms-rescale-one-way}
+    Take $g_t = b(\kappa t)$. By Lemma~\ref{lmm:surface-gravity-transported-boost} it has linear part $e \circ d\varphi_t|_p \circ e^{-1}$ and translation $0$, and $U_0(b(\kappa t))R_0(W_R)U_0(b(\kappa t))^{-1} = R_0(W_R)$ by Lemma~\ref{lmm:boost-flow-setting} (Lean \texttt{IsCovariantVacuumRep.conj\_image\_wedgeBoost\_rightWedge} at $\kappa t$). Clause (5) of Definition~\ref{def:tangent-vacuum-kms} gives that $\omega_0$ is KMS at $\beta$ for $t \mapsto \mathrm{Ad}\,U_0(b(\kappa t)) = \alpha^b_{\kappa t}$. Lemma~\ref{lmm:kms-rescale-one-way} with $c = 1/\kappa > 0$ gives KMS at $\beta/(1/\kappa) = \beta\kappa$ for $t \mapsto \alpha^b_{\kappa(t/\kappa)} = \alpha^b_t$.
+\end{proof}
+
+\begin{proposition}[The Temperature is $2\pi/\kappa$]
+    \label{prpstn:curved-temperature}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.IsTangentVacuumKMS.temperature_eq}
+    \uses{def:surface-gravity, def:tangent-vacuum-kms}
+    \leanok
+    Let $\kappa > 0$, let $e$ be a surface-gravity frame for $(\varphi, p, \kappa)$, so that $\varphi$ has surface gravity $\kappa$ at $p$ (\ref{def:surface-gravity}), let $\beta > 0$, and let $(\pi_0, \Omega_0, U_0)$ be a tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$ (\ref{def:tangent-vacuum-kms}). Then
+    \begin{align}
+        \beta = \frac{2\pi}{\kappa}.
+    \end{align}
+\end{proposition}
+\begin{proof}
+    \leanok
+    \uses{lmm:tangent-vacuum-kms-unit-boosts, lmm:wedge-kms-boost, lmm:wedge-temperature, def:reference-conjugation, lmm:reference-conjugation-properties}
+    Form the modular objects of $(R_0(W_R), \Omega_0)$ with a reference conjugation $C_0$ of $\mathbf{H}_0$ (\ref{def:reference-conjugation}; a Hilbert basis exists by Mathlib's \texttt{exists\_hilbertBasis}, and $C_0$ is an involution by \ref{lmm:reference-conjugation-properties}). By Lemma~\ref{lmm:tangent-vacuum-kms-unit-boosts}, $\omega_0$ is KMS at $\beta\kappa > 0$ for $\alpha^b$, so Lemma~\ref{lmm:wedge-kms-boost}, with clauses (1) and (4) of Definition~\ref{def:tangent-vacuum-kms}, gives $\Delta_0^{it} = U_0(b(-\beta\kappa t))$ for every $t$. Lemma~\ref{lmm:wedge-temperature}, with clauses (2) and (3), gives $\beta\kappa = 2\pi$, and $\kappa \ne 0$.
+\end{proof}
+
+The Minkowski lemmas are used in the form of their Lean statements, which take the cyclic and separating property of $\Omega_0$ as a hypothesis; weak additivity of $\pi_0$, used in Section~\ref{sctn:exact-bw-passivity} only to prove that property, is not needed, since clause (4) assumes it. The value of $\beta$ does not depend on the frame: by Lemma~\ref{lmm:surface-gravity-transported-boost}, for every surface-gravity frame for $(\varphi, p, \kappa)$ clause (5) is the statement that $\omega_0$ is KMS at $\beta$ for $t \mapsto \alpha^b_{\kappa t}$.
+
+\begin{theorem}[Exact Bisognano--Wichmann in Curved Spacetime, with Temperature]
+    \label{thrm:exact-bw-curved-temperature}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.IsFlowCovariant.exactBisognanoWichmann_surfaceGravity}
+    \uses{def:lorentzian-spacetime, def:abstract-lorentzian-spacetime-interface, def:haag-kastler-net-in-curved-spacetime, def:flow-covariant-representation-in-curved-spacetime, def:region-algebra-in-curved-spacetime, def:cyclic-separating-vector, def:infinitesimal-passivity, def:flow-unique-invariant, def:not-finite-von-neumann-algebra, def:modular-unitary-group, def:kms-state, def:pw-flow, def:vector-state, crllr:invariant-region-flow-setting-in-curved-spacetime, def:surface-gravity, def:tangent-vacuum-kms, def:modular-algebra}
+    \leanok
+    Let $L$, $M = L.\mathtt{toAbstractIdentityComponent}$ and $\mathfrak{U}$ be as in the setting of this subsection, and let $\varphi$, $(\pi, \Omega, V)$ and $W$ satisfy the hypotheses of Theorem~\ref{thrm:exact-bw-curved}: $(\pi, \Omega, V)$ is covariant for $\varphi$ with $\|\Omega\| = 1$, $\varphi_tW = W$ for every $t$, $\Omega$ is cyclic and separating for $R(W)$, (P) and (U) hold, and $R(W)$ is not finite. Let $p \in L$, $\kappa > 0$, $e$ a surface-gravity frame for $(\varphi, p, \kappa)$ (\ref{def:surface-gravity}), and $(\pi_0, \Omega_0, U_0)$ a triple for a Haag--Kastler net $\mathfrak{U}_0$ in Minkowski spacetime as in Definition~\ref{def:tangent-vacuum-kms}. Assume:
+    \begin{itemize}
+        \item[(T)] for every $\beta > 0$ such that the vector state $\omega_\Omega$ on the modular algebra of $R(W)$ is KMS at inverse temperature $\beta$ for the implemented flow $\alpha_t = \mathrm{Ad}\,V(t)$ (\ref{def:pw-flow}), $(\pi_0, \Omega_0, U_0)$ is a tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$ (\ref{def:tangent-vacuum-kms}).
+    \end{itemize}
+    Then the modular unitary group of $(R(W), \Omega)$ is
+    \begin{align}
+        \Delta_W^{it} = V\Big(-\frac{2\pi}{\kappa}\,t\Big) \qquad (t \in \mathbb{R}),
+    \end{align}
+    and $\omega_\Omega$ is KMS at inverse temperature $2\pi/\kappa$ for $\alpha$.
+\end{theorem}
+\begin{proof}
+    \leanok
+    \uses{thrm:exact-bw-curved, prpstn:curved-temperature}
+    Theorem~\ref{thrm:exact-bw-curved} gives $\beta > 0$ with $\Delta_W^{it} = V(-\beta t)$ for every $t$ and $\omega_\Omega$ KMS at $\beta$ for $\alpha$. By (T), $(\pi_0, \Omega_0, U_0)$ is a tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$, and Proposition~\ref{prpstn:curved-temperature} gives $\beta = 2\pi/\kappa$. Substituting into both conclusions of Theorem~\ref{thrm:exact-bw-curved} concludes.
+\end{proof}
+
+Hypothesis (T) transplants the argument of Buchholz and Verch's Lemma~6.2, which they state for $\beta = 2\pi$ in Minkowski spacetime and whose proof does not use the value of $\beta$: if the state is KMS at $\beta$ for the flow on the wedge, its scaling limit at $p$ is KMS at $\beta$ for the differential of the flow. It is stated for every $\beta$ at which $\omega_\Omega$ is KMS rather than for the $\beta$ of Theorem~\ref{thrm:exact-bw-curved}, which that theorem gives only as an existential. Under the hypotheses of the theorem the two agree. If $\omega_\Omega$ is KMS at some $\beta' > 0$ for $\alpha$, the argument of Lemma~\ref{lmm:wedge-kms-boost} (Takesaki's uniqueness theorem, \ref{thrm:takesaki-kms-uniqueness}, and \ref{lmm:commutant-fixing-vacuum-trivial}) gives $\Delta_W^{it} = V(-\beta' t)$. With $\Delta_W^{it} = V(-\beta t)$ and $\beta \ne \beta'$ this would give $V \equiv \mathbf{1}$, which Lemma~\ref{lmm:not-finite-flow-nontrivial} excludes. The frame enters the theorem as a datum with both properties, the boost form and (T); this is the same as assuming that some frame has both, and weaker than assuming (T) for every surface-gravity frame. By the remark after Proposition~\ref{prpstn:curved-temperature} the choice is immaterial.
+
+Of the hypotheses on $\varphi$, the proof uses the boost form of $d\varphi_t|_p$ in the frame $e$, clause (3) of Definition~\ref{def:surface-gravity}, and, through Theorem~\ref{thrm:exact-bw-curved}, $\varphi_tW = W$ and the covariance clause; the group laws of $\varphi$ are not used, as there. Clauses (1) and (2) of the frame, the fixed point and the isometry property, are not used either; they carry the meaning of $\kappa$ as the rapidity of a boost of $(T_pL, g_p)$. The fixed point $p$ and the region $W$ are linked only through (T). The Lean docstring of Theorem~\ref{thrm:exact-bw-curved-temperature} carries the \textbf{Restriction:} line of Definition~\ref{def:tangent-vacuum-kms}, for hypothesis (T), and the \textbf{Extension:} line of Theorem~\ref{thrm:exact-bw-curved}, for (P).
+
+\emph{Physical values.} For the Minkowski boosts of the right wedge, $\kappa = 1$ and the theorem gives the Unruh value $\beta = 2\pi$ of Theorem~\ref{thrm:exact-bw-passivity}. For the exterior of a Schwarzschild black hole of mass $m$, with the Killing time normalised at infinity, $\kappa = 1/(4m)$ and $\beta = 8\pi m$, the inverse Hawking temperature. For the static patch of de Sitter spacetime of radius $R$, $\kappa = 1/R$ and $\beta = 2\pi R$, the inverse Gibbons--Hawking temperature. These values motivate the theorem; they are not formalized, since the library has neither these spacetimes nor their Killing flows. Haag, Narnhofer and Stein find the constraint only at the bifurcation surface: at interior points of the wedge local stability allows every temperature, and only at a fixed point of the flow does the differential of the flow, a boost of the tangent space, single out $2\pi/\kappa$.
+
+\emph{Killing fields.} The definition of the surface gravity through the differential is the form used here. Its form through a Killing field $\xi$, with $\nabla_a\xi_b = \kappa\,\epsilon_{ab}$ on the bifurcation surface, needs Killing vector fields on the geometric spacetime, their global flows and bifurcate Killing horizons, which are not in the library or in Mathlib. With them, a bridge lemma would identify $d\varphi_t|_p$ for the Killing flow with the boost of rapidity $\kappa t$, giving Definition~\ref{def:surface-gravity}, and a corollary would state Theorem~\ref{thrm:exact-bw-curved-temperature} for a wedge bounded by a bifurcate Killing horizon, with $p$ on its bifurcation surface.

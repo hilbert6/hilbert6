@@ -385,6 +385,30 @@ def card_bw_exact() -> list[str]:
     return body
 
 
+def card_bw_curved() -> list[str]:
+    """A Killing horizon in a conformal diagram: two crossing horizon lines meeting at the
+    bifurcation point (cool), the right wedge closed by its boundary at infinity (dashed), and
+    Killing orbits (warm) running from the bottom to the top corner of the wedge, with an arrow for
+    the flow."""
+    cx, cy = 80, 70
+    reach = 60
+    top, right, bot = (cx + reach, cy - reach), (cx + 2 * reach, cy), (cx + reach, cy + reach)
+    body = [path(poly([(cx, cy), top, right, bot], closed=True), w=0, op=0, fill=0.08),
+            path(poly([(cx - 50, cy + 50), top]), w=1.3),
+            path(poly([(cx - 50, cy - 50), bot]), w=1.3),
+            path(poly([top, right, bot]), w=1.0, op=0.45, dash="4 4")]
+    orbits = []
+    for k, bulge in enumerate((0.16, 0.32, 0.48)):
+        qx = cx + reach + 2 * bulge * reach
+        orbits.append(path(f"M{num(bot[0])} {num(bot[1])} Q {num(qx)} {num(cy)}, "
+                           f"{num(top[0])} {num(top[1])}", w=1.4, op=1.0 - 0.22 * k))
+    body.append(g("a1", orbits))
+    xa = cx + reach + 0.32 * reach
+    body.append(g("a1", [arrow(xa, cy + 11, xa, cy - 11, w=1.6, head=6)]))
+    body.append(g("a2", [dot(cx, cy, 3.6)]))
+    return body
+
+
 CARD_DRAWINGS = {
     "gns": (card_gns, "A vector and its cyclic orbit"),
     "spectral-bounded": (card_bounded, "A bounded spectrum with spectral projections"),
@@ -399,6 +423,8 @@ CARD_DRAWINGS = {
     "bisognano-wichmann": (card_bw, "A wedge with its boost orbits"),
     "exact-bisognano-wichmann": (card_bw_exact,
                                  "A wedge with boost orbits and a rotation by 2π"),
+    "curved-bisognano-wichmann": (card_bw_curved,
+                                  "A Killing horizon with its bifurcation point and Killing orbits"),
     "density-matrix": (card_density, "Pure states on the Bloch sphere and a mixed state inside"),
 }
 

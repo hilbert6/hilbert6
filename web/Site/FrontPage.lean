@@ -1,12 +1,9 @@
 import VersoBlog
 import Site.Components
-import Hilbert6.Spacetime.LorentzCausality
-import Hilbert6.AQFT.HaagKastler.Net
-import Hilbert6.AQFT.HaagKastler.ReehSchlieder.Additivity
 import Hilbert6.Operators.Modular.VanDaele
-import Hilbert6.Operators.Modular.TakesakiKMS
-import Hilbert6.AQFT.Borchers
-import Hilbert6.AQFT.HaagKastler.BisognanoWichmann
+import Hilbert6.AQFT.HaagKastler.ExactBisognanoWichmann
+import Hilbert6.AQFT.HaagKastlerCurved.Temperature
+import Hilbert6.QM.Hall.DensityMatrix.Consequences
 
 open Verso Genre Blog
 open Site
@@ -28,22 +25,21 @@ A Lean 4 formalisation of axiomatic physical theories.
 ```lean hilbert6 -show
 set_option linter.unusedVariables false
 
-open Hilbert6 Spacetime AQFT HaagKastler Modular GNS
-
-/-- Minkowski space. -/
-local notation "𝕄" => StandardMinkowskiSpacetime.Carrier
-
-/-- Causal precedence in Minkowski space, for the standard time orientation. -/
-local notation:50 p:51 " ≺ " q:51 =>
-  CausallyPrecedes StandardMinkowskiSpacetime standardMinkowskiTimeOrientation p q
+open Hilbert6 Spacetime AQFT HaagKastler Modular
+open QM.Hall
+open QM.Hall.DensityMatrix (HallDensityMatrix)
+open Spectral.Unbounded (spectralMeasure)
 
 /- The Hilbert space `H`, a set `M` of bounded operators with a vector `Ω`, the antiunitary
 involution `C` used to build the modular objects, and a Haag–Kastler net `N` with a
-representation `π` of its quasilocal algebra and a representation `U` of the Poincaré group. -/
+representation `π` of its quasilocal algebra and a representation `U` of the Poincaré group; and
+a separable Hilbert space `K` for quantum mechanics. -/
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {M : Set (H →L[ℂ] H)} {Ω : H} (C : H ≃ₗᵢ⋆[ℂ] H) (hC : ∀ x, C (C x) = x)
   {N : HaagKastlerNet} {π : N.quasilocal.carrier →⋆ₐ[ℂ] (H →L[ℂ] H)}
   {U : InhomogeneousLorentzGroup → (H ≃ₗᵢ[ℂ] H)}
+  {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  [TopologicalSpace.SeparableSpace K]
 
 /-- The commutant `M′` of a set of bounded operators. -/
 local postfix:max "′" => Set.centralizer
@@ -58,18 +54,6 @@ set_option hygiene false in
 local notation "J[" T "]" => modularConjugationConj hM hΩ C hC T
 
 set_option hygiene false in
-/-- The modular automorphism `σ_t = Δ^{it} · Δ^{-it}` of the von Neumann algebra `M`. -/
-local notation "σ[" t "]" => modularAutomorphism hM hΩ C hC t
-
-set_option hygiene false in
-/-- The vector state `ω_Ω(a) = ⟨Ω, a Ω⟩` on `M`. -/
-local notation "ω_Ω" => vectorState (modularAlgebra M) Ω hΩ1
-
-set_option hygiene false in
-/-- `V(t)` as a bounded operator. -/
-local notation "V[" t "]" => (V t).toLinearIsometry.toContinuousLinearMap
-
-set_option hygiene false in
 /-- The von Neumann algebra `R(W_R)` of the right wedge. -/
 local notation "ℛ(W_R)" => N.regionVonNeumann π rightWedge
 
@@ -77,10 +61,6 @@ set_option hygiene false in
 /-- `Δ_{W_R}^{it}`, the modular unitary group of `(R(W_R), Ω)`. -/
 local notation "Δ_W[" t "]" =>
   modularUnitaryGroup (N.regionVonNeumann_isVonNeumannSet π rightWedge).2 hΩ C hC t
-
-set_option hygiene false in
-/-- The wedge modular defect `Z(t) = Δ_{W_R}^{it} U(b(2πt))`. -/
-local notation "Z[" t "]" => HaagKastlerNet.wedgeModularDefect N π U hΩ C hC t
 ```
 
 ::::::centeredSection "example" "Checked by Lean"
@@ -89,54 +69,57 @@ Hover over a name to see its type.
 
 :::::gallery
 
-Lorentz invariance
+Bisognano–Wichmann
 
 ```lean hilbert6
-/-- Causal precedence is invariant under the Poincaré group: an inhomogeneous Lorentz
-transformation `g` maps causal curves to causal curves, so the event `g • p` can influence the
-event `g • q` exactly when `p` can influence `q`. No choice of inertial frame changes which events
-are causally related. -/
-example (g : InhomogeneousLorentzGroup) (p q : 𝕄) :
-    g • p ≺ g • q ↔ p ≺ q :=
-  causallyPrecedes_smul_iff g p q
+/-- Exact Bisognano–Wichmann from passivity: in a covariant vacuum representation with a unique
+vacuum that is passive for the boosts of the right wedge `W_R`, the modular group of the wedge
+algebra is the boost group, `Δ_{W_R}^{it} = U(b(-2πt))`. The vacuum is a thermal state for the
+boosts at inverse temperature `2π`, the Unruh effect; no modular covariance is assumed. -/
+example (h : N.IsCovariantVacuumRep π Ω U) (hΩ : IsCyclicSeparatingVector ℛ(W_R) Ω)
+    (hΩ1 : ‖Ω‖ = 1) (hvac : HasUniqueVacuum U Ω) (hP : N.IsWedgePassive π Ω U) (t : ℝ) :
+    Δ_W[t] = U (wedgeBoost (-(2 * Real.pi * t))) :=
+  (h.exactBisognanoWichmann hΩ C hC hΩ1 hvac hP).1 t
 ```
 
-With 𝕄 for Minkowski space and ≺ for causal precedence: the statement of `causallyPrecedes_smul_iff`.
+The wedge modular group is the boost group for a passive vacuum: `exactBisognanoWichmann`.
 
-manual/Spacetime-and-geometry/
+manual/Passive-states-and-exact-Bisognano-Wichmann/
 
-Consistent axioms
+Horizon temperature
 
 ```lean hilbert6
-/-- The Haag–Kastler axioms have a model: the net that assigns the trivial algebra `ℂ` to every
-causal diamond satisfies isotony, local commutativity and Poincaré covariance. A theory whose
-axioms had no model would prove everything, so this example is the consistency check of the
-structure `HaagKastlerNet`. -/
-example : Nonempty HaagKastlerNet.{0} :=
-  ⟨trivialHaagKastlerNet⟩
+/-- The temperature of a Killing horizon: if a Killing flow `φ` fixes a point `p` and acts on
+its tangent space as boosts of rapidity `κt` (a surface-gravity frame `e`), and the tangent
+Minkowski theory at `p` is a vacuum theory that is KMS at `β` for the differential of the flow,
+then `β = 2π/κ`. For a Schwarzschild black hole of mass `m`, `κ = 1/(4m)` gives Hawking's `8πm`. -/
+example {L : Spacetime.LorentzianSpacetime} {φ : ℝ → L.toAbstractIdentityComponent.Isom}
+    {p : L.Carrier} {κ β : ℝ} {e : TangentSpace L.toSpacetime.model p ≃ₗ[ℝ] SpacetimeModel}
+    (hκ : 0 < κ) (he : HaagKastlerCurved.IsSurfaceGravityFrame φ p κ e) (hβ : 0 < β)
+    (hT : HaagKastlerCurved.IsTangentVacuumKMS φ p e β N π Ω U) :
+    β = 2 * Real.pi / κ :=
+  hT.temperature_eq hκ he hβ
 ```
 
-A Haag–Kastler net exists, so the axioms are consistent.
+A Killing horizon of surface gravity κ has temperature 2π/κ: `IsTangentVacuumKMS.temperature_eq`.
 
-manual/Haag-Kastler-axioms-in-Minkowski-spacetime/
+manual/Passive-states-and-exact-Bisognano-Wichmann/#passivity-bw-curved-temperature
 
-Reeh–Schlieder
+Born rule
 
 ```lean hilbert6
-/-- The Reeh–Schlieder theorem for a covariant vacuum representation `(π, Ω, U)` of a weakly
-additive net: for every nonempty causal diamond `B`, the vectors `A Ω` with `A` a local operator
-of `B` are dense in the Hilbert space. Operations in an arbitrarily small region of spacetime
-approximate every state, which is the source of the entanglement of the vacuum. -/
-example (h : N.IsCovariantVacuumRep π Ω U) (hwa : N.IsWeaklyAdditive)
-    {B : Set 𝕄} (hB : IsAlexandrovBasisSet B) (hne : B.Nonempty) :
-    Dense ((fun A => A Ω) '' N.localOperators π hB) :=
-  reeh_schlieder_cyclic_of_vacuum hwa π Ω U h.vacuum_hypotheses.1
-    (fun γ _ hγ => h.vacuum_hypotheses.2.1 γ hγ) h.cyclic hB hne
+/-- The Born rule for a pure state, from Hall's density-matrix Axiom 6: measuring a self-adjoint
+observable `A` in the state of a unit vector `ψ` gives an outcome in a Borel set `E` with
+probability `⟪ψ, μ^A(E) ψ⟫`, the measure of `E` under the spectral measure of `A` at `ψ`. -/
+example (S : HallDensityMatrix K) {ψ : K} (hψ : ‖ψ‖ = 1) (A : K →ₗ.[ℂ] K)
+    (hA : IsSelfAdjoint A) :
+    S.distribution (DensityMatrix.vectorState ψ hψ) A hA = (spectralMeasure hA).assoc ψ :=
+  S.distribution_vectorState hψ A hA
 ```
 
-The vacuum is cyclic for the algebra of every nonempty diamond: `reeh_schlieder_cyclic_of_vacuum`.
+Outcome probabilities in a pure state come from the spectral measure: `distribution_vectorState`.
 
-manual/The-Reeh-Schlieder-theorem/
+manual/The-quantum-mechanics-axioms/
 
 Tomita–Takesaki
 
@@ -153,60 +136,6 @@ example (hM : IsVonNeumannSet M) (hΩ : IsCyclicSeparatingVector M Ω) :
 Tomita's theorem, `J M J = M′` and `Δⁱᵗ M Δ⁻ⁱᵗ = M`: the statement of `tomita_theorem`.
 
 manual/Tomita-Takesaki-theory/
-
-Takesaki KMS
-
-```lean hilbert6
-/-- Takesaki's theorem: the vector state `ω_Ω` of a cyclic and separating unit vector is a KMS
-state at inverse temperature `1` for the reversed modular flow `t ↦ σ_{-t}`. The modular group,
-built from the pair `(M, Ω)` alone, is the time evolution for which `ω_Ω` is a thermal
-equilibrium state. -/
-example (hM : IsVonNeumannSet M) (hΩ : IsCyclicSeparatingVector M Ω) (hΩ1 : ‖Ω‖ = 1) :
-    IsKMSState (fun t => σ[-t]) 1 ω_Ω :=
-  isKMSState_modularAutomorphism hM hΩ C hC hΩ1
-```
-
-The vector state is KMS for the modular flow: `isKMSState_modularAutomorphism`.
-
-manual/Tomita-Takesaki-theory/
-
-Borchers
-
-```lean hilbert6
-/-- Borchers' theorem: if `V` is a half-sided translation for `(M, Ω)`, a positive-energy
-unitary group fixing `Ω` with `V(t) M V(-t) ⊆ M` for `t ≥ 0`, then the modular group acts on it
-as dilations, `Δ^{is} V(t) Δ^{-is} = V(e^{-2πs} t)`, and the modular conjugation reflects it,
-`J V(t) J = V(-t)`. Applied to a wedge, it identifies the modular group with the boosts. -/
-example (hM : IsVonNeumannSet M) (hΩ : IsCyclicSeparatingVector M Ω)
-    {V : ℝ → (H ≃ₗᵢ[ℂ] H)} (hV : IsHalfSidedTranslation M Ω V) :
-    (∀ s t : ℝ, Δ[s] ∘L V[t] ∘L Δ[-s] = V[Real.exp (-(2 * Real.pi * s)) * t]) ∧
-      ∀ t : ℝ, J[V[t]] = V[-t] :=
-  borchers hM hΩ C hC hV
-```
-
-Half-sided translations are dilated by the modular group: the statement of `borchers`.
-
-manual/Borchers-theorem-and-the-wedge-modular-group/
-
-Bisognano–Wichmann
-
-```lean hilbert6
-/-- Bisognano–Wichmann up to an internal symmetry: in a covariant vacuum representation with
-modular covariance for the right wedge `W_R`, the wedge modular group is the boost group
-`U(b(-2πt))` up to the factor `Z(t)`, an internal symmetry of `(π, Ω)` that commutes with the
-translations. The theorem also gives `J U(a) J = U(j a)` for the wedge reflection `j`. -/
-example (h : N.IsCovariantVacuumRep π Ω U) (hΩ : IsCyclicSeparatingVector ℛ(W_R) Ω)
-    (hMC : N.IsWedgeModularCovariant π hΩ C hC) (t : ℝ) :
-    (∀ ψ : H, Δ_W[t] ψ = Z[t] (U (wedgeBoost (-(2 * Real.pi * t))) ψ)) ∧
-      N.IsInternalSymmetry π Ω Z[t] ∧
-      ∀ (a : SpacetimeModel) (ψ : H),
-        Z[t] (U (translationSub a) ψ) = U (translationSub a) (Z[t] ψ) :=
-  (h.bisognanoWichmann_internal hΩ C hC hMC).1 t
-```
-
-The wedge modular group is the boost group up to an internal symmetry: `bisognanoWichmann_internal`.
-
-manual/Borchers-theorem-and-the-wedge-modular-group/#borchers-wedges-bw-internal
 
 :::::
 

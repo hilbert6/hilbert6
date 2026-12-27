@@ -25,7 +25,7 @@ examples on the page are elaborated against the library itself.
 - `Site/Theme.lean`: the website theme (header, footer, design tokens, accent colour, code colours).
   The header, the design tokens and the stylesheet are also used by the books.
 - `Site/Components.lean`: the page directives (hero, sections, code gallery, the feature cards in
-  grouped rails, `pageToc`,
+  one tab per axiom system, each with a headline row and a foundations row, `pageToc`,
   `anchoredHeading`, the Get Involved page's `sideFigure`, `contributeSteps`, `contributeCards` and
   `callout`, and the Papers page's `titleFigure` and `papers`),
   built on verso-web-components.
