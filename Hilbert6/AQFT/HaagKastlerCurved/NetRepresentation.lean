@@ -60,7 +60,9 @@ theorem isBasisSet_translate (g : M.Isom) (O : Set M.Carrier) :
     (∀ B : Set M.Carrier, M.IsBasisSet B → B ⊆ O → M.IsBasisSet (g • B) ∧ g • B ⊆ g • O) ∧
       ∀ B' : Set M.Carrier, M.IsBasisSet B' → B' ⊆ g • O →
         M.IsBasisSet (g⁻¹ • B') ∧ g⁻¹ • B' ⊆ O ∧ g • (g⁻¹ • B') = B' := by
-  sorry
+  refine ⟨fun B hB hBO => ⟨M.isBasisSet_smul g hB, Set.smul_set_mono hBO⟩,
+    fun B' hB' hB'O => ⟨M.isBasisSet_smul g⁻¹ hB', ?_, smul_inv_smul g B'⟩⟩
+  simpa using Set.smul_set_mono (a := g⁻¹) hB'O
 
 end LorentzianSpacetime
 
@@ -116,7 +118,18 @@ Blueprint: lmm:region-algebra-von-neumann-in-curved-spacetime -/
 theorem regionVonNeumann_isVonNeumannSet (O : Set M.Carrier) :
     (∀ a ∈ π.regionGeneratingSet O, star a ∈ π.regionGeneratingSet O) ∧
       IsVonNeumannSet (π.regionVonNeumann O) := by
-  sorry
+  have hcent : ∀ {S : Set (H →L[ℂ] H)}, (∀ a ∈ S, star a ∈ S) →
+      (∀ a ∈ Set.centralizer S, star a ∈ Set.centralizer S) := fun {S} hS a ha => by
+    have hA : (StarSubalgebra.centralizer ℂ S : Set (H →L[ℂ] H)) = Set.centralizer S := by
+      rw [StarSubalgebra.coe_centralizer,
+        Set.union_eq_left.mpr fun b hb => by simpa using hS _ hb]
+    rw [← hA] at ha ⊢
+    exact star_mem ha
+  have hS : ∀ a ∈ π.regionGeneratingSet O, star a ∈ π.regionGeneratingSet O := by
+    simp only [regionGeneratingSet, Set.mem_iUnion]
+    rintro _ ⟨B, hB, hBO, a, rfl⟩
+    exact ⟨B, hB, hBO, star a, map_star _ _⟩
+  exact ⟨hS, hcent (hcent hS), Set.centralizer_centralizer_centralizer _⟩
 
 /-- Isotony of region algebras: if `O₁ ⊆ O₂`, then `S(O₁) ⊆ S(O₂)` and `R(O₁) ⊆ R(O₂)`.
 
@@ -124,7 +137,11 @@ Blueprint: lmm:region-algebra-mono-in-curved-spacetime -/
 theorem regionVonNeumann_mono {O₁ O₂ : Set M.Carrier} (h : O₁ ⊆ O₂) :
     π.regionGeneratingSet O₁ ⊆ π.regionGeneratingSet O₂ ∧
       π.regionVonNeumann O₁ ⊆ π.regionVonNeumann O₂ := by
-  sorry
+  have hS : π.regionGeneratingSet O₁ ⊆ π.regionGeneratingSet O₂ := fun x hx => by
+    simp only [regionGeneratingSet, Set.mem_iUnion] at hx ⊢
+    obtain ⟨B, hB, hBO, hx⟩ := hx
+    exact ⟨B, hB, hBO.trans h, hx⟩
+  exact ⟨hS, Set.centralizer_subset (Set.centralizer_subset hS)⟩
 
 /-- Local operators lie in the region algebra: if `B ⊆ O` is a basis set, then
 `π_B(𝔘(B)) ⊆ S(O) ⊆ R(O)`.
@@ -133,8 +150,9 @@ Blueprint: lmm:region-algebra-contains-local-in-curved-spacetime -/
 theorem range_rep_subset_regionVonNeumann {B O : Set M.Carrier} (hB : M.IsBasisSet B)
     (hBO : B ⊆ O) :
     Set.range (π.rep hB) ⊆ π.regionGeneratingSet O ∧
-      π.regionGeneratingSet O ⊆ π.regionVonNeumann O := by
-  sorry
+      π.regionGeneratingSet O ⊆ π.regionVonNeumann O :=
+  ⟨fun _ hx => Set.mem_iUnion₂.2 ⟨B, hB, Set.mem_iUnion.2 ⟨hBO, hx⟩⟩,
+    Set.subset_centralizer_centralizer⟩
 
 /-- On a basis set `B`, the generating set is the image of its local algebra:
 `S(B) = π_B(𝔘(B))`.
@@ -142,7 +160,10 @@ theorem range_rep_subset_regionVonNeumann {B O : Set M.Carrier} (hB : M.IsBasisS
 Blueprint: lmm:region-generating-set-basis-set-in-curved-spacetime -/
 theorem regionGeneratingSet_of_isBasisSet {B : Set M.Carrier} (hB : M.IsBasisSet B) :
     π.regionGeneratingSet B = Set.range (π.rep hB) := by
-  sorry
+  refine subset_antisymm ?_ (π.range_rep_subset_regionVonNeumann hB subset_rfl).1
+  simp only [regionGeneratingSet, Set.iUnion_subset_iff]
+  rintro C hC hCB _ ⟨a, rfl⟩
+  exact ⟨_, π.rep_commIsotony hC hB hCB a⟩
 
 /-- On a basis set `B`, the algebra of the region `B` is the local von Neumann algebra
 `π_B(𝔘(B))''` of the subregion `B ⊆ B` for the representation `π_B` of `𝔘(B)`.
@@ -150,7 +171,8 @@ theorem regionGeneratingSet_of_isBasisSet {B : Set M.Carrier} (hB : M.IsBasisSet
 Blueprint: lmm:region-algebra-basis-set-in-curved-spacetime -/
 theorem regionVonNeumann_of_isBasisSet {B : Set M.Carrier} (hB : M.IsBasisSet B) :
     π.regionVonNeumann B = N.localVonNeumann (π.rep hB) hB hB subset_rfl := by
-  sorry
+  rw [regionVonNeumann, π.regionGeneratingSet_of_isBasisSet hB]
+  simp only [localVonNeumann, localOperators, π.rep_commIsotony]
 
 /-- Covariance of the generating sets: if a unitary `X` implements an isometry `g` on the net,
 `X π_B(a) X⁻¹ = π_{g B}(α_g(a))` for every basis set `B` and every `a ∈ 𝔘(B)`, then
@@ -162,7 +184,21 @@ theorem conj_image_regionGeneratingSet (g : M.Isom) (X : H ≃ₗᵢ[ℂ] H)
       (conj[X] (π.rep hB a)) = π.rep (M.isBasisSet_smul g hB) (N.covEquiv g B a))
     (O : Set M.Carrier) :
     (fun a => conj[X] a) '' π.regionGeneratingSet O = π.regionGeneratingSet (g • O) := by
-  sorry
+  apply subset_antisymm
+  · rintro _ ⟨y, hy, rfl⟩
+    simp only [regionGeneratingSet, Set.mem_iUnion, Set.mem_range] at hy
+    obtain ⟨B, hB, hBO, a, rfl⟩ := hy
+    beta_reduce; rw [hX hB a]
+    exact (π.range_rep_subset_regionVonNeumann _ (Set.smul_set_mono hBO)).1 ⟨_, rfl⟩
+  · intro y hy
+    simp only [regionGeneratingSet, Set.mem_iUnion, Set.mem_range] at hy
+    obtain ⟨B', hB', hB'O, a, rfl⟩ := hy
+    obtain ⟨B, rfl⟩ : ∃ B, B' = g • B := ⟨g⁻¹ • B', (smul_inv_smul g B').symm⟩
+    have hB : M.IsBasisSet B := by simpa using M.isBasisSet_smul g⁻¹ hB'
+    refine ⟨π.rep hB ((N.covEquiv g B).symm a),
+      (π.range_rep_subset_regionVonNeumann hB ?_).1 ⟨_, rfl⟩, ?_⟩
+    · simpa using Set.smul_set_mono (a := g⁻¹) hB'O
+    · beta_reduce; rw [hX hB, StarAlgEquiv.apply_symm_apply]
 
 /-- Covariance of region algebras: if a unitary `X` implements an isometry `g` on the net,
 `X π_B(a) X⁻¹ = π_{g B}(α_g(a))` for every basis set `B` and every `a ∈ 𝔘(B)`, then
@@ -174,7 +210,10 @@ theorem conj_image_regionVonNeumann (g : M.Isom) (X : H ≃ₗᵢ[ℂ] H)
       (conj[X] (π.rep hB a)) = π.rep (M.isBasisSet_smul g hB) (N.covEquiv g B a))
     (O : Set M.Carrier) :
     (fun a => conj[X] a) '' π.regionVonNeumann O = π.regionVonNeumann (g • O) := by
-  sorry
+  have hfun : (fun a => conj[X] a) = Hilbert6.lieConj X := by
+    funext a; ext x; simp
+  rw [regionVonNeumann, regionVonNeumann, ← π.conj_image_regionGeneratingSet g X hX O, hfun,
+    (Hilbert6.lieConj X).image_centralizer_centralizer]
 
 /-- A representation `π`, a vector `Ω` and a unitary family `V` are covariant for a flow
 `φ : ℝ → Isom(M)`: `V` is a strongly continuous one-parameter unitary group, it implements the flow
@@ -209,8 +248,9 @@ theorem regionVonNeumann_flow_invariant (φ : ℝ → M.Isom) (V : ℝ → (H �
       (conj[V t] (π.rep hB a)) = π.rep (M.isBasisSet_smul (φ t) hB) (N.covEquiv (φ t) B a))
     {W : Set M.Carrier} (hW : ∀ t : ℝ, φ t • W = W) :
     IsVonNeumannSet (π.regionVonNeumann W) ∧
-      ∀ t : ℝ, (fun a => conj[V t] a) '' π.regionVonNeumann W = π.regionVonNeumann W := by
-  sorry
+      ∀ t : ℝ, (fun a => conj[V t] a) '' π.regionVonNeumann W = π.regionVonNeumann W :=
+  ⟨(π.regionVonNeumann_isVonNeumannSet W).2, fun t => by
+    rw [π.conj_image_regionVonNeumann (φ t) (V t) (hcov t) W, hW t]⟩
 
 end NetRepresentation
 

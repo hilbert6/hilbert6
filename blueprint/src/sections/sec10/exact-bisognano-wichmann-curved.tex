@@ -49,6 +49,7 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
     For every $\mathbf{O} \subseteq M$, $\mathcal{S}(\mathbf{O})$ is self-adjoint and $R(\mathbf{O})$ is a von Neumann algebra on $\mathbf{H}$ (\ref{def:von-neumann-algebra-commutant-convention}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:bicommutant-of-selfadjoint-is-von-neumann}
     Each $\pi_{\mathbf{B}}$ is a $*$-homomorphism, so $\pi_{\mathbf{B}}(a)^* = \pi_{\mathbf{B}}(a^*)$ and each image $\pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B}))$ is self-adjoint; hence so is their union. Lemma~\ref{lmm:bicommutant-of-selfadjoint-is-von-neumann} applied to $\mathcal{S}(\mathbf{O})$ gives that $R(\mathbf{O})$ is self-adjoint and equal to its bicommutant.
 \end{proof}
@@ -61,6 +62,7 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
     If $\mathbf{O}_1 \subseteq \mathbf{O}_2$, then $\mathcal{S}(\mathbf{O}_1) \subseteq \mathcal{S}(\mathbf{O}_2)$ and $R(\mathbf{O}_1) \subseteq R(\mathbf{O}_2)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:region-algebra-in-curved-spacetime}
     Every basis set contained in $\mathbf{O}_1$ is contained in $\mathbf{O}_2$, which gives the first inclusion. The commutant is antitone (Mathlib's \texttt{Set.centralizer\_subset}), so the bicommutant is monotone.
 \end{proof}
@@ -73,6 +75,7 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
     If $\mathbf{B}$ is a basis set with $\mathbf{B} \subseteq \mathbf{O}$, then $\pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B})) \subseteq \mathcal{S}(\mathbf{O}) \subseteq R(\mathbf{O})$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:region-algebra-in-curved-spacetime}
     The first inclusion is the definition of $\mathcal{S}(\mathbf{O})$; the second holds because every set lies in its bicommutant (Mathlib's \texttt{Set.subset\_centralizer\_centralizer}).
 \end{proof}
@@ -85,6 +88,7 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
     For every basis set $\mathbf{B}$, $\mathcal{S}(\mathbf{B}) = \pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B}))$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:region-algebra-contains-local-in-curved-spacetime, def:net-representation-in-curved-spacetime}
     $\supseteq$ is Lemma~\ref{lmm:region-algebra-contains-local-in-curved-spacetime} with $\mathbf{O} = \mathbf{B}$. For $\subseteq$, let $\mathbf{B}_1 \subseteq \mathbf{B}$ be a basis set and $a \in \mathfrak{U}(\mathbf{B}_1)$; compatibility with isotony (\ref{def:net-representation-in-curved-spacetime}) gives $\pi_{\mathbf{B}_1}(a) = \pi_{\mathbf{B}}(i_{\mathbf{B}_1\mathbf{B}}(a)) \in \pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B}))$.
 \end{proof}
@@ -97,6 +101,7 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
     For every basis set $\mathbf{B}$, the algebra of the region $\mathbf{B}$ (\ref{def:region-algebra-in-curved-spacetime}) equals the local von Neumann algebra $\pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B}))''$ of the subregion $\mathbf{B}$ of $\mathbf{B}$ for the representation $\pi_{\mathbf{B}}$ of $\mathfrak{U}(\mathbf{B})$ (\ref{def:local-von-neumann-in-curved-spacetime}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:region-generating-set-basis-set-in-curved-spacetime, def:isotony-in-curved-spacetime}
     The local observable operators of the subregion $\mathbf{B} \subseteq \mathbf{B}$ are $\pi_{\mathbf{B}}(i_{\mathbf{B}\mathbf{B}}(\mathfrak{U}(\mathbf{B}))) = \pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B}))$, by the identity law (b) of Axiom~2 (\ref{def:isotony-in-curved-spacetime}). By Lemma~\ref{lmm:region-generating-set-basis-set-in-curved-spacetime} this is $\mathcal{S}(\mathbf{B})$, and both algebras are its bicommutant.
 \end{proof}
@@ -138,6 +143,7 @@ The covariance results below are stated for a single isometry $g$ and a single u
     Let $g \in \mathrm{Isom}(M)$ and $\mathbf{O} \subseteq M$. If $\mathbf{B} \subseteq \mathbf{O}$ is a basis set, then $g\mathbf{B} \subseteq g\mathbf{O}$ is a basis set. Conversely, every basis set $\mathbf{B}' \subseteq g\mathbf{O}$ is $g\mathbf{B}$ for the basis set $\mathbf{B} = g^{-1}\mathbf{B}' \subseteq \mathbf{O}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:abstract-lorentzian-spacetime-interface}
     Isometries carry basis sets to basis sets (the law of \ref{def:abstract-lorentzian-spacetime-interface}), applied to $g$ and to $g^{-1}$. The inclusions are Mathlib's \texttt{Set.smul\_set\_mono}, and $g(g^{-1}\mathbf{B}') = \mathbf{B}'$ and $g^{-1}(g\mathbf{O}) = \mathbf{O}$ are \texttt{smul\_inv\_smul} and \texttt{inv\_smul\_smul} for the pointwise action on sets.
 \end{proof}
@@ -154,6 +160,7 @@ The covariance results below are stated for a single isometry $g$ and a single u
     for every basis set $\mathbf{B}$ and every $a \in \mathfrak{U}(\mathbf{B})$. Then $X\,\mathcal{S}(\mathbf{O})\,X^{-1} = \mathcal{S}(g\mathbf{O})$ for every $\mathbf{O} \subseteq M$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:basis-set-translate-in-curved-spacetime, def:isometric-covariance-in-curved-spacetime}
     $\subseteq$: an element of $\mathcal{S}(\mathbf{O})$ is $\pi_{\mathbf{B}}(a)$ with $\mathbf{B} \subseteq \mathbf{O}$ a basis set, and $X\pi_{\mathbf{B}}(a)X^{-1} = \pi_{g\mathbf{B}}(\alpha_g(a)) \in \mathcal{S}(g\mathbf{O})$ by Lemma~\ref{lmm:basis-set-translate-in-curved-spacetime}. $\supseteq$: let $\mathbf{B}' \subseteq g\mathbf{O}$ be a basis set and $b \in \mathfrak{U}(\mathbf{B}')$. By Lemma~\ref{lmm:basis-set-translate-in-curved-spacetime}, $\mathbf{B}' = g\mathbf{B}$ with $\mathbf{B} = g^{-1}\mathbf{B}' \subseteq \mathbf{O}$ a basis set. $\alpha_g : \mathfrak{U}(\mathbf{B}) \to \mathfrak{U}(g\mathbf{B})$ is a $*$-isomorphism (\ref{def:isometric-covariance-in-curved-spacetime}, Lean \texttt{covEquiv}), so, transporting $b$ along $g\mathbf{B} = \mathbf{B}'$, $b = \alpha_g(a)$ with $a = \alpha_g^{-1}(b)$ (\texttt{StarAlgEquiv.apply\_symm\_apply}). Hence $\pi_{\mathbf{B}'}(b) = X\pi_{\mathbf{B}}(a)X^{-1} \in X\mathcal{S}(\mathbf{O})X^{-1}$.
 \end{proof}
@@ -169,6 +176,7 @@ The covariance results below are stated for a single isometry $g$ and a single u
     \end{align}
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:region-generating-set-covariance-in-curved-spacetime, lmm:automorphism-commutant, def:unitary-conjugation}
     Conjugation by $X$ is a multiplicative automorphism of $\mathcal{B}(\mathbf{H})$ (\ref{def:unitary-conjugation}), so it maps bicommutants to bicommutants (\ref{lmm:automorphism-commutant}): $X\mathcal{S}(\mathbf{O})''X^{-1} = \big(X\mathcal{S}(\mathbf{O})X^{-1}\big)''$, which is $\mathcal{S}(g\mathbf{O})'' = R(g\mathbf{O})$ by Lemma~\ref{lmm:region-generating-set-covariance-in-curved-spacetime}.
 \end{proof}
@@ -181,6 +189,7 @@ The covariance results below are stated for a single isometry $g$ and a single u
     Let $\pi$ be a representation of the net, $\varphi : \mathbb{R} \to \mathrm{Isom}(M)$ and $V : \mathbb{R} \to \mathcal{B}(\mathbf{H})$ a family of unitaries satisfying clause (2) of Definition~\ref{def:flow-covariant-representation-in-curved-spacetime} for every $t$, and let $W \subseteq M$ with $\varphi_t W = W$ for every $t$. Then $R(W)$ is a von Neumann algebra and $V(t)\,R(W)\,V(t)^{-1} = R(W)$ for every $t \in \mathbb{R}$.
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{thrm:region-algebra-covariance-in-curved-spacetime, lmm:region-algebra-von-neumann-in-curved-spacetime, def:flow-covariant-representation-in-curved-spacetime}
     $R(W)$ is a von Neumann algebra by Lemma~\ref{lmm:region-algebra-von-neumann-in-curved-spacetime}. For each $t$, clause (2) of Definition~\ref{def:flow-covariant-representation-in-curved-spacetime} is the hypothesis of Theorem~\ref{thrm:region-algebra-covariance-in-curved-spacetime} with $g = \varphi_t$ and $X = V(t)$, which gives $V(t)R(W)V(t)^{-1} = R(\varphi_tW) = R(W)$.
 \end{proof}
@@ -212,6 +221,7 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:adjoint-bounded}
     Let $p = \mathbf{1} - vv^*$. Then $p^* = p$, and $p^2 = \mathbf{1} - 2vv^* + v(v^*v)v^* = p$. So $\|p\Omega\|^2 = \left< p\Omega, p\Omega \right> = \left< \Omega, p^*p\,\Omega \right> = \left< \Omega, p\,\Omega \right>$ (Mathlib's \texttt{inner\_self\_eq\_norm\_sq\_to\_K} and \texttt{ContinuousLinearMap.adjoint\_inner\_right}), and $\left< \Omega, p\,\Omega \right> = \left< \Omega, \Omega \right> - \left< \Omega, vv^*\Omega \right>$ with $\left< \Omega, \Omega \right> = \left< \Omega, v^*v\,\Omega \right>$.
 \end{proof}
@@ -224,6 +234,7 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
     Let $\Omega$ be separating for $\mathcal{M}$ (\ref{def:separating-vector}) with $\omega(xy) = \omega(yx)$ for all $x, y \in \mathcal{M}$. Then every isometry in $\mathcal{M}$ is unitary: $v \in \mathcal{M}$ and $v^*v = \mathbf{1}$ imply $vv^* = \mathbf{1}$. In particular $\mathcal{M}$ is not \emph{not finite} in the sense of Definition~\ref{def:not-finite-von-neumann-algebra}. Only the structure of $\mathcal{M}$ as a unital $*$-subalgebra of $\mathcal{B}(\mathbf{H})$ is used, so the lemma holds for any unital $*$-subalgebra in place of $\mathcal{M}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:isometry-defect-vector-state, def:von-neumann-algebra-commutant-convention, lmm:bicommutant-of-selfadjoint-is-von-neumann}
     $v^* \in \mathcal{M}$, and the trace property with $x = v^*$, $y = v$ gives $\omega(v^*v) = \omega(vv^*)$, so $(\mathbf{1} - vv^*)\Omega = 0$ by Lemma~\ref{lmm:isometry-defect-vector-state}. $\mathbf{1} - vv^* \in \mathcal{M}$, since $\mathcal{M} = \mathcal{M}''$ is a unital $*$-subalgebra (\ref{def:von-neumann-algebra-commutant-convention}, \ref{lmm:bicommutant-of-selfadjoint-is-von-neumann}), and $\Omega$ is separating, so $\mathbf{1} - vv^* = 0$.
 \end{proof}
@@ -236,6 +247,7 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
     Let $\Omega \in \mathbf{H}$ be such that every $\psi \in \mathbf{H}$ is a scalar multiple of $\Omega$. Then every $v \in \mathcal{B}(\mathbf{H})$ with $v^*v = \mathbf{1}$ has $vv^* = \mathbf{1}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:adjoint-bounded}
     Write $v\Omega = c\,\Omega$ and $v^*\Omega = d\,\Omega$. Then $vv^*\Omega = dc\,\Omega = v^*v\,\Omega = \Omega$. A bounded operator on $\mathbf{H} = \mathbb{C}\Omega$ is determined by its value at $\Omega$ (\texttt{ContinuousLinearMap.map\_smul}), so $vv^* = v^*v = \mathbf{1}$.
 \end{proof}
@@ -248,6 +260,7 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
     Let $v \in \mathcal{B}(\mathbf{H})$ be a proper isometry ($v^*v = \mathbf{1}$, $vv^* \ne \mathbf{1}$), let $V : \mathbb{R} \to \mathcal{B}(\mathbf{H})$ be a family of unitaries and $\Omega \in \mathbf{H}$ the unique invariant vector of $V$ (\ref{def:flow-unique-invariant}). Then $V(t) \ne \mathbf{1}$ for some $t$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:scalar-space-isometry-unitary, def:flow-unique-invariant}
     If $V(t) = \mathbf{1}$ for every $t$, every vector is invariant, hence a multiple of $\Omega$ (\ref{def:flow-unique-invariant}), and Lemma~\ref{lmm:scalar-space-isometry-unitary} contradicts the proper isometry.
 \end{proof}
@@ -260,6 +273,7 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
     Let $\Omega$ be cyclic and separating for $\mathcal{M}$ with $\|\Omega\| = 1$, and $\Delta^{i\tau}$ the modular unitary group of $(\mathcal{M}, \Omega)$ (\ref{def:modular-unitary-group}). If $\mathcal{M}$ is not finite, then $\Delta^{i\tau} \ne \mathbf{1}$ for some $\tau$. In particular, for any $V : \mathbb{R} \to \mathcal{B}(\mathbf{H})$ with $V(0) = \mathbf{1}$, $\Delta^{i\tau} = V(-0 \cdot \tau)$ fails for some $\tau$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:trivial-modular-trace, lmm:tracial-vector-state-finite, lmm:cyclic-commutant-separating}
     If $\Delta^{i\tau} = \mathbf{1}$ for every $\tau$, the vector state is a trace on $\mathcal{M}$ (\ref{lmm:trivial-modular-trace}); $\Omega$ is separating (\ref{lmm:cyclic-commutant-separating}), so Lemma~\ref{lmm:tracial-vector-state-finite} contradicts the proper isometry. For the second claim, $V(-0\cdot\tau) = V(0) = \mathbf{1}$.
 \end{proof}
@@ -278,6 +292,7 @@ In the following proposition, $\Omega$ is cyclic and separating for $\mathcal{M}
     and $\omega_\Omega$ is KMS at inverse temperature $\beta$ for $\alpha$ (\ref{def:kms-state}).
 \end{proposition}
 \begin{proof}
+    \leanok
     \uses{prpstn:pw-dichotomy, lmm:not-finite-flow-nontrivial, lmm:not-finite-modular-nontrivial, lmm:pw-kms-of-line, def:hall-10.11}
     By Proposition~\ref{prpstn:pw-dichotomy}, either $V \equiv \mathbf{1}$, excluded by Lemma~\ref{lmm:not-finite-flow-nontrivial} applied to the proper isometry in $\mathcal{M}$, or $\Delta^{i\tau} = V(-\beta\tau)$ for some $\beta \ge 0$, where $\beta = 0$ is excluded by Lemma~\ref{lmm:not-finite-modular-nontrivial}, as $V(0) = \mathbf{1}$ (\ref{def:hall-10.11}). So $\beta > 0$, and Lemma~\ref{lmm:pw-kms-of-line} gives the KMS condition.
 \end{proof}
@@ -305,6 +320,7 @@ Compared with the theorem of Pusz and Woronowicz (\ref{thrm:pusz-woronowicz}), t
     and the vector state $\omega_\Omega$ on the modular algebra of $R(W)$ is KMS at inverse temperature $\beta$ for the implemented flow $\alpha_t = \mathrm{Ad}\,V(t)$ (\ref{def:pw-flow}).
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{crllr:invariant-region-flow-setting-in-curved-spacetime, prpstn:passive-not-finite-kms, def:flow-covariant-representation-in-curved-spacetime}
     By Corollary~\ref{crllr:invariant-region-flow-setting-in-curved-spacetime}, $R(W)$ is a von Neumann algebra with $V(t)R(W)V(t)^{-1} = R(W)$; with clauses (1) and (3) of Definition~\ref{def:flow-covariant-representation-in-curved-spacetime}, hypothesis~1 and $\|\Omega\| = 1$, $(R(W), \Omega, V)$ satisfies the setting of Section~\ref{sctn:passive-states}. Proposition~\ref{prpstn:passive-not-finite-kms} with $\mathcal{M} = R(W)$ concludes.
 \end{proof}

@@ -42,6 +42,9 @@ The first release, 1.0, is in preparation.
   of curved-spacetime Route P: representations of the curved net and their region algebras,
   covariance for a Killing flow, algebras that are not finite, and exact Bisognano–Wichmann up to
   scale, `Δ_W^{it} = V(−βt)` for some `β > 0`, for a passive vacuum on any flow-invariant region.
+  Its 20 declarations are proved in Lean, with no `sorry`, in
+  `Hilbert6/AQFT/HaagKastlerCurved/NetRepresentation.lean` and
+  `Hilbert6/AQFT/HaagKastlerCurved/ExactBisognanoWichmann.lean`.
 - Section 10.11 of the blueprint ends with a subsection, "Why Exact Bisognano–Wichmann Needs a
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
