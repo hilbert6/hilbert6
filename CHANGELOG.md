@@ -38,6 +38,10 @@ The first release, 1.0, is in preparation.
 
   All declarations are proved, with no `sorry`; hypotheses the proofs do not use are dropped from
   both the Lean statements and the blueprint.
+- Section 10.11 of the blueprint ends with a subsection, "Why Exact Bisognano–Wichmann Needs a
+  Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
+  axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
+  split property (Doplicher–Longo); and Yngvason's examples, in which modular covariance fails.
 - The reference manual has a chapter "Passive states and exact Bisognano–Wichmann" for Sections
   10.12 and 10.13, and the Tomita–Takesaki chapter covers Takesaki's uniqueness theorem. The
   landing page's "Structural theorems" rail has a card for exact Bisognano–Wichmann from
