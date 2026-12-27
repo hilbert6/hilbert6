@@ -354,8 +354,8 @@ def featureCards : Array FeatureCard := #[
     image := "bisognano-wichmann" },
   { group := .structural
     title := "Exact Bisognano–Wichmann from passivity"
-    desc := "A passive vacuum is thermal for the wedge boosts at β = 2π: the modular group is the boost group."
-    sections := #["§10.12", "§10.13"]
+    desc := "A passive vacuum is thermal: at β = 2π for wedge boosts, at 2π/κ for Killing flows in curved spacetime."
+    sections := #["§10.12", "§10.13", "§10.14"]
     url := manualChapterUrl "Passive-states-and-exact-Bisognano-Wichmann"
     image := "exact-bisognano-wichmann" },
   { group := .quantum

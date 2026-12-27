@@ -46,7 +46,9 @@ The first release, 1.0, is in preparation.
   `Hilbert6/AQFT/HaagKastlerCurved/NetRepresentation.lean` and
   `Hilbert6/AQFT/HaagKastlerCurved/ExactBisognanoWichmann.lean`.
   The reference manual's chapter "Passive states and exact Bisognano–Wichmann" has a section on
-  the curved theorem, and its appendix lists the Hawking temperature `β = 2π/κ` as not proved.
+  the curved theorem and its temperature `β = 2π/κ`, and its appendix lists the derivation of the
+  interface hypothesis from local stability as not proved. The landing-page card for exact
+  Bisognano–Wichmann covers §10.14.
   Section 10.14 has a subsection, "The Temperature", stating stage 2: the surface gravity `κ` of
   a Killing flow at a fixed point, defined through its differential, an interface hypothesis on
   the tangent Minkowski theory, and `β = 2π/κ`. Its six declarations are proved in Lean, with no
