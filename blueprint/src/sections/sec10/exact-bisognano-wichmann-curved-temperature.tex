@@ -8,7 +8,9 @@ The surface gravity is defined through the differential $d\varphi_t|_p$ at a fix
 
 \begin{definition}[Surface Gravity at a Fixed Point]
     \label{def:surface-gravity}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.IsSurfaceGravityFrame, Hilbert6.AQFT.HaagKastlerCurved.HasSurfaceGravity, Hilbert6.AQFT.HaagKastlerCurved.transportedDifferential}
     \uses{def:lorentzian-spacetime, def:spacetime, def:abstract-lorentzian-spacetime-interface, lmm:isometry-preserves-classification, lmm:mfderiv-diffeo-linear-equiv, def:lorentz-transformation, def:boost-matrix}
+    \leanok
     Let $p \in L$ and $\kappa \in \mathbb{R}$. A \emph{surface-gravity frame} for $(\varphi, p, \kappa)$ is a linear isomorphism $e : T_pL \to \mathbb{R}^4$ such that:
     \begin{enumerate}
         \item \emph{fixed point}: $\varphi_t(p) = p$ for every $t \in \mathbb{R}$;
@@ -30,7 +32,9 @@ The definition reads the surface gravity off the differential of the flow at a f
 
 \begin{lemma}[The Transported Differential is a Boost]
     \label{lmm:surface-gravity-transported-boost}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.wedgeBoost_linear_eq_transportedDifferential}
     \uses{def:surface-gravity, def:wedge-boost, def:inhomogeneous-lorentz-group}
+    \leanok
     Let $e$ be a surface-gravity frame for $(\varphi, p, \kappa)$. Then, for every $t \in \mathbb{R}$, the boost $b(\kappa t)$ is an element of the inhomogeneous Lorentz group (\ref{def:inhomogeneous-lorentz-group}) with linear part $e \circ d\varphi_t|_p \circ e^{-1}$ and translation $0$.
 \end{lemma}
 \begin{proof}
@@ -42,7 +46,9 @@ An element of the inhomogeneous Lorentz group is determined by its linear part a
 
 \begin{definition}[A Tangent Vacuum KMS for the Differential of the Flow]
     \label{def:tangent-vacuum-kms}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.IsTangentVacuumKMS}
     \uses{def:lorentzian-spacetime, lmm:mfderiv-diffeo-linear-equiv, def:lorentz-transformation, def:haag-kastler-net, def:covariant-vacuum-representation, def:unique-vacuum, def:region-algebra, def:right-wedge, def:cyclic-separating-vector, def:inhomogeneous-lorentz-group, def:pw-flow, def:kms-state, def:vector-state, def:modular-algebra}
+    \leanok
     Let $p \in L$, let $e : T_pL \to \mathbb{R}^4$ be a linear isomorphism, and let $\beta \in \mathbb{R}$. Let $\mathfrak{U}_0$ be a Haag--Kastler net in Minkowski spacetime (\ref{def:haag-kastler-net}) and $(\pi_0, \Omega_0, U_0)$ a triple of a representation of its quasilocal algebra on a Hilbert space $\mathbf{H}_0$, a vector $\Omega_0 \in \mathbf{H}_0$ and a map $U_0$ from the inhomogeneous Lorentz group to the unitaries of $\mathbf{H}_0$. $(\pi_0, \Omega_0, U_0)$ is a \emph{tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$}, if:
     \begin{enumerate}
         \item $(\pi_0, \Omega_0, U_0)$ is a covariant vacuum representation of $\mathfrak{U}_0$ (\ref{def:covariant-vacuum-representation});
@@ -63,7 +69,9 @@ The Lean docstring of Definition~\ref{def:tangent-vacuum-kms} records:
 
 \begin{lemma}[The Tangent Vacuum is KMS at $\beta\kappa$ for the Unit Boosts]
     \label{lmm:tangent-vacuum-kms-unit-boosts}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.IsTangentVacuumKMS.isKMSState_wedgeBoost}
     \uses{def:surface-gravity, def:tangent-vacuum-kms, def:kms-state, def:pw-flow, def:wedge-boost, lmm:boost-flow-setting}
+    \leanok
     Let $\kappa > 0$, let $e$ be a surface-gravity frame for $(\varphi, p, \kappa)$, and let $(\pi_0, \Omega_0, U_0)$ be a tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$ (\ref{def:tangent-vacuum-kms}). Then $\omega_0$ is KMS at inverse temperature $\beta\kappa$ for the boost flow $\alpha^b$ on the modular algebra of $R_0(W_R)$.
 \end{lemma}
 \begin{proof}
@@ -73,7 +81,9 @@ The Lean docstring of Definition~\ref{def:tangent-vacuum-kms} records:
 
 \begin{proposition}[The Temperature is $2\pi/\kappa$]
     \label{prpstn:curved-temperature}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.IsTangentVacuumKMS.temperature_eq}
     \uses{def:surface-gravity, def:tangent-vacuum-kms}
+    \leanok
     Let $\kappa > 0$, let $e$ be a surface-gravity frame for $(\varphi, p, \kappa)$, so that $\varphi$ has surface gravity $\kappa$ at $p$ (\ref{def:surface-gravity}), let $\beta > 0$, and let $(\pi_0, \Omega_0, U_0)$ be a tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$ (\ref{def:tangent-vacuum-kms}). Then
     \begin{align}
         \beta = \frac{2\pi}{\kappa}.
@@ -88,7 +98,9 @@ The Minkowski lemmas are used in the form of their Lean statements, which take t
 
 \begin{theorem}[Exact Bisognano--Wichmann in Curved Spacetime, with Temperature]
     \label{thrm:exact-bw-curved-temperature}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.IsFlowCovariant.exactBisognanoWichmann_surfaceGravity}
     \uses{def:lorentzian-spacetime, def:abstract-lorentzian-spacetime-interface, def:haag-kastler-net-in-curved-spacetime, def:flow-covariant-representation-in-curved-spacetime, def:region-algebra-in-curved-spacetime, def:cyclic-separating-vector, def:infinitesimal-passivity, def:flow-unique-invariant, def:not-finite-von-neumann-algebra, def:modular-unitary-group, def:kms-state, def:pw-flow, def:vector-state, crllr:invariant-region-flow-setting-in-curved-spacetime, def:surface-gravity, def:tangent-vacuum-kms, def:modular-algebra}
+    \leanok
     Let $L$, $M = L.\mathtt{toAbstractIdentityComponent}$ and $\mathfrak{U}$ be as in the setting of this subsection, and let $\varphi$, $(\pi, \Omega, V)$ and $W$ satisfy the hypotheses of Theorem~\ref{thrm:exact-bw-curved}: $(\pi, \Omega, V)$ is covariant for $\varphi$ with $\|\Omega\| = 1$, $\varphi_tW = W$ for every $t$, $\Omega$ is cyclic and separating for $R(W)$, (P) and (U) hold, and $R(W)$ is not finite. Let $p \in L$, $\kappa > 0$, $e$ a surface-gravity frame for $(\varphi, p, \kappa)$ (\ref{def:surface-gravity}), and $(\pi_0, \Omega_0, U_0)$ a triple for a Haag--Kastler net $\mathfrak{U}_0$ in Minkowski spacetime as in Definition~\ref{def:tangent-vacuum-kms}. Assume:
     \begin{itemize}
         \item[(T)] for every $\beta > 0$ such that the vector state $\omega_\Omega$ on the modular algebra of $R(W)$ is KMS at inverse temperature $\beta$ for the implemented flow $\alpha_t = \mathrm{Ad}\,V(t)$ (\ref{def:pw-flow}), $(\pi_0, \Omega_0, U_0)$ is a tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$ (\ref{def:tangent-vacuum-kms}).

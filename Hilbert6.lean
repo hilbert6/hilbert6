@@ -48,6 +48,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.Purity
 import Hilbert6.AQFT.HaagKastlerCurved.Spacetime
 import Hilbert6.AQFT.HaagKastlerCurved.StabilizerAction
 import Hilbert6.AQFT.HaagKastlerCurved.StabilizerKMS
+import Hilbert6.AQFT.HaagKastlerCurved.Temperature
 import Hilbert6.AQFT.KMS
 import Hilbert6.AQFT.PositiveEnergy
 import Hilbert6.AQFT.PositiveEnergyHalfPlane
