@@ -352,6 +352,12 @@ def featureCards : Array FeatureCard := #[
     url := manualChapterUrl "Borchers-theorem-and-the-wedge-modular-group" ++
       "#borchers-wedges-bw-internal"
     image := "bisognano-wichmann" },
+  { group := .structural
+    title := "Exact Bisognano–Wichmann from passivity"
+    desc := "A passive vacuum is thermal for the wedge boosts at β = 2π: the modular group is the boost group."
+    sections := #["§10.12", "§10.13"]
+    url := manualChapterUrl "Passive-states-and-exact-Bisognano-Wichmann"
+    image := "exact-bisognano-wichmann" },
   { group := .quantum
     title := "The density-matrix axioms"
     desc := "Hall's axioms with states as expectation families: Born rule, collapse, dynamics, composites."

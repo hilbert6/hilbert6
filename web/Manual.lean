@@ -9,6 +9,7 @@ import Manual.Curved
 import Manual.ReehSchlieder
 import Manual.TomitaTakesaki
 import Manual.BorchersWedges
+import Manual.PassivityBW
 import Manual.QuantumMechanics
 import Manual.Conventions
 import Manual.NotProved
@@ -48,6 +49,8 @@ are listed in the {ref "not-proved"}[appendix].
 {include 1 Manual.TomitaTakesaki}
 
 {include 1 Manual.BorchersWedges}
+
+{include 1 Manual.PassivityBW}
 
 {include 1 Manual.QuantumMechanics}
 

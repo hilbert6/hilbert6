@@ -26,6 +26,22 @@ The first release, 1.0, is in preparation.
   which the new Mathlib no longer needs. Both lakefiles set `allowNonModules`, since the library
   imports module-system code from non-module files.
 
+- Chapter 10 derives the exact Bisognano–Wichmann theorem in Minkowski space from wedge passivity
+  ("Route P"):
+  - Takesaki's uniqueness theorem (a KMS flow is the reversed modular flow) in
+    `Hilbert6/Operators/Modular/TakesakiUniqueness.lean`, with the Gaussian strip mollifier in
+    `Hilbert6/Analysis/GaussianStrip.lean`;
+  - the Pusz–Woronowicz theorem (an infinitesimally passive state with a unique invariant vector
+    is KMS or trivial) in `Hilbert6/Operators/Modular/Passive.lean`;
+  - `IsCovariantVacuumRep.exactBisognanoWichmann` (Δ^{it} = U(b(−2πt)) and KMS at 2π) in
+    `Hilbert6/AQFT/HaagKastler/ExactBisognanoWichmann.lean`.
+
+  All declarations are proved, with no `sorry`; hypotheses the proofs do not use are dropped from
+  both the Lean statements and the blueprint.
+- The reference manual has a chapter "Passive states and exact Bisognano–Wichmann" for Sections
+  10.12 and 10.13, and the Tomita–Takesaki chapter covers Takesaki's uniqueness theorem. The
+  landing page's "Structural theorems" rail has a card for exact Bisognano–Wichmann from
+  passivity.
 - The blueprint has a Chapter 11, "Quantum Mechanics Axioms", stating the density-matrix axioms of
   Hall's *Quantum Theory for Mathematicians* (Section 19.4) in state form, with ħ = 1:
   - states are Hall's families of expectation values (Definition 19.6);
