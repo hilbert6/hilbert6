@@ -47,6 +47,9 @@ The first release, 1.0, is in preparation.
   `Hilbert6/AQFT/HaagKastlerCurved/ExactBisognanoWichmann.lean`.
   The reference manual's chapter "Passive states and exact Bisognano–Wichmann" has a section on
   the curved theorem, and its appendix lists the Hawking temperature `β = 2π/κ` as not proved.
+  Section 10.14 has a subsection, "The Temperature", stating stage 2: the surface gravity `κ` of
+  a Killing flow at a fixed point, defined through its differential, an interface hypothesis on
+  the tangent Minkowski theory, and `β = 2π/κ`.
 - Section 10.11 of the blueprint ends with a subsection, "Why Exact Bisognano–Wichmann Needs a
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
