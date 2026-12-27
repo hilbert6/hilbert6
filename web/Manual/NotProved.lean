@@ -126,6 +126,12 @@ tag := "not-proved-curved"
   examples motivate the definitions of KMS and ground states for a flow but are not instances of
   them
   ([curved chapter](The-axioms-in-curved-spacetime-and-general-covariance/#hilbert6-reference-manual--The-axioms-in-curved-spacetime-and-general-covariance--Main-definitions-and-theorems--Stabilisers___-covariant-states-and-KMS-states)).
+* _The Hawking temperature in curved Bisognano–Wichmann._ The library proves that a passive vacuum
+  with a unique invariant vector on a Killing-flow-invariant region whose algebra is not finite
+  satisfies $`\Delta_W^{it} = V(-\beta t)` for some $`\beta > 0`, but not that
+  $`\beta = 2\pi/\kappa` for the surface gravity $`\kappa`. That needs Killing vector fields,
+  bifurcate horizons and local stability, none of which the library has
+  ({ref "passivity-bw-curved"}[chapter on passive states]).
 * _A generally covariant theory._ The library states general covariance and proves the geometry it
   rests on, but proves no net theory generally covariant. The trivial theory is, mathematically;
   the library has no lemma for it

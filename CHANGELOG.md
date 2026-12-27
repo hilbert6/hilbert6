@@ -45,6 +45,8 @@ The first release, 1.0, is in preparation.
   Its 20 declarations are proved in Lean, with no `sorry`, in
   `Hilbert6/AQFT/HaagKastlerCurved/NetRepresentation.lean` and
   `Hilbert6/AQFT/HaagKastlerCurved/ExactBisognanoWichmann.lean`.
+  The reference manual's chapter "Passive states and exact Bisognano–Wichmann" has a section on
+  the curved theorem, and its appendix lists the Hawking temperature `β = 2π/κ` as not proved.
 - Section 10.11 of the blueprint ends with a subsection, "Why Exact Bisognano–Wichmann Needs a
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
