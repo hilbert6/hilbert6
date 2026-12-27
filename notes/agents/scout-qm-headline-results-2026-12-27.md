@@ -1,6 +1,6 @@
 # Scout memo: next quantum-mechanics headline results
 
-Status: findings and proposals for the user's decision. Covers three candidate results for
+Status: findings; the nine design decisions are recorded in §F. Covers three candidate results for
 Chapter 11 (Hall's *Quantum Theory for Mathematicians*, GTM 267): the uncertainty principle
 (Hall Ch. 12), the Stone–von Neumann theorem (Hall Ch. 14), and Gibbs states as KMS states (not in
 Hall). Page numbers are Hall's book pages. The library uses ℏ = 1 and, in Chapter 11, states in
@@ -179,21 +179,46 @@ the trace-class gap.
 3. **B, with the L²(ℝⁿ) layer first** (which also gives A's Thm 12.7, Cor 12.9 and the Gaussian
    minimisers). The largest; it needs the weak-integral decision.
 
-## F. Design decisions for the user
+## F. Decisions
 
-1. **Variance:** state form `Var_Φ(A)` through the distribution (recommended), and/or the vector form
-   `‖(A − ⟨A⟩)ψ‖²`; whether the unbounded Robertson inequality is stated for vector states only.
-2. **Headline form of the uncertainty principle:** Hall's Thm 12.4 (with `Dom(AB) ∩ Dom(BA)`) or
-   Thm 12.8 (exponentiated, domain-light), or both.
-3. **Encoding of the canonical commutation relations:** (a) `2n` strongly continuous one-parameter
-   unitary groups with Hall's three relations (faithful to Def 14.2; Stone recovers `A`, `B`);
-   (b) one Weyl family `W : ℝⁿ × ℝⁿ → U(H)` with the product law (14.10); (c) a representation of the
-   Heisenberg group.
-4. **Dimension:** general `n`, or `n = 1` first.
-5. **The Schrödinger representation:** concrete on `Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))`.
-6. **Irreducibility:** Hall's invariant-subspace definition, or trivial commutant.
-7. **`Q(f)`:** weak (sesquilinear-form) integral, strong vector-valued integral, or restricted to the
-   Gaussian `f_0` and what the proof needs.
-8. **Gibbs scope:** finite-dimensional, discrete spectrum (recommended), or trace class.
-9. **The state type for KMS:** a bridge `ExpectationFamily → GNS.State`, or stating KMS for
-   `ExpectationFamily` directly.
+1. **Decided: variance in state form.** `Var_Φ(A) = ∫ (x − E_Φ(A))² dμ^A_Φ(x)`, with `μ^A_Φ` the
+   distribution of Axiom 6 and `E_Φ(A)` the existing `expectation`. For a vector state it equals
+   Hall's `(Δ_ψ A)²` (a lemma, from `distribution_vectorState` and `spectralMeasure_variance`).
+   The unbounded Robertson inequality is stated for vector states; the bounded one for every state.
+2. **Decided: both headline forms of the uncertainty principle,** Hall's Theorem 12.4 (Robertson,
+   with `Dom(AB) ∩ Dom(BA)`) and Theorem 12.8 (the exponentiated form), with Corollary 12.5 and,
+   once the Schrödinger representation exists, Theorem 12.7 and Corollary 12.9.
+3. **Decided: encoding (a).** The canonical commutation relations are `2n` strongly continuous
+   one-parameter unitary groups `e^{isA_j}`, `e^{itB_k}` with Hall's three relations of
+   Definition 14.2; Stone's theorem recovers the self-adjoint `A_j`, `B_k`. The Weyl operators
+   `W(a, b)` of Notation 14.3 are derived, with the product law (14.10) as a lemma.
+4. **Decided: general `n`.**
+5. **Decided: the concrete Schrödinger representation** on
+   `Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))`: `e^{isX_j}` multiplication by
+   `e^{isx_j}`, `e^{itP_j}` translation by `t e_j`. (The alternative, stating the theorem only as
+   uniqueness of irreducible representations without L²(ℝⁿ), is not pursued; the proof needs the
+   concrete representation for the Gaussian projection anyway.)
+6. **Decided: Hall's irreducibility,** Definition 14.6: no closed subspace other than `{0}` and `H`
+   is invariant under all `e^{itA_j}` and `e^{itB_j}`. It is the form the proof of Theorem 14.8 uses.
+   The equivalence with a trivial commutant (Schur's lemma) is a later lemma if needed.
+7. **Decided: `Q(f)` as a strong integral,** `Q(f)ψ = ∫ f̂(a, b) • W(a, b)ψ d(a, b)`, a Bochner
+   integral in `H` of a continuous integrand, giving a bounded operator with `‖Q(f)‖ ≤ ‖f̂‖₁`; the
+   weak formula `⟨φ, Q(f)ψ⟩ = ∫ f̂(a, b) ⟨φ, W(a, b)ψ⟩` is a lemma. This replaces Hall's Bochner
+   integral in `B(H)`, which does not exist in general (`W` is only strongly continuous and `B(H)`
+   is not separable). Products and Fubini are computed on matrix elements.
+8. **Decided: Gibbs states through a trace-class theory.** The hypothesis is that `e^{−βĤ}` is
+   trace class and the Gibbs state is `Φ_β(A) = Tr(e^{−βĤ}A)/Tr(e^{−βĤ})`, as in Hall §19.5. A
+   trace-class `e^{−βĤ}` forces pure point spectrum with eigenvalues of finite multiplicity tending to
+   `+∞`, so this covers every Gibbs state on `B(H)`; the eigenbasis sum is a lemma, not the
+   definition. The theory (trace of positive operators, trace class, cyclicity, `Tr(ρA)` for bounded
+   `A`) also serves Hall's Proposition 19.8 and Theorem 19.9 (states and density matrices) and the
+   trace-class `**Restriction:**` in `Composite.lean`.
+9. **Decided: a bridge `ExpectationFamily H → GNS.State (H →L[ℂ] H)`,** so that the Gibbs theorem
+   uses the existing `IsKMSState` and the Chapter 10 API. Positivity comes from `Φ.nonneg`; the
+   norm `‖Φ‖ = Φ(1) = 1` for a positive functional on a unital C*-algebra is to be found in Mathlib
+   or proved as a short lemma. The theorem then reads: the Gibbs state, as a state, is KMS at `β`
+   for `Ad e^{itĤ}`.
+
+Each new definition (variance, the relations, the Weyl operators, the Schrödinger representation,
+irreducibility, `Q(f)`, trace class and trace, the Gibbs state, the bridge) needs guard approval
+for its file.
