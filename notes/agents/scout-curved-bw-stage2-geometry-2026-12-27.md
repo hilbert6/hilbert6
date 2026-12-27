@@ -1,6 +1,6 @@
 # Scout memo: geometry for stage 2 of curved exact Bisognano–Wichmann
 
-Status: findings and proposals for the user's decision. Follows
+Status: findings; the five stage 2 decisions are recorded in §5. Follows
 `design-curved-exact-bw-2026-12-27.md` (decisions A1, B1, C1, D1; stage 2 in §6) and the Route P
 memo `scout-route-p-passivity-bw-2026-12-25.md` (§5: the temperature from local stability).
 Stage 1 is proved on branch `curved-exact-bw`
@@ -144,21 +144,40 @@ Size: 20–35 declarations, mostly the tangent-space isometry, `HasSurfaceGravit
 consistency lemmas, the transported flow, and the assembly. No Killing fields, horizons or flows
 of vector fields.
 
-## 5. Design decisions for the user
+## 5. Decisions
 
-1. **Route for κ:** (a) through the differential at a fixed point (recommended), or (b) through a
-   Killing field and `∇ξ`.
-2. **The surface-gravity predicate:** existence of a Lorentz frame `e` (recommended) or a chosen
-   frame; `κ > 0` as a hypothesis or built into the predicate; the sign convention tying
-   `boostMatrix (κt)` to the future-directed flow on `W` (the boost in the right wedge moves
-   points to the future for increasing `t`, matching the Minkowski convention).
-3. **The relation between `p` and `W`:** in stage 2 `W` is still B1 (any invariant region). The
-   interface hypothesis ties `W` to `p` only through the limit theory, which corresponds to the
-   tangent wedge. Whether to add a geometric condition (`p` in the closure of `W`, `W` a domain
-   of dependence bounded by the horizon through `p`) or leave it to B3 in a later corollary.
-4. **The interface form:** I1, I2 (recommended), or the `wedgeBoost (κt)` variant.
-5. **Whether the tangent-space isometry `e` is a definition or obtained from `LorentzianAt`** by
-   a lemma (a lemma is expected to suffice).
+1. **Decided: route (a).** The surface gravity is defined through the differential `dφ_t|_p` of
+   the Killing flow at a fixed point `p`, with no Killing field, connection or flow of a vector
+   field. Route (b), through a Killing field and `∇ξ`, is a later corollary.
+2. **Decided: an existential frame, with `κ > 0` assumed.** `HasSurfaceGravity φ p κ` states that
+   `φ_t • p = p` for all `t` and that there exists a linear isometry
+   `e : (T_pM, g_p) ≃ (ℝ⁴, minkowskiForm)` with `e ∘ dφ_t|_p ∘ e⁻¹ = boostMatrix (κt)` for all `t`.
+   No frame is chosen. `κ > 0` is a separate hypothesis of the theorem, not part of the
+   predicate. The sign convention is the Minkowski one: `boostMatrix s` moves the points of the
+   right wedge to the future for increasing `s`, so `κ > 0` means the flow is future-directed on
+   the wedge that the frame identifies with the right wedge.
+3. **Decided: `W` is tied to `p` later.** In stage 2, `W` stays B1 (any flow-invariant region), and
+   `W` and `p` are related only through the interface hypothesis. A geometric condition (`p` on
+   the boundary of `W`, `W` bounded by the horizon through `p`) comes with B3 in the Killing-wedge
+   corollary.
+4. **Decided: interface I2.** The hypothesis is a Minkowski covariant vacuum representation with
+   a unique vacuum and `H₀ ≠ ℂΩ₀`, whose vacuum is KMS at the curved `β` of stage 1 for the flow of
+   the transported differential `t ↦ e ∘ dφ_t|_p ∘ e⁻¹`, read as Lorentz group elements with zero
+   translation. Its docstring carries the neutral `**Restriction:**` line of decision 4 (§3).
+   With `HasSurfaceGravity` the flow is `t ↦ wedgeBoost (κt)`, and `IsKMSState.comp_mul` and the
+   Minkowski temperature lemma give `β = 2π/κ`; `κ` and `dφ_t|_p` are both used.
+   Because I2 refers to the frame `e`, the interface hypothesis and `HasSurfaceGravity` share it:
+   either the interface is stated for the frame that `HasSurfaceGravity` provides (an existential
+   over both), or for every frame with the boost property. The formalizer proposes the form; the
+   orientation conditions on `e` (proper, orthochronous) follow from the boost property, since
+   `boostMatrix (κt)` is proper and orthochronous.
+5. **Decided: the tangent-space isometry is a lemma.** A lemma obtains, from `LorentzianAt (M.val p)`,
+   a linear isometry `(T_pM, g_p) ≃ (ℝ⁴, minkowskiForm)`; no new definition is introduced for it.
+
+New definitions under these decisions: `HasSurfaceGravity` and the interface hypothesis (a
+predicate or structure on the Minkowski representation and the transported flow), plus whatever
+packaging of the transported differential as a flow of `InhomogeneousLorentzGroup` elements the
+formalizer needs. Each needs guard approval for its file.
 
 ## 6. Risks
 
