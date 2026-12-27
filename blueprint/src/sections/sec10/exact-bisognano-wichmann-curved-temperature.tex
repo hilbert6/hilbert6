@@ -38,6 +38,7 @@ The definition reads the surface gravity off the differential of the flow at a f
     Let $e$ be a surface-gravity frame for $(\varphi, p, \kappa)$. Then, for every $t \in \mathbb{R}$, the boost $b(\kappa t)$ is an element of the inhomogeneous Lorentz group (\ref{def:inhomogeneous-lorentz-group}) with linear part $e \circ d\varphi_t|_p \circ e^{-1}$ and translation $0$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:surface-gravity, def:wedge-boost}
     By Definition~\ref{def:wedge-boost}, $b(\kappa t) = (\Lambda(\kappa t), 0)$, and $\Lambda(\kappa t) = e \circ d\varphi_t|_p \circ e^{-1}$ is the boost form (3) of Definition~\ref{def:surface-gravity}.
 \end{proof}
@@ -75,6 +76,7 @@ The Lean docstring of Definition~\ref{def:tangent-vacuum-kms} records:
     Let $\kappa > 0$, let $e$ be a surface-gravity frame for $(\varphi, p, \kappa)$, and let $(\pi_0, \Omega_0, U_0)$ be a tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$ (\ref{def:tangent-vacuum-kms}). Then $\omega_0$ is KMS at inverse temperature $\beta\kappa$ for the boost flow $\alpha^b$ on the modular algebra of $R_0(W_R)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:surface-gravity-transported-boost, lmm:boost-flow-setting, lmm:kms-rescale-one-way}
     Take $g_t = b(\kappa t)$. By Lemma~\ref{lmm:surface-gravity-transported-boost} it has linear part $e \circ d\varphi_t|_p \circ e^{-1}$ and translation $0$, and $U_0(b(\kappa t))R_0(W_R)U_0(b(\kappa t))^{-1} = R_0(W_R)$ by Lemma~\ref{lmm:boost-flow-setting} (Lean \texttt{IsCovariantVacuumRep.conj\_image\_wedgeBoost\_rightWedge} at $\kappa t$). Clause (5) of Definition~\ref{def:tangent-vacuum-kms} gives that $\omega_0$ is KMS at $\beta$ for $t \mapsto \mathrm{Ad}\,U_0(b(\kappa t)) = \alpha^b_{\kappa t}$. Lemma~\ref{lmm:kms-rescale-one-way} with $c = 1/\kappa > 0$ gives KMS at $\beta/(1/\kappa) = \beta\kappa$ for $t \mapsto \alpha^b_{\kappa(t/\kappa)} = \alpha^b_t$.
 \end{proof}
@@ -90,6 +92,7 @@ The Lean docstring of Definition~\ref{def:tangent-vacuum-kms} records:
     \end{align}
 \end{proposition}
 \begin{proof}
+    \leanok
     \uses{lmm:tangent-vacuum-kms-unit-boosts, lmm:wedge-kms-boost, lmm:wedge-temperature, def:reference-conjugation, lmm:reference-conjugation-properties}
     Form the modular objects of $(R_0(W_R), \Omega_0)$ with a reference conjugation $C_0$ of $\mathbf{H}_0$ (\ref{def:reference-conjugation}; a Hilbert basis exists by Mathlib's \texttt{exists\_hilbertBasis}, and $C_0$ is an involution by \ref{lmm:reference-conjugation-properties}). By Lemma~\ref{lmm:tangent-vacuum-kms-unit-boosts}, $\omega_0$ is KMS at $\beta\kappa > 0$ for $\alpha^b$, so Lemma~\ref{lmm:wedge-kms-boost}, with clauses (1) and (4) of Definition~\ref{def:tangent-vacuum-kms}, gives $\Delta_0^{it} = U_0(b(-\beta\kappa t))$ for every $t$. Lemma~\ref{lmm:wedge-temperature}, with clauses (2) and (3), gives $\beta\kappa = 2\pi$, and $\kappa \ne 0$.
 \end{proof}
@@ -112,6 +115,7 @@ The Minkowski lemmas are used in the form of their Lean statements, which take t
     and $\omega_\Omega$ is KMS at inverse temperature $2\pi/\kappa$ for $\alpha$.
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{thrm:exact-bw-curved, prpstn:curved-temperature}
     Theorem~\ref{thrm:exact-bw-curved} gives $\beta > 0$ with $\Delta_W^{it} = V(-\beta t)$ for every $t$ and $\omega_\Omega$ KMS at $\beta$ for $\alpha$. By (T), $(\pi_0, \Omega_0, U_0)$ is a tangent vacuum at $p$, KMS at $\beta$ for the differential of $\varphi$ in the frame $e$, and Proposition~\ref{prpstn:curved-temperature} gives $\beta = 2\pi/\kappa$. Substituting into both conclusions of Theorem~\ref{thrm:exact-bw-curved} concludes.
 \end{proof}

@@ -108,8 +108,8 @@ theorem wedgeBoost_linear_eq_transportedDifferential
     {e : TangentSpace L.toSpacetime.model p ≃ₗ[ℝ] SpacetimeModel} {t : ℝ}
     (hboost : transportedDifferential φ p e t = (boostMatrix (κ * t)).toLinearMap) :
     (wedgeBoost (κ * t)).linear.toLinearMap = transportedDifferential φ p e t ∧
-      (wedgeBoost (κ * t)).translation = 0 := by
-  sorry
+      (wedgeBoost (κ * t)).translation = 0 :=
+  ⟨hboost.symm, rfl⟩
 
 variable {H₀ : Type*} [NormedAddCommGroup H₀] [InnerProductSpace ℂ H₀] [CompleteSpace H₀]
 
@@ -179,7 +179,15 @@ theorem isKMSState_wedgeBoost (hκ : 0 < κ) (he : IsSurfaceGravityFrame φ p κ
         hT.covariantVacuumRep.conj_image_wedgeBoost_rightWedge) (β * κ)
       (Hilbert6.GNS.vectorState (modularAlgebra (N₀.regionVonNeumann π₀ rightWedge)) Ω₀
         hT.norm_eq_one) := by
-  sorry
+  have h := (hT.isKMSState (fun t => wedgeBoost (κ * t))
+    (fun t => (wedgeBoost_linear_eq_transportedDifferential (he.boost t)).1)
+    (fun t => (wedgeBoost_linear_eq_transportedDifferential (he.boost t)).2)
+    (fun t => hT.covariantVacuumRep.conj_image_wedgeBoost_rightWedge (κ * t))).comp_mul
+    (inv_pos.2 hκ)
+  rw [div_inv_eq_mul] at h
+  convert h using 2 with t
+  ext x
+  simp only [implementedFlow, StarAlgEquiv.coe_mk, mul_inv_cancel_left₀ hκ.ne']
 
 /-- **The curved temperature.** If `κ > 0`, `e` is a surface-gravity frame for `(φ, p, κ)`,
 `β > 0`, and `(π₀, Ω₀, U₀)` is a tangent vacuum at `p`, KMS at `β` for the differential of `φ` in
@@ -189,7 +197,14 @@ Blueprint: prpstn:curved-temperature -/
 theorem temperature_eq (hκ : 0 < κ) (he : IsSurfaceGravityFrame φ p κ e) (hβ : 0 < β)
     (hT : IsTangentVacuumKMS φ p e β N₀ π₀ Ω₀ U₀) :
     β = 2 * Real.pi / κ := by
-  sorry
+  obtain ⟨_, b, _⟩ := exists_hilbertBasis ℂ H₀
+  have hC := (referenceConjugation_properties b).1
+  have h := hT.covariantVacuumRep
+  have h2 := h.temperature_eq_two_pi hT.cyclicSeparating (referenceConjugation b) hC
+    hT.uniqueVacuum hT.ne_span
+    (h.modularUnitaryGroup_eq_wedgeBoost_of_isKMSState hT.cyclicSeparating _ hC hT.norm_eq_one
+      (mul_pos hβ hκ) (hT.isKMSState_wedgeBoost hκ he))
+  rw [eq_div_iff hκ.ne', h2]
 
 end IsTangentVacuumKMS
 
@@ -258,7 +273,9 @@ theorem IsFlowCovariant.exactBisognanoWichmann_surfaceGravity
         (implementedFlow (π.regionVonNeumann_isVonNeumannSet W).2
           (π.regionVonNeumann_flow_invariant φ V h.covariant hW).2) (2 * Real.pi / κ)
         (Hilbert6.GNS.vectorState (modularAlgebra (π.regionVonNeumann W)) Ω hΩ1) := by
-  sorry
+  obtain ⟨β, hβ, hline, hKMS⟩ := h.exactBisognanoWichmann _hφ0 _hφ hΩ1 hW hΩ C hC hP hU hnf
+  obtain rfl := (hT β hβ hKMS).temperature_eq hκ he hβ
+  exact ⟨hline, hKMS⟩
 
 end NetRepresentation
 end HaagKastlerNet

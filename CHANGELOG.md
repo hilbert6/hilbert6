@@ -49,7 +49,8 @@ The first release, 1.0, is in preparation.
   the curved theorem, and its appendix lists the Hawking temperature `β = 2π/κ` as not proved.
   Section 10.14 has a subsection, "The Temperature", stating stage 2: the surface gravity `κ` of
   a Killing flow at a fixed point, defined through its differential, an interface hypothesis on
-  the tangent Minkowski theory, and `β = 2π/κ`.
+  the tangent Minkowski theory, and `β = 2π/κ`. Its six declarations are proved in Lean, with no
+  `sorry`, in `Hilbert6/AQFT/HaagKastlerCurved/Temperature.lean`.
 - Section 10.11 of the blueprint ends with a subsection, "Why Exact Bisognano–Wichmann Needs a
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
