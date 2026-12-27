@@ -12,7 +12,9 @@ The curved net has no quasilocal algebra, and the boost-type flow of a wedge nee
 
 \begin{definition}[Representation of the Curved Net]
     \label{def:net-representation-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation}
     \uses{def:haag-kastler-net-in-curved-spacetime, def:isotony-in-curved-spacetime, def:abstract-lorentzian-spacetime-interface}
+    \leanok
     A \emph{representation} $\pi$ of the net $\mathfrak{U}$ on a Hilbert space $\mathbf{H}$ is a family of unital $*$-homomorphisms
     \begin{align}
         \pi_{\mathbf{B}} : \mathfrak{U}(\mathbf{B}) \longrightarrow \mathcal{B}(\mathbf{H}),
@@ -27,7 +29,9 @@ In Minkowski spacetime a representation of the quasilocal algebra restricts to s
 
 \begin{definition}[The Von Neumann Algebra of a Region (Curved Spacetime)]
     \label{def:region-algebra-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.regionVonNeumann}
     \uses{def:net-representation-in-curved-spacetime, def:von-neumann-algebra-commutant-convention}
+    \leanok
     Let $\pi$ be a representation of the net on $\mathbf{H}$. For an arbitrary set $\mathbf{O} \subseteq M$, let
     \begin{align}
         \mathcal{S}(\mathbf{O}) = \bigcup_{\mathbf{B} \text{ basis set},\ \mathbf{B} \subseteq \mathbf{O}} \pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B})), \qquad R(\mathbf{O}) = \mathcal{S}(\mathbf{O})''.
@@ -39,7 +43,9 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
 
 \begin{lemma}[The Algebra of a Region is a Von Neumann Algebra (Curved Spacetime)]
     \label{lmm:region-algebra-von-neumann-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.regionVonNeumann_isVonNeumannSet}
     \uses{def:region-algebra-in-curved-spacetime, def:von-neumann-algebra-commutant-convention}
+    \leanok
     For every $\mathbf{O} \subseteq M$, $\mathcal{S}(\mathbf{O})$ is self-adjoint and $R(\mathbf{O})$ is a von Neumann algebra on $\mathbf{H}$ (\ref{def:von-neumann-algebra-commutant-convention}).
 \end{lemma}
 \begin{proof}
@@ -49,7 +55,9 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
 
 \begin{lemma}[Isotony of Region Algebras (Curved Spacetime)]
     \label{lmm:region-algebra-mono-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.regionVonNeumann_mono}
     \uses{def:region-algebra-in-curved-spacetime}
+    \leanok
     If $\mathbf{O}_1 \subseteq \mathbf{O}_2$, then $\mathcal{S}(\mathbf{O}_1) \subseteq \mathcal{S}(\mathbf{O}_2)$ and $R(\mathbf{O}_1) \subseteq R(\mathbf{O}_2)$.
 \end{lemma}
 \begin{proof}
@@ -59,7 +67,9 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
 
 \begin{lemma}[Local Operators Lie in the Region Algebra (Curved Spacetime)]
     \label{lmm:region-algebra-contains-local-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.range_rep_subset_regionVonNeumann}
     \uses{def:region-algebra-in-curved-spacetime}
+    \leanok
     If $\mathbf{B}$ is a basis set with $\mathbf{B} \subseteq \mathbf{O}$, then $\pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B})) \subseteq \mathcal{S}(\mathbf{O}) \subseteq R(\mathbf{O})$.
 \end{lemma}
 \begin{proof}
@@ -69,7 +79,9 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
 
 \begin{lemma}[The Generating Set of a Basis Set]
     \label{lmm:region-generating-set-basis-set-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.regionGeneratingSet_of_isBasisSet}
     \uses{def:region-algebra-in-curved-spacetime, def:net-representation-in-curved-spacetime}
+    \leanok
     For every basis set $\mathbf{B}$, $\mathcal{S}(\mathbf{B}) = \pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B}))$.
 \end{lemma}
 \begin{proof}
@@ -79,7 +91,9 @@ This is the curved counterpart of \ref{def:region-algebra}. It is a derived obje
 
 \begin{lemma}[Agreement with the Local Von Neumann Algebras (Curved Spacetime)]
     \label{lmm:region-algebra-basis-set-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.regionVonNeumann_of_isBasisSet}
     \uses{def:region-algebra-in-curved-spacetime, def:local-von-neumann-in-curved-spacetime}
+    \leanok
     For every basis set $\mathbf{B}$, the algebra of the region $\mathbf{B}$ (\ref{def:region-algebra-in-curved-spacetime}) equals the local von Neumann algebra $\pi_{\mathbf{B}}(\mathfrak{U}(\mathbf{B}))''$ of the subregion $\mathbf{B}$ of $\mathbf{B}$ for the representation $\pi_{\mathbf{B}}$ of $\mathfrak{U}(\mathbf{B})$ (\ref{def:local-von-neumann-in-curved-spacetime}).
 \end{lemma}
 \begin{proof}
@@ -97,7 +111,9 @@ The two group laws are hypotheses on $\varphi$, not a definition. No topology on
 
 \begin{definition}[Flow-Covariant Representation (Curved Spacetime)]
     \label{def:flow-covariant-representation-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.IsFlowCovariant}
     \uses{def:net-representation-in-curved-spacetime, def:isometric-covariance-in-curved-spacetime, def:abstract-lorentzian-spacetime-interface, def:hall-10.11, def:unitary-operator}
+    \leanok
     Let $\pi$ be a representation of the net on $\mathbf{H}$, $\Omega \in \mathbf{H}$, and $V : \mathbb{R} \to \mathcal{B}(\mathbf{H})$ a map into the unitary operators (\ref{def:unitary-operator}). $(\pi, \Omega, V)$ is \emph{covariant for the flow $\varphi$} if:
     \begin{enumerate}
         \item \emph{group law and continuity}: $V$ is a strongly continuous one-parameter unitary group (\ref{def:hall-10.11});
@@ -116,7 +132,9 @@ The covariance results below are stated for a single isometry $g$ and a single u
 
 \begin{lemma}[Translating the Basis Sets of a Region]
     \label{lmm:basis-set-translate-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.LorentzianSpacetime.isBasisSet_translate}
     \uses{def:abstract-lorentzian-spacetime-interface}
+    \leanok
     Let $g \in \mathrm{Isom}(M)$ and $\mathbf{O} \subseteq M$. If $\mathbf{B} \subseteq \mathbf{O}$ is a basis set, then $g\mathbf{B} \subseteq g\mathbf{O}$ is a basis set. Conversely, every basis set $\mathbf{B}' \subseteq g\mathbf{O}$ is $g\mathbf{B}$ for the basis set $\mathbf{B} = g^{-1}\mathbf{B}' \subseteq \mathbf{O}$.
 \end{lemma}
 \begin{proof}
@@ -126,7 +144,9 @@ The covariance results below are stated for a single isometry $g$ and a single u
 
 \begin{lemma}[Covariance of the Generating Sets (Curved Spacetime)]
     \label{lmm:region-generating-set-covariance-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.conj_image_regionGeneratingSet}
     \uses{def:region-algebra-in-curved-spacetime, def:isometric-covariance-in-curved-spacetime, def:unitary-conjugation}
+    \leanok
     Let $\pi$ be a representation of the net on $\mathbf{H}$, $g \in \mathrm{Isom}(M)$, and $X$ a unitary on $\mathbf{H}$ with
     \begin{align}
         X\,\pi_{\mathbf{B}}(a)\,X^{-1} = \pi_{g\mathbf{B}}\big(\alpha_g(a)\big)
@@ -140,7 +160,9 @@ The covariance results below are stated for a single isometry $g$ and a single u
 
 \begin{theorem}[Covariance of Region Algebras (Curved Spacetime)]
     \label{thrm:region-algebra-covariance-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.conj_image_regionVonNeumann}
     \uses{def:region-algebra-in-curved-spacetime, def:isometric-covariance-in-curved-spacetime, def:unitary-conjugation}
+    \leanok
     Under the hypotheses of Lemma~\ref{lmm:region-generating-set-covariance-in-curved-spacetime}, for every $\mathbf{O} \subseteq M$,
     \begin{align}
         X\,R(\mathbf{O})\,X^{-1} = R(g\mathbf{O}).
@@ -153,7 +175,9 @@ The covariance results below are stated for a single isometry $g$ and a single u
 
 \begin{corollary}[The Flow on an Invariant Region]
     \label{crllr:invariant-region-flow-setting-in-curved-spacetime}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.regionVonNeumann_flow_invariant}
     \uses{def:flow-covariant-representation-in-curved-spacetime, def:region-algebra-in-curved-spacetime, def:von-neumann-algebra-commutant-convention}
+    \leanok
     Let $\pi$ be a representation of the net, $\varphi : \mathbb{R} \to \mathrm{Isom}(M)$ and $V : \mathbb{R} \to \mathcal{B}(\mathbf{H})$ a family of unitaries satisfying clause (2) of Definition~\ref{def:flow-covariant-representation-in-curved-spacetime} for every $t$, and let $W \subseteq M$ with $\varphi_t W = W$ for every $t$. Then $R(W)$ is a von Neumann algebra and $V(t)\,R(W)\,V(t)^{-1} = R(W)$ for every $t \in \mathbb{R}$.
 \end{corollary}
 \begin{proof}
@@ -169,7 +193,9 @@ This subsection involves no spacetime. $\mathcal{M}$ is a von Neumann algebra on
 
 \begin{definition}[A Von Neumann Algebra that is not Finite]
     \label{def:not-finite-von-neumann-algebra}
+    \lean{Hilbert6.Modular.IsNotFinite}
     \uses{def:von-neumann-algebra-commutant-convention}
+    \leanok
     $\mathcal{M}$ is \emph{not finite} if it contains a proper isometry: some $v \in \mathcal{M}$ with $v^*v = \mathbf{1}$ and $vv^* \ne \mathbf{1}$.
 \end{definition}
 
@@ -177,7 +203,9 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
 
 \begin{lemma}[The Defect of an Isometry in a Vector State]
     \label{lmm:isometry-defect-vector-state}
+    \lean{Hilbert6.Modular.norm_one_sub_mul_star_apply_sq}
     \uses{def:adjoint-bounded}
+    \leanok
     Let $v \in \mathcal{B}(\mathbf{H})$ with $v^*v = \mathbf{1}$, and $\Omega \in \mathbf{H}$. Then
     \begin{align}
         \|(\mathbf{1} - vv^*)\Omega\|^2 = \left< \Omega, v^*v\,\Omega \right> - \left< \Omega, vv^*\,\Omega \right>.
@@ -190,8 +218,10 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
 
 \begin{lemma}[A Faithful Tracial Vector State Forces Finiteness]
     \label{lmm:tracial-vector-state-finite}
+    \lean{Hilbert6.Modular.isometry_unitary_of_vectorState_mul_comm}
     \uses{def:not-finite-von-neumann-algebra, def:separating-vector, def:vector-state}
-    Let $\Omega$ be separating for $\mathcal{M}$ (\ref{def:separating-vector}) with $\omega(xy) = \omega(yx)$ for all $x, y \in \mathcal{M}$. Then every isometry in $\mathcal{M}$ is unitary: $v \in \mathcal{M}$ and $v^*v = \mathbf{1}$ imply $vv^* = \mathbf{1}$. In particular $\mathcal{M}$ is not \emph{not finite} in the sense of Definition~\ref{def:not-finite-von-neumann-algebra}.
+    \leanok
+    Let $\Omega$ be separating for $\mathcal{M}$ (\ref{def:separating-vector}) with $\omega(xy) = \omega(yx)$ for all $x, y \in \mathcal{M}$. Then every isometry in $\mathcal{M}$ is unitary: $v \in \mathcal{M}$ and $v^*v = \mathbf{1}$ imply $vv^* = \mathbf{1}$. In particular $\mathcal{M}$ is not \emph{not finite} in the sense of Definition~\ref{def:not-finite-von-neumann-algebra}. Only the structure of $\mathcal{M}$ as a unital $*$-subalgebra of $\mathcal{B}(\mathbf{H})$ is used, so the lemma holds for any unital $*$-subalgebra in place of $\mathcal{M}$.
 \end{lemma}
 \begin{proof}
     \uses{lmm:isometry-defect-vector-state, def:von-neumann-algebra-commutant-convention, lmm:bicommutant-of-selfadjoint-is-von-neumann}
@@ -200,7 +230,9 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
 
 \begin{lemma}[On $\mathbb{C}\Omega$ Every Isometry is Unitary]
     \label{lmm:scalar-space-isometry-unitary}
+    \lean{Hilbert6.Modular.mul_star_eq_one_of_forall_eq_smul}
     \uses{def:adjoint-bounded}
+    \leanok
     Let $\Omega \in \mathbf{H}$ be such that every $\psi \in \mathbf{H}$ is a scalar multiple of $\Omega$. Then every $v \in \mathcal{B}(\mathbf{H})$ with $v^*v = \mathbf{1}$ has $vv^* = \mathbf{1}$.
 \end{lemma}
 \begin{proof}
@@ -210,7 +242,9 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
 
 \begin{lemma}[A Proper Isometry Excludes the Trivial Flow]
     \label{lmm:not-finite-flow-nontrivial}
+    \lean{Hilbert6.Modular.exists_ne_refl_of_isUniqueInvariantVector}
     \uses{def:flow-unique-invariant}
+    \leanok
     Let $v \in \mathcal{B}(\mathbf{H})$ be a proper isometry ($v^*v = \mathbf{1}$, $vv^* \ne \mathbf{1}$), let $V : \mathbb{R} \to \mathcal{B}(\mathbf{H})$ be a family of unitaries and $\Omega \in \mathbf{H}$ the unique invariant vector of $V$ (\ref{def:flow-unique-invariant}). Then $V(t) \ne \mathbf{1}$ for some $t$.
 \end{lemma}
 \begin{proof}
@@ -220,7 +254,9 @@ A von Neumann algebra is finite when every isometry in it is unitary, so this is
 
 \begin{lemma}[A Not Finite Algebra Excludes a Trivial Modular Group]
     \label{lmm:not-finite-modular-nontrivial}
+    \lean{Hilbert6.Modular.exists_modularUnitaryGroup_ne_of_isNotFinite}
     \uses{def:not-finite-von-neumann-algebra, def:modular-unitary-group, def:cyclic-separating-vector}
+    \leanok
     Let $\Omega$ be cyclic and separating for $\mathcal{M}$ with $\|\Omega\| = 1$, and $\Delta^{i\tau}$ the modular unitary group of $(\mathcal{M}, \Omega)$ (\ref{def:modular-unitary-group}). If $\mathcal{M}$ is not finite, then $\Delta^{i\tau} \ne \mathbf{1}$ for some $\tau$. In particular, for any $V : \mathbb{R} \to \mathcal{B}(\mathbf{H})$ with $V(0) = \mathbf{1}$, $\Delta^{i\tau} = V(-0 \cdot \tau)$ fails for some $\tau$.
 \end{lemma}
 \begin{proof}
@@ -232,7 +268,9 @@ In the following proposition, $\Omega$ is cyclic and separating for $\mathcal{M}
 
 \begin{proposition}[Passivity and a Not Finite Algebra Give a Positive Temperature]
     \label{prpstn:passive-not-finite-kms}
+    \lean{Hilbert6.Modular.exists_pos_modularUnitaryGroup_eq_of_isNotFinite}
     \uses{def:infinitesimal-passivity, def:flow-unique-invariant, def:not-finite-von-neumann-algebra, def:modular-unitary-group, def:kms-state, def:pw-flow, def:vector-state}
+    \leanok
     In the setting of Section~\ref{sctn:passive-states}, with $V$ in place of $U$ and flow $\alpha_t = \mathrm{Ad}\,V(t)$ on the modular algebra of $\mathcal{M}$ (\ref{def:pw-flow}), assume (P) (\ref{def:infinitesimal-passivity}), that $\Omega$ is the unique invariant vector of $V$ (\ref{def:flow-unique-invariant}), and that $\mathcal{M}$ is not finite (\ref{def:not-finite-von-neumann-algebra}). Then there is $\beta > 0$ with
     \begin{align}
         \Delta^{i\tau} = V(-\beta\tau) \qquad (\tau \in \mathbb{R}),
@@ -250,7 +288,9 @@ Compared with the theorem of Pusz and Woronowicz (\ref{thrm:pusz-woronowicz}), t
 
 \begin{theorem}[Exact Bisognano--Wichmann in Curved Spacetime, up to Scale]
     \label{thrm:exact-bw-curved}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.IsFlowCovariant.exactBisognanoWichmann}
     \uses{def:flow-covariant-representation-in-curved-spacetime, def:region-algebra-in-curved-spacetime, def:cyclic-separating-vector, def:infinitesimal-passivity, def:flow-unique-invariant, def:not-finite-von-neumann-algebra, def:modular-unitary-group, def:kms-state, def:pw-flow, def:vector-state, crllr:invariant-region-flow-setting-in-curved-spacetime}
+    \leanok
     Let $\varphi$ be a one-parameter subgroup of $\mathrm{Isom}(M)$, $(\pi, \Omega, V)$ a representation of the net covariant for $\varphi$ (\ref{def:flow-covariant-representation-in-curved-spacetime}) with $\|\Omega\| = 1$, and $W \subseteq M$ a region with $\varphi_tW = W$ for every $t$. Assume:
     \begin{enumerate}
         \item $\Omega$ is cyclic and separating for $R(W)$ (\ref{def:cyclic-separating-vector});

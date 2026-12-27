@@ -32,6 +32,7 @@ import Hilbert6.AQFT.HaagKastler.Wedges
 import Hilbert6.AQFT.HaagKastlerCurved.Concrete
 import Hilbert6.AQFT.HaagKastlerCurved.CovariantState
 import Hilbert6.AQFT.HaagKastlerCurved.EinsteinCausality
+import Hilbert6.AQFT.HaagKastlerCurved.ExactBisognanoWichmann
 import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovariance
 import Hilbert6.AQFT.HaagKastlerCurved.GeometricCovariance
 import Hilbert6.AQFT.HaagKastlerCurved.IdentityComponent
@@ -42,6 +43,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.LocalAlgebras
 import Hilbert6.AQFT.HaagKastlerCurved.LocalCommutativity
 import Hilbert6.AQFT.HaagKastlerCurved.LocalVonNeumann
 import Hilbert6.AQFT.HaagKastlerCurved.Net
+import Hilbert6.AQFT.HaagKastlerCurved.NetRepresentation
 import Hilbert6.AQFT.HaagKastlerCurved.Purity
 import Hilbert6.AQFT.HaagKastlerCurved.Spacetime
 import Hilbert6.AQFT.HaagKastlerCurved.StabilizerAction
