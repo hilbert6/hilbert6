@@ -26,6 +26,7 @@ This is the standard uniqueness of the vacuum. It is a separate predicate, not a
     $V_b$ is a strongly continuous one-parameter unitary group with $V_b(t)\mathcal{M}V_b(t)^* = \mathcal{M}$ and $V_b(t)\Omega = \Omega$ for all $t$. So $(\mathcal{M}, \Omega, V_b)$ satisfies the setting of Section~\ref{sctn:passive-states}.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:boost-group-law, lmm:boost-continuous-subgroup, lmm:translation-unitaries, thrm:region-algebra-covariance, lmm:boost-preserves-wedge, thrm:wedge-cyclic-separating}
     The group law is Lemma~\ref{lmm:boost-group-law} with the group law of $U$, and $V_b(t)^* = V_b(t)^{-1} = U(b(t)^{-1})$ (\ref{lmm:translation-unitaries}). Strong continuity is the continuity clause for the continuous one-parameter subgroup $b$ (\ref{lmm:boost-continuous-subgroup}). $V_b(t)\mathcal{M}V_b(t)^* = R(b(t)W_R) = \mathcal{M}$ by Theorem~\ref{thrm:region-algebra-covariance} and Lemma~\ref{lmm:boost-preserves-wedge}, and $V_b(t)\Omega = \Omega$ by invariance. $\Omega$ is a cyclic and separating unit vector by Theorem~\ref{thrm:wedge-cyclic-separating}.
 \end{proof}
@@ -50,6 +51,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $X$ is unitary and $\left< \psi, X\psi \right> = \|\psi\|^2$, then $X\psi = \psi$.
 \end{lemma}
 \begin{proof}
+    \leanok
     $\|X\psi - \psi\|^2 = \|X\psi\|^2 - 2\operatorname{Re}\left< \psi, X\psi \right> + \|\psi\|^2 = 0$ (\texttt{norm\_sub\_sq}, \texttt{LinearIsometryEquiv.norm\_map}).
 \end{proof}
 
@@ -60,6 +62,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     Let $X$ be a topological space with Hausdorff topology, $f : \mathbb{R} \to X$ continuous at $0$, and $a \in \mathbb{R}$ with $f(a) = f(e^{s}a)$ for every $s \in \mathbb{R}$. Then $f(a) = f(0)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     As $s \to -\infty$, $e^sa \to 0$ (\texttt{Real.tendsto\_exp\_atBot}), so $f(e^sa) \to f(0)$; the left side does not depend on $s$ (\texttt{tendsto\_nhds\_unique}, \texttt{tendsto\_const\_nhds}).
 \end{proof}
 
@@ -74,6 +77,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:translation-unitaries, lmm:boost-light-cone}
     $\left< \psi, U(a\,l_\pm)\psi \right> = \left< V_b(s)\psi, U(a\,l_\pm)V_b(s)\psi \right> = \left< \psi, U(b(-s))U(a\,l_\pm)U(b(-s))^{-1}\psi \right>$, and $U(b(-s))U(a\,l_\pm)U(b(-s))^{-1} = U(\Lambda(-s)a\,l_\pm) = U(e^{\mp s}a\,l_\pm)$ (\ref{lmm:translation-unitaries}, \ref{lmm:boost-light-cone}).
 \end{proof}
@@ -86,6 +90,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $V_b(s)\psi = \psi$ for all $s$, then $U(a\,l_+)\psi = U(a\,l_-)\psi = \psi$ for all $a \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:boost-invariant-lightlike-correlation, lmm:dilation-invariant-limit, lmm:translation-flow-continuous-subgroup, lmm:translation-unitaries, lmm:invariant-of-inner-eq-norm}
     $f_\pm(c) = \left< \psi, U(c\,l_\pm)\psi \right>$ is continuous, since $c \mapsto U(c\,l_\pm)\psi = U(\mathrm{translationFlow}(l_\pm)(c))\psi$ is (continuity clause, \ref{lmm:translation-flow-continuous-subgroup}, \ref{lmm:translation-unitaries}). By Lemma~\ref{lmm:boost-invariant-lightlike-correlation}, $f_\pm(a) = f_\pm(e^sa)$ for every $s$ (replacing $s$ by $-s$ for $l_+$), so $f_\pm(a) = f_\pm(0) = \|\psi\|^2$ (\ref{lmm:dilation-invariant-limit}). Lemma~\ref{lmm:invariant-of-inner-eq-norm} concludes.
 \end{proof}
@@ -97,6 +102,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     Let $F, G : \mathbb{C} \to \mathbb{C}$ be continuous and bounded on $\{\operatorname{Im}w \ge 0\}$ and holomorphic on $\{\operatorname{Im}w > 0\}$, with $F(t) = G(-t)$ for every $t \in \mathbb{R}$. Then $H(w) = F(w)$ for $\operatorname{Im}w \ge 0$, $H(w) = G(-w)$ for $\operatorname{Im}w < 0$, is entire and bounded.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:horizontal-line-removable, lmm:strip-reflection-continuous}
     $H$ is continuous, by \texttt{ContinuousOn.if} as in Lemma~\ref{lmm:strip-reflection-continuous}, since the two pieces agree on $\mathbb{R}$. It is holomorphic off $\mathbb{R}$ ($w \mapsto G(-w)$ by \texttt{DifferentiableOn.comp}), hence entire by Lemma~\ref{lmm:horizontal-line-removable} with $\ell = 0$; it is bounded by the bounds of $F$ and $G$.
 \end{proof}
@@ -109,6 +115,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     Under the hypotheses of Lemma~\ref{lmm:half-plane-glue-entire}, $F(t) = F(0)$ for every $t \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:half-plane-glue-entire}
     The glued function $H$ is entire and bounded (\ref{lmm:half-plane-glue-entire}), hence constant by Liouville (\texttt{Differentiable.apply\_eq\_apply\_of\_bounded}), and $H(t) = F(t)$ on $\mathbb{R}$.
 \end{proof}
@@ -121,6 +128,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     Let $V_1, V_2$ have positive energy and $\psi \in \mathbf{H}$ with $V_1(t)\psi = V_2(-t)\psi$ for all $t$. Then $V_1(t)\psi = \psi$ for all $t$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:positive-energy-extension-operators, lmm:positive-energy-extension-holomorphic, lmm:positive-energy-extension-strongly-continuous, lmm:half-plane-liouville, lmm:invariant-of-inner-eq-norm}
     Let $\widetilde V_k$ be the contractive extensions to the closed upper half-plane and $F_k(w) = \left< \psi, \widetilde V_k(w)\psi \right>$: continuous, bounded by $\|\psi\|^2$, holomorphic inside, with $F_k(t) = \left< \psi, V_k(t)\psi \right>$ (\ref{lmm:positive-energy-extension-operators}, \ref{lmm:positive-energy-extension-holomorphic}, \ref{lmm:positive-energy-extension-strongly-continuous}). The hypothesis gives $F_1(t) = F_2(-t)$, so $F_1(t) = F_1(0) = \|\psi\|^2$ (\ref{lmm:half-plane-liouville}), and Lemma~\ref{lmm:invariant-of-inner-eq-norm} concludes.
 \end{proof}
@@ -133,6 +141,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     Let $k \in \{2, 3\}$, $n = e_0 + e_k$ and $m = e_0 - e_k$. If $U(t\,e_0)\psi = \psi$ for all $t$, then $U(tn)\psi = U(-tm)\psi$ for all $t$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:translation-unitaries}
     $tn = -tm + 2t\,e_0$, so $U(tn)\psi = U(-tm)U(2t\,e_0)\psi = U(-tm)\psi$ (\ref{lmm:translation-unitaries}).
 \end{proof}
@@ -145,6 +154,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $U(t\,e_0)\psi = \psi$ for all $t$, then $U(t\,e_k)\psi = \psi$ for all $t$ and $k = 2, 3$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:closed-forward-cone-iff-norm, lmm:translation-unitaries, lmm:transverse-translation-reflection, lmm:positive-energy-reflected-invariant}
     $n = e_0 + e_k$ and $m = e_0 - e_k$ are nonzero and lie in $\overline{V}_+$ (\ref{lmm:closed-forward-cone-iff-norm}), so $t \mapsto U(tn)$ and $t \mapsto U(tm)$ have positive energy (spectrum condition, \ref{lmm:translation-unitaries}). By Lemmas~\ref{lmm:transverse-translation-reflection} and~\ref{lmm:positive-energy-reflected-invariant}, $U(tn)\psi = \psi$, so $U(t\,e_k)\psi = U(tn)U(-t\,e_0)\psi = \psi$.
 \end{proof}
@@ -157,6 +167,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $U(a\,l_+)\psi = U(a\,l_-)\psi = \psi$ for all $a \in \mathbb{R}$, then $U(x)\psi = \psi$ for all $x \in \mathbb{R}^4$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:translation-unitaries, lmm:time-invariant-transverse, lmm:translation-light-cone-factorisation}
     $U(t\,e_0) = U(\frac{t}{2}l_+)U(\frac{t}{2}l_-)$ (\ref{lmm:translation-unitaries}) fixes $\psi$, so $U(t\,e_2)$ and $U(t\,e_3)$ fix $\psi$ (\ref{lmm:time-invariant-transverse}), and so does $U(x_\perp) = U(x^2e_2)U(x^3e_3)$. Lemma~\ref{lmm:translation-light-cone-factorisation} gives $U(x) = U(\alpha\,l_+)U(\beta\,l_-)U(x_\perp)$.
 \end{proof}
@@ -169,6 +180,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $(\pi, \Omega, U)$ has a unique vacuum, then $\Omega$ is the unique invariant vector of $V_b$ (\ref{def:flow-unique-invariant}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:mautner-lightlike, lmm:lightlike-invariant-translation-invariant, def:unique-vacuum}
     A $V_b$-invariant vector is invariant under the lightlike translations (\ref{lmm:mautner-lightlike}), hence under all translations (\ref{lmm:lightlike-invariant-translation-invariant}), hence a multiple of $\Omega$ (\ref{def:unique-vacuum}).
 \end{proof}
@@ -181,6 +193,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $(\pi, \Omega, U)$ has a unique vacuum and $U(t\,l_+) = U(t\,l_-) = \mathbf{1}$ for all $t$, then $\mathbf{H} = \mathbb{C}\Omega$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:lightlike-invariant-translation-invariant}
     Every vector is invariant under the lightlike translations, hence under all translations (\ref{lmm:lightlike-invariant-translation-invariant}), hence in $\mathbb{C}\Omega$.
 \end{proof}
@@ -195,6 +208,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $\mathbf{H} = \mathbb{C}\Omega$, then $U(g) = \mathbf{1}$ for every $g$ and $\Delta^{it} = \mathbf{1}$ for every $t$; in particular $\Delta^{it} = U(b(-2\pi t))$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:modular-unitary-group-fixes-omega}
     A linear operator fixing $\Omega$ is $\mathbf{1}$ on $\mathbb{C}\Omega$. $U(g)\Omega = \Omega$ by invariance, and $\Delta^{it}\Omega = \Omega$ (\ref{lmm:modular-unitary-group-fixes-omega}).
 \end{proof}
@@ -207,6 +221,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $\Delta^{is} = \mathbf{1}$ for all $s$, then $U(t\,l_+) = U(t\,l_-) = \mathbf{1}$ for all $t$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{thrm:wedge-modular-translations, lmm:boost-light-cone, lmm:dilation-invariant-limit, lmm:translation-flow-continuous-subgroup, lmm:translation-unitaries}
     By Theorem~\ref{thrm:wedge-modular-translations} and Lemma~\ref{lmm:boost-light-cone}, $U(t\,l_+) = \Delta^{is}U(t\,l_+)\Delta^{-is} = U(e^{-2\pi s}t\,l_+)$ and $U(t\,l_-) = U(e^{2\pi s}t\,l_-)$ for every $s$. Lemma~\ref{lmm:dilation-invariant-limit} for $c \mapsto U(c\,l_\pm)\psi$, continuous by \ref{lmm:translation-flow-continuous-subgroup} and \ref{lmm:translation-unitaries}, gives $U(t\,l_\pm)\psi = U(0)\psi = \psi$.
 \end{proof}
@@ -219,6 +234,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $(\pi, \Omega, U)$ has a unique vacuum and $\mathbf{H} \ne \mathbb{C}\Omega$, then $\omega_\Omega$ is not KMS at inverse temperature $0$ for $\alpha^b$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-flow-one-parameter, lmm:trace-modular-trivial, lmm:trivial-modular-trivial-lightlike, lmm:trivial-lightlike-trivial-space}
     At $\beta = 0$ and $t = 0$ the KMS condition gives $\omega(xy) = F(0) = \omega(yx)$ for all $x, y \in \mathcal{M}$, as $\alpha^b_0 = \mathrm{id}$ (\ref{lmm:pw-flow-one-parameter}). By Lemma~\ref{lmm:trace-modular-trivial}, $\Delta^{is} = \mathbf{1}$; by Lemma~\ref{lmm:trivial-modular-trivial-lightlike} the lightlike translations are trivial; and Lemma~\ref{lmm:trivial-lightlike-trivial-space} gives $\mathbf{H} = \mathbb{C}\Omega$.
 \end{proof}
@@ -233,6 +249,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $\beta > 0$ and $\omega_\Omega$ is KMS at inverse temperature $\beta$ for $\alpha^b$, then $V_b(\beta t)\,x\,V_b(\beta t)^* = \Delta^{-it}x\Delta^{it}$ for every $x \in \mathcal{M}$ and $t \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:kms-time-rescaling, lmm:pw-flow-one-parameter, thrm:takesaki-kms-uniqueness, thrm:wedge-cyclic-separating}
     By Lemma~\ref{lmm:kms-time-rescaling}, $\omega_\Omega$ is KMS at $1$ for the one-parameter group $t \mapsto \alpha^b_{\beta t}$ (\ref{lmm:pw-flow-one-parameter}). Takesaki's uniqueness theorem (\ref{thrm:takesaki-kms-uniqueness}), applicable by Theorem~\ref{thrm:wedge-cyclic-separating}, gives $\alpha^b_{\beta t} = \sigma_{-t}$.
 \end{proof}
@@ -245,6 +262,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     Let $\Omega$ be cyclic for $\mathcal{M}$ and $X \in \mathcal{M}'$ with $X\Omega = \Omega$. Then $X = \mathbf{1}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:agree-on-dense-subspace}
     $Xx\Omega = xX\Omega = x\Omega$ for $x \in \mathcal{M}$, and $\mathcal{M}\Omega$ is dense (\ref{lmm:agree-on-dense-subspace}).
 \end{proof}
@@ -257,6 +275,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     If $\beta > 0$ and $\omega_\Omega$ is KMS at inverse temperature $\beta$ for $\alpha^b$, then $\Delta^{it} = U(b(-\beta t))$ for every $t$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:wedge-kms-takesaki, lmm:commutant-fixing-vacuum-trivial, lmm:modular-unitary-group-props, lmm:modular-unitary-group-fixes-omega, lmm:boost-group-law, lmm:translation-unitaries, thrm:wedge-cyclic-separating}
     Let $X = \Delta^{it}V_b(\beta t)$, a unitary. By Lemma~\ref{lmm:wedge-kms-takesaki} and $\Delta^{it}\Delta^{-it} = \mathbf{1}$ (\ref{lmm:modular-unitary-group-props}), $XxX^* = x$ for $x \in \mathcal{M}$, so $X \in \mathcal{M}'$; and $X\Omega = \Omega$ (invariance, \ref{lmm:modular-unitary-group-fixes-omega}). By Lemma~\ref{lmm:commutant-fixing-vacuum-trivial}, $X = \mathbf{1}$, so $\Delta^{it} = V_b(\beta t)^{-1} = U(b(-\beta t))$ (\ref{lmm:boost-group-law}, \ref{lmm:translation-unitaries}). No split property, compactness or duality is used.
 \end{proof}
@@ -269,6 +288,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     Let $l \in \mathbb{R}^4$ and $c_0 \ne 0$ with $U(c\,l) = \mathbf{1}$ for every $c$ between $0$ and $c_0$. Then $U(c\,l) = \mathbf{1}$ for every $c \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:translation-unitaries}
     $G = \{ c \mid U(c\,l) = \mathbf{1} \}$ is an additive subgroup of $\mathbb{R}$ (\ref{lmm:translation-unitaries}); with inverses it contains $[-|c_0|, |c_0|]$, a neighbourhood of $0$. So $G$ is open (\texttt{AddSubgroup.isOpen\_of\_mem\_nhds}), hence closed (\texttt{AddSubgroup.isClosed\_of\_isOpen}), and nonempty, so $G = \mathbb{R}$ by connectedness (\texttt{IsClopen.eq\_univ}).
 \end{proof}
@@ -278,9 +298,10 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.lightlike_trivial_of_temperature_ne}
     \uses{def:modular-unitary-group, def:wedge-boost, def:covariant-vacuum-representation}
     \leanok
-    Let $\beta > 0$, $\beta \ne 2\pi$, and $\Delta^{it} = U(b(-\beta t))$ for every $t$. Then $U(c\,l_+) = U(c\,l_-) = \mathbf{1}$ for every $c \in \mathbb{R}$.
+    Let $\beta \ne 2\pi$ and $\Delta^{it} = U(b(-\beta t))$ for every $t$. Then $U(c\,l_+) = U(c\,l_-) = \mathbf{1}$ for every $c \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{thrm:wedge-modular-translations, lmm:translation-unitaries, lmm:boost-light-cone, lmm:lightlike-trivial-of-interval}
     By Theorem~\ref{thrm:wedge-modular-translations} and Lemma~\ref{lmm:translation-unitaries}, $U(\Lambda(-2\pi s)a) = \Delta^{is}U(a)\Delta^{-is} = U(\Lambda(-\beta s)a)$ for all $s$ and $a$. With $a = l_\pm$ (\ref{lmm:boost-light-cone}), $U(c_\pm(s)\,l_\pm) = \mathbf{1}$ for $c_\pm(s) = e^{\mp 2\pi s} - e^{\mp\beta s}$. As $\beta \ne 2\pi$, $c_\pm(0) = 0 \ne c_\pm(1)$ (\texttt{Real.exp\_injective}), and by the intermediate value theorem (\texttt{intermediate\_value\_uIcc}) $c_\pm$ takes every value between $0$ and $c_\pm(1)$. Lemma~\ref{lmm:lightlike-trivial-of-interval} concludes.
 \end{proof}
@@ -290,9 +311,10 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     \lean{Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.temperature_eq_two_pi}
     \uses{def:unique-vacuum, def:modular-unitary-group, def:wedge-boost}
     \leanok
-    Let $(\pi, \Omega, U)$ have a unique vacuum, $\mathbf{H} \ne \mathbb{C}\Omega$, $\beta > 0$ and $\Delta^{it} = U(b(-\beta t))$ for every $t$. Then $\beta = 2\pi$.
+    Let $(\pi, \Omega, U)$ have a unique vacuum, $\mathbf{H} \ne \mathbb{C}\Omega$ and $\Delta^{it} = U(b(-\beta t))$ for every $t$. Then $\beta = 2\pi$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:wedge-temperature-direction, lmm:trivial-lightlike-trivial-space}
     If $\beta \ne 2\pi$, both lightlike translation groups are trivial (\ref{lmm:wedge-temperature-direction}), and Lemma~\ref{lmm:trivial-lightlike-trivial-space} gives $\mathbf{H} = \mathbb{C}\Omega$, a contradiction.
 \end{proof}
@@ -309,6 +331,7 @@ The direction of the flow is fixed by the conventions of Definition~\ref{def:boo
     In particular $\omega_\Omega$ is KMS at inverse temperature $2\pi$ for the boosts $\alpha^b$ of $W_R$.
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:trivial-space-trivial-modular, lmm:boost-flow-setting, lmm:boost-unique-invariant, thrm:pusz-woronowicz, lmm:wedge-kms-zero-excluded, lmm:wedge-kms-boost, lmm:wedge-temperature, lmm:pw-kms-of-line}
     If $\mathbf{H} = \mathbb{C}\Omega$, apply Lemma~\ref{lmm:trivial-space-trivial-modular}. Otherwise, by Lemmas~\ref{lmm:boost-flow-setting} and~\ref{lmm:boost-unique-invariant}, Theorem~\ref{thrm:pusz-woronowicz} applies to $(R(W_R), \Omega, V_b)$: either $V_b \equiv \mathbf{1}$, which forces $\mathbf{H} = \mathbb{C}\Omega$, or $\omega_\Omega$ is KMS for $\alpha^b$ at some $\beta \in [0, \infty)$. $\beta = 0$ is excluded by Lemma~\ref{lmm:wedge-kms-zero-excluded}. So $\beta > 0$, $\Delta^{it} = U(b(-\beta t))$ by Lemma~\ref{lmm:wedge-kms-boost}, and $\beta = 2\pi$ by Lemma~\ref{lmm:wedge-temperature}. The KMS statement is Lemma~\ref{lmm:pw-kms-of-line}.
 \end{proof}
@@ -329,6 +352,7 @@ The Lean docstring of Theorem~\ref{thrm:exact-bw-passivity} records:
     Under the hypotheses of Theorem~\ref{thrm:exact-bw-passivity}, for every antiunitary $C$ with $C(C\phi) = \phi$ for all $\phi$, the wedge modular defect $Z(t) = \Delta^{it}U(b(2\pi t))$ formed with the reference conjugation $C$ (\ref{def:wedge-modular-defect}) is $\mathbf{1}$ for every $t$.
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{thrm:exact-bw-passivity, lmm:boost-group-law, thrm:modular-objects-independent-of-c}
     $\Delta^{it}$ does not depend on $C$ (\ref{thrm:modular-objects-independent-of-c}), so $Z(t) = U(b(-2\pi t))U(b(2\pi t)) = U(b(0)) = \mathbf{1}$ by Theorem~\ref{thrm:exact-bw-passivity}, Lemma~\ref{lmm:boost-group-law} and the group law of $U$.
 \end{proof}

@@ -116,12 +116,8 @@ theorem gaussianDamping_bounds_tendsto {b : ℝ} (hb : 0 < b) (x : ℝ) :
 /-- For `b > 0` and `c ≥ 0`, the Gaussian `γ_b` damps the weight `(1 + |λ|) e^{c|λ|}`:
 `(1 + |λ|) e^{c|λ|} γ_b(λ) ≤ e^{b(c+1)²}`.
 
-The hypothesis `0 ≤ c` is the blueprint's; the proof does not need it.
-
 Blueprint: lmm:gaussian-weight-bound -/
-@[nolint unusedArguments]
-theorem one_add_abs_mul_exp_mul_gaussianDamping_le {b c : ℝ} (hb : 0 < b) (hc : 0 ≤ c)
-    (x : ℝ) :
+theorem one_add_abs_mul_exp_mul_gaussianDamping_le {b c : ℝ} (hb : 0 < b) (x : ℝ) :
     (1 + |x|) * Real.exp (c * |x|) * gaussianDamping b x ≤ Real.exp (b * (c + 1) ^ 2) := by
   unfold gaussianDamping
   have h1 : 1 + |x| ≤ Real.exp |x| := by linarith [Real.add_one_le_exp |x|]
@@ -178,7 +174,7 @@ theorem norm_cexp_mul_gaussianDamping_le {b : ℝ} (hb : 0 < b) (z₀ : ℂ) {z 
       ‖(x : ℂ) * cexp (I * z * x) * gaussianDamping b x‖ ≤
         Real.exp (b * (|z₀.im| + 1 + 1) ^ 2) := by
   have hγ := (gaussianDamping_bounds_tendsto hb x).1.1.le
-  have hW := one_add_abs_mul_exp_mul_gaussianDamping_le hb (c := |z₀.im| + 1) (by positivity) x
+  have hW := one_add_abs_mul_exp_mul_gaussianDamping_le hb (c := |z₀.im| + 1) x
   have hE : ‖cexp (I * z * x)‖ ≤ Real.exp ((|z₀.im| + 1) * |x|) := by
     rw [Complex.norm_exp, Real.exp_le_exp]
     have h1 : |z.im - z₀.im| ≤ 1 := by
@@ -273,11 +269,8 @@ theorem eqOn_zero_strip_of_eq_zero_real {β : ℝ} (hβ : 0 < β) {h : ℂ → �
 /-- Cauchy estimate on a strip: if `F` is continuous on `Σ_β`, holomorphic on `Σ°_β` and bounded
 by `M` on `Σ_β`, then `|F'(w)| ≤ M/r` whenever `r > 0` and `r ≤ Im w ≤ β - r`.
 
-The hypotheses `0 < β` and `0 ≤ M` are the blueprint's; they follow from the others.
-
 Blueprint: lmm:strip-cauchy-derivative-bound -/
-@[nolint unusedArguments]
-theorem norm_deriv_le_of_strip {β M : ℝ} (hβ : 0 < β) (hM : 0 ≤ M) {F : ℂ → ℂ}
+theorem norm_deriv_le_of_strip {β M : ℝ} {F : ℂ → ℂ}
     (hFc : ContinuousOn F (Σ[β])) (hFd : DifferentiableOn ℂ F (Σ°[β]))
     (hFM : ∀ z ∈ Σ[β], ‖F z‖ ≤ M) {r : ℝ} (hr : 0 < r) {w : ℂ} (hw₁ : r ≤ w.im)
     (hw₂ : w.im ≤ β - r) :
@@ -298,11 +291,8 @@ theorem norm_deriv_le_of_strip {β M : ℝ} (hβ : 0 < β) (hM : 0 ≤ M) {F : �
 /-- If `F` is continuous on `Σ_β` and bounded by `M` there and `b > 0`, then for `z ∈ Σ_β` the
 integrand `s ↦ F(z + s) k_b(s)` is integrable and `|F_b(z)| ≤ M`.
 
-The hypotheses `0 ≤ β` and `0 ≤ M` are the blueprint's; they follow from the others.
-
 Blueprint: lmm:strip-mollifier-bounded -/
-@[nolint unusedArguments]
-theorem stripMollifier_integrable_norm_le {β M b : ℝ} (hβ : 0 ≤ β) (hM : 0 ≤ M) (hb : 0 < b)
+theorem stripMollifier_integrable_norm_le {β M b : ℝ} (hb : 0 < b)
     {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β])) (hFM : ∀ z ∈ Σ[β], ‖F z‖ ≤ M)
     {z : ℂ} (hz : z ∈ Σ[β]) :
     Integrable (fun s : ℝ => F (z + s) * gaussianKernel b s) ∧
@@ -321,13 +311,13 @@ theorem stripMollifier_integrable_norm_le {β M b : ℝ} (hβ : 0 ≤ β) (hM : 
 on `Σ_β`.
 
 Blueprint: lmm:strip-mollifier-continuous -/
-theorem continuousOn_stripMollifier {β M b : ℝ} (hβ : 0 ≤ β) (hM : 0 ≤ M) (hb : 0 < b)
+theorem continuousOn_stripMollifier {β M b : ℝ} (hb : 0 < b)
     {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β])) (hFM : ∀ z ∈ Σ[β], ‖F z‖ ≤ M) :
     ContinuousOn (stripMollifier F b) (Σ[β]) := by
   obtain ⟨-, hk0, hki, -⟩ := gaussianKernel_properties hb
   have hmem : ∀ z ∈ Σ[β], ∀ s : ℝ, z + s ∈ Σ[β] := fun z hz s => by simpa using hz
   refine continuousOn_of_dominated (bound := fun s => M * gaussianKernel b s)
-    (fun z hz => (stripMollifier_integrable_norm_le hβ hM hb hFc hFM hz).1.aestronglyMeasurable)
+    (fun z hz => (stripMollifier_integrable_norm_le hb hFc hFM hz).1.aestronglyMeasurable)
     (fun z hz => ae_of_all _ fun s => ?_) (hki.const_mul M) (ae_of_all _ fun s =>
       (hFc.comp (by fun_prop) fun z hz => hmem z hz s).mul continuousOn_const)
   rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (hk0 s)]
@@ -339,8 +329,8 @@ real `s`, `z ↦ F(z + s) k_b(s)` has derivative `F'(z + s) k_b(s)` at `z`, and
 `|F'(z + s) k_b(s)| ≤ (M/r) k_b(s)`.
 
 Blueprint: lmm:strip-mollifier-integrand-derivative -/
-theorem hasDerivAt_stripMollifier_integrand {β M b : ℝ} (hβ : 0 < β) (hM : 0 ≤ M)
-    (hb : 0 < b) {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β]))
+theorem hasDerivAt_stripMollifier_integrand {β M b : ℝ} (hb : 0 < b)
+    {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β]))
     (hFd : DifferentiableOn ℂ F (Σ°[β])) (hFM : ∀ z ∈ Σ[β], ‖F z‖ ≤ M)
     {z₀ : ℂ} (hz₀ : z₀ ∈ Σ°[β]) {r : ℝ} (hr : r = min z₀.im (β - z₀.im) / 2)
     {z : ℂ} (hz : z ∈ Metric.ball z₀ r) (s : ℝ) :
@@ -361,7 +351,7 @@ theorem hasDerivAt_stripMollifier_integrand {β M b : ℝ} (hβ : 0 < β) (hM : 
   have hdiff := hFd.differentiableAt (hU.mem_nhds ⟨by linarith, by linarith⟩)
   refine ⟨(hdiff.hasDerivAt.comp_add_const z (s : ℂ)).mul_const _, ?_⟩
   rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ((gaussianKernel_properties hb).2.1 s)]
-  exact mul_le_mul_of_nonneg_right (norm_deriv_le_of_strip hβ hM hFc hFd hFM hr0 hw₁ hw₂)
+  exact mul_le_mul_of_nonneg_right (norm_deriv_le_of_strip hFc hFd hFM hr0 hw₁ hw₂)
     ((gaussianKernel_properties hb).2.1 s)
 
 /-- If `F` is continuous on `Σ_β`, holomorphic on `Σ°_β` and bounded by `M` on `Σ_β`, and
@@ -369,7 +359,7 @@ theorem hasDerivAt_stripMollifier_integrand {β M b : ℝ} (hβ : 0 < β) (hM : 
 `Σ°_β`.
 
 Blueprint: lmm:strip-mollifier-holomorphic -/
-theorem differentiableOn_stripMollifier {β M b : ℝ} (hβ : 0 < β) (hM : 0 ≤ M) (hb : 0 < b)
+theorem differentiableOn_stripMollifier {β M b : ℝ} (hb : 0 < b)
     {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β])) (hFd : DifferentiableOn ℂ F (Σ°[β]))
     (hFM : ∀ z ∈ Σ[β], ‖F z‖ ≤ M) {z₀ : ℂ} (hz₀ : z₀ ∈ Σ°[β]) :
     DifferentiableAt ℂ (stripMollifier F b) z₀ ∧
@@ -381,7 +371,7 @@ theorem differentiableOn_stripMollifier {β M b : ℝ} (hβ : 0 < β) (hM : 0 �
     intro z₀ hz₀
     have hr0 : 0 < min z₀.im (β - z₀.im) / 2 := half_pos (lt_min hz₀.1 (by linarith [hz₀.2]))
     have hI := fun z (hz : z ∈ Σ°[β]) =>
-      (stripMollifier_integrable_norm_le hβ.le hM hb hFc hFM (z := z) ⟨hz.1.le, hz.2.le⟩).1
+      (stripMollifier_integrable_norm_le hb hFc hFM (z := z) ⟨hz.1.le, hz.2.le⟩).1
     have hk := (gaussianKernel_properties hb).1.measurable
     exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le (Metric.ball_mem_nhds z₀ hr0)
       (eventually_of_mem (hU.mem_nhds hz₀) fun z hz => (hI z hz).aestronglyMeasurable) (hI z₀ hz₀)
@@ -389,10 +379,10 @@ theorem differentiableOn_stripMollifier {β M b : ℝ} (hβ : 0 < β) (hM : 0 �
       (((measurable_deriv F).comp (by fun_prop)).mul
         (Complex.measurable_ofReal.comp hk)).aestronglyMeasurable
       (ae_of_all _ fun (s : ℝ) z hz =>
-        (hasDerivAt_stripMollifier_integrand hβ hM hb hFc hFd hFM hz₀ rfl hz s).2)
+        (hasDerivAt_stripMollifier_integrand hb hFc hFd hFM hz₀ rfl hz s).2)
       ((gaussianKernel_properties hb).2.2.1.const_mul _)
       (ae_of_all _ fun (s : ℝ) z hz =>
-        (hasDerivAt_stripMollifier_integrand hβ hM hb hFc hFd hFM hz₀ rfl hz s).1)
+        (hasDerivAt_stripMollifier_integrand hb hFc hFd hFM hz₀ rfl hz s).1)
       ).2.differentiableAt
   exact ⟨key z₀ hz₀, fun z hz => (key z hz).differentiableWithinAt⟩
 
@@ -442,15 +432,15 @@ theorem tendsto_integral_mul_gaussianKernel {φ : ℝ → ℂ} {M : ℝ} (hφm :
 
 Blueprint: lmm:strip-mollified-agrees -/
 theorem stripMollifier_eqOn_integral (μ : Measure ℝ) [IsFiniteMeasure μ] {β M : ℝ}
-    (hβ : 0 < β) (hM : 0 ≤ M) {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β]))
+    (hβ : 0 < β) {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β]))
     (hFd : DifferentiableOn ℂ F (Σ°[β])) (hFM : ∀ z ∈ Σ[β], ‖F z‖ ≤ M)
     (hF : ∀ t : ℝ, F t = ∫ x, cexp (I * t * x) ∂μ) {b : ℝ} (hb : 0 < b) :
     Set.EqOn (stripMollifier F b)
       (fun z : ℂ => ∫ x, cexp (I * z * x) * gaussianDamping b x ∂μ) (Σ[β]) := by
   obtain ⟨-, hGd, hGc⟩ := differentiable_integral_cexp_mul_gaussianDamping μ hb
   refine fun z hz => sub_eq_zero.1 (eqOn_zero_strip_of_eq_zero_real hβ
-    ((continuousOn_stripMollifier hβ.le hM hb hFc hFM).sub hGc.continuousOn)
-    (fun w hw => ((differentiableOn_stripMollifier hβ hM hb hFc hFd hFM hw).1.sub
+    ((continuousOn_stripMollifier hb hFc hFM).sub hGc.continuousOn)
+    (fun w hw => ((differentiableOn_stripMollifier hb hFc hFd hFM hw).1.sub
       (hGd w)).differentiableWithinAt) (fun t => ?_) hz)
   rw [Pi.sub_apply, sub_eq_zero, stripMollifier, ← integral_gaussianKernel_mul_integral_cexp μ hb t]
   congr 1; ext s
@@ -462,7 +452,7 @@ most `M`.
 
 Blueprint: lmm:strip-mollified-transform-identity -/
 theorem integral_exp_mul_gaussianDamping_eq_stripMollifier (μ : Measure ℝ) [IsFiniteMeasure μ]
-    {β M : ℝ} (hβ : 0 < β) (hM : 0 ≤ M) {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β]))
+    {β M : ℝ} (hβ : 0 < β) {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β]))
     (hFd : DifferentiableOn ℂ F (Σ°[β])) (hFM : ∀ z ∈ Σ[β], ‖F z‖ ≤ M)
     (hF : ∀ t : ℝ, F t = ∫ x, cexp (I * t * x) ∂μ) {b : ℝ} (hb : 0 < b) :
     Integrable (fun x : ℝ => Real.exp (-β * x) * gaussianDamping b x) μ ∧
@@ -478,10 +468,10 @@ theorem integral_exp_mul_gaussianDamping_eq_stripMollifier (μ : Measure ℝ) [I
     (ae_of_all _ hkey)
   have heq : ((∫ x, Real.exp (-β * x) * gaussianDamping b x ∂μ : ℝ) : ℂ) =
       stripMollifier F b (β * I) := by
-    rw [← integral_complex_ofReal, stripMollifier_eqOn_integral μ hβ hM hFc hFd hFM hF hb hmem]
+    rw [← integral_complex_ofReal, stripMollifier_eqOn_integral μ hβ hFc hFd hFM hF hb hmem]
     exact integral_congr_ae (ae_of_all _ fun x => (hkey x).symm)
   refine ⟨hI.re.congr (ae_of_all _ fun x => Complex.ofReal_re _), heq, ?_⟩
-  have := (stripMollifier_integrable_norm_le hβ.le hM hb hFc hFM hmem).2
+  have := (stripMollifier_integrable_norm_le hb hFc hFM hmem).2
   rw [← heq, Complex.norm_real, Real.norm_eq_abs] at this
   exact (le_abs_self _).trans this
 
@@ -490,14 +480,14 @@ integral of `λ ↦ e^{-βλ} γ_n(λ)` against `μ` is at most `M`.
 
 Blueprint: lmm:gaussian-damped-lintegral-bound -/
 theorem lintegral_exp_mul_gaussianDamping_le (μ : Measure ℝ) [IsFiniteMeasure μ]
-    {β M : ℝ} (hβ : 0 < β) (hM : 0 ≤ M) {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β]))
+    {β M : ℝ} (hβ : 0 < β) {F : ℂ → ℂ} (hFc : ContinuousOn F (Σ[β]))
     (hFd : DifferentiableOn ℂ F (Σ°[β])) (hFM : ∀ z ∈ Σ[β], ‖F z‖ ≤ M)
     (hF : ∀ t : ℝ, F t = ∫ x, cexp (I * t * x) ∂μ) {n : ℕ} (hn : 1 ≤ n) :
     ∫⁻ x, ENNReal.ofReal (Real.exp (-β * x) * gaussianDamping n x) ∂μ ≤
       ENNReal.ofReal M := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   obtain ⟨hI, -, hle⟩ :=
-    integral_exp_mul_gaussianDamping_eq_stripMollifier μ hβ hM hFc hFd hFM hF hn0
+    integral_exp_mul_gaussianDamping_eq_stripMollifier μ hβ hFc hFd hFM hF hn0
   rw [← ofReal_integral_eq_lintegral_ofReal hI (ae_of_all _ fun x =>
     mul_nonneg (Real.exp_pos _).le (gaussianDamping_bounds_tendsto hn0 x).1.1.le)]
   exact ENNReal.ofReal_le_ofReal hle
@@ -524,7 +514,7 @@ theorem integrable_exp_neg_mul_of_strip (μ : Measure ℝ) [IsFiniteMeasure μ]
           gaussianDamping n x) ∂μ) atTop :=
         lintegral_liminf_le fun n => by unfold gaussianDamping; fun_prop
       _ ≤ _ := liminf_le_of_frequently_le' (eventually_atTop.2 ⟨1, fun n hn =>
-        lintegral_exp_mul_gaussianDamping_le μ hβ hM hFc hFd hFM hF hn⟩).frequently
+        lintegral_exp_mul_gaussianDamping_le μ hβ hFc hFd hFM hF hn⟩).frequently
   have hI : Integrable (fun x : ℝ => Real.exp (-β * x)) μ :=
     ⟨hm.aestronglyMeasurable, (hasFiniteIntegral_iff_ofReal h0).2
       (hlint.trans_lt ENNReal.ofReal_lt_top)⟩
@@ -572,7 +562,7 @@ theorem fourierStieltjes_strip (μ : Measure ℝ) [IsFiniteMeasure μ]
   refine tendsto_nhds_unique h1 (((Complex.continuous_ofReal.tendsto _).comp
     (tendsto_integral_exp_mul_gaussianDamping μ hβ hM hFc hFd hFM hF)).congr'
     (eventually_atTop.2 ⟨1, fun n hn => ?_⟩))
-  exact (integral_exp_mul_gaussianDamping_eq_stripMollifier μ hβ hM hFc hFd hFM hF
+  exact (integral_exp_mul_gaussianDamping_eq_stripMollifier μ hβ hFc hFd hFM hF
     (by exact_mod_cast hn : (0 : ℝ) < n)).2.1
 
 /-- In a real Banach space `E`, if `C` is closed and convex, `b > 0`, and `g : ℝ → E` is

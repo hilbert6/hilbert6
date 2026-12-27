@@ -208,7 +208,7 @@ theorem pmapMul_expHalf_gaussianDamping (hA : IsSelfAdjoint A) {b : ℝ} (hb : 0
     refine ⟨by unfold gaussianDamping; fun_prop, Real.exp (b * (1 / 2 + 1) ^ 2), fun x => ?_⟩
     have hd := (gaussianDamping_bounds_tendsto hb x).1.1
     rw [Complex.norm_real, Real.norm_of_nonneg (by positivity)]
-    refine le_trans ?_ (one_add_abs_mul_exp_mul_gaussianDamping_le hb (by norm_num) x)
+    refine le_trans ?_ (one_add_abs_mul_exp_mul_gaussianDamping_le hb x)
     have h1 : Real.exp (-x / 2) ≤ Real.exp (1 / 2 * |x|) :=
       Real.exp_le_exp.2 (by linarith [neg_abs_le x])
     have h2 : Real.exp (1 / 2 * |x|) ≤ (1 + |x|) * Real.exp (1 / 2 * |x|) :=
@@ -338,15 +338,10 @@ theorem hasCore_expHalf_of_invariant (hA : IsSelfAdjoint A) {D : Submodule ℂ H
     (by exact_mod_cast hn) hχ).2
 
 omit [CompleteSpace H] in
-/-- If `Dom P = Dom Q` and `‖Pψ‖ = ‖Qψ‖` on the common domain, then
-`⟪Pφ, Pψ⟫ = ⟪Qφ, Qψ⟫` there.
-
-The hypothesis on the domains is the blueprint's; the norm hypothesis already supplies the
-memberships.
+/-- If `‖Pψ‖ = ‖Qψ‖` on `Dom P ∩ Dom Q`, then `⟪Pφ, Pψ⟫ = ⟪Qφ, Qψ⟫` there.
 
 Blueprint: lmm:equal-norms-equal-inner -/
-@[nolint unusedArguments]
-theorem inner_map_eq_of_norm_eq {P Q : H →ₗ.[ℂ] H} (hdom : P.domain = Q.domain)
+theorem inner_map_eq_of_norm_eq {P Q : H →ₗ.[ℂ] H}
     (hnorm : ∀ (ψ : H) (hψP : ψ ∈ P.domain) (hψQ : ψ ∈ Q.domain),
       ‖P ⟨ψ, hψP⟩‖ = ‖Q ⟨ψ, hψQ⟩‖)
     (φ ψ : H) (hφP : φ ∈ P.domain) (hφQ : φ ∈ Q.domain) (hψP : ψ ∈ P.domain)
@@ -384,7 +379,7 @@ theorem adjointMulSelf_eq_of_norm_eq {P Q : H →ₗ.[ℂ] H} (hP : HasDenseDoma
   subst hw'
   have hxQ : x ∈ Q.domain := hdom.le hxP
   have hinner : ∀ χ : Q.domain, ⟪Q ⟨x, hxQ⟩, Q χ⟫_ℂ = ⟪P.adjoint ⟨_, hw⟩, (χ : H)⟫_ℂ := fun χ => by
-    rw [← inner_map_eq_of_norm_eq hdom hnorm x χ hxP hxQ (hdom.ge χ.property) χ.property]
+    rw [← inner_map_eq_of_norm_eq hnorm x χ hxP hxQ (hdom.ge χ.property) χ.property]
     exact (LinearPMap.adjoint_isFormalAdjoint hP ⟨_, hw⟩ ⟨χ, hdom.ge χ.property⟩).symm
   have hQx := (mem_adjoint_domain_iff_exists hQ _).mpr ⟨_, hinner⟩
   refine (mem_graph_pmapMul_iff _ _ x _).mpr ⟨Q ⟨x, hxQ⟩, ?_, ?_⟩

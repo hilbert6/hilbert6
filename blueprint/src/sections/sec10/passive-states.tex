@@ -28,6 +28,7 @@ $E_K = \mu^K$ and $E_L = \mu^L$ are the spectral measures of $K$ and $L$ (\ref{d
     $t \mapsto \alpha_t$ is a one-parameter group of $*$-automorphisms of the modular algebra (\ref{def:one-parameter-aut}), and so is $t \mapsto \alpha_{ct}$ for every $c \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:unitary-group-inner-adjoint}
     $U(0) = \mathbf{1}$ gives $\alpha_0 = \mathrm{id}$, and $U(s+t) = U(s)U(t)$ with $(U(s)U(t))^* = U(t)^*U(s)^*$ gives $\alpha_{s+t} = \alpha_s \circ \alpha_t$. For $\alpha_{ct}$ use $c(s + t) = cs + ct$.
 \end{proof}
@@ -48,6 +49,7 @@ $E_K = \mu^K$ and $E_L = \mu^L$ are the spectral measures of $K$ and $L$ (\ref{d
     If $A$ is smooth for $\alpha$, then $A\Omega \in \text{Dom}(K)$ and $KA\Omega = -i\,\delta(A)\Omega$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:generator-spec, lmm:unitary-group-inner-adjoint}
     $U(t)^*\Omega = U(-t)\Omega = \Omega$, so $U(t)A\Omega = \alpha_t(A)\Omega$ and $\frac{1}{i}\frac{U(t)A\Omega - A\Omega}{t} = \frac{1}{i}\big(\frac{\alpha_t(A) - A}{t}\big)\Omega \to -i\,\delta(A)\Omega$, since $T \mapsto T\Omega$ is continuous for the operator norm. Lemma~\ref{lmm:generator-spec} concludes. This is $\pi(\delta(A)/i)\Omega = H\pi(A)\Omega$ of Pusz--Woronowicz, p.~280.
 \end{proof}
@@ -60,6 +62,7 @@ $E_K = \mu^K$ and $E_L = \mu^L$ are the spectral measures of $K$ and $L$ (\ref{d
     If $B$ is smooth for $\alpha$, then so are $B^*$, $A_1 = \frac{1}{2}(B + B^*)$ and $A_2 = \frac{1}{2i}(B - B^*)$; $A_1$ and $A_2$ are self-adjoint, $B = A_1 + iA_2$ and $B^* = A_1 - iA_2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:pw-flow}
     $\alpha_t(B^*) = \alpha_t(B)^*$ (\ref{def:pw-flow}), and $T \mapsto T^*$ is a continuous $\mathbb{R}$-linear map of $\mathcal{B}(\mathbf{H})$, so the composite is differentiable (\texttt{ContinuousLinearMap.hasFDerivAt}, \texttt{HasFDerivAt.comp}). Sums and scalar multiples of differentiable maps are differentiable (\texttt{Differentiable.add}, \texttt{Differentiable.const\_smul}). The algebraic identities are \texttt{star\_add} and \texttt{star\_smul}.
 \end{proof}
@@ -106,6 +109,7 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
     This is (3.5) and (3.6) of Pusz--Woronowicz, pp.~283--284.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-smooth-parts, lmm:pw-smooth-generator}
     With $A_1, A_2$ as in Lemma~\ref{lmm:pw-smooth-parts} and $a_k = A_k\Omega \in \text{Dom}(K)$, expanding $B\Omega = a_1 + ia_2$ and $B^*\Omega = a_1 - ia_2$ the cross terms cancel and the left side is $2\left< a_1, Ka_1 \right> + 2\left< a_2, Ka_2 \right> \ge 0$ by (P) (\texttt{inner\_add\_left}, \texttt{inner\_smul\_left}).
 \end{proof}
@@ -130,6 +134,7 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
     $Q^V_f$ is a bounded operator with $\|Q^V_f\| \le \|f\|_1\|Q\|$, and $f \mapsto Q^V_f$ is linear.
 \end{lemma}
 \begin{proof}
+    \leanok
     Linearity in $\psi$ and in $f$ is that of the integral (\texttt{integral\_add}, \texttt{integral\_smul}); the bound is \texttt{norm\_integral\_le\_integral\_norm}, with $\|V(t)QV(t)^*\psi\| \le \|Q\|\|\psi\|$.
 \end{proof}
 
@@ -141,6 +146,7 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
     If $V(t)\mathcal{M}V(t)^* \subseteq \mathcal{M}$ for every $t$ and $Q \in \mathcal{M}$, then $Q^V_f \in \mathcal{M}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:flow-smoothing-bounded, thrm:bochner-integral}
     For $y \in \mathcal{M}'$, $y$ commutes with each $V(t)QV(t)^* \in \mathcal{M}$, and bounded operators pass through the integral (\ref{thrm:bochner-integral}, \texttt{ContinuousLinearMap.integral\_comp\_comm}), so $yQ^V_f\psi = Q^V_f y\psi$. Hence $Q^V_f \in \mathcal{M}'' = \mathcal{M}$.
 \end{proof}
@@ -153,6 +159,7 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
     $(Q^V_f)^* = (Q^*)^V_{\overline{f}}$. In particular $(Q^V_f)^* = (Q^*)^V_f$ for real $f$.
 \end{lemma}
 \begin{proof}
+    \leanok
     By \texttt{integral\_inner}, $\left< \phi, Q^V_f\psi \right> = \int f(t)\left< V(t)Q^*V(t)^*\phi, \psi \right> dt = \left< (Q^*)^V_{\overline f}\phi, \psi \right>$ (\texttt{inner\_smul\_left}, \texttt{integral\_conj}).
 \end{proof}
 
@@ -164,6 +171,7 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
     Let $X, Y \in \mathcal{B}(\mathbf{H})$ commute with every $V(t)$. Then $X\,Q^V_f\,Y = (XQY)^V_f$. In particular, if $W$ is a unitary commuting with every $V(t)$, then $W Q^V_f W^* = (WQW^*)^V_f$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{thrm:bochner-integral, lmm:unitary-group-inner-adjoint}
     $V(t)^* = V(-t)$ also commutes with $X$ and $Y$, so $XV(t)QV(t)^*Y = V(t)XQYV(t)^*$; pass $X$ through the integral (\texttt{ContinuousLinearMap.integral\_comp\_comm}).
 \end{proof}
@@ -176,6 +184,7 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
     For $s \in \mathbb{R}$, $V(s)\,Q^V_f\,V(s)^* = Q^V_{f(\cdot - s)}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{thrm:bochner-integral}
     $V(s)Q^V_fV(s)^*\psi = \int f(t)V(s+t)QV(s+t)^*\psi\,dt$ (group law, \texttt{ContinuousLinearMap.integral\_comp\_comm}), which is $\int f(t - s)V(t)QV(t)^*\psi\,dt$ by translation invariance of Lebesgue measure (\texttt{integral\_sub\_right\_eq\_self}).
 \end{proof}
@@ -188,6 +197,7 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
     Let $A$ be self-adjoint and $f$ integrable. Then $\int f(t)\,e^{itA}\psi\,dt = \hat f(A)\psi$ for every $\psi \in \mathbf{H}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gaussian-average-fc, lmm:exp-strongly-continuous, prpstn:hall-10.1, lmm:functional-calculus-bounded, thrm:projection-valued-measures-associated-measure}
     This generalizes Lemma~\ref{lmm:gaussian-average-fc}, with the same proof. Both sides are linear in $\psi$; $\hat f$ is bounded by $\|f\|_1$ and continuous, so $\hat f(A)$ is bounded (\ref{lmm:functional-calculus-bounded}). By \texttt{integral\_inner} and Proposition~\ref{prpstn:hall-10.1}, $\left< \psi, \int f(t)e^{itA}\psi\,dt \right> = \int f(t)\int e^{it\lambda}\,d\mu^A_\psi(\lambda)\,dt$, and since $\mu^A_\psi$ is finite (\ref{thrm:projection-valued-measures-associated-measure}) Fubini (\texttt{integral\_integral\_swap}) turns this into $\int \hat f\,d\mu^A_\psi = \left< \psi, \hat f(A)\psi \right>$. Equal quadratic forms give equal operators (\texttt{LinearMap.ext\_inner\_map}).
 \end{proof}
@@ -200,6 +210,7 @@ This is the weak clustering of Pusz--Woronowicz (Definition~1.2, p.~277) for the
     If $V(t) = e^{itA}$ and $V(t)\Omega = \Omega$ for all $t$, then $Q^V_f\Omega = \hat f(A)Q\Omega$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:fourier-average-fc, lmm:unitary-group-inner-adjoint}
     $V(t)^*\Omega = \Omega$, so $Q^V_f\Omega = \int f(t)e^{itA}Q\Omega\,dt$; apply Lemma~\ref{lmm:fourier-average-fc}.
 \end{proof}
@@ -214,6 +225,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     There is $c > 0$ such that for all $u \in \mathbb{R}$ and $0 < |h| \le 1$, $\big| \tfrac{1}{h}(g(u - h) - g(u)) + g'(u) \big| \le c\,|h|\,e^{-u^2/4}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     By Taylor's theorem with Lagrange remainder (\texttt{taylor\_mean\_remainder\_lagrange}, $n = 1$), the left side is $\frac{|h|}{2}|g''(u - r)|$ for some $|r| \le |h| \le 1$. $|g''(v)| = \pi^{-1/2}|4v^2 - 2|e^{-v^2} \le c_0e^{-v^2/2}$, and $v^2 \ge u^2/2 - 1$ for $|u - v| \le 1$, so $|g''(u - r)| \le c_0e^{1/2}e^{-u^2/4}$.
 \end{proof}
 
@@ -225,6 +237,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     $\int_{\mathbb{R}} \big| \tfrac{1}{h}(g(u - h) - g(u)) + g'(u) \big|\,du \to 0$ as $h \to 0$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gaussian-difference-quotient-bound}
     By Lemma~\ref{lmm:gaussian-difference-quotient-bound} the integral is at most $c|h|\int e^{-u^2/4}\,du$ for $0 < |h| \le 1$ (\texttt{integral\_mono\_of\_nonneg}, \texttt{integrable\_exp\_neg\_mul\_sq}).
 \end{proof}
@@ -237,6 +250,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     For every $Q \in \mathcal{M}$, $Q^U_g \in \mathcal{M}$ and $Q^U_g$ is smooth for $\alpha$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:flow-smoothing-in-algebra, lmm:flow-smoothing-translate, lmm:flow-smoothing-bounded, lmm:gaussian-translate-l1}
     $Q^U_g \in \mathcal{M}$ by Lemma~\ref{lmm:flow-smoothing-in-algebra}. By Lemma~\ref{lmm:flow-smoothing-translate}, $\alpha_s(Q^U_g) = Q^U_{g(\cdot - s)}$. By linearity and the bound of Lemma~\ref{lmm:flow-smoothing-bounded},
     \begin{align}
@@ -253,6 +267,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     For every $\psi \in \mathbf{H}$, $\gamma_1(K)\psi \in \text{Dom}(K)$ and $\left< \gamma_1(K)\psi, K\gamma_1(K)\psi \right> = \left< \psi, F(K)\psi \right>$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:fc-bounded-left-composition, lmm:fc-bounded-commutes, lmm:functional-calculus-bounded, prpstn:hall-10.3}
     With $\iota(\lambda) = \lambda$, $\iota\gamma_1$ is bounded, so $\gamma_1(K)\psi \in W_\iota = \text{Dom}(K)$ and $K\gamma_1(K)\psi = (\iota\gamma_1)(K)\psi$ (\ref{lmm:fc-bounded-left-composition}, \ref{lmm:fc-bounded-commutes}). $\gamma_1(K)$ is bounded and self-adjoint (\ref{lmm:functional-calculus-bounded}, \ref{prpstn:hall-10.3}), so the left side is $\left< \psi, \gamma_1(K)(\iota\gamma_1)(K)\psi \right> = \left< \psi, (\iota\gamma_1^2)(K)\psi \right>$ (\ref{lmm:fc-bounded-left-composition}), and $\iota\gamma_1^2 = F$.
 \end{proof}
@@ -269,6 +284,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     This is (3.8) of Pusz--Woronowicz (p.~284) with $e^{-H^2}$ replaced by $e^{-K^2/2}$; no Kaplansky density argument is needed, because $\mathcal{M}$ itself is smoothed.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-polarized, lmm:gaussian-smoothing-smooth, lmm:flow-smoothing-adjoint, lmm:flow-smoothing-vacuum, lmm:gaussian-average-fc, lmm:gaussian-damped-energy-form}
     Let $B = Q^U_g$, in $\mathcal{M}$ and smooth by Lemma~\ref{lmm:gaussian-smoothing-smooth}; $B^* = (Q^*)^U_g$ since $g$ is real (\ref{lmm:flow-smoothing-adjoint}). By Lemmas~\ref{lmm:flow-smoothing-vacuum} and~\ref{lmm:gaussian-average-fc}, $B\Omega = \gamma_1(K)Q\Omega$ and $B^*\Omega = \gamma_1(K)Q^*\Omega$. Insert Lemma~\ref{lmm:gaussian-damped-energy-form} into Lemma~\ref{lmm:pw-polarized} for $B$.
 \end{proof}
@@ -283,6 +299,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     Let $V$ be a one-parameter unitary group with generator $A$ and $W$ an antiunitary operator with $WV(t) = V(t)W$ for all $t$. Then $WAW^{-1} = -A$, including domains.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:generator-spec, lmm:antiunitary-isometric}
     For $\psi \in \text{Dom}(A)$, antilinearity gives $\frac{1}{i}\frac{V(t)W\psi - W\psi}{t} = W\big(-\frac{1}{i}\frac{V(t)\psi - \psi}{t}\big) \to -WA\psi$, as $W$ is continuous (\ref{lmm:antiunitary-isometric}); so $W\psi \in \text{Dom}(A)$ with $AW\psi = -WA\psi$ (\ref{lmm:generator-spec}). The same argument for $W^{-1}$, which also commutes with $V(t)$, gives the reverse inclusion of domains.
 \end{proof}
@@ -295,6 +312,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     Let $A$ be self-adjoint and $X$ a unitary with $Xe^{itA} = e^{itA}X$ for all $t$. Then $XAX^{-1} = A$ and $Xf(A)X^{-1} = f(A)$, including domains, for every real measurable $f$, and $Xh(A) = h(A)X$ for every bounded measurable $h : \mathbb{R} \to \mathbb{C}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:generator-conj, prpstn:hall-10.14, lmm:unitary-transport-functional-calculus, lmm:unitary-transport-bounded-fc}
     The generator of $e^{itA}$ is $A$ (\ref{prpstn:hall-10.14}), and the generator of $Xe^{itA}X^{-1} = e^{itA}$ is $XAX^{-1}$ (\ref{lmm:generator-conj}); so $XAX^{-1} = A$. Lemmas~\ref{lmm:unitary-transport-functional-calculus} and~\ref{lmm:unitary-transport-bounded-fc} give the rest.
 \end{proof}
@@ -307,6 +325,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     For all $t, \tau \in \mathbb{R}$, $U(t)\Delta^{i\tau} = \Delta^{i\tau}U(t)$ and $U(t)J = JU(t)$. Moreover $JKJ = -K$ and $JLJ = -L$, including domains.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{crllr:unitary-commutes-modular-objects, lmm:modular-conjugation-powers, lmm:generator-antiunitary-conj, prpstn:hall-10.14, thrm:modular-conjugation-involution}
     The first two identities are Corollary~\ref{crllr:unitary-commutes-modular-objects} for $V = U(t)$. Lemma~\ref{lmm:generator-antiunitary-conj} with $W = J = J^{-1}$ (\ref{thrm:modular-conjugation-involution}) applies to $U$ with generator $K$, and to $\tau \mapsto \Delta^{i\tau} = e^{i\tau L}$, which commutes with $J$ (\ref{lmm:modular-conjugation-powers}) and has generator $L$ (\ref{prpstn:hall-10.14}).
 \end{proof}
@@ -319,6 +338,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     For all $t, \tau \in \mathbb{R}$ and bounded measurable $h : \mathbb{R} \to \mathbb{C}$, $U(t)h(L) = h(L)U(t)$ and $\Delta^{i\tau}h(K) = h(K)\Delta^{i\tau}$. In particular $U(t)$ commutes with every $E_L(J')$ and $\Delta^{i\tau}$ with every $E_K(I)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-flow-modular-commute, lmm:unitary-commutes-group-fc}
     Lemma~\ref{lmm:unitary-commutes-group-fc} with $X = U(t)$ and $A = L$, and with $X = \Delta^{i\tau}$ and $A = K$; the commutation hypotheses are Lemma~\ref{lmm:pw-flow-modular-commute}. Take $h = 1_{J'}$, $h = 1_I$.
 \end{proof}
@@ -331,6 +351,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     For all Borel sets $I, J' \subseteq \mathbb{R}$, $E_K(I)E_L(J') = E_L(J')E_K(I)$. Moreover $E_L(J')$ commutes with $h(K)$ for every bounded measurable $h$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-groups-commute-fc, lmm:unitary-commutes-group-fc}
     $X = \mathbf{1} - 2E_L(J')$ is a self-adjoint unitary commuting with every $U(t) = e^{itK}$ (\ref{lmm:pw-groups-commute-fc}), so it commutes with $h(K)$ (\ref{lmm:unitary-commutes-group-fc}), and so does $E_L(J') = \frac{1}{2}(\mathbf{1} - X)$. Take $h = 1_I$.
 \end{proof}
@@ -343,6 +364,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     $\Delta^{1/2} = r(L)$ with $r(\lambda) = e^{\lambda/2}$, including domains.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{crllr:fc-of-fc, thrm:modular-operator-properties, lmm:positive-spectral-support, lmm:fc-bounded-left-composition, lmm:integral-ignores-null-sets}
     By Corollary~\ref{crllr:fc-of-fc}, $r(L) = (r \circ \log)(\Delta)$, and $r(\log\lambda) = \sqrt{\lambda} = s(\lambda)$ for $\lambda > 0$. The set $(-\infty, 0]$ is $\mu^\Delta$-null: $(-\infty, 0)$ because $\Delta$ is positive (\ref{lmm:positive-spectral-support}), and $\{0\}$ because $\Delta\mu^\Delta(\{0\}) = (\iota 1_{\{0\}})(\Delta) = 0$ (\ref{lmm:fc-bounded-left-composition}) and $\Delta$ is injective (\ref{thrm:modular-operator-properties}). Lemma~\ref{lmm:integral-ignores-null-sets} gives $r(L) = s(\Delta) = \Delta^{1/2}$.
 \end{proof}
@@ -355,6 +377,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     If $J' \subseteq [b, b']$ is Borel and $\psi = E_L(J')\psi$, then $\psi \in \text{Dom}(\Delta^{1/2})$, $\Delta^{1/2}\psi = E_L(J')\Delta^{1/2}\psi$ and $e^{b}\|\psi\|^2 \le \|\Delta^{1/2}\psi\|^2 \le e^{b'}\|\psi\|^2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:modular-sqrt-exp-log, prpstn:hall-10.1, prpstn:hall-10.2, lmm:fc-commutes-with-projections, thrm:projection-valued-measures-associated-measure}
     $\Delta^{1/2} = r(L)$ (\ref{lmm:modular-sqrt-exp-log}). $\mu^L_\psi$ is concentrated on $J'$ with total mass $\|\psi\|^2$ (\ref{thrm:projection-valued-measures-associated-measure}), so $\|r(L)\psi\|^2 = \int_{J'} e^{\lambda}\,d\mu^L_\psi$ is finite and lies between $e^b\|\psi\|^2$ and $e^{b'}\|\psi\|^2$ (\ref{prpstn:hall-10.1}, \ref{prpstn:hall-10.2}). $r(L)$ commutes with $E_L(J')$ by Lemma~\ref{lmm:fc-commutes-with-projections}.
 \end{proof}
@@ -367,6 +390,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     For every Borel $I$, $E_K(I)$ maps $\text{Dom}(\Delta^{1/2})$ into itself, with $\Delta^{1/2}E_K(I)\psi = E_K(I)\Delta^{1/2}\psi$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-groups-commute-fc, lmm:unitary-commutes-group-fc, lmm:modular-sqrt-exp-log}
     $X = \mathbf{1} - 2E_K(I)$ is a self-adjoint unitary commuting with every $\Delta^{i\tau} = e^{i\tau L}$ (\ref{lmm:pw-groups-commute-fc}), so $Xr(L)X^{-1} = r(L)$ including domains (\ref{lmm:unitary-commutes-group-fc}), and $r(L) = \Delta^{1/2}$ (\ref{lmm:modular-sqrt-exp-log}). As $E_K(I) = \frac{1}{2}(\mathbf{1} - X)$, the claim follows.
 \end{proof}
@@ -379,6 +403,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     For every real measurable $f$, $Jf(K)J = \check f(K)$ and $Jf(L)J = \check f(L)$, where $\check f(\lambda) = f(-\lambda)$. In particular $JE_K(I)J = E_K(-I)$, $JE_L(J')J = E_L(-J')$ and $JF(K)J = -F(K)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-flow-modular-commute, crllr:antiunitary-conjugate-functional-calculus, crllr:fc-of-fc, thrm:modular-conjugation-involution}
     By Corollary~\ref{crllr:antiunitary-conjugate-functional-calculus} with $W = J = J^{-1}$ (\ref{thrm:modular-conjugation-involution}), $Jf(K)J = f(JKJ) = f(-K)$ (\ref{lmm:pw-flow-modular-commute}), and $f(-K) = f(\nu(K)) = (f \circ \nu)(K)$ with $\nu(\lambda) = -\lambda$ (\ref{crllr:fc-of-fc}). Likewise for $L$. Take $f = 1_I$, and $f = F$, which is odd.
 \end{proof}
@@ -391,6 +416,7 @@ From here on $g = k_1$, $g(t) = \pi^{-1/2}e^{-t^2}$, is the Gaussian kernel of S
     $E_K(\{0\})\Omega = \Omega$ and $E_L(\{0\})\Omega = \Omega$. If $\Omega$ is the unique invariant vector of $U$ (\ref{def:flow-unique-invariant}), then $E_K(\{0\})\phi = \left< \Omega, \phi \right>\Omega$ for every $\phi \in \mathbf{H}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:generator-spec, prpstn:hall-10.14, lmm:modular-unitary-group-fixes-omega, lmm:spectral-eigenvector-bounded-fc, lmm:fc-bounded-left-composition}
     $U(t)\Omega = \Omega$ gives $K\Omega = 0$ (\ref{lmm:generator-spec}); $\Delta^{i\tau}\Omega = \Omega$ (\ref{lmm:modular-unitary-group-fixes-omega}) and Proposition~\ref{prpstn:hall-10.14} give $L\Omega = 0$. Lemma~\ref{lmm:spectral-eigenvector-bounded-fc} with $f = 1_{\{0\}}$ and $c = 0$ gives the first two claims. If $\psi = E_K(\{0\})\psi$, then $U(t)\psi = (f_t1_{\{0\}})(K)\psi = \psi$ (\ref{lmm:fc-bounded-left-composition}), so $\psi \in \mathbb{C}\Omega$. Thus the range of the orthogonal projection $E_K(\{0\})$ is $\mathbb{C}\Omega$, and $\|\Omega\| = 1$.
 \end{proof}
@@ -415,6 +441,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     $\Sigma$ is closed in $\mathbb{R}^2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     If $(\varepsilon, \lambda) \notin \Sigma$, there are open intervals $I \ni \varepsilon$, $J' \ni \lambda$ with $E_K(I)E_L(J') = 0$, and $I \times J'$ is an open neighbourhood of $(\varepsilon, \lambda)$ disjoint from $\Sigma$ (\texttt{isOpen\_compl\_iff}).
 \end{proof}
 
@@ -425,6 +452,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     Let $C \subseteq \mathbb{R}$ be compact and $\delta > 0$. Then $C$ is the disjoint union of finitely many Borel sets of diameter $< \delta$.
 \end{lemma}
 \begin{proof}
+    \leanok
     $C \subseteq [-N, N)$ for some $N$ (\texttt{IsCompact.isBounded}). Let $M = \lceil 2N/\delta \rceil$. The intervals $[k\delta/2, (k+1)\delta/2)$, $k \in \mathbb{Z}$ with $-M \le k < M$ (\texttt{Finset.Ico}), are disjoint and cover $[-M\delta/2, M\delta/2) \supseteq [-N, N)$ (each $x$ lies in the one with $k = \lfloor 2x/\delta \rfloor$, \texttt{Int.floor\_le}, \texttt{Int.lt\_floor\_add\_one}). Their intersections with $C$ are Borel, disjoint, of diameter $\le \delta/2$, and cover $C$.
 \end{proof}
 
@@ -436,6 +464,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     If $C_1, C_2 \subseteq \mathbb{R}$ are compact and $(C_1 \times C_2) \cap \Sigma = \emptyset$, then $E_K(C_1)E_L(C_2) = 0$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:compact-small-partition, lmm:pw-projections-commute, def:projection-valued-measure}
     Each point of $C_1 \times C_2$ has an open box $I \times J'$ with $E_K(I)E_L(J') = 0$. By the Lebesgue number lemma (\texttt{lebesgue\_number\_lemma\_of\_metric}, sup metric) there is $\delta > 0$ such that every subset of $C_1 \times C_2$ of diameter $< \delta$ lies in one box. With the partitions $(P_i)$ of $C_1$ and $(Q_k)$ of $C_2$ of Lemma~\ref{lmm:compact-small-partition}, each nonempty $P_i \times Q_k$ lies in a box $I \times J'$, so $E_K(P_i)E_L(Q_k) = E_K(P_i)E_K(I)E_L(J')E_L(Q_k) = 0$ (\ref{lmm:pw-projections-commute}, $\mu(E \cap F) = \mu(E)\mu(F)$). By finite additivity (\ref{def:projection-valued-measure}), $E_K(C_1)E_L(C_2) = \sum_{i,k} E_K(P_i)E_L(Q_k) = 0$.
 \end{proof}
@@ -448,6 +477,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     If $(\varepsilon, \lambda) \in \Sigma$, then $(-\varepsilon, -\lambda) \in \Sigma$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-conjugation-reflects, thrm:modular-conjugation-involution}
     For open intervals $I \ni -\varepsilon$ and $J' \ni -\lambda$, $E_K(I)E_L(J') = J\,E_K(-I)E_L(-J')\,J$ by Lemma~\ref{lmm:pw-conjugation-reflects} and $J^2 = \mathbf{1}$ (\ref{thrm:modular-conjugation-involution}). The right side is nonzero, since $-I \ni \varepsilon$ and $-J' \ni \lambda$ are open intervals and $J$ is bijective. This is the second relation of (3.17) of Pusz--Woronowicz, p.~286.
 \end{proof}
@@ -460,6 +490,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     Under (P), $\left< \psi, F(K)\psi \right> \ge \left< \Delta^{1/2}\psi, F(K)\Delta^{1/2}\psi \right>$ for every $\psi \in \mathcal{M}\Omega$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-smoothed-inequality, lmm:modular-sqrt-on-algebra, thrm:modular-conjugation-involution, lmm:pw-conjugation-reflects, def:antiunitary-operator}
     Let $\psi = Q\Omega$ and $\chi = \Delta^{1/2}Q\Omega = JQ^*\Omega$ (\ref{lmm:modular-sqrt-on-algebra}), so $Q^*\Omega = J\chi$ (\ref{thrm:modular-conjugation-involution}). By Lemma~\ref{lmm:pw-conjugation-reflects}, $F(K)J = -JF(K)$, so $\left< J\chi, F(K)J\chi \right> = -\left< J\chi, JF(K)\chi \right> = -\left< F(K)\chi, \chi \right> = -\left< \chi, F(K)\chi \right>$ ($J$ antiunitary, \ref{def:antiunitary-operator}; $F(K)$ bounded self-adjoint). Insert this into Lemma~\ref{lmm:pw-smoothed-inequality}. This replaces the computation (3.16)--(3.10) of Pusz--Woronowicz, pp.~285--286.
 \end{proof}
@@ -472,6 +503,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     Under (P), $\left< \psi, F(K)\psi \right> \ge \left< \Delta^{1/2}\psi, F(K)\Delta^{1/2}\psi \right>$ for every $\psi \in \text{Dom}(\Delta^{1/2})$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-modular-inequality-algebra, lmm:algebra-core-modular-sqrt}
     $\mathcal{M}\Omega$ is a core for $\Delta^{1/2}$ (\ref{lmm:algebra-core-modular-sqrt}): choose $x_n\Omega \to \psi$ with $\Delta^{1/2}x_n\Omega \to \Delta^{1/2}\psi$. Both sides are continuous quadratic forms of the bounded $F(K)$, so the inequality of Lemma~\ref{lmm:pw-modular-inequality-algebra} passes to the limit (\texttt{le\_of\_tendsto\_of\_tendsto'}).
 \end{proof}
@@ -484,6 +516,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     Let $I$ be a Borel set, $m = \inf_I F$ and $M = \sup_I F$. If $\xi = E_K(I)\xi$, then the real number $\operatorname{Re}\left< \xi, F(K)\xi \right> = \left< \xi, F(K)\xi \right>$ satisfies $m\|\xi\|^2 \le \left< \xi, F(K)\xi \right> \le M\|\xi\|^2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{prpstn:hall-10.1, thrm:projection-valued-measures-associated-measure}
     $\left< \xi, F(K)\xi \right> = \int F\,d\mu^K_\xi$ (\ref{prpstn:hall-10.1}), which is real since $F$ is real, and $\mu^K_\xi$ is a positive measure concentrated on $I$ with total mass $\|\xi\|^2$ (\ref{thrm:projection-valued-measures-associated-measure}; \texttt{setIntegral\_mono\_on}).
 \end{proof}
@@ -495,6 +528,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     For $\varepsilon_0 > 0$ and $b > 0$ there is $\delta \in (0, \varepsilon_0)$ such that $\sup_I F < e^b\inf_I F$ on $I = (\varepsilon_0 - \delta, \varepsilon_0 + \delta)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     $F$ is continuous with $F(\varepsilon_0) > 0$ and $e^b > 1$. Choose $\eta > 0$ with $(F(\varepsilon_0) + \eta) < e^b(F(\varepsilon_0) - \eta)$ and $F(\varepsilon_0) - \eta > 0$, and $\delta$ with $|F(\varepsilon) - F(\varepsilon_0)| < \eta/2$ on $I$ (\texttt{Metric.continuousAt\_iff}); then $\sup_I F \le F(\varepsilon_0) + \eta/2$ and $\inf_I F \ge F(\varepsilon_0) - \eta/2$.
 \end{proof}
 
@@ -506,6 +540,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     Under (P), no $(\varepsilon_0, \lambda_0)$ with $\varepsilon_0 > 0$ and $\lambda_0 > 0$ lies in $\Sigma$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-ratio-interval, lmm:pw-modular-inequality, lmm:pw-quadratic-bounds, lmm:modular-sqrt-log-bounds, lmm:pw-projections-commute, lmm:pw-projections-commute-modular-sqrt}
     Let $b = \lambda_0/2$, $J' = (b, \lambda_0 + 1)$, and $I$, $m = \inf_I F$, $M = \sup_I F < e^bm$ from Lemma~\ref{lmm:pw-ratio-interval}. Let $\psi = E_K(I)E_L(J')\phi$. By Lemmas~\ref{lmm:pw-projections-commute}, \ref{lmm:modular-sqrt-log-bounds} and~\ref{lmm:pw-projections-commute-modular-sqrt}, $\psi \in \text{Dom}(\Delta^{1/2})$, $\chi = \Delta^{1/2}\psi = E_K(I)\chi$ and $\|\chi\|^2 \ge e^b\|\psi\|^2$. Lemmas~\ref{lmm:pw-modular-inequality} and~\ref{lmm:pw-quadratic-bounds} give $M\|\psi\|^2 \ge \left< \psi, F(K)\psi \right> \ge \left< \chi, F(K)\chi \right> \ge m\|\chi\|^2 \ge e^bm\|\psi\|^2$, so $\psi = 0$. Hence $E_K(I)E_L(J') = 0$. This is (3.15) of Pusz--Woronowicz, p.~285, localized.
 \end{proof}
@@ -518,6 +553,7 @@ $\Sigma$ is the support of the joint spectral measure $dP(\varepsilon, \lambda)$
     Under (P), $\Sigma \subseteq \Sigma^{\mathrm{passive}} = \{ (\varepsilon, \lambda) \mid \varepsilon\lambda \le 0 \}$, and $\Sigma$ is invariant under $(\varepsilon, \lambda) \mapsto (-\varepsilon, -\lambda)$. This is Theorem~3.1 of Pusz--Woronowicz (p.~285) with $E = \mathbf{1}$.
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:pw-passive-quadrant, lmm:pw-joint-spectrum-symmetric}
     Symmetry is Lemma~\ref{lmm:pw-joint-spectrum-symmetric}. A point with $\varepsilon\lambda > 0$ lies in the open first quadrant, excluded by Lemma~\ref{lmm:pw-passive-quadrant}, or in the open third quadrant, whose reflection lies in the first.
 \end{proof}

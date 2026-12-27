@@ -56,7 +56,7 @@ Sequences indexed by $n$ run over the integers $n \ge 1$.
     \label{lmm:gaussian-weight-bound}
     \lean{Hilbert6.one_add_abs_mul_exp_mul_gaussianDamping_le}
     \leanok
-    Let $b > 0$ and $c \ge 0$. Then for every $\lambda \in \mathbb{R}$,
+    Let $b > 0$ and $c \in \mathbb{R}$. Then for every $\lambda \in \mathbb{R}$,
     \begin{align}
         (1 + |\lambda|)\,e^{c|\lambda|}\,\gamma_b(\lambda) \le e^{b(c+1)^2}.
     \end{align}
@@ -150,7 +150,7 @@ For $h : \mathbb{C} \to \mathbb{C}$, $\Phi_h(z) = \overline{h(\overline{z})}$ if
     \label{lmm:strip-cauchy-derivative-bound}
     \lean{Hilbert6.norm_deriv_le_of_strip}
     \leanok
-    Let $\beta > 0$, $M \ge 0$, and let $F$ be continuous on $\Sigma_\beta$, holomorphic on $\Sigma^\circ_\beta$ and bounded by $M$ on $\Sigma_\beta$. If $r > 0$ and $r \le \operatorname{Im} w \le \beta - r$, then $|F'(w)| \le M/r$.
+    Let $\beta, M \in \mathbb{R}$ and let $F$ be continuous on $\Sigma_\beta$, holomorphic on $\Sigma^\circ_\beta$ and bounded by $M$ on $\Sigma_\beta$. If $r > 0$ and $r \le \operatorname{Im} w \le \beta - r$, then $|F'(w)| \le M/r$.
 \end{lemma}
 \begin{proof}
     \leanok
@@ -161,7 +161,7 @@ For $h : \mathbb{C} \to \mathbb{C}$, $\Phi_h(z) = \overline{h(\overline{z})}$ if
     \label{lmm:strip-mollifier-bounded}
     \lean{Hilbert6.stripMollifier_integrable_norm_le}
     \leanok
-    Let $\beta \ge 0$, $M \ge 0$, $b > 0$, and let $F$ be continuous on $\Sigma_\beta$ and bounded by $M$ there. For $z \in \Sigma_\beta$, $s \mapsto F(z + s)k_b(s)$ is integrable and $|F_b(z)| \le M$.
+    Let $\beta, M \in \mathbb{R}$, $b > 0$, and let $F$ be continuous on $\Sigma_\beta$ and bounded by $M$ there. For $z \in \Sigma_\beta$, $s \mapsto F(z + s)k_b(s)$ is integrable and $|F_b(z)| \le M$.
 \end{lemma}
 \begin{proof}
     \leanok
@@ -173,7 +173,7 @@ For $h : \mathbb{C} \to \mathbb{C}$, $\Phi_h(z) = \overline{h(\overline{z})}$ if
     \label{lmm:strip-mollifier-continuous}
     \lean{Hilbert6.continuousOn_stripMollifier}
     \leanok
-    Let $\beta \ge 0$, $M \ge 0$, $b > 0$, and let $F$ be continuous on $\Sigma_\beta$ and bounded by $M$ there. Then $F_b$ is continuous on $\Sigma_\beta$.
+    Let $\beta, M \in \mathbb{R}$, $b > 0$, and let $F$ be continuous on $\Sigma_\beta$ and bounded by $M$ there. Then $F_b$ is continuous on $\Sigma_\beta$.
 \end{lemma}
 \begin{proof}
     \leanok
@@ -181,7 +181,7 @@ For $h : \mathbb{C} \to \mathbb{C}$, $\Phi_h(z) = \overline{h(\overline{z})}$ if
     For fixed $s$, $z \mapsto F(z + s)k_b(s)$ is continuous on $\Sigma_\beta$ (\texttt{ContinuousOn.comp}, as $z \mapsto z + s$ maps $\Sigma_\beta$ into itself) and bounded there by $Mk_b(s)$, integrable in $s$ (Lemma~\ref{lmm:gaussian-kernel}). The integrands are measurable (Lemma~\ref{lmm:strip-mollifier-bounded}), so $F_b$ is continuous on $\Sigma_\beta$ (\texttt{continuousOn\_of\_dominated}).
 \end{proof}
 
-For the next two results, $\beta > 0$, $M \ge 0$, $b > 0$, $F$ is continuous on $\Sigma_\beta$, holomorphic on $\Sigma^\circ_\beta$ and bounded by $M$ on $\Sigma_\beta$, $z_0 \in \Sigma^\circ_\beta$, $r = \min(\operatorname{Im} z_0, \beta - \operatorname{Im} z_0)/2 > 0$, and $B$ is the open ball of radius $r$ about $z_0$.
+For the next two results, $\beta, M \in \mathbb{R}$, $b > 0$, $F$ is continuous on $\Sigma_\beta$, holomorphic on $\Sigma^\circ_\beta$ and bounded by $M$ on $\Sigma_\beta$, $z_0 \in \Sigma^\circ_\beta$, $r = \min(\operatorname{Im} z_0, \beta - \operatorname{Im} z_0)/2 > 0$, and $B$ is the open ball of radius $r$ about $z_0$.
 
 \begin{lemma}[The Derivative of the Smoothed Integrand]
     \label{lmm:strip-mollifier-integrand-derivative}
@@ -233,7 +233,7 @@ For the next two results, $\beta > 0$, $M \ge 0$, $b > 0$, $F$ is continuous on 
     By Lemma~\ref{lmm:gaussian-kernel-rescaling} the integrals are $\int \varphi(u/\sqrt{n})k_1(u)\,du$. These integrands are measurable and bounded by the integrable $Mk_1$ (Lemma~\ref{lmm:gaussian-kernel}), and $\varphi(u/\sqrt{n}) \to \varphi(0)$ for every $u$ by continuity at $0$ (\texttt{ContinuousAt.tendsto}; $u/\sqrt{n} \to 0$ by \texttt{Filter.Tendsto.div\_atTop} with \texttt{Real.tendsto\_sqrt\_atTop} and \texttt{tendsto\_natCast\_atTop\_atTop}). Dominated convergence (\texttt{tendsto\_integral\_of\_dominated\_convergence}) gives the limit $\varphi(0)\int k_1 = \varphi(0)$ (Lemma~\ref{lmm:gaussian-kernel}).
 \end{proof}
 
-For the next six results, $\mu$ is a finite positive Borel measure on $\mathbb{R}$, $\beta > 0$, $M \ge 0$, and $F : \mathbb{C} \to \mathbb{C}$ is continuous on $\Sigma_\beta$, holomorphic on $\Sigma^\circ_\beta$ and bounded by $M$ on $\Sigma_\beta$, with
+For the next six results, $\mu$ is a finite positive Borel measure on $\mathbb{R}$, $\beta > 0$, $M$ is real (it is taken to be $\ge 0$ in the last three of these results, where the bound is used), and $F : \mathbb{C} \to \mathbb{C}$ is continuous on $\Sigma_\beta$, holomorphic on $\Sigma^\circ_\beta$ and bounded by $M$ on $\Sigma_\beta$, with
 \begin{align}
     F(t) = \int_{\mathbb{R}} e^{it\lambda}\,d\mu(\lambda) \qquad (t \in \mathbb{R}).
 \end{align}
@@ -487,12 +487,12 @@ For the next six results, $X = \rho(A)$, which is positive and self-adjoint (Lem
     \label{lmm:equal-norms-equal-inner}
     \lean{Hilbert6.Spectral.Unbounded.inner_map_eq_of_norm_eq}
     \leanok
-    Let $P$ and $Q$ be linear operators on $\mathbf{H}$ with $\text{Dom}(P) = \text{Dom}(Q)$ and $\|P\psi\| = \|Q\psi\|$ for every $\psi$ in it. Then $\left< P\phi, P\psi \right> = \left< Q\phi, Q\psi \right>$ for all $\phi, \psi$ in the common domain.
+    Let $P$ and $Q$ be linear operators on $\mathbf{H}$ with $\|P\psi\| = \|Q\psi\|$ for every $\psi \in \text{Dom}(P) \cap \text{Dom}(Q)$. Then $\left< P\phi, P\psi \right> = \left< Q\phi, Q\psi \right>$ for all $\phi, \psi \in \text{Dom}(P) \cap \text{Dom}(Q)$.
 \end{lemma}
 \begin{proof}
     \leanok
     \uses{prpstn:polarization-identity}
-    Apply the polarization identity (Proposition~\ref{prpstn:polarization-identity}) to $P\phi$ and $P\psi$ and to $Q\phi$ and $Q\psi$. By linearity $P\phi \pm P\psi = P(\phi \pm \psi)$ and $P\phi \pm iP\psi = P(\phi \pm i\psi)$, and likewise for $Q$, with $\phi \pm \psi, \phi \pm i\psi$ in the common domain; so the four norms agree term by term.
+    Apply the polarization identity (Proposition~\ref{prpstn:polarization-identity}) to $P\phi$ and $P\psi$ and to $Q\phi$ and $Q\psi$. By linearity $P\phi \pm P\psi = P(\phi \pm \psi)$ and $P\phi \pm iP\psi = P(\phi \pm i\psi)$, and likewise for $Q$, with $\phi \pm \psi, \phi \pm i\psi$ in $\text{Dom}(P) \cap \text{Dom}(Q)$; so the four norms agree term by term.
 \end{proof}
 
 \begin{lemma}[Equal Norms Give Equal $T^*T$]
