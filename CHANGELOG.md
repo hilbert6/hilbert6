@@ -57,6 +57,12 @@ The first release, 1.0, is in preparation.
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
   split property (Doplicher–Longo); and Yngvason's examples, in which modular covariance fails.
+- Chapter 11 has a section "The Uncertainty Principle" (Hall, Chapter 12): the variance of an
+  observable in a state, Robertson's inequality for bounded observables in every state and, for
+  vector states, Hall's Theorem 12.4, Corollary 12.5 and Theorem 12.8. Its declarations are proved
+  in Lean, with no `sorry`, in `Hilbert6/QM/Hall/DensityMatrix/Uncertainty.lean`.
+  The reference manual's quantum mechanics chapter has a section on it, and the landing page's
+  Quantum mechanics tab has a card for it. Composite systems are Section 11.4 of the blueprint.
 - The landing page's "What is currently formalised" section has one tab per axiom system:
   Haag–Kastler in Minkowski spacetime (selected by default), Haag–Kastler in curved spacetime, and
   quantum mechanics. Each tab has a row of axioms and headline theorems and a row of the
