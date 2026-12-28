@@ -3,6 +3,7 @@ import Book.Meta
 import Hilbert6.QM.Hall.DensityMatrix.Composite
 import Hilbert6.QM.Hall.DensityMatrix.Consequences
 import Hilbert6.QM.Hall.DensityMatrix.Existence
+import Hilbert6.QM.Hall.DensityMatrix.PartialTrace
 import Hilbert6.QM.Hall.DensityMatrix.Uncertainty
 
 open Verso.Genre Manual
@@ -27,8 +28,9 @@ and 19.5, and which of their consequences it proves, among them the uncertainty 
 Hall's Chapter 12. It corresponds to
 [Chapter 11](https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html) of the blueprint:
 [Section 11.1][qm-s1] states the axioms, [Section 11.2][qm-s2] derives their consequences,
-[Section 11.3][qm-s-unc] proves the uncertainty principle, and [Section 11.4][qm-s3] adds composite
-systems. It builds on the
+[Section 11.3][qm-s-unc] proves the uncertainty principle, [Section 11.4][qm-s3] adds composite
+systems, and Sections 11.5 to 11.7 develop trace-class operators, density matrices and the partial
+trace. It builds on the
 {ref "unbounded"}[unbounded chapter], whose spectral measure gives the probabilities of the axioms,
 and on {ref "stone"}[Stone's theorem], whose unitary group $`e^{itA}` gives their dynamics.
 
@@ -94,6 +96,11 @@ The chapter is formalised in these parts:
   domain $`\mathrm{Dom}(AB) \cap \mathrm{Dom}(BA)`, his Corollary 12.5,
   $`\Delta A\,\Delta B \ge \frac12` when $`[A,B]\psi = i\psi`, and his Theorem 12.8, the same bound
   from the exponentiated commutation relation.
+* _Trace-class operators and density matrices._ The trace of a non-negative operator and its basis
+  independence (Hall's Proposition 19.1), trace-class operators and their trace (Definition 19.2,
+  Proposition 19.3), density matrices, the state $`\Phi_\rho(A) = \operatorname{trace}(\rho A)`
+  of a density matrix (Proposition 19.8), and the equivalence of states and density matrices
+  (Theorem 19.9).
 * _The Hilbert tensor product._ $`H_1 \mathbin{\hat\otimes} H_2`, its elementary tensors and
   Hilbert bases, the tensor product $`A \otimes B` of bounded operators, Hall's Lemma 19.14 on
   strong convergence, and Hall's Definition 19.15 of $`A \otimes I + I \otimes B` as a generator.
@@ -101,11 +108,13 @@ The chapter is formalised in these parts:
   $`\Phi^{(1)}(A) = \Phi(A \otimes I)` and $`\Phi^{(2)}(B) = \Phi(I \otimes B)` (Hall's
   Theorem 19.13 in state form, with his basis formulas (19.6) and (19.7)), and the reduced
   dynamics of a non-interacting composite: each subsystem evolves by its own Hamiltonian.
+* _The partial trace._ The partial traces $`\rho^{(1)}` and $`\rho^{(2)}` of a density matrix on a
+  composite, Hall's Theorem 19.13 in density-matrix form, and his formulas (19.6) and (19.7).
 
 Every statement of the chapter is proved in Lean, with no `sorry`. The setting assumes $`H`
 complete and separable, as Hall does; the tensor-product constructions assume completeness only.
-The declarations are in the namespace `Hilbert6.QM.Hall.DensityMatrix`, the Hilbert tensor product
-in `Hilbert6.HilbertTensor`, and Hall's Definition 19.15 in `Hilbert6.Spectral.Stone`, beside
+The declarations are in the namespace `Hilbert6.QM.Hall.DensityMatrix`, the trace, trace-class
+operators and density matrices in `Hilbert6`, the Hilbert tensor product in `Hilbert6.HilbertTensor`, and Hall's Definition 19.15 in `Hilbert6.Spectral.Stone`, beside
 the rest of Stone's theorem.
 
 # Design
@@ -121,13 +130,13 @@ Mathlib's `IsSelfAdjoint`.
 
 ## States are families of expectation values
 
-A density matrix needs the trace-class operators and the trace, which Mathlib does not have.
-A family of expectation values needs only the bounded operators. The library therefore states
-the axioms for $`\Phi` and leaves the passage to $`\rho` out: Hall's Proposition 19.8 and
+A family of expectation values needs only the bounded operators; a density matrix needs the
+trace-class operators and the trace, which Mathlib does not have and the library develops in
+Section 11.5. The library states the axioms for $`\Phi`, and Hall's Proposition 19.8 and
 Theorem 19.9, which identify each family of expectation values with a unique density matrix
-through $`\Phi(A) = \operatorname{trace}(\rho A)`, are not formalised. Every result of Hall's
-Section 19.4 that is stated for $`\rho` is stated for $`\Phi`, and reads as Hall's under that
-identification.
+through $`\Phi(A) = \operatorname{trace}(\rho A)`, are proved as an equivalence
+({ref "qm-density-matrices"}[below]). Every result of Hall's Section 19.4 that is stated for
+$`\rho` is stated for $`\Phi`, and reads as Hall's under that identification.
 
 `ExpectationFamily H` has a linear functional on `H →L[ℂ] H` and three conditions, Hall's (1),
 (3) and (4). Positivity is `0 ≤ A → 0 ≤ Φ A`, in the Loewner order on operators and the order of
@@ -143,8 +152,7 @@ every identity of states in the chapter is proved operator by operator.
 
 A state is _pure_ when it is the vector state of a unit vector, Hall's Definition 19.11 in the
 form that needs no density matrices. His other characterisations, as the extreme points of the
-convex set of states and as the density matrices with $`\rho^2 = \rho`, pass through
-Theorem 19.9.
+convex set of states and as the density matrices with $`\rho^2 = \rho`, are not formalised.
 
 ## The axioms are fields with equations
 
@@ -269,6 +277,20 @@ $`\mathrm{Dom}(AB) \cap \mathrm{Dom}(BA)` of the commutator is a predicate on th
 product of unbounded operators:
 
 {docstring Hilbert6.QM.Hall.DensityMatrix.MemCommutatorDomain}
+
+## The trace is a sum over a fixed Hilbert basis
+
+The trace of a non-negative operator is defined as the sum $`\sum_j \langle e_j, A e_j\rangle` over
+one Hilbert basis chosen once, `traceBasis H`, and Hall's Proposition 19.1 shows that every other
+basis gives the same value; the choice is invisible to the results. A general operator is trace
+class when $`|A| = \sqrt{A^*A}` has finite trace, Hall's Definition 19.2, with Mathlib's
+`ContinuousLinearMap.abs`. Hilbert–Schmidt operators appear only in lemmas. A density matrix is a
+structure, an operator with a positivity proof and trace one, and Theorem 19.9 is an equivalence of
+types. The density matrix of a state is chosen from an existence lemma; it is unique, so the choice
+does not matter. Hall's Hilbert spaces are separable, and the library proves what Mathlib lacks:
+every orthonormal family in a separable space is countable
+({apiDocs Hilbert6.countable_of_orthonormal}[`countable_of_orthonormal`]), so no statement needs a
+countable Hilbert basis.
 
 ## Reduced states replace the partial trace
 
@@ -806,13 +828,126 @@ checked on elementary tensors. The second subsystem is
 [qm-tgc]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#lmm:tensor-exp-group-conj
 [qm-nre]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#thrm:hall-noninteracting-reduced-evolution
 
+## Trace-class operators
+%%%
+tag := "qm-trace-class"
+%%%
+
+Blueprint: [Section 11.5][qm-s-tc].
+
+The trace of a non-negative operator is a sum over the fixed Hilbert basis `traceBasis H`, in
+$`[0, \infty]`; Hall's Proposition 19.1, that the sum is the same in every Hilbert basis, is
+{apiDocs Hilbert6.tsum_ofReal_re_inner_apply_eq}[`tsum_ofReal_re_inner_apply_eq`].
+
+{docstring Hilbert6.traceNonneg}
+
+{docstring Hilbert6.IsTraceClass}
+
+{docstring Hilbert6.trace}
+
+Hall's Proposition 19.3: the trace of a trace-class operator is an absolutely convergent sum in
+every Hilbert basis, $`\operatorname{trace}(A^*) = \overline{\operatorname{trace}(A)}`, and the
+trace-class operators form an ideal on which the trace is cyclic.
+
+```lean (name := checkHall193)
+#check Hilbert6.hall_19_3
+```
+
+```leanOutput checkHall193
+Hilbert6.hall_19_3.{u_1, u_4} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : H →L[ℂ] H} (hA : IsTraceClass A) :
+  (∀ {ι : Type u_4} (e : HilbertBasis ι ℂ H),
+      (Summable fun i => ‖inner ℂ (e i) (A (e i))‖) ∧ ∑' (i : ι), inner ℂ (e i) (A (e i)) = trace A) ∧
+    (IsTraceClass (ContinuousLinearMap.adjoint A) ∧ trace (ContinuousLinearMap.adjoint A) = (starRingEnd ℂ) (trace A)) ∧
+      ∀ (B : H →L[ℂ] H), IsTraceClass (A ∘SL B) ∧ IsTraceClass (B ∘SL A) ∧ trace (A ∘SL B) = trace (B ∘SL A)
+```
+
+Hall states these facts without proof. The library proves them through the polar decomposition
+$`A = U|A|`, built directly as a partial isometry
+({apiDocs Hilbert6.exists_polar_decomposition}[`exists_polar_decomposition`]), and the
+factorisation of a trace-class operator as a product of two Hilbert–Schmidt operators
+({apiDocs Hilbert6.IsTraceClass.exists_hs_factorisation}[`IsTraceClass.exists_hs_factorisation`]),
+whose trace is a basis-independent pairing. The ideal property is
+{apiDocs Hilbert6.isTraceClass_ideal}[`isTraceClass_ideal`].
+
+## Density matrices
+%%%
+tag := "qm-density-matrices"
+%%%
+
+Blueprint: [Section 11.6][qm-s-dm].
+
+{docstring Hilbert6.DensityMatrix}
+
+The state $`\Phi_\rho(A) = \operatorname{trace}(\rho A)` of a density matrix is a family of
+expectation values (Hall's Proposition 19.8,
+{apiDocs Hilbert6.DensityMatrix.hall_19_8}[`DensityMatrix.hall_19_8`]). Conversely, every family of
+expectation values is the state of exactly one density matrix, Hall's Theorem 19.9:
+
+```lean (name := checkHall199)
+open Hilbert6 QM Hall DensityMatrix in
+#check ExpectationFamily.hall_19_9
+```
+
+```leanOutput checkHall199
+Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.hall_19_9.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] (Φ : ExpectationFamily H) :
+  ∃! ρ, ∀ (A : H →L[ℂ] H), Φ A = trace (ρ.toOperator ∘SL A)
+```
+
+The density matrix of a state $`\Phi` is built from the bounded sesquilinear form
+$`(\varphi, \psi) \mapsto \Phi(|\varphi\rangle\langle\psi|)`, with
+$`\langle \psi, \rho_\Phi \varphi \rangle = \Phi(|\varphi\rangle\langle\psi|)`
+({apiDocs Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.inner_densityMatrix_apply}[`ExpectationFamily.inner_densityMatrix_apply`]);
+its trace is one by condition (4) along a Hilbert basis. Together the two directions are an
+equivalence, {apiDocs Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.equivDensityMatrix}[`ExpectationFamily.equivDensityMatrix`],
+so the axioms stated for families of expectation values are Hall's density-matrix axioms. The
+Born rule reads $`\mu^A_\Phi(E) = \operatorname{trace}(\rho_\Phi\,\mu^A(E))`
+({apiDocs Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.distribution_eq_trace}[`HallDensityMatrix.distribution_eq_trace`]),
+and the density matrix of a vector state is $`|\psi\rangle\langle\psi|`
+({apiDocs Hilbert6.QM.Hall.DensityMatrix.toOperator_densityMatrix_vectorState}[`toOperator_densityMatrix_vectorState`]).
+
+## The partial trace
+%%%
+tag := "qm-partial-trace"
+%%%
+
+Blueprint: [Section 11.7][qm-s-pt].
+
+The partial trace $`\rho^{(1)}` of a density matrix $`\rho` on $`H_1 \mathbin{\hat\otimes} H_2` is
+the density matrix of the reduced state of $`\Phi_\rho`
+({apiDocs Hilbert6.DensityMatrix.partialTrace₁}[`DensityMatrix.partialTrace₁`]). Hall's
+Theorem 19.13 in density-matrix form characterises it:
+
+```lean (name := checkHall1913)
+#check Hilbert6.DensityMatrix.eq_partialTrace₁_iff
+```
+
+```leanOutput checkHall1913
+Hilbert6.DensityMatrix.eq_partialTrace₁_iff.{u_1, u_2} {H₁ : Type u_1} {H₂ : Type u_2} [NormedAddCommGroup H₁]
+  [InnerProductSpace ℂ H₁] [CompleteSpace H₁] [TopologicalSpace.SeparableSpace H₁] [NormedAddCommGroup H₂]
+  [InnerProductSpace ℂ H₂] [CompleteSpace H₂] [TopologicalSpace.SeparableSpace H₂] (ρ : DensityMatrix (H₁ ⊗̂ H₂))
+  (σ : DensityMatrix H₁) :
+  σ = ρ.partialTrace₁ ↔ ∀ (A : H₁ →L[ℂ] H₁), trace (σ.toOperator ∘SL A) = trace (ρ.toOperator ∘SL HilbertTensor.map A 1)
+```
+
+Hall's basis formula (19.6),
+$`\langle \varphi, \rho^{(1)}\psi \rangle = \sum_k \langle \varphi \otimes f_k, \rho(\psi \otimes f_k)\rangle`,
+holds for every Hilbert basis $`\{f_k\}` of $`H_2`
+({apiDocs Hilbert6.DensityMatrix.hasSum_inner_partialTrace₁_apply}[`DensityMatrix.hasSum_inner_partialTrace₁_apply`]),
+and $`\rho^{(2)}` is symmetric.
+
+[qm-s-tc]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#sctn:hall-trace-class
+[qm-s-dm]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#sctn:hall-density-matrices
+[qm-s-pt]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#sctn:hall-partial-trace
+
 # Where to look
 %%%
 tag := "qm-files"
 %%%
 
-Chapter 11 is formalised in `Hilbert6/QM/Hall/DensityMatrix/`, in eight files, by topic, and in
-two general files outside it. Each entry links to the API documentation of a representative
+Chapter 11 is formalised in `Hilbert6/QM/Hall/DensityMatrix/`, in ten files, by topic, and in
+three general files outside it. Each entry links to the API documentation of a representative
 declaration, from which the rest of the file can be browsed.
 
 * `ExpectationFamily.lean`: families of expectation values, vector states, pure and mixed states,
@@ -834,9 +969,16 @@ declaration, from which the rest of the file can be browsed.
   {apiDocs Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_mul_uncertainty_ge_of_semiexponentiated}[`HallDensityMatrix.uncertainty_mul_uncertainty_ge_of_semiexponentiated`].
 * `Composite.lean`: transport, Axioms 9 and 10, reduced states and the reduced dynamics,
   {apiDocs Hilbert6.QM.Hall.DensityMatrix.HallComposite}[`HallComposite`].
+* `DensityMatrix.lean`: density matrices, the state of a density matrix, the density matrix of a
+  state and Hall's Theorem 19.9,
+  {apiDocs Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.equivDensityMatrix}[`ExpectationFamily.equivDensityMatrix`].
+* `PartialTrace.lean`: the partial trace and Hall's Theorem 19.13 in density-matrix form,
+  {apiDocs Hilbert6.DensityMatrix.eq_partialTrace₁_iff}[`DensityMatrix.eq_partialTrace₁_iff`].
 
-The two general files are independent of quantum mechanics:
+The three general files are independent of quantum mechanics:
 
+* `Hilbert6/Operators/TraceClass.lean`: the trace, trace-class operators, the polar decomposition
+  and Hall's Proposition 19.3, {apiDocs Hilbert6.hall_19_3}[`hall_19_3`].
 * `Hilbert6/Analysis/HilbertTensor.lean`: the Hilbert tensor product, tensor products of bounded
   operators and of unitaries, and Hall's Lemma 19.14,
   {apiDocs Hilbert6.HilbertTensor.map}[`HilbertTensor.map`].

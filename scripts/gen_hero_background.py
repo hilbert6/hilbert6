@@ -429,6 +429,53 @@ def card_uncertainty() -> list[str]:
     return body
 
 
+def card_trace_class() -> list[str]:
+    """An operator as an infinite matrix (cool grid fading to the lower right), with its diagonal
+    entries (warm) whose sum is the trace."""
+    body = []
+    n, step, ox, oy = 7, 15.0, 78, 22
+    grid = []
+    for i in range(n):
+        for j in range(n):
+            if i != j:
+                grid.append(dot(ox + j * step, oy + i * step, 1.6, op=max(0.15, 0.6 - 0.07 * (i + j))))
+    body.append(g("a2", grid))
+    diag = [dot(ox + k * step, oy + k * step, 3.4 - 0.25 * k, op=1.0 - 0.1 * k) for k in range(n)]
+    body.append(g("a1", diag + [path(poly([(ox - 6, oy - 6), (ox + n * step, oy + n * step)]),
+                                     w=1.0, op=0.35, dash="3 4")]))
+    body.append(path(poly([(ox - 12, oy - 8), (ox - 16, oy - 8), (ox - 16, oy + n * step - 6),
+                           (ox - 12, oy + n * step - 6)]), w=1.3, op=0.7))
+    body.append(path(poly([(ox + n * step - 4, oy - 8), (ox + n * step, oy - 8),
+                           (ox + n * step, oy + n * step - 6), (ox + n * step - 4, oy + n * step - 6)]),
+                     w=1.3, op=0.7))
+    return body
+
+
+def card_partial_trace() -> list[str]:
+    """A density matrix on a composite system as a block matrix (left), whose diagonal blocks
+    (warm) add up to the smaller reduced matrix (right, cool)."""
+    body = []
+    ox, oy, cell = 36, 36, 22.0
+    for bi in range(3):
+        for bj in range(3):
+            x, y = ox + bj * cell * 1.0, oy + bi * cell * 1.0
+            on = bi == bj
+            body.append(path(poly([(x, y), (x + cell, y), (x + cell, y + cell), (x, y + cell)],
+                                  closed=True), w=1.0, op=0.8 if on else 0.35,
+                             fill=0.25 if on else 0.04))
+    body.append(g("a1", [path(poly([(ox + k * cell + 4, oy + k * cell + 4),
+                                    (ox + (k + 1) * cell - 4, oy + k * cell + 4),
+                                    (ox + (k + 1) * cell - 4, oy + (k + 1) * cell - 4),
+                                    (ox + k * cell + 4, oy + (k + 1) * cell - 4)], closed=True),
+                              w=1.4, fill=0.3) for k in range(3)]))
+    body.append(arrow(ox + 3 * cell + 14, oy + 1.5 * cell, ox + 3 * cell + 52, oy + 1.5 * cell,
+                      w=1.5, head=6))
+    rx, ry, rc = ox + 3 * cell + 64, oy + 1.5 * cell - 17, 34.0
+    body.append(g("a2", [path(poly([(rx, ry), (rx + rc, ry), (rx + rc, ry + rc), (rx, ry + rc)],
+                                   closed=True), w=1.6, fill=0.25)]))
+    return body
+
+
 CARD_DRAWINGS = {
     "gns": (card_gns, "A vector and its cyclic orbit"),
     "spectral-bounded": (card_bounded, "A bounded spectrum with spectral projections"),
@@ -447,6 +494,8 @@ CARD_DRAWINGS = {
                                   "A Killing horizon with its bifurcation point and Killing orbits"),
     "density-matrix": (card_density, "Pure states on the Bloch sphere and a mixed state inside"),
     "uncertainty": (card_uncertainty, "An uncertainty ellipse above the bound Δx Δp = 1/2"),
+    "trace-class": (card_trace_class, "The diagonal of an infinite matrix, whose sum is the trace"),
+    "partial-trace": (card_partial_trace, "A block matrix reduced to its partial trace"),
 }
 
 

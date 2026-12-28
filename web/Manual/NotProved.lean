@@ -145,16 +145,13 @@ tag := "not-proved-curved"
 tag := "not-proved-qm"
 %%%
 
-* _States are density matrices._ Hall's Proposition 19.8 and Theorem 19.9 identify each family of
-  expectation values with a unique density matrix $`\rho` through
-  $`\Phi(A) = \operatorname{trace}(\rho A)`. Mathlib has no trace-class operators, and the library
-  states the axioms for families of expectation values without the identification
-  ([quantum mechanics chapter](The-quantum-mechanics-axioms/#hilbert6-reference-manual--The-quantum-mechanics-axioms--Design--States-are-families-of-expectation-values)).
-  Hall's characterisations of pure states as extreme points and as the density matrices with
-  $`\rho^2 = \rho`, and the density-matrix form of Theorem 19.13, the partial trace, wait on the
-  same theory.
+* _Pure states as density matrices._ Hall's characterisations of pure states as the extreme points
+  of the convex set of states and as the density matrices with $`\rho^2 = \rho` are not formalised;
+  the library proves that the density matrix of a vector state is $`|\psi\rangle\langle\psi|`
+  ({ref "qm-density-matrices"}[quantum mechanics chapter]).
 * _Product states._ The product $`\Phi_1 \otimes \Phi_2` of two states, as a state on all of
-  $`\mathcal{B}(H_1 \mathbin{\hat\otimes} H_2)`, needs density matrices; the theorem on the reduced
+  $`\mathcal{B}(H_1 \mathbin{\hat\otimes} H_2)`, needs the tensor product $`\rho_1 \otimes \rho_2` of density matrices, which is not defined;
+  the theorem on the reduced
   states of a product state takes the product property as a hypothesis
   ([quantum mechanics chapter](The-quantum-mechanics-axioms/#hilbert6-reference-manual--The-quantum-mechanics-axioms--Main-definitions-and-theorems--Reduced-states)).
 * _Tensor products of $`L^2` spaces._ Hall's Proposition 19.12,

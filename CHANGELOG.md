@@ -62,6 +62,9 @@ The first release, 1.0, is in preparation.
   basis formulas (19.6) and (19.7). Its declarations are proved in Lean, with no `sorry`, in
   `Hilbert6/QM/Hall/DensityMatrix/PartialTrace.lean`, and the state-form Theorem 19.13 in
   `Composite.lean` points to the density-matrix form.
+  The reference manual's quantum mechanics chapter covers Sections 11.5 to 11.7, and the landing
+  page's Quantum mechanics tab has cards for density matrices with the partial trace and for
+  trace-class operators.
 - Chapter 11 has a section "Density Matrices" (Hall, Section 19.3): density matrices, the state
   of a density matrix (Proposition 19.8), the density matrix of a state and the correspondence of
   Theorem 19.9, Proposition 19.10 in trace form, and the Born rule as a trace. Its declarations
