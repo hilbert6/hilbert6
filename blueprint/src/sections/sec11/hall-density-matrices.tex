@@ -33,6 +33,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     Two density matrices with the same operator are equal.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-19.7}
     The two remaining components are proofs of propositions, so they agree by proof irrelevance (structure extensionality, \texttt{@[ext]}).
 \end{proof}
@@ -45,6 +46,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     Let $\rho \in \mathcal{D}(\mathbf{H})$. Then $\rho$ is trace class and $\operatorname{tr}(\rho) = 1$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:trace-class-of-nonneg, lmm:trace-eq-of-nonneg}
     Since $\rho \ge 0$ and $\operatorname{tr}^+(\rho) = 1 < \infty$, $\rho$ is trace class by Lemma~\ref{lmm:trace-class-of-nonneg}, and $\operatorname{tr}(\rho) = \texttt{ENNReal.toReal}\, 1 = 1$ by Lemma~\ref{lmm:trace-eq-of-nonneg} (\texttt{ENNReal.toReal\_one}).
 \end{proof}
@@ -61,6 +63,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     In particular, for $\rho \in \mathcal{D}(\mathbf{H})$ the sum is $1$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:trace-nonneg-eq-tsum, lmm:hs-sum-finite-summable}
     By Lemma~\ref{lmm:trace-nonneg-eq-tsum}, $\sum_j \left\| \sqrt{\rho}\, e_j \right\|_e^2 = \operatorname{tr}^+(\rho) < \infty$ in $[0, \infty]$; Lemma~\ref{lmm:hs-sum-finite-summable} gives summability in $\mathbb{R}$ and the real sum. For a density matrix $\operatorname{tr}^+(\rho) = 1$ (\texttt{ENNReal.toReal\_one}).
 \end{proof}
@@ -75,6 +78,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     For all $\phi, \psi \in \mathbf{H}$, $\operatorname{tr}(|\phi\rangle\langle\psi|) = \left< \psi, \phi \right>$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-trace}
     With $\{b_w\}$ the basis of Definition~\ref{def:hall-trace}, the $w$-th term is $\left< b_w, \left< \psi, b_w \right> \phi \right> = \left< \psi, b_w \right> \left< b_w, \phi \right>$ (\texttt{InnerProductSpace.rankOne\_apply}, \texttt{inner\_smul\_right}), and the sum of these terms is $\left< \psi, \phi \right>$ by Parseval's identity (\texttt{HilbertBasis.tsum\_inner\_mul\_inner}).
 \end{proof}
@@ -90,6 +94,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:trace-rank-one, def:adjoint-bounded}
     $T\,|\phi\rangle\langle\psi| = |T\phi\rangle\langle\psi|$ (\texttt{InnerProductSpace.comp\_rankOne}) and $|\phi\rangle\langle\psi|\,T = |\phi\rangle\langle T^*\psi|$ (\texttt{InnerProductSpace.rankOne\_comp}). By Lemma~\ref{lmm:trace-rank-one} the traces are $\left< \psi, T\phi \right>$ and $\left< T^*\psi, \phi \right> = \left< \psi, T\phi \right>$ (\texttt{ContinuousLinearMap.adjoint\_inner\_left}).
 \end{proof}
@@ -108,6 +113,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     so in particular $\operatorname{tr}(\rho(A + B)) = \operatorname{tr}(\rho A) + \operatorname{tr}(\rho B)$ and $\operatorname{tr}(\rho(cA)) = c\operatorname{tr}(\rho A)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:density-matrix-trace-one, crllr:trace-class-ideal, lmm:trace-mul-comm}
     $\rho$ is trace class (Lemma~\ref{lmm:density-matrix-trace-one}), so $\rho A$ and $A\rho$ are trace class by Corollary~\ref{crllr:trace-class-ideal}, with $\operatorname{tr}(\rho A) = \operatorname{tr}(A\rho)$ by Lemma~\ref{lmm:trace-mul-comm}. Since $\rho(cA + B) = c\,\rho A + \rho B$ (\texttt{ContinuousLinearMap.comp\_add}, \texttt{ContinuousLinearMap.comp\_smul}), the linearity formula of Corollary~\ref{crllr:trace-class-ideal} for the trace-class operators $\rho A$ and $\rho B$ gives the displayed identity; the two special cases take $c = 1$, and $B = 0$ with $\rho 0 = 0$ and $\operatorname{tr}(0) = 0$.
 \end{proof}
@@ -123,6 +129,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:sqrt-inner-eq-norm-sq, lmm:sqrt-finite-trace-hs, lmm:hs-sum-comp-right, lmm:trace-hs-factorisation, lmm:hs-pairing-swap}
     Let $X = \sqrt{\rho}$ and $Y = \sqrt{\rho}A$. Since $\sqrt{\rho}^* = \sqrt{\rho}$ and $\sqrt{\rho}\sqrt{\rho} = \rho$ (Lemma~\ref{lmm:sqrt-inner-eq-norm-sq}), $\rho A = X^*Y$. $X$ has finite Hilbert--Schmidt sum in $\{e_j\}$ by Lemma~\ref{lmm:sqrt-finite-trace-hs}, and so has $Y$ by Lemma~\ref{lmm:hs-sum-comp-right}. Lemma~\ref{lmm:trace-hs-factorisation} gives $\operatorname{tr}(\rho A) = \sum_j \left< X e_j, Y e_j \right>$, and Lemma~\ref{lmm:hs-pairing-swap} with $\{f_k\} = \{e_j\}$ turns this into $\sum_j \left< Y^* e_j, X^* e_j \right> = \sum_j \left< A^*\sqrt{\rho}\, e_j, \sqrt{\rho}\, e_j \right> = \sum_j \left< \sqrt{\rho}\, e_j, A\sqrt{\rho}\, e_j \right>$ (\texttt{ContinuousLinearMap.adjoint\_comp}, \texttt{ContinuousLinearMap.adjoint\_inner\_left}).
 \end{proof}
@@ -147,6 +154,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     Let $\rho \in \mathcal{D}(\mathbf{H})$. Then $\operatorname{tr}(\rho\mathbf{1}) = 1$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:density-matrix-trace-one}
     $\rho\mathbf{1} = \rho$ (\texttt{ContinuousLinearMap.comp\_id}), and $\operatorname{tr}(\rho) = 1$ by Lemma~\ref{lmm:density-matrix-trace-one}.
 \end{proof}
@@ -159,6 +167,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     Let $\rho \in \mathcal{D}(\mathbf{H})$ and $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$. Then $\operatorname{tr}(\rho A)$ is real and non-negative, that is, $0 \le \operatorname{tr}(\rho A)$ in the order of \texttt{ComplexOrder}.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:trace-density-mul-sqrt}
     By Lemma~\ref{lmm:trace-density-mul-sqrt}, $\operatorname{tr}(\rho A) = \sum_j \left< \sqrt{\rho}\, e_j, A\sqrt{\rho}\, e_j \right>$ for any Hilbert basis $\{e_j\}$ (for instance that of \texttt{exists\_hilbertBasis}). Each term is $\ge 0$ in \texttt{ComplexOrder} (\texttt{ContinuousLinearMap.IsPositive.inner\_nonneg\_right}, with $A \ge 0$ read through \texttt{ContinuousLinearMap.nonneg\_iff\_isPositive}), and an unconditional sum of non-negative terms is non-negative (\texttt{tsum\_nonneg}, with \texttt{Complex.orderClosedTopology}).
 \end{proof}
@@ -171,6 +180,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     For every $B \in \mathcal{B}(\mathbf{H})$ and $x \in \mathbf{H}$, $\lvert \left< x, Bx \right> \rvert \le \left\| B \right\| \left\| x \right\|^2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:bounded-operator-notation}
     $\lvert \left< x, Bx \right> \rvert \le \left\| x \right\| \left\| Bx \right\| \le \left\| x \right\| \left\| B \right\| \left\| x \right\|$ (\texttt{norm\_inner\_le\_norm}, \texttt{ContinuousLinearMap.le\_opNorm}, \texttt{mul\_le\_mul\_of\_nonneg\_left}); rearrange (\texttt{sq}, \texttt{mul\_comm}).
 \end{proof}
@@ -183,6 +193,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     Let $\rho \in \mathcal{D}(\mathbf{H})$, and let $A_n, A \in \mathcal{B}(\mathbf{H})$ with $A_n\chi \to A\chi$ for every $\chi \in \mathbf{H}$. Then $\operatorname{tr}(\rho A_n) \to \operatorname{tr}(\rho A)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:trace-density-mul-sqrt, lmm:strong-convergence-bounded, lmm:inner-apply-self-le, lmm:sqrt-finite-trace-hs, prpstn:continuity-of-norm-and-inner-product}
     Fix a Hilbert basis $\{e_j\}$ and rewrite both sides by Lemma~\ref{lmm:trace-density-mul-sqrt}. By Lemma~\ref{lmm:strong-convergence-bounded} there is $C$ with $\left\| A_n \right\| \le C$ for all $n$, so each term satisfies $\lvert \left< \sqrt{\rho}\, e_j, A_n\sqrt{\rho}\, e_j \right> \rvert \le C \left\| \sqrt{\rho}\, e_j \right\|^2$ (Lemma~\ref{lmm:inner-apply-self-le} with $x = \sqrt{\rho}\, e_j$, and $\left\| A_n \right\| \le C$), a majorant summable by Lemma~\ref{lmm:sqrt-finite-trace-hs} (\texttt{Summable.mul\_left}). Each term converges, $\left< \sqrt{\rho}\, e_j, A_n\sqrt{\rho}\, e_j \right> \to \left< \sqrt{\rho}\, e_j, A\sqrt{\rho}\, e_j \right>$ (\texttt{Filter.Tendsto.inner} with \texttt{tendsto\_const\_nhds}). Dominated convergence for sums (\texttt{tendsto\_tsum\_of\_dominated\_convergence}) gives the claim.
 \end{proof}
@@ -195,6 +206,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     Let $\mathbf{H}$ be separable and $\rho \in \mathcal{D}(\mathbf{H})$. Then $A \mapsto \operatorname{tr}(\rho A) = \operatorname{tr}(A\rho)$ is a family of expectation values.
 \end{proposition}
 \begin{proof}
+    \leanok
     \uses{lmm:density-trace-mul, lmm:density-state-map-one, lmm:density-state-nonneg, lmm:density-state-tendsto}
     Linearity and $\operatorname{tr}(\rho A) = \operatorname{tr}(A\rho)$ are Lemma~\ref{lmm:density-trace-mul}; conditions 1, 2 and 3 of Definition~\ref{def:hall-19.6} are Lemmas~\ref{lmm:density-state-map-one}, \ref{lmm:density-state-nonneg} and~\ref{lmm:density-state-tendsto}.
 \end{proof}
@@ -207,6 +219,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     Let $\mathbf{H}$ be separable and $\rho \in \mathcal{D}(\mathbf{H})$. For all $\phi, \psi \in \mathbf{H}$, $\Phi_\rho(|\phi\rangle\langle\psi|) = \left< \psi, \rho\phi \right>$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:density-matrix-state, lmm:trace-mul-rank-one}
     $\Phi_\rho(|\phi\rangle\langle\psi|) = \operatorname{tr}(\rho\,|\phi\rangle\langle\psi|)$ by Definition~\ref{def:density-matrix-state}, which is $\left< \psi, \rho\phi \right>$ by Lemma~\ref{lmm:trace-mul-rank-one}.
 \end{proof}
@@ -219,6 +232,7 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
     Let $\mathbf{H}$ be separable and $\rho, \sigma \in \mathcal{D}(\mathbf{H})$ with $\Phi_\rho = \Phi_\sigma$. Then $\rho = \sigma$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:density-state-rank-one, lmm:density-matrix-ext}
     For all $\phi, \psi$, Lemma~\ref{lmm:density-state-rank-one} gives $\left< \psi, \rho\phi \right> = \Phi_\rho(|\phi\rangle\langle\psi|) = \Phi_\sigma(|\phi\rangle\langle\psi|) = \left< \psi, \sigma\phi \right>$. Hence $\rho\phi = \sigma\phi$ for every $\phi$ (\texttt{ext\_inner\_left}), so the operators agree (\texttt{ContinuousLinearMap.ext}), and $\rho = \sigma$ by Lemma~\ref{lmm:density-matrix-ext}.
 \end{proof}
@@ -234,6 +248,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\{v_i\}_{i \in \iota}$ be an orthonormal family in an inner product space and $i \ne j$. Then $\left\| v_i - v_j \right\|^2 = 2$, and so $1 \le \left\| v_i - v_j \right\|$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:inner-product, def:induced-norm}
     $\left\| v_i - v_j \right\|^2 = \left\| v_i \right\|^2 - 2\operatorname{Re}\left< v_i, v_j \right> + \left\| v_j \right\|^2 = 1 - 0 + 1$ (\texttt{norm\_sub\_sq}, \texttt{Orthonormal.norm\_eq\_one}, \texttt{Orthonormal.inner\_eq\_zero}). A non-negative real number whose square is $2 \ge 1$ is at least $1$ (\texttt{one\_le\_sq\_iff\_one\_le\_abs}, or \texttt{nlinarith} with \texttt{norm\_nonneg}).
 \end{proof}
@@ -246,6 +261,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\{v_i\}_{i \in \iota}$ be an orthonormal family in a separable inner product space. Then $\iota$ is countable. In particular, every Hilbert basis of a separable Hilbert space has a countable index type.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:orthonormal-dist}
     The open balls $B(v_i, \tfrac12)$ are open (\texttt{Metric.isOpen\_ball}) and non-empty (\texttt{Metric.nonempty\_ball}), and for $i \ne j$ they are disjoint by Lemma~\ref{lmm:orthonormal-dist}, since $\tfrac12 + \tfrac12 \le \operatorname{dist}(v_i, v_j)$ (\texttt{Metric.ball\_disjoint\_ball}, \texttt{dist\_eq\_norm}). In a separable space a pairwise disjoint family of non-empty open sets has countable index (\texttt{Pairwise.countable\_of\_isOpen\_disjoint}). A Hilbert basis is orthonormal (\texttt{HilbertBasis.orthonormal}).
 \end{proof}
@@ -262,6 +278,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     converges (\texttt{HasSum}). For $A = \mathbf{1}$, $\sum_j \Phi(|e_j\rangle\langle e_j|) = 1$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:orthonormal-countable, lmm:hilbert-basis-partial-sums, def:hall-19.6}
     The index set $\iota$ is countable by Lemma~\ref{lmm:orthonormal-countable}, since $\mathbf{H}$ is separable. A \texttt{HasSum} is convergence of the partial sums along the finite subsets of $\iota$ (\texttt{Filter.atTop} on \texttt{Finset} $\iota$), a countably generated filter since $\iota$ is countable (\texttt{Filter.atTop.isCountablyGenerated}), so it suffices to check convergence along every sequence $s_n \to \infty$ of finite sets (\texttt{tendsto\_iff\_seq\_tendsto}). By linearity the partial sum over $s_n$ is $\Phi(T_n)$ with $T_n = \sum_{j \in s_n} |e_j\rangle\langle e_j|\,A$ (\texttt{map\_sum}), and $T_n\chi = P_{s_n}(A\chi)$ (\texttt{ContinuousLinearMap.sum\_apply}, \texttt{ContinuousLinearMap.comp\_apply}), which tends to $A\chi$ for every $\chi$ by Lemma~\ref{lmm:hilbert-basis-partial-sums} applied to $A\chi$. Condition 3 of Definition~\ref{def:hall-19.6} gives $\Phi(T_n) \to \Phi(A)$. This is the argument of Theorem~\ref{thrm:reduced-state-basis-sum}. The case $A = \mathbf{1}$ uses \texttt{ContinuousLinearMap.comp\_id} and condition 1.
 \end{proof}
@@ -274,6 +291,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\mathbf{H}$ be separable and $\Phi, \Psi \in \mathcal{S}(\mathbf{H})$ with $\Phi(|\phi\rangle\langle\psi|) = \Psi(|\phi\rangle\langle\psi|)$ for all $\phi, \psi \in \mathbf{H}$. Then $\Phi = \Psi$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:orthonormal-countable, lmm:state-basis-sum, def:adjoint-bounded}
     Take a Hilbert basis $\{e_j\}_{j \in \iota}$ (\texttt{exists\_hilbertBasis}); $\iota$ is countable by Lemma~\ref{lmm:orthonormal-countable}. For $A \in \mathcal{B}(\mathbf{H})$, $|e_j\rangle\langle e_j|\,A = |e_j\rangle\langle A^*e_j|$ is rank-one (\texttt{InnerProductSpace.rankOne\_comp}), so the families $j \mapsto \Phi(|e_j\rangle\langle e_j|A)$ and $j \mapsto \Psi(|e_j\rangle\langle e_j|A)$ coincide. By Lemma~\ref{lmm:state-basis-sum} their sums are $\Phi(A)$ and $\Psi(A)$, which therefore agree (\texttt{HasSum.unique}); conclude with the extensionality of states (Definition~\ref{def:hall-19.6}).
 \end{proof}
@@ -288,6 +306,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. There is $C \ge 0$ with $\lvert \Phi(A) \rvert \le C \left\| A \right\|$ for every $A \in \mathcal{B}(\mathbf{H})$. Hence $\Phi$ is the underlying map of a continuous linear functional $\Phi^c : \mathcal{B}(\mathbf{H}) \to \mathbb{C}$, $\Phi^c(A) = \Phi(A)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-19.6}
     By condition 2 of Definition~\ref{def:hall-19.6}, the linear map $\Phi$ sends $0 \le A$ to $0 \le \Phi(A)$, so it is a positive linear map (\texttt{PositiveLinearMap.mk₀}) on the C*-algebra $\mathcal{B}(\mathbf{H})$ with its Loewner order (a \texttt{StarOrderedRing}, \texttt{ContinuousLinearMap.instStarOrderedRing}). Positive maps between C*-algebras are bounded (\texttt{PositiveLinearMap.exists\_norm\_apply\_le}), and \texttt{PositiveLinearMap.toContinuousLinearMap} gives $\Phi^c$. (By \texttt{PositiveContinuousLinearMap.ofReal\_opNorm\_eq\_map\_one}, in fact $\left\| \Phi^c \right\| = \Phi(\mathbf{1}) = 1$; only some bound is needed below.)
 \end{proof}
@@ -303,6 +322,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:state-norm-le}
     Take $\Phi^c$ from Lemma~\ref{lmm:state-norm-le}. The flip of \texttt{InnerProductSpace.rankOne} $\mathbb{C}$ is a continuous map $\psi \mapsto (\phi \mapsto |\phi\rangle\langle\psi|)$, conjugate-linear in $\psi$ and linear in $\phi$ (\texttt{ContinuousLinearMap.flip}). Post-composing its values with $\Phi^c$ gives $L_\Phi = (\texttt{ContinuousLinearMap.compL}\ \mathbb{C}\ \mathbf{H}\ \mathcal{B}(\mathbf{H})\ \mathbb{C}\ \Phi^c) \circ (\texttt{rankOne}\ \mathbb{C}).\texttt{flip}$, and its values are $\Phi^c(|\phi\rangle\langle\psi|) = \Phi(|\phi\rangle\langle\psi|)$ (\texttt{ContinuousLinearMap.comp\_apply}, \texttt{ContinuousLinearMap.flip\_apply}).
 \end{proof}
@@ -318,6 +338,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:state-sesquilinear-form, def:adjoint-bounded}
     Take $L_\Phi$ from Lemma~\ref{lmm:state-sesquilinear-form} and let $L_\Phi^\sharp = \texttt{InnerProductSpace.continuousLinearMapOfBilin}\ L_\Phi$, Hall's Proposition~A.63, so that $\left< L_\Phi^\sharp\psi, \phi \right> = L_\Phi\,\psi\,\phi$ (\texttt{InnerProductSpace.continuousLinearMapOfBilin\_apply}). Put $\rho = (L_\Phi^\sharp)^*$; then $\left< \psi, \rho\phi \right> = \left< L_\Phi^\sharp\psi, \phi \right> = \Phi(|\phi\rangle\langle\psi|)$ (\texttt{ContinuousLinearMap.adjoint\_inner\_right}).
 \end{proof}
@@ -330,6 +351,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\rho, \sigma \in \mathcal{B}(\mathbf{H})$ with $\left< \psi, \rho\phi \right> = \left< \psi, \sigma\phi \right>$ for all $\phi, \psi \in \mathbf{H}$. Then $\rho = \sigma$. In particular the operator of Lemma~\ref{lmm:state-operator-exists} is unique.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:inner-product}
     For each $\phi$, $\rho\phi = \sigma\phi$ by \texttt{ext\_inner\_left}; conclude with \texttt{ContinuousLinearMap.ext}.
 \end{proof}
@@ -342,6 +364,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\mathbf{H}$ be separable, $\Phi \in \mathcal{S}(\mathbf{H})$, and let $\rho \in \mathcal{B}(\mathbf{H})$ satisfy $\left< \psi, \rho\phi \right> = \Phi(|\phi\rangle\langle\psi|)$ for all $\phi, \psi$. Then $\rho \ge 0$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-19.6, def:non-negative-operator}
     For every $\phi$, $|\phi\rangle\langle\phi| \ge 0$ (\texttt{InnerProductSpace.isPositive\_rankOne\_self}, \texttt{ContinuousLinearMap.nonneg\_iff\_isPositive}), so $\left< \phi, \rho\phi \right> = \Phi(|\phi\rangle\langle\phi|)$ is real and non-negative by condition 2 of Definition~\ref{def:hall-19.6} (\texttt{Complex.nonneg\_iff}). Hence $\left< \rho\phi, \phi \right> = \overline{\left< \phi, \rho\phi \right>}$ (\texttt{inner\_conj\_symm}) is the same real non-negative number, which is the criterion \texttt{ContinuousLinearMap.isPositive\_iff\_complex}.
 \end{proof}
@@ -357,6 +380,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:orthonormal-countable, lmm:state-basis-sum, def:hall-19.6}
     The index set $\iota$ is countable by Lemma~\ref{lmm:orthonormal-countable}, since $\mathbf{H}$ is separable. By Lemma~\ref{lmm:state-basis-sum} with $A = \mathbf{1}$, $\sum_j \Phi(|e_j\rangle\langle e_j|) = 1$ as a \texttt{HasSum}, so the real parts have sum $1$ (\texttt{Complex.hasSum\_re}). Each real part is non-negative, since $|e_j\rangle\langle e_j| \ge 0$ (\texttt{InnerProductSpace.isPositive\_rankOne\_self}) and condition 2 of Definition~\ref{def:hall-19.6} gives $0 \le \Phi(|e_j\rangle\langle e_j|)$ (\texttt{Complex.nonneg\_iff}). Hence $\sum_j \texttt{ENNReal.ofReal}(\operatorname{Re}\Phi(|e_j\rangle\langle e_j|)) = \texttt{ENNReal.ofReal}\, 1 = 1$ (\texttt{ENNReal.ofReal\_tsum\_of\_nonneg}, \texttt{HasSum.summable}, \texttt{HasSum.tsum\_eq}, \texttt{ENNReal.ofReal\_one}). This is Hall's computation $\lim_N \Phi(|e_1\rangle\langle e_1| + \dots + |e_N\rangle\langle e_N|) = \Phi(I) = 1$.
 \end{proof}
@@ -369,6 +393,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\mathbf{H}$ be separable, $\Phi \in \mathcal{S}(\mathbf{H})$, and let $\rho \in \mathcal{B}(\mathbf{H})$ satisfy $\left< \psi, \rho\phi \right> = \Phi(|\phi\rangle\langle\psi|)$ for all $\phi, \psi$. Then $\operatorname{tr}^+(\rho) = 1$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:state-operator-nonneg, lmm:orthonormal-countable, lmm:state-basis-projections-sum, lmm:trace-nonneg-eq-tsum}
     Take a Hilbert basis $\{e_j\}_{j \in \iota}$ (\texttt{exists\_hilbertBasis}), with $\iota$ countable by Lemma~\ref{lmm:orthonormal-countable}. Since $\rho \ge 0$ (Lemma~\ref{lmm:state-operator-nonneg}), Lemma~\ref{lmm:trace-nonneg-eq-tsum} gives $\operatorname{tr}^+(\rho) = \sum_j \texttt{ENNReal.ofReal}(\operatorname{Re}\left< e_j, \rho e_j \right>)$. Rewrite each term with $\left< e_j, \rho e_j \right> = \Phi(|e_j\rangle\langle e_j|)$ and apply Lemma~\ref{lmm:state-basis-projections-sum}.
 \end{proof}
@@ -389,6 +414,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. For all $\phi, \psi \in \mathbf{H}$, $\left< \psi, \rho_\Phi\phi \right> = \Phi(|\phi\rangle\langle\psi|)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:state-density-matrix, lmm:state-operator-exists}
     This is the identity established in the proof of Lemma~\ref{lmm:state-operator-exists} for the operator $(L_\Phi^\sharp)^*$ of Definition~\ref{def:state-density-matrix}.
 \end{proof}
@@ -403,6 +429,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. Then $\Phi_{\rho_\Phi} = \Phi$, that is, $\Phi(A) = \operatorname{tr}(\rho_\Phi A)$ for every $A \in \mathcal{B}(\mathbf{H})$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:state-ext-rank-one, lmm:density-state-rank-one, lmm:state-density-matrix-inner}
     By Lemma~\ref{lmm:state-ext-rank-one} it suffices to compare values on rank-one operators. By Lemmas~\ref{lmm:density-state-rank-one} and~\ref{lmm:state-density-matrix-inner}, $\Phi_{\rho_\Phi}(|\phi\rangle\langle\psi|) = \left< \psi, \rho_\Phi\phi \right> = \Phi(|\phi\rangle\langle\psi|)$.
 \end{proof}
@@ -415,6 +442,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\mathbf{H}$ be separable and $\rho \in \mathcal{D}(\mathbf{H})$. Then $\rho_{\Phi_\rho} = \rho$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:state-density-matrix-inner, lmm:density-state-rank-one, lmm:state-operator-unique, lmm:density-matrix-ext}
     For all $\phi, \psi$, $\left< \psi, \rho_{\Phi_\rho}\phi \right> = \Phi_\rho(|\phi\rangle\langle\psi|) = \left< \psi, \rho\phi \right>$ by Lemmas~\ref{lmm:state-density-matrix-inner} and~\ref{lmm:density-state-rank-one}. So the operators agree (Lemma~\ref{lmm:state-operator-unique}), and Lemma~\ref{lmm:density-matrix-ext} gives the claim.
 \end{proof}
@@ -439,6 +467,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\mathbf{H}$ be separable. For every family of expectation values $\Phi \in \mathcal{S}(\mathbf{H})$ there is a unique density matrix $\rho \in \mathcal{D}(\mathbf{H})$ such that $\Phi(A) = \operatorname{tr}(\rho A)$ for all $A \in \mathcal{B}(\mathbf{H})$.
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:density-state-of-state, lmm:density-state-injective, def:density-matrix-state}
     Existence: $\rho_\Phi$, by Lemma~\ref{lmm:density-state-of-state}. Uniqueness: if $\Phi(A) = \operatorname{tr}(\sigma A)$ for all $A$, then $\Phi_\sigma = \Phi = \Phi_{\rho_\Phi}$ (Definition~\ref{def:density-matrix-state} and the extensionality of states, Definition~\ref{def:hall-19.6}), so $\sigma = \rho_\Phi$ by Lemma~\ref{lmm:density-state-injective}.
 \end{proof}
@@ -453,6 +482,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     Let $\mathbf{H}$ be separable and $\psi \in \mathbf{H}$ a unit vector. Then the operator of $\rho_{\Phi_\psi}$, the density matrix of the vector state $\Phi_\psi$ (Definition~\ref{def:hall-vector-state}), is $|\psi\rangle\langle\psi|$.
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{lmm:state-density-matrix-inner, def:hall-vector-state}
     For all $\phi, \chi$, Lemma~\ref{lmm:state-density-matrix-inner} gives $\left< \chi, \rho_{\Phi_\psi}\phi \right> = \Phi_\psi(|\phi\rangle\langle\chi|) = \left< \psi, \left< \chi, \psi \right> \phi \right> = \left< \chi, \psi \right> \left< \psi, \phi \right>$ (\texttt{InnerProductSpace.rankOne\_apply}, \texttt{inner\_smul\_right}), and $\left< \chi, |\psi\rangle\langle\psi|\phi \right> = \left< \chi, \left< \psi, \phi \right> \psi \right>$ is the same number (\texttt{mul\_comm}). Conclude with \texttt{ext\_inner\_left} and \texttt{ContinuousLinearMap.ext}.
 \end{proof}
@@ -468,6 +498,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     \end{enumerate}
 \end{proposition}
 \begin{proof}
+    \leanok
     \uses{lmm:trace-mul-rank-one, crllr:vector-state-density-matrix, lmm:density-state-of-state, prpstn:hall-19.10}
     Point~1 is Lemma~\ref{lmm:trace-mul-rank-one} with $T = A$ and $\phi = \psi$. Point~2: $\Phi_\psi \in \mathcal{S}(\mathbf{H})$ by Proposition~\ref{prpstn:hall-19.10}; the operator of $\rho_{\Phi_\psi}$ is $|\psi\rangle\langle\psi|$ by Corollary~\ref{crllr:vector-state-density-matrix}, and its state is $\Phi_\psi$ by Lemma~\ref{lmm:density-state-of-state}.
 \end{proof}
@@ -488,6 +519,7 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
     This is Hall's form of Axiom~6, $\mu^A_\rho(E) = \operatorname{trace}(\rho\, 1_E(A))$, with $\mu^A(E) = 1_E(A)$.
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{def:hall-axiom-6, lmm:hall-19.6-projection, def:density-matrix-state, lmm:density-state-of-state}
     Point~1: Axiom~6 (Definition~\ref{def:hall-axiom-6}) for the state $\Phi_\rho$ gives $S.\mu^A_{\Phi_\rho}(E) = \texttt{ENNReal.ofReal}(\operatorname{Re}\Phi_\rho(\mu^A(E)))$, and $\Phi_\rho(\mu^A(E)) = \operatorname{tr}(\rho\,\mu^A(E))$ by Definition~\ref{def:density-matrix-state}; it is real and in $[0, 1]$ by Lemma~\ref{lmm:hall-19.6-projection}. Point~2 is point~1 for $\rho = \rho_\Phi$, since $\Phi_{\rho_\Phi} = \Phi$ (Lemma~\ref{lmm:density-state-of-state}).
 \end{proof}
