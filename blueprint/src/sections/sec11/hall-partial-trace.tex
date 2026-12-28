@@ -7,7 +7,9 @@ Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ a
 
 \begin{definition}[The Partial Trace]
     \label{def:hall-partial-trace}
+    \lean{Hilbert6.DensityMatrix.partialTrace₁, Hilbert6.DensityMatrix.partialTrace₂}
     \uses{def:hall-19.7, def:density-matrix-state, def:state-density-matrix, lmm:hall-reduced-state, lmm:hilbert-tensor-separable}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$. The \textit{partial trace of $\rho$ with respect to $\mathbf{H}_2$} is the density matrix
     \begin{align}
         \rho^{(1)} \equiv \rho_{(\Phi_\rho)^{(1)}} \in \mathcal{D}(\mathbf{H}_1),
@@ -19,7 +21,9 @@ Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ a
 
 \begin{lemma}[The State of the Partial Trace]
     \label{lmm:partial-trace-state}
+    \lean{Hilbert6.DensityMatrix.state_partialTrace₁, Hilbert6.DensityMatrix.state_partialTrace₂}
     \uses{def:hall-partial-trace, def:density-matrix-state, lmm:hall-reduced-state}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$. Then
     \begin{align}
         \Phi_{\rho^{(1)}} = (\Phi_\rho)^{(1)} \qquad \text{and} \qquad \Phi_{\rho^{(2)}} = (\Phi_\rho)^{(2)}.
@@ -32,7 +36,9 @@ Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ a
 
 \begin{lemma}[Hall's Equation (19.5)]
     \label{lmm:partial-trace-trace}
+    \lean{Hilbert6.DensityMatrix.trace_partialTrace₁_comp, Hilbert6.DensityMatrix.trace_partialTrace₂_comp}
     \uses{def:hall-partial-trace, def:hall-trace, def:hilbert-tensor-map}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$. For every $A \in \mathcal{B}(\mathbf{H}_1)$ and every $B \in \mathcal{B}(\mathbf{H}_2)$,
     \begin{align}
         \operatorname{tr}(\rho^{(1)}A) = \operatorname{tr}(\rho(A \otimes I)) \qquad \text{and} \qquad \operatorname{tr}(\rho^{(2)}B) = \operatorname{tr}(\rho(I \otimes B)).
@@ -49,7 +55,8 @@ Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ a
 
 \begin{theorem}[Hall's Theorem 19.13]
     \label{thrm:hall-19.13-density}
-    \uses{def:hall-partial-trace, def:hall-19.7, def:hall-trace, def:hilbert-tensor-map}
+    \lean{Hilbert6.DensityMatrix.eq_partialTrace₁_iff, Hilbert6.DensityMatrix.eq_partialTrace₂_iff}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$. There is a unique density matrix $\sigma \in \mathcal{D}(\mathbf{H}_1)$ with
     \begin{align}
         \operatorname{tr}(\sigma A) = \operatorname{tr}(\rho(A \otimes I)) \qquad \text{for all } A \in \mathcal{B}(\mathbf{H}_1),
@@ -65,7 +72,9 @@ Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ a
 
 \begin{theorem}[Hall's Formulas (19.6) and (19.7)]
     \label{thrm:partial-trace-basis-sum}
+    \lean{Hilbert6.DensityMatrix.hasSum_inner_partialTrace₁_apply, Hilbert6.DensityMatrix.hasSum_inner_partialTrace₂_apply}
     \uses{def:hall-partial-trace, def:hilbert-tensor}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$, let $\phi, \psi \in \mathbf{H}_1$, and let $\{f_k\}_{k \in \iota}$ be a Hilbert basis of $\mathbf{H}_2$. Then
     \begin{align}
         \left< \phi, \rho^{(1)}\psi \right> = \sum_{k \in \iota} \left< \phi \otimes f_k, \rho(\psi \otimes f_k) \right>,

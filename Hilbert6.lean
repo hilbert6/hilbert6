@@ -105,6 +105,7 @@ import Hilbert6.QM.Hall.DensityMatrix.DensityMatrix
 import Hilbert6.QM.Hall.DensityMatrix.Dynamics
 import Hilbert6.QM.Hall.DensityMatrix.Existence
 import Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily
+import Hilbert6.QM.Hall.DensityMatrix.PartialTrace
 import Hilbert6.QM.Hall.DensityMatrix.SpectralState
 import Hilbert6.QM.Hall.DensityMatrix.Uncertainty
 import Hilbert6.Spacetime.AlongPath
