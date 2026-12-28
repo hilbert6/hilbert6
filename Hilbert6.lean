@@ -101,6 +101,7 @@ import Hilbert6.Operators.TraceClass
 import Hilbert6.QM.Hall.DensityMatrix.Axioms
 import Hilbert6.QM.Hall.DensityMatrix.Composite
 import Hilbert6.QM.Hall.DensityMatrix.Consequences
+import Hilbert6.QM.Hall.DensityMatrix.DensityMatrix
 import Hilbert6.QM.Hall.DensityMatrix.Dynamics
 import Hilbert6.QM.Hall.DensityMatrix.Existence
 import Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily

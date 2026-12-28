@@ -11,7 +11,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{definition}[Hall's Definition 19.7: Density Matrix]
     \label{def:hall-19.7}
+    \lean{Hilbert6.DensityMatrix}
     \uses{def:hall-19.2, def:non-negative-operator, def:bounded-operator-notation}
+    \leanok
     A \textit{density matrix} on $\mathbf{H}$ consists of
     \begin{enumerate}
         \item an operator $\rho \in \mathcal{B}(\mathbf{H})$;
@@ -25,7 +27,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[Density Matrices are Determined by their Operators]
     \label{lmm:density-matrix-ext}
+    \lean{Hilbert6.DensityMatrix.ext}
     \uses{def:hall-19.7}
+    \leanok
     Two density matrices with the same operator are equal.
 \end{lemma}
 \begin{proof}
@@ -35,7 +39,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[A Density Matrix is Trace Class with Trace One]
     \label{lmm:density-matrix-trace-one}
+    \lean{Hilbert6.DensityMatrix.isTraceClass_and_trace_eq_one}
     \uses{def:hall-19.7, def:hall-trace-class, def:hall-trace}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H})$. Then $\rho$ is trace class and $\operatorname{tr}(\rho) = 1$.
 \end{lemma}
 \begin{proof}
@@ -45,7 +51,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[The Square Root of an Operator of Finite Trace]
     \label{lmm:sqrt-finite-trace-hs}
+    \lean{Hilbert6.hasSum_norm_sq_sqrt_apply, Hilbert6.DensityMatrix.hasSum_norm_sq_sqrt_toOperator_apply}
     \uses{def:hall-19.2, def:non-negative-operator}
+    \leanok
     Let $\rho \in \mathcal{B}(\mathbf{H})$ with $\rho \ge 0$ and $\operatorname{tr}^+(\rho) < \infty$, and let $\{e_j\}$ be a Hilbert basis. Then $\sqrt{\rho}$ has finite Hilbert--Schmidt sum in $\{e_j\}$, $j \mapsto \left\| \sqrt{\rho}\, e_j \right\|^2$ is summable in $\mathbb{R}$, and
     \begin{align}
         \sum_j \left\| \sqrt{\rho}\, e_j \right\|^2 = \texttt{ENNReal.toReal}\, \operatorname{tr}^+(\rho).
@@ -61,7 +69,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[The Trace of a Rank-One Operator]
     \label{lmm:trace-rank-one}
+    \lean{Hilbert6.trace_rankOne}
     \uses{def:hall-trace}
+    \leanok
     For all $\phi, \psi \in \mathbf{H}$, $\operatorname{tr}(|\phi\rangle\langle\psi|) = \left< \psi, \phi \right>$.
 \end{lemma}
 \begin{proof}
@@ -71,7 +81,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[Hall's Exercise 2: Traces against Rank-One Operators]
     \label{lmm:trace-mul-rank-one}
+    \lean{Hilbert6.trace_comp_rankOne, Hilbert6.trace_rankOne_comp}
     \uses{def:hall-trace, def:adjoint-bounded}
+    \leanok
     For every $T \in \mathcal{B}(\mathbf{H})$ and all $\phi, \psi \in \mathbf{H}$,
     \begin{align}
         \operatorname{tr}(T\, |\phi\rangle\langle\psi|) = \left< \psi, T\phi \right> = \operatorname{tr}(|\phi\rangle\langle\psi|\, T).
@@ -86,7 +98,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[The Trace against a Density Matrix is Linear]
     \label{lmm:density-trace-mul}
+    \lean{Hilbert6.DensityMatrix.isTraceClass_comp, Hilbert6.DensityMatrix.trace_comp_smul_add, Hilbert6.DensityMatrix.trace_comp_add, Hilbert6.DensityMatrix.trace_comp_smul}
     \uses{def:hall-19.7, def:hall-trace, def:hall-trace-class}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H})$. For every $A \in \mathcal{B}(\mathbf{H})$ the operators $\rho A$ and $A\rho$ are trace class and $\operatorname{tr}(\rho A) = \operatorname{tr}(A\rho)$. For all $A, B \in \mathcal{B}(\mathbf{H})$ and $c \in \mathbb{C}$,
     \begin{align}
         \operatorname{tr}(\rho(cA + B)) = c\operatorname{tr}(\rho A) + \operatorname{tr}(\rho B),
@@ -100,7 +114,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[The Square-Root Pairing]
     \label{lmm:trace-density-mul-sqrt}
+    \lean{Hilbert6.trace_comp_eq_tsum_inner_sqrt}
     \uses{def:hall-trace, def:hall-19.2, def:non-negative-operator}
+    \leanok
     Let $\rho \in \mathcal{B}(\mathbf{H})$ with $\rho \ge 0$ and $\operatorname{tr}^+(\rho) < \infty$, let $\{e_j\}$ be a Hilbert basis, and let $A \in \mathcal{B}(\mathbf{H})$. Then
     \begin{align}
         \operatorname{tr}(\rho A) = \sum_j \left< \sqrt{\rho}\, e_j, A\sqrt{\rho}\, e_j \right>.
@@ -113,7 +129,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{definition}[The State of a Density Matrix]
     \label{def:density-matrix-state}
+    \lean{Hilbert6.DensityMatrix.state, Hilbert6.DensityMatrix.state_apply}
     \uses{def:hall-19.7, def:hall-19.6, def:hall-trace, lmm:density-trace-mul, lmm:density-state-map-one, lmm:density-state-nonneg, lmm:density-state-tendsto}
+    \leanok
     Let $\mathbf{H}$ be separable and $\rho \in \mathcal{D}(\mathbf{H})$. The \textit{state of $\rho$} is the family of expectation values $\Phi_\rho \in \mathcal{S}(\mathbf{H})$ with
     \begin{align}
         \Phi_\rho(A) \equiv \operatorname{tr}(\rho A) \qquad \text{for } A \in \mathcal{B}(\mathbf{H}).
@@ -123,7 +141,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[The State of a Density Matrix is Normalised]
     \label{lmm:density-state-map-one}
+    \lean{Hilbert6.DensityMatrix.trace_comp_one}
     \uses{def:hall-19.7, def:hall-trace, def:identity-operator}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H})$. Then $\operatorname{tr}(\rho\mathbf{1}) = 1$.
 \end{lemma}
 \begin{proof}
@@ -133,7 +153,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[The State of a Density Matrix is Positive]
     \label{lmm:density-state-nonneg}
+    \lean{Hilbert6.DensityMatrix.trace_comp_nonneg}
     \uses{def:hall-19.7, def:hall-trace, def:non-negative-operator}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H})$ and $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$. Then $\operatorname{tr}(\rho A)$ is real and non-negative, that is, $0 \le \operatorname{tr}(\rho A)$ in the order of \texttt{ComplexOrder}.
 \end{lemma}
 \begin{proof}
@@ -143,7 +165,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[Diagonal Matrix Elements are Bounded by the Norm]
     \label{lmm:inner-apply-self-le}
+    \lean{Hilbert6.norm_inner_apply_self_le}
     \uses{def:bounded-operator-notation, def:inner-product}
+    \leanok
     For every $B \in \mathcal{B}(\mathbf{H})$ and $x \in \mathbf{H}$, $\lvert \left< x, Bx \right> \rvert \le \left\| B \right\| \left\| x \right\|^2$.
 \end{lemma}
 \begin{proof}
@@ -153,7 +177,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[The State of a Density Matrix is Strongly Sequentially Continuous]
     \label{lmm:density-state-tendsto}
+    \lean{Hilbert6.DensityMatrix.tendsto_trace_comp}
     \uses{def:hall-19.7, def:hall-trace, def:bounded-operator-notation}
+    \leanok
     Let $\rho \in \mathcal{D}(\mathbf{H})$, and let $A_n, A \in \mathcal{B}(\mathbf{H})$ with $A_n\chi \to A\chi$ for every $\chi \in \mathbf{H}$. Then $\operatorname{tr}(\rho A_n) \to \operatorname{tr}(\rho A)$.
 \end{lemma}
 \begin{proof}
@@ -163,7 +189,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{proposition}[Hall's Proposition 19.8]
     \label{prpstn:hall-19.8}
+    \lean{Hilbert6.DensityMatrix.hall_19_8}
     \uses{def:density-matrix-state, def:hall-19.6}
+    \leanok
     Let $\mathbf{H}$ be separable and $\rho \in \mathcal{D}(\mathbf{H})$. Then $A \mapsto \operatorname{tr}(\rho A) = \operatorname{tr}(A\rho)$ is a family of expectation values.
 \end{proposition}
 \begin{proof}
@@ -173,7 +201,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[The State of a Density Matrix on Rank-One Operators]
     \label{lmm:density-state-rank-one}
+    \lean{Hilbert6.DensityMatrix.state_rankOne}
     \uses{def:density-matrix-state}
+    \leanok
     Let $\mathbf{H}$ be separable and $\rho \in \mathcal{D}(\mathbf{H})$. For all $\phi, \psi \in \mathbf{H}$, $\Phi_\rho(|\phi\rangle\langle\psi|) = \left< \psi, \rho\phi \right>$.
 \end{lemma}
 \begin{proof}
@@ -183,7 +213,9 @@ Hall's Definition~19.11 of pure and mixed density matrices is not stated here; i
 
 \begin{lemma}[A Density Matrix is Determined by its State]
     \label{lmm:density-state-injective}
+    \lean{Hilbert6.DensityMatrix.state_injective}
     \uses{def:density-matrix-state}
+    \leanok
     Let $\mathbf{H}$ be separable and $\rho, \sigma \in \mathcal{D}(\mathbf{H})$ with $\Phi_\rho = \Phi_\sigma$. Then $\rho = \sigma$.
 \end{lemma}
 \begin{proof}
@@ -196,7 +228,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[Orthonormal Vectors are Uniformly Separated]
     \label{lmm:orthonormal-dist}
+    \lean{Hilbert6.norm_sub_sq_eq_two_of_orthonormal}
     \uses{def:inner-product, def:induced-norm}
+    \leanok
     Let $\{v_i\}_{i \in \iota}$ be an orthonormal family in an inner product space and $i \ne j$. Then $\left\| v_i - v_j \right\|^2 = 2$, and so $1 \le \left\| v_i - v_j \right\|$.
 \end{lemma}
 \begin{proof}
@@ -206,7 +240,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[An Orthonormal Family in a Separable Space is Countable]
     \label{lmm:orthonormal-countable}
+    \lean{Hilbert6.countable_of_orthonormal}
     \uses{def:inner-product, def:induced-norm}
+    \leanok
     Let $\{v_i\}_{i \in \iota}$ be an orthonormal family in a separable inner product space. Then $\iota$ is countable. In particular, every Hilbert basis of a separable Hilbert space has a countable index type.
 \end{lemma}
 \begin{proof}
@@ -216,21 +252,25 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[The Basis Expansion of a State]
     \label{lmm:state-basis-sum}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.hasSum_rankOne_comp, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.hasSum_rankOne}
     \uses{def:hall-19.6, def:bounded-operator-notation}
-    Let $\mathbf{H}$ be separable, $\Phi \in \mathcal{S}(\mathbf{H})$, $\{e_j\}_{j \in \iota}$ a Hilbert basis of $\mathbf{H}$ with $\iota$ countable, and $A \in \mathcal{B}(\mathbf{H})$. Then the unconditional sum
+    \leanok
+    Let $\mathbf{H}$ be separable, $\Phi \in \mathcal{S}(\mathbf{H})$, $\{e_j\}_{j \in \iota}$ a Hilbert basis of $\mathbf{H}$, and $A \in \mathcal{B}(\mathbf{H})$. Then the unconditional sum
     \begin{align}
         \sum_{j \in \iota} \Phi\left( |e_j\rangle\langle e_j|\, A \right) = \Phi(A)
     \end{align}
     converges (\texttt{HasSum}). For $A = \mathbf{1}$, $\sum_j \Phi(|e_j\rangle\langle e_j|) = 1$.
 \end{lemma}
 \begin{proof}
-    \uses{lmm:hilbert-basis-partial-sums, def:hall-19.6}
-    A \texttt{HasSum} is convergence of the partial sums along the finite subsets of $\iota$ (\texttt{Filter.atTop} on \texttt{Finset} $\iota$), a countably generated filter since $\iota$ is countable (\texttt{Filter.atTop.isCountablyGenerated}), so it suffices to check convergence along every sequence $s_n \to \infty$ of finite sets (\texttt{tendsto\_iff\_seq\_tendsto}). By linearity the partial sum over $s_n$ is $\Phi(T_n)$ with $T_n = \sum_{j \in s_n} |e_j\rangle\langle e_j|\,A$ (\texttt{map\_sum}), and $T_n\chi = P_{s_n}(A\chi)$ (\texttt{ContinuousLinearMap.sum\_apply}, \texttt{ContinuousLinearMap.comp\_apply}), which tends to $A\chi$ for every $\chi$ by Lemma~\ref{lmm:hilbert-basis-partial-sums} applied to $A\chi$. Condition 3 of Definition~\ref{def:hall-19.6} gives $\Phi(T_n) \to \Phi(A)$. This is the argument of Theorem~\ref{thrm:reduced-state-basis-sum}. The case $A = \mathbf{1}$ uses \texttt{ContinuousLinearMap.comp\_id} and condition 1.
+    \uses{lmm:orthonormal-countable, lmm:hilbert-basis-partial-sums, def:hall-19.6}
+    The index set $\iota$ is countable by Lemma~\ref{lmm:orthonormal-countable}, since $\mathbf{H}$ is separable. A \texttt{HasSum} is convergence of the partial sums along the finite subsets of $\iota$ (\texttt{Filter.atTop} on \texttt{Finset} $\iota$), a countably generated filter since $\iota$ is countable (\texttt{Filter.atTop.isCountablyGenerated}), so it suffices to check convergence along every sequence $s_n \to \infty$ of finite sets (\texttt{tendsto\_iff\_seq\_tendsto}). By linearity the partial sum over $s_n$ is $\Phi(T_n)$ with $T_n = \sum_{j \in s_n} |e_j\rangle\langle e_j|\,A$ (\texttt{map\_sum}), and $T_n\chi = P_{s_n}(A\chi)$ (\texttt{ContinuousLinearMap.sum\_apply}, \texttt{ContinuousLinearMap.comp\_apply}), which tends to $A\chi$ for every $\chi$ by Lemma~\ref{lmm:hilbert-basis-partial-sums} applied to $A\chi$. Condition 3 of Definition~\ref{def:hall-19.6} gives $\Phi(T_n) \to \Phi(A)$. This is the argument of Theorem~\ref{thrm:reduced-state-basis-sum}. The case $A = \mathbf{1}$ uses \texttt{ContinuousLinearMap.comp\_id} and condition 1.
 \end{proof}
 
 \begin{lemma}[A State is Determined by its Values on Rank-One Operators]
     \label{lmm:state-ext-rank-one}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.ext_rankOne}
     \uses{def:hall-19.6}
+    \leanok
     Let $\mathbf{H}$ be separable and $\Phi, \Psi \in \mathcal{S}(\mathbf{H})$ with $\Phi(|\phi\rangle\langle\psi|) = \Psi(|\phi\rangle\langle\psi|)$ for all $\phi, \psi \in \mathbf{H}$. Then $\Phi = \Psi$.
 \end{lemma}
 \begin{proof}
@@ -242,7 +282,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[A State is a Bounded Linear Functional]
     \label{lmm:state-norm-le}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.exists_norm_apply_le}
     \uses{def:hall-19.6, def:bounded-operator-notation}
+    \leanok
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. There is $C \ge 0$ with $\lvert \Phi(A) \rvert \le C \left\| A \right\|$ for every $A \in \mathcal{B}(\mathbf{H})$. Hence $\Phi$ is the underlying map of a continuous linear functional $\Phi^c : \mathcal{B}(\mathbf{H}) \to \mathbb{C}$, $\Phi^c(A) = \Phi(A)$.
 \end{lemma}
 \begin{proof}
@@ -252,7 +294,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[The Sesquilinear Form of a State]
     \label{lmm:state-sesquilinear-form}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.exists_sesqForm}
     \uses{def:hall-19.6, def:bounded-operator-notation}
+    \leanok
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. There is a bounded sesquilinear form $L_\Phi : \mathbf{H} \to_{\mathbb{C}}^{*} (\mathbf{H} \to_{\mathbb{C}} \mathbb{C})$ (a \texttt{ContinuousLinearMap} that is conjugate-linear in its first argument, \texttt{H →L⋆[ℂ] H →L[ℂ] ℂ}) with
     \begin{align}
         L_\Phi\,\psi\,\phi = \Phi(|\phi\rangle\langle\psi|) \qquad \text{for all } \phi, \psi \in \mathbf{H}.
@@ -265,7 +309,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[The Operator of a State]
     \label{lmm:state-operator-exists}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.exists_operator_inner_apply}
     \uses{def:hall-19.6, def:adjoint-bounded}
+    \leanok
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. There is $\rho \in \mathcal{B}(\mathbf{H})$ with
     \begin{align}
         \left< \psi, \rho\phi \right> = \Phi(|\phi\rangle\langle\psi|) \qquad \text{for all } \phi, \psi \in \mathbf{H}.
@@ -278,7 +324,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[The Operator of a State is Unique]
     \label{lmm:state-operator-unique}
+    \lean{Hilbert6.ext_inner_apply}
     \uses{def:bounded-operator-notation, def:inner-product}
+    \leanok
     Let $\rho, \sigma \in \mathcal{B}(\mathbf{H})$ with $\left< \psi, \rho\phi \right> = \left< \psi, \sigma\phi \right>$ for all $\phi, \psi \in \mathbf{H}$. Then $\rho = \sigma$. In particular the operator of Lemma~\ref{lmm:state-operator-exists} is unique.
 \end{lemma}
 \begin{proof}
@@ -288,7 +336,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[The Operator of a State is Non-Negative]
     \label{lmm:state-operator-nonneg}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.isPositive_of_inner_apply}
     \uses{def:hall-19.6, def:non-negative-operator}
+    \leanok
     Let $\mathbf{H}$ be separable, $\Phi \in \mathcal{S}(\mathbf{H})$, and let $\rho \in \mathcal{B}(\mathbf{H})$ satisfy $\left< \psi, \rho\phi \right> = \Phi(|\phi\rangle\langle\psi|)$ for all $\phi, \psi$. Then $\rho \ge 0$.
 \end{lemma}
 \begin{proof}
@@ -298,20 +348,24 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[A State Sums to One over a Countable Basis]
     \label{lmm:state-basis-projections-sum}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.tsum_ofReal_re_rankOne}
     \uses{def:hall-19.6}
-    Let $\mathbf{H}$ be separable, $\Phi \in \mathcal{S}(\mathbf{H})$, and $\{e_j\}_{j \in \iota}$ a Hilbert basis with $\iota$ countable. Then
+    \leanok
+    Let $\mathbf{H}$ be separable, $\Phi \in \mathcal{S}(\mathbf{H})$, and $\{e_j\}_{j \in \iota}$ a Hilbert basis. Then
     \begin{align}
         \sum_{j \in \iota} \texttt{ENNReal.ofReal}\left( \operatorname{Re}\Phi(|e_j\rangle\langle e_j|) \right) = 1 \qquad \text{in } [0, \infty].
     \end{align}
 \end{lemma}
 \begin{proof}
-    \uses{lmm:state-basis-sum, def:hall-19.6}
-    By Lemma~\ref{lmm:state-basis-sum} with $A = \mathbf{1}$, $\sum_j \Phi(|e_j\rangle\langle e_j|) = 1$ as a \texttt{HasSum}, so the real parts have sum $1$ (\texttt{Complex.hasSum\_re}). Each real part is non-negative, since $|e_j\rangle\langle e_j| \ge 0$ (\texttt{InnerProductSpace.isPositive\_rankOne\_self}) and condition 2 of Definition~\ref{def:hall-19.6} gives $0 \le \Phi(|e_j\rangle\langle e_j|)$ (\texttt{Complex.nonneg\_iff}). Hence $\sum_j \texttt{ENNReal.ofReal}(\operatorname{Re}\Phi(|e_j\rangle\langle e_j|)) = \texttt{ENNReal.ofReal}\, 1 = 1$ (\texttt{ENNReal.ofReal\_tsum\_of\_nonneg}, \texttt{HasSum.summable}, \texttt{HasSum.tsum\_eq}, \texttt{ENNReal.ofReal\_one}). This is Hall's computation $\lim_N \Phi(|e_1\rangle\langle e_1| + \dots + |e_N\rangle\langle e_N|) = \Phi(I) = 1$.
+    \uses{lmm:orthonormal-countable, lmm:state-basis-sum, def:hall-19.6}
+    The index set $\iota$ is countable by Lemma~\ref{lmm:orthonormal-countable}, since $\mathbf{H}$ is separable. By Lemma~\ref{lmm:state-basis-sum} with $A = \mathbf{1}$, $\sum_j \Phi(|e_j\rangle\langle e_j|) = 1$ as a \texttt{HasSum}, so the real parts have sum $1$ (\texttt{Complex.hasSum\_re}). Each real part is non-negative, since $|e_j\rangle\langle e_j| \ge 0$ (\texttt{InnerProductSpace.isPositive\_rankOne\_self}) and condition 2 of Definition~\ref{def:hall-19.6} gives $0 \le \Phi(|e_j\rangle\langle e_j|)$ (\texttt{Complex.nonneg\_iff}). Hence $\sum_j \texttt{ENNReal.ofReal}(\operatorname{Re}\Phi(|e_j\rangle\langle e_j|)) = \texttt{ENNReal.ofReal}\, 1 = 1$ (\texttt{ENNReal.ofReal\_tsum\_of\_nonneg}, \texttt{HasSum.summable}, \texttt{HasSum.tsum\_eq}, \texttt{ENNReal.ofReal\_one}). This is Hall's computation $\lim_N \Phi(|e_1\rangle\langle e_1| + \dots + |e_N\rangle\langle e_N|) = \Phi(I) = 1$.
 \end{proof}
 
 \begin{lemma}[The Operator of a State has Trace One]
     \label{lmm:state-operator-trace}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.traceNonneg_eq_one_of_inner_apply}
     \uses{def:hall-19.6, def:hall-19.2}
+    \leanok
     Let $\mathbf{H}$ be separable, $\Phi \in \mathcal{S}(\mathbf{H})$, and let $\rho \in \mathcal{B}(\mathbf{H})$ satisfy $\left< \psi, \rho\phi \right> = \Phi(|\phi\rangle\langle\psi|)$ for all $\phi, \psi$. Then $\operatorname{tr}^+(\rho) = 1$.
 \end{lemma}
 \begin{proof}
@@ -321,13 +375,17 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{definition}[The Density Matrix of a State]
     \label{def:state-density-matrix}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.densityMatrix}
     \uses{def:hall-19.7, def:hall-19.6, lmm:state-operator-exists, lmm:state-operator-nonneg, lmm:state-operator-trace}
+    \leanok
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. The \textit{density matrix of $\Phi$} is $\rho_\Phi \in \mathcal{D}(\mathbf{H})$ whose operator is the operator $\rho$ with $\left< \psi, \rho\phi \right> = \Phi(|\phi\rangle\langle\psi|)$ chosen (\texttt{Classical.choose}) from Lemma~\ref{lmm:state-operator-exists}; it is unique by Lemma~\ref{lmm:state-operator-unique}, and it is $(L_\Phi^\sharp)^*$ for the form $L_\Phi$ of Lemma~\ref{lmm:state-sesquilinear-form}. Its positivity is Lemma~\ref{lmm:state-operator-nonneg} and its trace is Lemma~\ref{lmm:state-operator-trace}.
 \end{definition}
 
 \begin{lemma}[Matrix Elements of the Density Matrix of a State]
     \label{lmm:state-density-matrix-inner}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.inner_densityMatrix_apply}
     \uses{def:state-density-matrix}
+    \leanok
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. For all $\phi, \psi \in \mathbf{H}$, $\left< \psi, \rho_\Phi\phi \right> = \Phi(|\phi\rangle\langle\psi|)$.
 \end{lemma}
 \begin{proof}
@@ -339,7 +397,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[The State of the Density Matrix of a State]
     \label{lmm:density-state-of-state}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.state_densityMatrix}
     \uses{def:state-density-matrix, def:density-matrix-state}
+    \leanok
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. Then $\Phi_{\rho_\Phi} = \Phi$, that is, $\Phi(A) = \operatorname{tr}(\rho_\Phi A)$ for every $A \in \mathcal{B}(\mathbf{H})$.
 \end{lemma}
 \begin{proof}
@@ -349,7 +409,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{lemma}[The Density Matrix of the State of a Density Matrix]
     \label{lmm:density-matrix-of-density-state}
+    \lean{Hilbert6.DensityMatrix.densityMatrix_state}
     \uses{def:state-density-matrix, def:density-matrix-state}
+    \leanok
     Let $\mathbf{H}$ be separable and $\rho \in \mathcal{D}(\mathbf{H})$. Then $\rho_{\Phi_\rho} = \rho$.
 \end{lemma}
 \begin{proof}
@@ -359,7 +421,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{definition}[Hall's Theorem 19.9: States are Density Matrices]
     \label{def:hall-19.9}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.equivDensityMatrix}
     \uses{def:hall-19.6, def:hall-19.7, def:state-density-matrix, def:density-matrix-state, lmm:density-state-of-state, lmm:density-matrix-of-density-state}
+    \leanok
     Let $\mathbf{H}$ be separable. The \textit{density-matrix correspondence} is the equivalence (Lean's \texttt{Equiv})
     \begin{align}
         \mathcal{S}(\mathbf{H}) \simeq \mathcal{D}(\mathbf{H}), \qquad \Phi \mapsto \rho_\Phi, \qquad \rho \mapsto \Phi_\rho,
@@ -369,7 +433,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{theorem}[Hall's Theorem 19.9]
     \label{thrm:hall-19.9}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.hall_19_9}
     \uses{def:hall-19.6, def:hall-19.7, def:hall-trace}
+    \leanok
     Let $\mathbf{H}$ be separable. For every family of expectation values $\Phi \in \mathcal{S}(\mathbf{H})$ there is a unique density matrix $\rho \in \mathcal{D}(\mathbf{H})$ such that $\Phi(A) = \operatorname{tr}(\rho A)$ for all $A \in \mathcal{B}(\mathbf{H})$.
 \end{theorem}
 \begin{proof}
@@ -381,7 +447,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{corollary}[The Density Matrix of a Vector State]
     \label{crllr:vector-state-density-matrix}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.toOperator_densityMatrix_vectorState}
     \uses{def:state-density-matrix, def:hall-vector-state}
+    \leanok
     Let $\mathbf{H}$ be separable and $\psi \in \mathbf{H}$ a unit vector. Then the operator of $\rho_{\Phi_\psi}$, the density matrix of the vector state $\Phi_\psi$ (Definition~\ref{def:hall-vector-state}), is $|\psi\rangle\langle\psi|$.
 \end{corollary}
 \begin{proof}
@@ -391,7 +459,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{proposition}[Hall's Proposition 19.10 in Density-Matrix Form]
     \label{prpstn:hall-19.10-trace}
+    \lean{Hilbert6.trace_rankOne_self_comp, Hilbert6.QM.Hall.DensityMatrix.hall_19_10_trace}
     \uses{def:hall-19.7, def:hall-trace, def:hall-vector-state, def:density-matrix-state, def:state-density-matrix, prpstn:hall-19.10}
+    \leanok
     \begin{enumerate}
         \item For every $\psi \in \mathbf{H}$ and $A \in \mathcal{B}(\mathbf{H})$, $\operatorname{tr}(|\psi\rangle\langle\psi|\, A) = \left< \psi, A\psi \right>$.
         \item Let $\mathbf{H}$ be separable and $\psi \in \mathbf{H}$ a unit vector. Then the density matrix $\rho_{\Phi_\psi}$ of the vector state $\Phi_\psi$ has operator $|\psi\rangle\langle\psi|$ and state $\Phi_{\rho_{\Phi_\psi}} = \Phi_\psi$.
@@ -404,7 +474,9 @@ Condition 3 of Definition~\ref{def:hall-19.6} is sequential, so passing from the
 
 \begin{corollary}[The Born Rule for Density Matrices]
     \label{crllr:born-rule-density-matrix}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.distribution_eq_trace}
     \uses{def:hall-density-matrix, def:hall-axiom-6, def:density-matrix-state, def:state-density-matrix, def:spectral-measure}
+    \leanok
     Let $S$ be a Hall density-matrix system on $\mathbf{H}$~(\ref{def:hall-density-matrix}), $A$ a self-adjoint operator on $\mathbf{H}$ with proof $h_A$, and $E \subset \mathbb{R}$ a Borel set.
     \begin{enumerate}
         \item For every $\rho \in \mathcal{D}(\mathbf{H})$, $\operatorname{tr}(\rho\,\mu^A(E))$ is a real number in $[0, 1]$ and
