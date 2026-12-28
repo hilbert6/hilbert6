@@ -404,9 +404,8 @@ Hall's Theorem 19.13 in state form: for a state Φ on H₁ ⊗̂ H₂ there is a
 H₁ with Φ⁽¹⁾(A) = Φ(A ⊗ I) for every bounded A, and a unique state Φ⁽²⁾ on H₂ with
 Φ⁽²⁾(B) = Φ(I ⊗ B) for every bounded B.
 
-**Restriction:** Hall's Theorem 19.13 gives the reduced density matrix ρ⁽¹⁾, the partial trace of
-ρ; the intended form identifies Φ⁽¹⁾ with A ↦ trace(ρ⁽¹⁾A), and is waiting on a theory of
-trace-class operators (Hall's Theorem 19.9).
+The density-matrix form, the partial trace ρ⁽¹⁾ with trace(ρ⁽¹⁾A) = trace(ρ(A ⊗ I)), is
+`Hilbert6.DensityMatrix.eq_partialTrace₁_iff` (blueprint thrm:hall-19.13-density).
 
 Blueprint: thrm:hall-19.13
 -/

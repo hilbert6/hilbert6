@@ -280,8 +280,10 @@ it is again a family of expectation values uses three facts about $`A \otimes I`
 $`A`, it is non-negative when $`A` is, and it converges strongly when $`A` does (Hall's
 Lemma 19.14, {apiDocs Hilbert6.HilbertTensor.tendsto_map_one}[`HilbertTensor.tendsto_map_one`]).
 Uniqueness, which for density matrices is the content of the theorem, is immediate, since a state
-is determined by its values. The docstring of `existsUnique_reduced` records the density-matrix
-form as a restriction, waiting on trace-class operators.
+is determined by its values. The density-matrix form, the partial trace $`\rho^{(1)}` with
+$`\operatorname{trace}(\rho^{(1)}A) = \operatorname{trace}(\rho(A \otimes I))`, is
+`Hilbert6.DensityMatrix.eq_partialTrace₁_iff`, built on trace-class operators and Hall's
+Theorem 19.9.
 
 The states of the subsystems of a composite on $`K` are the reduced states of the transport
 $`\Phi^W(T) = \Phi(W^{-1}TW)` of its state to $`H_1 \mathbin{\hat\otimes} H_2`

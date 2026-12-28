@@ -30,6 +30,7 @@ Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ a
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-partial-trace, lmm:density-state-of-state}
     Unfold Definition~\ref{def:hall-partial-trace}: $\Phi_{\rho^{(1)}} = \Phi_{\rho_\Psi}$ with $\Psi = (\Phi_\rho)^{(1)}$, and $\Phi_{\rho_\Psi} = \Psi$ by Lemma~\ref{lmm:density-state-of-state}. Likewise for $\rho^{(2)}$ with $\Psi = (\Phi_\rho)^{(2)}$.
 \end{proof}
@@ -45,6 +46,7 @@ Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ a
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:partial-trace-state, def:density-matrix-state, lmm:hall-reduced-state}
     By Definition~\ref{def:density-matrix-state} (\texttt{DensityMatrix.state\_apply}), Lemma~\ref{lmm:partial-trace-state}, the values of the reduced state (Lemma~\ref{lmm:hall-reduced-state}, \texttt{ExpectationFamily.reduced₁\_apply}) and Definition~\ref{def:density-matrix-state} again,
     \begin{align}
@@ -64,6 +66,7 @@ Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ a
     namely $\sigma = \rho^{(1)}$, and a unique density matrix $\tau \in \mathcal{D}(\mathbf{H}_2)$ with $\operatorname{tr}(\tau B) = \operatorname{tr}(\rho(I \otimes B))$ for all $B \in \mathcal{B}(\mathbf{H}_2)$, namely $\tau = \rho^{(2)}$.
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:partial-trace-trace, thrm:hall-19.9, def:density-matrix-state, lmm:hall-reduced-state}
     Existence: $\rho^{(1)}$ satisfies the identity by Lemma~\ref{lmm:partial-trace-trace}. Uniqueness: if $\sigma$ satisfies it, then $(\Phi_\rho)^{(1)}(A) = \Phi_\rho(A \otimes I) = \operatorname{tr}(\rho(A \otimes I)) = \operatorname{tr}(\sigma A)$ for every $A$ (Lemma~\ref{lmm:hall-reduced-state}, Definition~\ref{def:density-matrix-state}), and the same holds for $\rho^{(1)}$; the uniqueness in Theorem~\ref{thrm:hall-19.9} for the state $(\Phi_\rho)^{(1)}$ gives $\sigma = \rho^{(1)}$ (\texttt{ExistsUnique.unique}). The statement for $\rho^{(2)}$ is the same with the second identity of Lemma~\ref{lmm:partial-trace-trace} and $(\Phi_\rho)^{(2)}$.
 
@@ -82,6 +85,7 @@ Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ a
     the series converging unconditionally (\texttt{HasSum}). Likewise, for $\phi, \psi \in \mathbf{H}_2$ and a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}_1$, $\left< \phi, \rho^{(2)}\psi \right> = \sum_{j \in \iota} \left< e_j \otimes \phi, \rho(e_j \otimes \psi) \right>$.
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:state-density-matrix-inner, lmm:density-state-rank-one, thrm:reduced-state-basis-sum, lmm:orthonormal-countable}
     The index type $\iota$ is countable by Lemma~\ref{lmm:orthonormal-countable}, since $\mathbf{H}_2$ is separable and $\{f_k\}$ is orthonormal (\texttt{HilbertBasis.orthonormal}). By Lemma~\ref{lmm:state-density-matrix-inner} for the state $(\Phi_\rho)^{(1)}$, the left-hand side is $\left< \phi, \rho^{(1)}\psi \right> = (\Phi_\rho)^{(1)}(|\psi\rangle\langle\phi|)$. Theorem~\ref{thrm:reduced-state-basis-sum} for the state $\Phi_\rho$ gives
     \begin{align}

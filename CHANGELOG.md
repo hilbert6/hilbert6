@@ -59,7 +59,9 @@ The first release, 1.0, is in preparation.
   split property (Doplicher–Longo); and Yngvason's examples, in which modular covariance fails.
 - Chapter 11 has a section "The Partial Trace" (Hall, Section 19.5): the partial traces of a
   density matrix on a composite system, Hall's Theorem 19.13 in density-matrix form, and his
-  basis formulas (19.6) and (19.7).
+  basis formulas (19.6) and (19.7). Its declarations are proved in Lean, with no `sorry`, in
+  `Hilbert6/QM/Hall/DensityMatrix/PartialTrace.lean`, and the state-form Theorem 19.13 in
+  `Composite.lean` points to the density-matrix form.
 - Chapter 11 has a section "Density Matrices" (Hall, Section 19.3): density matrices, the state
   of a density matrix (Proposition 19.8), the density matrix of a state and the correspondence of
   Theorem 19.9, Proposition 19.10 in trace form, and the Born rule as a trace. Its declarations

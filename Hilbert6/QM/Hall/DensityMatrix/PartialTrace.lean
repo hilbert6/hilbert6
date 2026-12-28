@@ -62,8 +62,8 @@ The state of the first partial trace is the first reduced state: Φ_{ρ⁽¹⁾}
 Blueprint: lmm:partial-trace-state
 -/
 theorem state_partialTrace₁ (ρ : DensityMatrix (H₁ ⊗̂ H₂)) :
-    ρ.partialTrace₁.state = ρ.state.reduced₁ := by
-  sorry
+    ρ.partialTrace₁.state = ρ.state.reduced₁ :=
+  QM.Hall.DensityMatrix.ExpectationFamily.state_densityMatrix _
 
 /--
 The state of the second partial trace is the second reduced state: Φ_{ρ⁽²⁾} = (Φ_ρ)⁽²⁾.
@@ -71,8 +71,8 @@ The state of the second partial trace is the second reduced state: Φ_{ρ⁽²�
 Blueprint: lmm:partial-trace-state
 -/
 theorem state_partialTrace₂ (ρ : DensityMatrix (H₁ ⊗̂ H₂)) :
-    ρ.partialTrace₂.state = ρ.state.reduced₂ := by
-  sorry
+    ρ.partialTrace₂.state = ρ.state.reduced₂ :=
+  QM.Hall.DensityMatrix.ExpectationFamily.state_densityMatrix _
 
 /--
 Hall's equation (19.5) for the first partial trace: tr(ρ⁽¹⁾A) = tr(ρ(A ⊗ I)) for every bounded
@@ -83,7 +83,8 @@ Blueprint: lmm:partial-trace-trace
 theorem trace_partialTrace₁_comp (ρ : DensityMatrix (H₁ ⊗̂ H₂)) (A : H₁ →L[ℂ] H₁) :
     trace (ρ.partialTrace₁.toOperator ∘L A) =
       trace (ρ.toOperator ∘L HilbertTensor.map A (1 : H₂ →L[ℂ] H₂)) := by
-  sorry
+  rw [← state_apply, state_partialTrace₁]
+  rfl
 
 /--
 Hall's equation (19.5) for the second partial trace: tr(ρ⁽²⁾B) = tr(ρ(I ⊗ B)) for every bounded
@@ -94,7 +95,8 @@ Blueprint: lmm:partial-trace-trace
 theorem trace_partialTrace₂_comp (ρ : DensityMatrix (H₁ ⊗̂ H₂)) (B : H₂ →L[ℂ] H₂) :
     trace (ρ.partialTrace₂.toOperator ∘L B) =
       trace (ρ.toOperator ∘L HilbertTensor.map (1 : H₁ →L[ℂ] H₁) B) := by
-  sorry
+  rw [← state_apply, state_partialTrace₂]
+  rfl
 
 /--
 Hall's Theorem 19.13 for H₁: a density matrix σ on H₁ equals ρ⁽¹⁾ if and only if
@@ -107,8 +109,9 @@ theorem eq_partialTrace₁_iff (ρ : DensityMatrix (H₁ ⊗̂ H₂)) (σ : Dens
     σ = ρ.partialTrace₁ ↔
       ∀ A : H₁ →L[ℂ] H₁,
         trace (σ.toOperator ∘L A) =
-          trace (ρ.toOperator ∘L HilbertTensor.map A (1 : H₂ →L[ℂ] H₂)) := by
-  sorry
+          trace (ρ.toOperator ∘L HilbertTensor.map A (1 : H₂ →L[ℂ] H₂)) :=
+  ⟨fun h => h ▸ trace_partialTrace₁_comp ρ, fun h => ρ.state.reduced₁.hall_19_9.unique
+    (fun A => (h A).symm) fun A => (trace_partialTrace₁_comp ρ A).symm⟩
 
 /--
 Hall's Theorem 19.13 for H₂: a density matrix τ on H₂ equals ρ⁽²⁾ if and only if
@@ -121,8 +124,9 @@ theorem eq_partialTrace₂_iff (ρ : DensityMatrix (H₁ ⊗̂ H₂)) (τ : Dens
     τ = ρ.partialTrace₂ ↔
       ∀ B : H₂ →L[ℂ] H₂,
         trace (τ.toOperator ∘L B) =
-          trace (ρ.toOperator ∘L HilbertTensor.map (1 : H₁ →L[ℂ] H₁) B) := by
-  sorry
+          trace (ρ.toOperator ∘L HilbertTensor.map (1 : H₁ →L[ℂ] H₁) B) :=
+  ⟨fun h => h ▸ trace_partialTrace₂_comp ρ, fun h => ρ.state.reduced₂.hall_19_9.unique
+    (fun B => (h B).symm) fun B => (trace_partialTrace₂_comp ρ B).symm⟩
 
 /--
 Hall's formula (19.6): for φ, ψ ∈ H₁ and a Hilbert basis {f_k} of H₂,
@@ -134,7 +138,9 @@ theorem hasSum_inner_partialTrace₁_apply {ι : Type*} (ρ : DensityMatrix (H�
     (φ ψ : H₁) (f : HilbertBasis ι ℂ H₂) :
     HasSum (fun k => ⟪HilbertTensor.tmul φ (f k), ρ.toOperator (HilbertTensor.tmul ψ (f k))⟫_ℂ)
       ⟪φ, ρ.partialTrace₁.toOperator ψ⟫_ℂ := by
-  sorry
+  have := countable_of_orthonormal f.orthonormal
+  rw [partialTrace₁, QM.Hall.DensityMatrix.ExpectationFamily.inner_densityMatrix_apply]
+  simpa only [state_rankOne] using QM.Hall.DensityMatrix.hasSum_reduced₁_rankOne ρ.state ψ φ f
 
 /--
 Hall's formula (19.7): for φ, ψ ∈ H₂ and a Hilbert basis {e_j} of H₁,
@@ -146,7 +152,9 @@ theorem hasSum_inner_partialTrace₂_apply {ι : Type*} (ρ : DensityMatrix (H�
     (φ ψ : H₂) (e : HilbertBasis ι ℂ H₁) :
     HasSum (fun j => ⟪HilbertTensor.tmul (e j) φ, ρ.toOperator (HilbertTensor.tmul (e j) ψ)⟫_ℂ)
       ⟪φ, ρ.partialTrace₂.toOperator ψ⟫_ℂ := by
-  sorry
+  have := countable_of_orthonormal e.orthonormal
+  rw [partialTrace₂, QM.Hall.DensityMatrix.ExpectationFamily.inner_densityMatrix_apply]
+  simpa only [state_rankOne] using QM.Hall.DensityMatrix.hasSum_reduced₂_rankOne ρ.state ψ φ e
 
 end DensityMatrix
 end Hilbert6
