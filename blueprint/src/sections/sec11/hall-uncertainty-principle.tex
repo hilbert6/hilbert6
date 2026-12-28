@@ -9,7 +9,8 @@ Hall's Theorem~12.7 and Corollary~12.9 (position and momentum on $L^2(\mathbb{R}
 
 \begin{definition}[Variance and Uncertainty]
     \label{def:hall-variance}
-    \uses{def:hall-density-matrix, def:hall-axiom-6, def:hall-expectation}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.variance, Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A$ be a self-adjoint operator on $\mathbf{H}$. The \textit{variance} of $A$ in $\Phi$ is the variance of the identity function $\lambda \mapsto \lambda$ under the probability measure $\mu^A_\Phi$ (Mathlib's \texttt{ProbabilityTheory.variance} \texttt{(fun x => x)} $\mu^A_\Phi$),
     \begin{align}
         \operatorname{Var}_\Phi(A) \equiv \operatorname{Var}\left[ \lambda \mapsto \lambda ; \mu^A_\Phi \right] = \int_{\mathbb{R}} \left( \lambda - \mathbb{E}_\Phi(A) \right)^2 \, d\mu^A_\Phi(\lambda),
@@ -21,7 +22,9 @@ Hall's Theorem~12.7 and Corollary~12.9 (position and momentum on $L^2(\mathbb{R}
 
 \begin{lemma}[The Variance as an Integral]
     \label{lmm:hall-variance-eq-integral}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.variance_eq_integral}
     \uses{def:hall-variance}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A$ be self-adjoint. Then
     \begin{align}
         \operatorname{Var}_\Phi(A) = \int_{\mathbb{R}} \left( \lambda - \mathbb{E}_\Phi(A) \right)^2 \, d\mu^A_\Phi(\lambda),
@@ -35,7 +38,9 @@ Hall's Theorem~12.7 and Corollary~12.9 (position and momentum on $L^2(\mathbb{R}
 
 \begin{lemma}[The Variance is Non-Negative]
     \label{lmm:hall-variance-nonneg}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.variance_nonneg}
     \uses{def:hall-variance}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A$ be self-adjoint. Then $\operatorname{Var}_\Phi(A) \ge 0$, $\Delta_\Phi(A)^2 = \operatorname{Var}_\Phi(A)$, and $\Delta_\Phi(A) = 0$ if and only if $\operatorname{Var}_\Phi(A) = 0$.
 \end{lemma}
 \begin{proof}
@@ -45,7 +50,9 @@ Hall's Theorem~12.7 and Corollary~12.9 (position and momentum on $L^2(\mathbb{R}
 
 \begin{lemma}[From Variances to Uncertainties]
     \label{lmm:hall-uncertainty-product}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.le_uncertainty_mul_uncertainty}
     \uses{def:hall-variance}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$, let $A$ and $B$ be self-adjoint, and let $c \ge 0$ with $c^2 \le \operatorname{Var}_\Phi(A)\operatorname{Var}_\Phi(B)$. Then $c \le \Delta_\Phi(A)\,\Delta_\Phi(B)$.
 \end{lemma}
 \begin{proof}
@@ -58,7 +65,9 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
 
 \begin{lemma}[A Self-Adjoint Operator is Symmetric]
     \label{lmm:self-adjoint-is-symmetric}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.isSymmetric_of_isSelfAdjoint}
     \uses{def:hall-9.2, def:hall-9.5}
+    \leanok
     Every self-adjoint operator on $\mathbf{H}$ is symmetric: $\left< \phi, A\psi \right> = \left< A\phi, \psi \right>$ for all $\phi, \psi \in \text{Dom}(A)$.
 \end{lemma}
 \begin{proof}
@@ -68,7 +77,9 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
 
 \begin{lemma}[The Expectation Value in a Vector State]
     \label{lmm:hall-expectation-vector-state}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.expectation_vectorState}
     \uses{def:hall-expectation, def:hall-vector-state, def:hall-9.5}
+    \leanok
     Let $A$ be self-adjoint and let $\psi \in \text{Dom}(A)$ be a unit vector. Then $\left< \psi, A\psi \right>$ is real, $A$ has finite expectation in $\Phi_\psi$, and
     \begin{align}
         \mathbb{E}_{\Phi_\psi}(A) = \operatorname{Re}\left< \psi, A\psi \right>.
@@ -81,7 +92,9 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
 
 \begin{lemma}[Subtracting the Mean from a Vector]
     \label{lmm:norm-sub-re-inner-smul}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.norm_sub_re_inner_smul_sq}
     \uses{def:inner-product, def:induced-norm}
+    \leanok
     Let $v \in \mathbf{H}$, let $\psi \in \mathbf{H}$ be a unit vector and $c = \operatorname{Re}\left< \psi, v \right>$. Then $\left\| v - c\psi \right\|^2 = \left\| v \right\|^2 - c^2$.
 \end{lemma}
 \begin{proof}
@@ -91,7 +104,9 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
 
 \begin{lemma}[The Variance in a Vector State]
     \label{lmm:hall-variance-vector-state}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.variance_vectorState}
     \uses{def:hall-variance, def:hall-vector-state}
+    \leanok
     Let $A$ be self-adjoint, let $\psi \in \text{Dom}(A)$ be a unit vector and $c = \operatorname{Re}\left< \psi, A\psi \right>$. Then $\lambda \mapsto (\lambda - c)^2$ is $\mu^A_{\Phi_\psi}$-integrable and
     \begin{align}
         \operatorname{Var}_{\Phi_\psi}(A) = \left\| A\psi - c\psi \right\|^2 = \left\| A\psi \right\|^2 - c^2.
@@ -105,7 +120,9 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
 
 \begin{lemma}[An Eigenvalue is the Expectation Value]
     \label{lmm:eigenvalue-eq-re-inner}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.eigenvalue_eq_re_inner}
     \uses{def:hall-9.2, def:inner-product}
+    \leanok
     Let $A$ be symmetric, let $\psi \in \text{Dom}(A)$ be a unit vector, and let $\lambda \in \mathbb{C}$ with $A\psi = \lambda\psi$. Then $\lambda = \operatorname{Re}\left< \psi, A\psi \right>$ as complex numbers.
 \end{lemma}
 \begin{proof}
@@ -115,7 +132,9 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
 
 \begin{proposition}[Zero Uncertainty Means an Eigenvector, for Symmetric Operators]
     \label{prpstn:hall-12.3-vector}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.norm_sub_re_inner_smul_eq_zero_iff}
     \uses{def:hall-9.2, def:induced-norm}
+    \leanok
     Let $A$ be symmetric, let $\psi \in \text{Dom}(A)$ be a unit vector and $c = \operatorname{Re}\left< \psi, A\psi \right>$. Then $\left\| A\psi - c\psi \right\| = 0$ if and only if $A\psi = \lambda\psi$ for some $\lambda \in \mathbb{C}$. Since $\left\| A\psi - c\psi \right\|$ is Hall's $\Delta_\psi A$ of Definition~12.2, this is Hall's Proposition~12.3 (p.~241) in Hall's generality.
 \end{proposition}
 \begin{proof}
@@ -125,7 +144,9 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
 
 \begin{proposition}[Zero Uncertainty Means an Eigenvector]
     \label{prpstn:hall-12.3}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_vectorState_eq_zero_iff}
     \uses{def:hall-variance, def:hall-vector-state}
+    \leanok
     Let $A$ be self-adjoint and let $\psi \in \text{Dom}(A)$ be a unit vector. Then $\Delta_{\Phi_\psi}(A) = 0$ if and only if $\psi$ is an eigenvector of $A$, that is, $A\psi = \lambda\psi$ for some $\lambda \in \mathbb{C}$. This is Hall's Proposition~12.3 (p.~241) in state form. Hall states it for symmetric $A$; self-adjointness is what Axiom~6 needs to give $A$ a distribution, and Proposition~\ref{prpstn:hall-12.3-vector} is the form for symmetric operators.
 \end{proposition}
 \begin{proof}
@@ -140,7 +161,9 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
 
 \begin{lemma}[The Square Agrees Almost Everywhere with the Squared Truncation]
     \label{lmm:square-ae-truncation}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.integral_sq_eq_integral_truncation_sq}
     \uses{lmm:spectral-state-measure, lmm:bounded-self-adjoint-is-self-adjoint}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint. Then $\lambda \mapsto \lambda^2$ is $\nu^A_\Phi$-integrable and $\int \lambda^2 \, d\nu^A_\Phi(\lambda) = \int g^2 \, d\nu^A_\Phi$.
 \end{lemma}
 \begin{proof}
@@ -150,7 +173,9 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
 
 \begin{lemma}[The Squared Truncation Integrates to $A^2$]
     \label{lmm:bounded-truncated-integral-sq}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.integral_truncation_sq_spectralMeasure_toPMap}
     \uses{lmm:bounded-self-adjoint-is-self-adjoint, def:spectral-measure, thrm:operator-valued-integration}
+    \leanok
     Let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint. Then the bounded integral of $g^2$, regarded as complex-valued, against $\mu^A$ is $A^2$: $\int_{\mathbb{R}} g^2 \, d\mu^A = A^2$ in $\mathcal{B}(\mathbf{H})$.
 \end{lemma}
 \begin{proof}
@@ -160,7 +185,9 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
 
 \begin{lemma}[The Second Moment of a Bounded Observable]
     \label{lmm:hall-second-moment-bounded}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.integral_sq_distribution_toPMap}
     \uses{def:hall-axiom-6, lmm:bounded-self-adjoint-is-self-adjoint}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint. Then $\lambda \mapsto \lambda^2$ is $\mu^A_\Phi$-integrable and
     \begin{align}
         \int_{\mathbb{R}} \lambda^2 \, d\mu^A_\Phi(\lambda) = \Phi(A^2),
@@ -174,7 +201,9 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
 
 \begin{lemma}[A State on a Shifted Square]
     \label{lmm:state-shifted-square}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.apply_sub_smul_one_sq}
     \uses{def:hall-19.6}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$, $A \in \mathcal{B}(\mathbf{H})$ and $m \in \mathbb{R}$ with $\Phi(A) = m$. Then $\Phi\left( (A - m\mathbf{1})^2 \right) = \Phi(A^2) - \Phi(A)^2$.
 \end{lemma}
 \begin{proof}
@@ -184,7 +213,9 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
 
 \begin{lemma}[The Variance of a Bounded Observable]
     \label{lmm:hall-variance-bounded}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.variance_toPMap}
     \uses{def:hall-variance, lmm:bounded-self-adjoint-is-self-adjoint}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint, and write $m = \mathbb{E}_\Phi(A)$. Then $\lambda \mapsto (\lambda - m)^2$ is $\mu^A_\Phi$-integrable and, as complex numbers,
     \begin{align}
         \operatorname{Var}_\Phi(A) = \Phi(A^2) - \Phi(A)^2 = \Phi\left( (A - m\mathbf{1})^2 \right).
@@ -197,6 +228,8 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
 
 \begin{lemma}[The Imaginary Part Bounds $z - \overline{z}$]
     \label{lmm:abs-sub-conj-le}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.norm_sub_conj_sq_le}
+    \leanok
     For every $z \in \mathbb{C}$, $\lvert z - \overline{z} \rvert^2 \le 4\lvert z \rvert^2$.
 \end{lemma}
 \begin{proof}
@@ -205,7 +238,9 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
 
 \begin{lemma}[A Commutator Bound for a State]
     \label{lmm:state-commutator-bound}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.norm_apply_commutator_sq_le}
     \uses{def:hall-19.6}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $a, b \in \mathcal{B}(\mathbf{H})$ be self-adjoint. Then $\Phi(a^2)$ and $\Phi(b^2)$ are real and
     \begin{align}
         \lvert \Phi(ab - ba) \rvert^2 \le 4\operatorname{Re}\Phi(a^2)\operatorname{Re}\Phi(b^2).
@@ -218,7 +253,9 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
 
 \begin{lemma}[Shifting Bounded Observables by Real Constants]
     \label{lmm:bounded-shift-commutator}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.bounded_shift_commutator}
     \uses{def:bounded-operator-notation, def:adjoint-bounded, def:identity-operator}
+    \leanok
     Let $A, B \in \mathcal{B}(\mathbf{H})$ be self-adjoint and $\alpha, \beta \in \mathbb{R}$. Then $A - \alpha\mathbf{1}$ and $B - \beta\mathbf{1}$ are self-adjoint, and
     \begin{align}
         (A - \alpha\mathbf{1})(B - \beta\mathbf{1}) - (B - \beta\mathbf{1})(A - \alpha\mathbf{1}) = AB - BA.
@@ -231,7 +268,9 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
 
 \begin{theorem}[The Uncertainty Principle for Bounded Observables]
     \label{thrm:hall-uncertainty-bounded}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_bounded}
     \uses{def:hall-variance, lmm:bounded-self-adjoint-is-self-adjoint, def:hall-19.6}
+    \leanok
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A, B \in \mathcal{B}(\mathbf{H})$ be self-adjoint. Then
     \begin{align}
         \operatorname{Var}_\Phi(A)\operatorname{Var}_\Phi(B) \ge \frac{1}{4}\lvert \Phi(AB - BA) \rvert^2 \qquad\text{and}\qquad \Delta_\Phi(A)\,\Delta_\Phi(B) \ge \frac{1}{2}\lvert \Phi(AB - BA) \rvert.
@@ -249,7 +288,9 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
 
 \begin{lemma}[The Commutator Inequality for Vectors]
     \label{lmm:inner-commutator-bound}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.norm_inner_sub_inner_sq_le}
     \uses{def:inner-product, def:induced-norm}
+    \leanok
     For all $u, v \in \mathbf{H}$,
     \begin{align}
         \lvert \left< u, v \right> - \left< v, u \right> \rvert^2 \le 4\left\| u \right\|^2\left\| v \right\|^2.
@@ -262,7 +303,9 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
 
 \begin{lemma}[Shifting by Real Constants]
     \label{lmm:inner-commutator-shift}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.inner_commutator_shift}
     \uses{def:hall-9.2, def:inner-product}
+    \leanok
     Let $A$ and $B$ be symmetric, $\psi \in \text{Dom}(A) \cap \text{Dom}(B)$, and $\alpha, \beta \in \mathbb{R}$. Then, with $A' \psi = A\psi - \alpha\psi$ and $B' \psi = B\psi - \beta\psi$,
     \begin{align}
         \left< A'\psi, B'\psi \right> - \left< B'\psi, A'\psi \right> = \left< A\psi, B\psi \right> - \left< B\psi, A\psi \right>.
@@ -275,7 +318,9 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
 
 \begin{lemma}[Robertson's Inequality for Vectors]
     \label{lmm:robertson-vector}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.robertson_vector}
     \uses{def:hall-9.2, def:inner-product, def:induced-norm}
+    \leanok
     Let $A$ and $B$ be symmetric, $\psi \in \text{Dom}(A) \cap \text{Dom}(B)$, and $\alpha, \beta \in \mathbb{R}$. Then
     \begin{align}
         \lvert \left< A\psi, B\psi \right> - \left< B\psi, A\psi \right> \rvert^2 \le 4\left\| A\psi - \alpha\psi \right\|^2 \left\| B\psi - \beta\psi \right\|^2.
@@ -286,9 +331,19 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
     By Lemma~\ref{lmm:inner-commutator-shift} the left-hand side is $\lvert \left< u, v \right> - \left< v, u \right> \rvert^2$ with $u = A\psi - \alpha\psi$ and $v = B\psi - \beta\psi$, and Lemma~\ref{lmm:inner-commutator-bound} bounds it by $4\left\| u \right\|^2\left\| v \right\|^2$. This is Hall's chain (12.5)--(12.7) (p.~243).
 \end{proof}
 
+\begin{definition}[The Domain of the Commutator]
+    \label{def:commutator-domain}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.MemCommutatorDomain, Hilbert6.QM.Hall.DensityMatrix.MemCommutatorDomain.commutator}
+    \uses{def:hall-9.2}
+    \leanok
+    Let $A$ and $B$ be operators on $\mathbf{H}$. A vector $\psi$ lies in $\text{Dom}(AB) \cap \text{Dom}(BA)$ (Hall, Definition 12.1, p. 241) if $\psi \in \text{Dom}(A) \cap \text{Dom}(B)$, $B\psi \in \text{Dom}(A)$ and $A\psi \in \text{Dom}(B)$. For such $\psi$, the commutator at $\psi$ is $[A, B]\psi = A(B\psi) - B(A\psi)$. No product operator is formed.
+\end{definition}
+
 \begin{lemma}[The Commutator on $\text{Dom}(AB) \cap \text{Dom}(BA)$]
     \label{lmm:inner-commutator-domain}
-    \uses{def:hall-9.2}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.inner_commutator_domain}
+    \uses{def:hall-9.2, def:commutator-domain}
+    \leanok
     Let $A$ and $B$ be symmetric and $\psi \in \text{Dom}(AB) \cap \text{Dom}(BA)$, that is, $\psi \in \text{Dom}(A) \cap \text{Dom}(B)$ with $B\psi \in \text{Dom}(A)$ and $A\psi \in \text{Dom}(B)$. Then
     \begin{align}
         \left< A\psi, B\psi \right> - \left< B\psi, A\psi \right> = \left< \psi, [A, B]\psi \right>, \qquad [A, B]\psi = A(B\psi) - B(A\psi).
@@ -301,7 +356,9 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
 
 \begin{proposition}[Hall's Theorem 12.4 for Symmetric Operators]
     \label{prpstn:hall-12.4-vector}
-    \uses{def:hall-9.2, def:inner-product, def:induced-norm}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.hall_12_4_vector}
+    \uses{def:hall-9.2, def:inner-product, def:induced-norm, def:commutator-domain}
+    \leanok
     Let $A$ and $B$ be symmetric, $\psi \in \text{Dom}(AB) \cap \text{Dom}(BA)$, and $\alpha, \beta \in \mathbb{R}$. Then
     \begin{align}
         \left\| A\psi - \alpha\psi \right\|^2 \left\| B\psi - \beta\psi \right\|^2 \ge \frac{1}{4}\lvert \left< \psi, [A, B]\psi \right> \rvert^2.
@@ -315,7 +372,9 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
 
 \begin{theorem}[The Uncertainty Principle, First Version]
     \label{thrm:hall-12.4}
-    \uses{def:hall-variance, def:hall-vector-state, def:hall-9.5}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.variance_mul_variance_vectorState_ge}
+    \uses{def:hall-variance, def:hall-vector-state, def:hall-9.5, def:commutator-domain}
+    \leanok
     Let $A$ and $B$ be self-adjoint and let $\psi \in \text{Dom}(AB) \cap \text{Dom}(BA)$ be a unit vector. Then
     \begin{align}
         \operatorname{Var}_{\Phi_\psi}(A)\operatorname{Var}_{\Phi_\psi}(B) \ge \frac{1}{4}\lvert \left< \psi, [A, B]\psi \right> \rvert^2.
@@ -329,7 +388,9 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
 
 \begin{corollary}[The Canonical Commutation Relation Bounds the Uncertainties, for Symmetric Operators]
     \label{crllr:hall-12.5-vector}
-    \uses{def:hall-9.2, def:induced-norm}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.hall_12_5_vector}
+    \uses{def:hall-9.2, def:induced-norm, def:commutator-domain}
+    \leanok
     Let $A$ and $B$ be symmetric, let $\psi \in \text{Dom}(AB) \cap \text{Dom}(BA)$ be a unit vector with $[A, B]\psi = i\psi$, and let $\alpha = \operatorname{Re}\left< \psi, A\psi \right>$ and $\beta = \operatorname{Re}\left< \psi, B\psi \right>$. Then
     \begin{align}
         \left\| A\psi - \alpha\psi \right\| \left\| B\psi - \beta\psi \right\| \ge \frac{1}{2}.
@@ -343,7 +404,9 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
 
 \begin{corollary}[The Canonical Commutation Relation Bounds the Uncertainties]
     \label{crllr:hall-12.5}
-    \uses{def:hall-variance, def:hall-vector-state, def:hall-9.5}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_mul_uncertainty_vectorState_ge_of_commutator}
+    \uses{def:hall-variance, def:hall-vector-state, def:hall-9.5, def:commutator-domain}
+    \leanok
     Let $A$ and $B$ be self-adjoint and let $\psi \in \text{Dom}(AB) \cap \text{Dom}(BA)$ be a unit vector with $[A, B]\psi = i\psi$. Then
     \begin{align}
         \Delta_{\Phi_\psi}(A)\,\Delta_{\Phi_\psi}(B) \ge \frac{1}{2}.
@@ -368,7 +431,9 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
 
 \begin{lemma}[Limits of the Difference Quotient and the Orbit]
     \label{lmm:hall-12.8-limits}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.hall_12_8_limits}
     \uses{def:exp-unitary-group, def:hall-10.13, def:hall-9.5}
+    \leanok
     Let $B$ be self-adjoint and $\psi \in \text{Dom}(B)$. Then, as $a \to 0$ with $a \ne 0$ (along the punctured filter $\mathcal{N}_{\ne}(0)$, \texttt{nhdsWithin} $0$ $\{0\}^c$),
     \begin{align}
         q(a) \to B\psi, \qquad q(-a) \to B\psi \qquad\text{and}\qquad U(a)\psi \to \psi.
@@ -381,7 +446,9 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
 
 \begin{lemma}[The Covariance Relation in Inner-Product Form]
     \label{lmm:hall-12.8-covariance}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.hall_12_8_covariance}
     \uses{def:hall-9.2, def:exp-unitary-group}
+    \leanok
     Let $A$ be symmetric, $B$ self-adjoint, and $\psi \in \text{Dom}(A)$ such that (12.22) holds at $\psi$. Then for every $a \in \mathbb{R}$,
     \begin{align}
         \left< A\psi, U(a)\psi - \psi \right> = \left< U(-a)\psi - \psi, A\psi \right> - a\left< \psi, U(a)\psi \right>.
@@ -394,7 +461,9 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
 
 \begin{lemma}[The Covariance Relation for the Difference Quotient]
     \label{lmm:hall-12.8-quotient}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.hall_12_8_quotient}
     \uses{def:hall-9.2, def:exp-unitary-group, def:hall-10.13}
+    \leanok
     Under the hypotheses of Lemma~\ref{lmm:hall-12.8-covariance}, for every $a \ne 0$,
     \begin{align}
         \left< A\psi, q(a) \right> = \left< q(-a), A\psi \right> + i\left< \psi, U(a)\psi \right>.
@@ -407,7 +476,9 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
 
 \begin{lemma}[The Commutation Relation in Inner-Product Form]
     \label{lmm:hall-12.8-commutator}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.hall_12_8_commutator}
     \uses{def:hall-9.2, def:exp-unitary-group}
+    \leanok
     Let $A$ be symmetric, $B$ self-adjoint, and $\psi \in \text{Dom}(A) \cap \text{Dom}(B)$ such that (12.22) holds at $\psi$. Then
     \begin{align}
         \left< A\psi, B\psi \right> - \left< B\psi, A\psi \right> = i\left\| \psi \right\|^2.
@@ -421,7 +492,9 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
 
 \begin{theorem}[The Uncertainty Principle, Second Version]
     \label{thrm:hall-12.8}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_mul_uncertainty_ge_of_semiexponentiated}
     \uses{def:hall-variance, def:hall-vector-state, def:hall-9.5, def:exp-unitary-group}
+    \leanok
     Let $A$ and $B$ be self-adjoint operators on $\mathbf{H}$ such that, for all $a \in \mathbb{R}$ and $\psi \in \text{Dom}(A)$, $e^{iaB}\psi \in \text{Dom}(A)$ and
     \begin{align}
         A e^{iaB}\psi = e^{iaB}A\psi - a e^{iaB}\psi.
