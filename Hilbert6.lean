@@ -97,6 +97,7 @@ import Hilbert6.Operators.Modular.Tomita
 import Hilbert6.Operators.Modular.TomitaAdjoint
 import Hilbert6.Operators.Modular.VanDaele
 import Hilbert6.Operators.ReducingSubspace
+import Hilbert6.Operators.TraceClass
 import Hilbert6.QM.Hall.DensityMatrix.Axioms
 import Hilbert6.QM.Hall.DensityMatrix.Composite
 import Hilbert6.QM.Hall.DensityMatrix.Consequences

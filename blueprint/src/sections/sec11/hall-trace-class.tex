@@ -11,7 +11,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[A Finite Hilbert--Schmidt Sum is a Real Series]
     \label{lmm:hs-sum-finite-summable}
+    \lean{Hilbert6.summable_norm_sq_of_tsum_enorm_sq_lt_top}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $S \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sum in $\{e_j\}$, that is, $\sum_j \left\| S e_j \right\|_e^2 < \infty$ in $[0, \infty]$ (\texttt{enorm}). Then $j \mapsto \left\| S e_j \right\|^2$ is summable in $\mathbb{R}$, and its real sum is the image of the sum in $[0, \infty]$:
     \begin{align}
         \sum_j \left\| S e_j \right\|^2 = \texttt{ENNReal.toReal}\left( \sum_j \left\| S e_j \right\|_e^2 \right).
@@ -24,7 +26,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[Hilbert--Schmidt Sums of an Operator and its Adjoint]
     \label{lmm:hs-sum-adjoint-swap}
+    \lean{Hilbert6.tsum_enorm_sq_apply_eq_tsum_adjoint}
     \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    \leanok
     For every $S \in \mathcal{B}(\mathbf{H})$ and Hilbert bases $\{e_j\}_{j \in J}$, $\{f_k\}_{k \in K}$ of $\mathbf{H}$,
     \begin{align}
         \sum_{j \in J} \left\| S e_j \right\|^2 = \sum_{k \in K} \left\| S^* f_k \right\|^2 \qquad \text{in } [0, \infty].
@@ -37,7 +41,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[Hilbert--Schmidt Sums are Basis-Independent]
     \label{lmm:hs-sum-basis-independent}
+    \lean{Hilbert6.tsum_enorm_sq_apply_eq}
     \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    \leanok
     For every $S \in \mathcal{B}(\mathbf{H})$ and Hilbert bases $\{e_j\}$, $\{f_k\}$,
     \begin{align}
         \sum_{j} \left\| S e_j \right\|^2 = \sum_{k} \left\| S f_k \right\|^2 = \sum_{j} \left\| S^* e_j \right\|^2 \qquad \text{in } [0, \infty].
@@ -51,7 +57,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[Hilbert--Schmidt Sums under Left Composition]
     \label{lmm:hs-sum-comp-left}
+    \lean{Hilbert6.tsum_enorm_sq_comp_left_le}
     \uses{def:bounded-operator-notation}
+    \leanok
     For $B, S \in \mathcal{B}(\mathbf{H})$ and a Hilbert basis $\{e_j\}$,
     \begin{align}
         \sum_j \left\| B S e_j \right\|^2 \le \left\| B \right\|^2 \sum_j \left\| S e_j \right\|^2 \qquad \text{in } [0, \infty].
@@ -64,7 +72,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[Hilbert--Schmidt Sums under Right Composition]
     \label{lmm:hs-sum-comp-right}
+    \lean{Hilbert6.tsum_enorm_sq_comp_right_le}
     \uses{def:bounded-operator-notation}
+    \leanok
     For $B, S \in \mathcal{B}(\mathbf{H})$ and a Hilbert basis $\{e_j\}$,
     \begin{align}
         \sum_j \left\| S B e_j \right\|^2 \le \left\| B \right\|^2 \sum_j \left\| S e_j \right\|^2 \qquad \text{in } [0, \infty].
@@ -77,7 +87,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[The Hilbert--Schmidt Pairing Converges Absolutely]
     \label{lmm:hs-pairing-summable}
+    \lean{Hilbert6.summable_norm_inner_apply_apply}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$. Then $j \mapsto \left| \left< X e_j, Y e_j \right> \right|$ is summable, so $\sum_j \left< X e_j, Y e_j \right>$ converges absolutely in $\mathbb{C}$, and
     \begin{align}
         \sum_j \left| \left< X e_j, Y e_j \right> \right| \le \frac{1}{2} \left( \sum_j \left\| X e_j \right\|^2 + \sum_j \left\| Y e_j \right\|^2 \right) < \infty.
@@ -90,7 +102,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[Squared Coefficients are Summable over Two Bases]
     \label{lmm:hs-coefficients-summable}
+    \lean{Hilbert6.summable_norm_inner_sq_prod}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $S \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sum in $\{e_j\}_{j \in J}$, and let $\{f_k\}_{k \in K}$ be a Hilbert basis. Then $(j, k) \mapsto \lvert \left< f_k, S e_j \right> \rvert^2$ is summable over $J \times K$ in $\mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -100,7 +114,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[A Summable Double Family]
     \label{lmm:hs-double-sum-summable}
+    \lean{Hilbert6.summable_inner_mul_inner_prod}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}_{j \in J}$, and let $\{f_k\}_{k \in K}$ be a Hilbert basis. Then the family
     \begin{align}
         (j, k) \mapsto \left< X e_j, f_k \right> \left< f_k, Y e_j \right>
@@ -114,7 +130,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[Rearranging the Terms of the Pairing]
     \label{lmm:hs-pairing-swap-term}
+    \lean{Hilbert6.inner_mul_inner_swap}
     \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    \leanok
     For $X, Y \in \mathcal{B}(\mathbf{H})$ and Hilbert bases $\{e_j\}$, $\{f_k\}$,
     \begin{align}
         \left< X e_j, f_k \right> \left< f_k, Y e_j \right> = \left< Y^* f_k, e_j \right> \left< e_j, X^* f_k \right>,
@@ -131,7 +149,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[Exchanging the Hilbert--Schmidt Pairing]
     \label{lmm:hs-pairing-swap}
+    \lean{Hilbert6.tsum_inner_apply_apply_eq_adjoint}
     \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    \leanok
     Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$, and let $\{f_k\}$ be a Hilbert basis. Then
     \begin{align}
         \sum_j \left< X e_j, Y e_j \right> = \sum_k \left< Y^* f_k, X^* f_k \right>.
@@ -144,7 +164,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[The Hilbert--Schmidt Pairing is Basis-Independent]
     \label{lmm:hs-pairing-basis-independent}
+    \lean{Hilbert6.tsum_inner_apply_apply_eq}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$. Then for every Hilbert basis $\{f_k\}$,
     \begin{align}
         \sum_j \left< X e_j, Y e_j \right> = \sum_k \left< X f_k, Y f_k \right>.
@@ -159,7 +181,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[Diagonal Matrix Elements of a Non-Negative Operator]
     \label{lmm:sqrt-inner-eq-norm-sq}
+    \lean{Hilbert6.sqrt_inner_eq_norm_sq}
     \uses{def:non-negative-operator}
+    \leanok
     Let $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$. Then $\sqrt{A} \ge 0$, $\sqrt{A}^* = \sqrt{A}$, $\sqrt{A}^*\sqrt{A} = A$, and for every $\psi \in \mathbf{H}$
     \begin{align}
         \operatorname{Re} \left< \psi, A\psi \right> = \left< \psi, A\psi \right> = \left\| \sqrt{A}\,\psi \right\|^2.
@@ -172,7 +196,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{proposition}[Hall's Proposition 19.1]
     \label{prpstn:hall-19.1}
+    \lean{Hilbert6.tsum_ofReal_re_inner_apply_eq}
     \uses{def:non-negative-operator}
+    \leanok
     Let $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$. Then for any two Hilbert bases $\{e_j\}$ and $\{f_k\}$ of $\mathbf{H}$,
     \begin{align}
         \sum_j \left< e_j, A e_j \right> = \sum_k \left< f_k, A f_k \right> \qquad \text{in } [0, \infty],
@@ -186,7 +212,8 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{definition}[Trace of a Non-Negative Operator]
     \label{def:hall-19.2}
-    \uses{def:bounded-operator-notation, def:inner-product, def:non-negative-operator}
+    \lean{Hilbert6.traceNonneg, Hilbert6.traceBasis, Hilbert6.traceBasisIndex}
+    \leanok
     Let $\{b_w\}_{w \in W}$ be the Hilbert basis of $\mathbf{H}$ given by Mathlib's \texttt{exists\_hilbertBasis} (indexed by a subset $W \subset \mathbf{H}$, chosen once and for all). For $A \in \mathcal{B}(\mathbf{H})$, the \textit{trace} of $A$ is
     \begin{align}
         \operatorname{tr}^+(A) \equiv \sum_{w \in W} \texttt{ENNReal.ofReal}\left( \operatorname{Re} \left< b_w, A b_w \right> \right) \in [0, \infty].
@@ -196,7 +223,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[The Trace of a Non-Negative Operator in Any Basis]
     \label{lmm:trace-nonneg-eq-tsum}
+    \lean{Hilbert6.traceNonneg_eq_tsum}
     \uses{def:hall-19.2}
+    \leanok
     Let $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$, and let $\{e_j\}$ be any Hilbert basis. Then
     \begin{align}
         \operatorname{tr}^+(A) = \sum_j \texttt{ENNReal.ofReal}\left( \operatorname{Re}\left< e_j, A e_j \right> \right) = \sum_j \left\| \sqrt{A}\, e_j \right\|^2 \qquad \text{in } [0, \infty].
@@ -209,7 +238,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[A Summable Diagonal Bounds the Trace]
     \label{lmm:trace-finite-of-summable-diagonal}
+    \lean{Hilbert6.traceNonneg_lt_top_of_summable}
     \uses{def:hall-19.2}
+    \leanok
     Let $T \in \mathcal{B}(\mathbf{H})$ and let $\{e_j\}$ be a Hilbert basis such that $j \mapsto \lvert \left< e_j, T e_j \right> \rvert$ is summable. Then
     \begin{align}
         \sum_j \texttt{ENNReal.ofReal}\left( \operatorname{Re}\left< e_j, T e_j \right> \right) < \infty,
@@ -223,7 +254,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{definition}[Trace-Class Operator]
     \label{def:hall-trace-class}
+    \lean{Hilbert6.IsTraceClass}
     \uses{def:hall-19.2, def:adjoint-bounded}
+    \leanok
     An operator $A \in \mathcal{B}(\mathbf{H})$ is \textit{trace class} if
     \begin{align}
         \operatorname{tr}^+ |A| < \infty, \qquad |A| \equiv \sqrt{A^* A},
@@ -233,7 +266,9 @@ Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator i
 
 \begin{lemma}[Non-Negative Trace-Class Operators]
     \label{lmm:trace-class-of-nonneg}
+    \lean{Hilbert6.isTraceClass_iff_of_isPositive}
     \uses{def:hall-trace-class}
+    \leanok
     Let $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$. Then $|A| = A$, so $A$ is trace class if and only if $\operatorname{tr}^+(A) < \infty$.
 \end{lemma}
 \begin{proof}
@@ -246,7 +281,9 @@ Throughout this subsection $A \in \mathcal{B}(\mathbf{H})$ and $M \subset \mathb
 
 \begin{lemma}[The Corestriction of $|A|$ has Dense Range]
     \label{lmm:abs-corestrict-dense-range}
+    \lean{Hilbert6.denseRange_abs_codRestrict}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $\iota : \mathbf{H} \to M$, $x \mapsto |A|x$, be the corestriction of $|A|$ to $M$ (\texttt{LinearMap.codRestrict}, using $|A|x \in \operatorname{range}|A| \subset M$ by \texttt{LinearMap.mem\_range\_self} and \texttt{Submodule.le\_topologicalClosure}). Then $\iota$ has dense range in $M$.
 \end{lemma}
 \begin{proof}
@@ -256,7 +293,9 @@ Throughout this subsection $A \in \mathcal{B}(\mathbf{H})$ and $M \subset \mathb
 
 \begin{lemma}[$|A|x \mapsto Ax$ Extends to an Isometry]
     \label{lmm:abs-isometry-extension}
+    \lean{Hilbert6.exists_linearIsometry_abs_apply}
     \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    \leanok
     There is a linear isometry $V : M \to \mathbf{H}$ with $V(|A|x) = Ax$ for every $x \in \mathbf{H}$.
 \end{lemma}
 \begin{proof}
@@ -266,7 +305,9 @@ Throughout this subsection $A \in \mathcal{B}(\mathbf{H})$ and $M \subset \mathb
 
 \begin{lemma}[An Isometry after a Projection is a Contraction]
     \label{lmm:isometry-comp-projection-norm}
+    \lean{Hilbert6.norm_linearIsometry_comp_orthogonalProjectionOnto_le}
     \uses{def:bounded-operator-notation}
+    \leanok
     For every linear isometry $V : M \to \mathbf{H}$, the operator $V \circ P_M \in \mathcal{B}(\mathbf{H})$ has $\left\| V \circ P_M \right\| \le 1$.
 \end{lemma}
 \begin{proof}
@@ -276,7 +317,9 @@ Throughout this subsection $A \in \mathcal{B}(\mathbf{H})$ and $M \subset \mathb
 
 \begin{lemma}[A Partial Isometry for $A$]
     \label{lmm:polar-partial-isometry}
+    \lean{Hilbert6.exists_partialIsometry_abs}
     \uses{def:bounded-operator-notation}
+    \leanok
     There is $U \in \mathcal{B}(\mathbf{H})$ with $\left\| U \right\| \le 1$, $U|A| = A$, and
     \begin{align}
         \left< U y, U |A| x \right> = \left< y, |A| x \right> \qquad \text{for all } x, y \in \mathbf{H}.
@@ -289,7 +332,9 @@ Throughout this subsection $A \in \mathcal{B}(\mathbf{H})$ and $M \subset \mathb
 
 \begin{lemma}[Polar Decomposition of a Bounded Operator]
     \label{lmm:polar-decomposition}
+    \lean{Hilbert6.exists_polar_decomposition}
     \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    \leanok
     For every $A \in \mathcal{B}(\mathbf{H})$ there is $U \in \mathcal{B}(\mathbf{H})$ with
     \begin{align}
         \left\| U \right\| \le 1, \qquad A = U|A|, \qquad |A| = U^* A.
