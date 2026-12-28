@@ -32,6 +32,7 @@ Hall's Theorem~12.7 and Corollary~12.9 (position and momentum on $L^2(\mathbb{R}
     with no integrability hypothesis: both sides are $0$ when $\lambda \mapsto \lambda$ is not square-integrable.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-variance, def:hall-expectation}
     The identity function is measurable (\texttt{measurable\_id}), so \texttt{ProbabilityTheory.variance\_eq\_integral} gives the integral of $(\lambda - m)^2$ with $m = \int \lambda \, d\mu^A_\Phi(\lambda)$, which is $\mathbb{E}_\Phi(A)$ by Definition~\ref{def:hall-expectation}.
 \end{proof}
@@ -44,6 +45,7 @@ Hall's Theorem~12.7 and Corollary~12.9 (position and momentum on $L^2(\mathbb{R}
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A$ be self-adjoint. Then $\operatorname{Var}_\Phi(A) \ge 0$, $\Delta_\Phi(A)^2 = \operatorname{Var}_\Phi(A)$, and $\Delta_\Phi(A) = 0$ if and only if $\operatorname{Var}_\Phi(A) = 0$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-variance}
     Non-negativity is \texttt{ProbabilityTheory.variance\_nonneg}. The other two claims are \texttt{Real.sq\_sqrt} and \texttt{Real.sqrt\_eq\_zero} for a non-negative argument.
 \end{proof}
@@ -56,6 +58,7 @@ Hall's Theorem~12.7 and Corollary~12.9 (position and momentum on $L^2(\mathbb{R}
     Let $\Phi \in \mathcal{S}(\mathbf{H})$, let $A$ and $B$ be self-adjoint, and let $c \ge 0$ with $c^2 \le \operatorname{Var}_\Phi(A)\operatorname{Var}_\Phi(B)$. Then $c \le \Delta_\Phi(A)\,\Delta_\Phi(B)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-variance-nonneg}
     By Lemma~\ref{lmm:hall-variance-nonneg} both variances are non-negative, so $\Delta_\Phi(A)\Delta_\Phi(B) = \sqrt{\operatorname{Var}_\Phi(A)\operatorname{Var}_\Phi(B)}$ (\texttt{Real.sqrt\_mul}), and $c \le \sqrt{x}$ for $c \ge 0$, $x \ge 0$ and $c^2 \le x$ (\texttt{Real.le\_sqrt}).
 \end{proof}
@@ -71,6 +74,7 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
     Every self-adjoint operator on $\mathbf{H}$ is symmetric: $\left< \phi, A\psi \right> = \left< A\phi, \psi \right>$ for all $\phi, \psi \in \text{Dom}(A)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-9.1, def:hall-9.2, def:hall-9.5}
     A self-adjoint operator has dense domain (\texttt{IsSelfAdjoint.dense\_domain}), so its adjoint~(\ref{def:hall-9.1}) is a formal adjoint of it, $\left< A^*\phi, \psi \right> = \left< \phi, A\psi \right>$ for $\phi \in \text{Dom}(A^*)$ and $\psi \in \text{Dom}(A)$ (\texttt{LinearPMap.adjoint\_isFormalAdjoint}). Substituting $A^* = A$ (\texttt{LinearPMap.isSelfAdjoint\_def}) gives the formal-adjoint form of symmetry (\texttt{Hilbert6.Spectral.Unbounded.isSymmetric\_iff\_isFormalAdjoint}).
 \end{proof}
@@ -86,6 +90,7 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-vector-state-distribution, lmm:spectral-moments}
     By Lemma~\ref{lmm:hall-vector-state-distribution}, $\mu^A_{\Phi_\psi} = \mu^A_\psi$. By Lemma~\ref{lmm:spectral-moments}, $\lambda \mapsto \lambda$ is $\mu^A_\psi$-integrable, $\left< \psi, A\psi \right>$ is real, and $\int \lambda \, d\mu^A_\psi(\lambda) = \operatorname{Re}\left< \psi, A\psi \right>$.
 \end{proof}
@@ -98,6 +103,7 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
     Let $v \in \mathbf{H}$, let $\psi \in \mathbf{H}$ be a unit vector and $c = \operatorname{Re}\left< \psi, v \right>$. Then $\left\| v - c\psi \right\|^2 = \left\| v \right\|^2 - c^2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:inner-product, def:induced-norm}
     By \texttt{norm\_sub\_sq}, $\left\| v - c\psi \right\|^2 = \left\| v \right\|^2 - 2\operatorname{Re}\left< v, c\psi \right> + \left\| c\psi \right\|^2$. Here $\operatorname{Re}\left< v, c\psi \right> = c\operatorname{Re}\left< v, \psi \right> = c\operatorname{Re}\left< \psi, v \right> = c^2$ (\texttt{inner\_smul\_right}, \texttt{Complex.re\_ofReal\_mul}, \texttt{inner\_re\_symm}) and $\left\| c\psi \right\|^2 = c^2\left\| \psi \right\|^2 = c^2$ (\texttt{norm\_smul}, \texttt{Real.norm\_eq\_abs}, \texttt{sq\_abs}); conclude by \texttt{ring}.
 \end{proof}
@@ -114,6 +120,7 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
     Since $c = \langle A \rangle_\psi$, this is Hall's Definition~12.2, $(\Delta_\psi A)^2 = \left\| (A - \langle A \rangle_\psi I)\psi \right\|^2 = \left< A\psi, A\psi \right> - \left< \psi, A\psi \right>^2$ (p.~241).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-variance-eq-integral, lmm:hall-expectation-vector-state, lmm:hall-vector-state-distribution, lmm:spectral-eigenvector-variance, lmm:norm-sub-re-inner-smul}
     By Lemmas~\ref{lmm:hall-variance-eq-integral} and~\ref{lmm:hall-expectation-vector-state}, $\operatorname{Var}_{\Phi_\psi}(A) = \int (\lambda - c)^2 \, d\mu^A_{\Phi_\psi}(\lambda)$, and $\mu^A_{\Phi_\psi} = \mu^A_\psi$ by Lemma~\ref{lmm:hall-vector-state-distribution}. Lemma~\ref{lmm:spectral-eigenvector-variance} gives the integrability and the value $\left\| A\psi - c\psi \right\|^2$, and Lemma~\ref{lmm:norm-sub-re-inner-smul} with $v = A\psi$ gives $\left\| A\psi \right\|^2 - c^2$.
 \end{proof}
@@ -126,6 +133,7 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
     Let $A$ be symmetric, let $\psi \in \text{Dom}(A)$ be a unit vector, and let $\lambda \in \mathbb{C}$ with $A\psi = \lambda\psi$. Then $\lambda = \operatorname{Re}\left< \psi, A\psi \right>$ as complex numbers.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-9.2, def:inner-product}
     $\left< \psi, A\psi \right> = \lambda\left\| \psi \right\|^2 = \lambda$ (\texttt{inner\_smul\_right}, \texttt{inner\_self\_eq\_norm\_sq\_to\_K}). Symmetry of $A$ with $\phi = \psi$~(\ref{def:hall-9.2}) and \texttt{inner\_conj\_symm} give $\overline{\left< \psi, A\psi \right>} = \left< A\psi, \psi \right> = \left< \psi, A\psi \right>$, so $\left< \psi, A\psi \right>$ equals its real part (\texttt{Complex.conj\_eq\_iff\_re}).
 \end{proof}
@@ -138,6 +146,7 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
     Let $A$ be symmetric, let $\psi \in \text{Dom}(A)$ be a unit vector and $c = \operatorname{Re}\left< \psi, A\psi \right>$. Then $\left\| A\psi - c\psi \right\| = 0$ if and only if $A\psi = \lambda\psi$ for some $\lambda \in \mathbb{C}$. Since $\left\| A\psi - c\psi \right\|$ is Hall's $\Delta_\psi A$ of Definition~12.2, this is Hall's Proposition~12.3 (p.~241) in Hall's generality.
 \end{proposition}
 \begin{proof}
+    \leanok
     \uses{lmm:eigenvalue-eq-re-inner}
     If $\left\| A\psi - c\psi \right\| = 0$, then $A\psi = c\psi$ (\texttt{norm\_eq\_zero}, \texttt{sub\_eq\_zero}); take $\lambda = c$. Conversely, if $A\psi = \lambda\psi$, then $\lambda = c$ by Lemma~\ref{lmm:eigenvalue-eq-re-inner}, so $A\psi - c\psi = 0$.
 \end{proof}
@@ -150,6 +159,7 @@ For a unit vector $\psi$, $\Phi_\psi$ is the vector state of Definition~\ref{def
     Let $A$ be self-adjoint and let $\psi \in \text{Dom}(A)$ be a unit vector. Then $\Delta_{\Phi_\psi}(A) = 0$ if and only if $\psi$ is an eigenvector of $A$, that is, $A\psi = \lambda\psi$ for some $\lambda \in \mathbb{C}$. This is Hall's Proposition~12.3 (p.~241) in state form. Hall states it for symmetric $A$; self-adjointness is what Axiom~6 needs to give $A$ a distribution, and Proposition~\ref{prpstn:hall-12.3-vector} is the form for symmetric operators.
 \end{proposition}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-variance-nonneg, lmm:hall-variance-vector-state, prpstn:hall-12.3-vector, lmm:self-adjoint-is-symmetric}
     Let $c = \operatorname{Re}\left< \psi, A\psi \right>$. By Lemmas~\ref{lmm:hall-variance-nonneg} and~\ref{lmm:hall-variance-vector-state}, $\Delta_{\Phi_\psi}(A) = 0$ if and only if $\left\| A\psi - c\psi \right\|^2 = 0$, that is, $\left\| A\psi - c\psi \right\| = 0$ (\texttt{pow\_eq\_zero\_iff}). $A$ is symmetric (Lemma~\ref{lmm:self-adjoint-is-symmetric}), and Proposition~\ref{prpstn:hall-12.3-vector} gives the claim.
 \end{proof}
@@ -167,6 +177,7 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
     Let $\Phi \in \mathcal{S}(\mathbf{H})$ and let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint. Then $\lambda \mapsto \lambda^2$ is $\nu^A_\Phi$-integrable and $\int \lambda^2 \, d\nu^A_\Phi(\lambda) = \int g^2 \, d\nu^A_\Phi$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:identity-ae-truncation, lmm:spectral-state-measure-probability}
     By Lemma~\ref{lmm:identity-ae-truncation}, $\lambda = g(\lambda)$ for $\nu^A_\Phi$-almost every $\lambda$, so $\lambda^2 = g(\lambda)^2$ almost everywhere (\texttt{Filter.EventuallyEq.fun\_comp}). The function $g^2$ is measurable (\texttt{Measurable.indicator}, \texttt{Measurable.pow\_const}) and bounded by $c^2$, hence integrable for the probability measure $\nu^A_\Phi$ (Lemma~\ref{lmm:spectral-state-measure-probability}, \texttt{MeasureTheory.Integrable.of\_bound}); so $\lambda^2$ is integrable with the same integral (\texttt{MeasureTheory.Integrable.congr}, \texttt{MeasureTheory.integral\_congr\_ae}).
 \end{proof}
@@ -179,6 +190,7 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
     Let $A \in \mathcal{B}(\mathbf{H})$ be self-adjoint. Then the bounded integral of $g^2$, regarded as complex-valued, against $\mu^A$ is $A^2$: $\int_{\mathbb{R}} g^2 \, d\mu^A = A^2$ in $\mathcal{B}(\mathbf{H})$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{prpstn:integral-multiplicative, lmm:bounded-truncated-integral}
     $g^2 = g \cdot g$ with $g$ bounded and measurable, so multiplicativity of the bounded integral (Proposition~\ref{prpstn:integral-multiplicative}) gives $\int g^2 \, d\mu^A = \left( \int g \, d\mu^A \right)\left( \int g \, d\mu^A \right)$, and each factor is $A$ by Lemma~\ref{lmm:bounded-truncated-integral}.
 \end{proof}
@@ -195,6 +207,7 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
     the real number on the left regarded as a complex number.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-distribution-eq, lmm:square-ae-truncation, lmm:state-bounded-integral, lmm:bounded-truncated-integral-sq}
     By Lemma~\ref{lmm:hall-distribution-eq}, $\mu^A_\Phi = \nu^A_\Phi$, and Lemma~\ref{lmm:square-ae-truncation} gives the integrability and $\int \lambda^2 \, d\nu^A_\Phi = \int g^2 \, d\nu^A_\Phi$. Regarding $g^2$ as complex-valued (\texttt{integral\_ofReal}), $\int g^2 \, d\nu^A_\Phi = \Phi\left( \int g^2 \, d\mu^A \right) = \Phi(A^2)$ by Lemmas~\ref{lmm:state-bounded-integral} and~\ref{lmm:bounded-truncated-integral-sq}.
 \end{proof}
@@ -207,6 +220,7 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
     Let $\Phi \in \mathcal{S}(\mathbf{H})$, $A \in \mathcal{B}(\mathbf{H})$ and $m \in \mathbb{R}$ with $\Phi(A) = m$. Then $\Phi\left( (A - m\mathbf{1})^2 \right) = \Phi(A^2) - \Phi(A)^2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-19.6}
     $(A - m\mathbf{1})^2 = A^2 - 2mA + m^2\mathbf{1}$ (\texttt{noncomm\_ring}), so linearity of $\Phi$ and $\Phi(\mathbf{1}) = 1$ (Definition~\ref{def:hall-19.6}) give $\Phi(A^2) - 2m\Phi(A) + m^2 = \Phi(A^2) - m^2$ (\texttt{ring}).
 \end{proof}
@@ -222,6 +236,7 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-variance-eq-integral, lmm:hall-second-moment-bounded, lmm:hall-expectation-bounded, thrm:distribution-probability-measure, lmm:state-shifted-square}
     By Lemma~\ref{lmm:hall-variance-eq-integral}, $\operatorname{Var}_\Phi(A) = \int (\lambda - m)^2 \, d\mu^A_\Phi$. Expand $(\lambda - m)^2 = \lambda^2 - 2m\lambda + m^2$. The three terms are integrable: $\lambda^2$ by Lemma~\ref{lmm:hall-second-moment-bounded}, $\lambda$ by Lemma~\ref{lmm:hall-expectation-bounded}, and constants because $\mu^A_\Phi$ is a probability measure (Theorem~\ref{thrm:distribution-probability-measure}). Linearity of the integral (\texttt{MeasureTheory.integral\_add}, \texttt{MeasureTheory.integral\_sub}, \texttt{MeasureTheory.integral\_const\_mul}, \texttt{MeasureTheory.integral\_const}) gives $\int \lambda^2 \, d\mu^A_\Phi - 2m^2 + m^2$, which is $\Phi(A^2) - \Phi(A)^2$ by Lemma~\ref{lmm:hall-second-moment-bounded} and $m = \Phi(A)$ (Lemma~\ref{lmm:hall-expectation-bounded}). The second equality is Lemma~\ref{lmm:state-shifted-square}.
 \end{proof}
@@ -233,6 +248,7 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
     For every $z \in \mathbb{C}$, $\lvert z - \overline{z} \rvert^2 \le 4\lvert z \rvert^2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     $z - \overline{z} = 2i\operatorname{Im} z$ (\texttt{Complex.sub\_conj}), so $\lvert z - \overline{z} \rvert = 2\lvert \operatorname{Im} z \rvert \le 2\lvert z \rvert$ (\texttt{Complex.abs\_im\_le\_norm}); square both sides (\texttt{pow\_le\_pow\_left\textsubscript{0}}).
 \end{proof}
 
@@ -247,6 +263,7 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:cauchy-schwarz-inequality, lmm:conjugation-positive-continuous, lmm:abs-sub-conj-le, lmm:hall-19.6-real}
     $\Phi$ is a linear functional with $0 \le \Phi(x^*x)$ for every $x \in \mathcal{B}(\mathbf{H})$ (Lemma~\ref{lmm:conjugation-positive-continuous} with $V = x^*$, or condition 2 of Definition~\ref{def:hall-19.6} with \texttt{star\_mul\_self\_nonneg}); $a^2 = a^*a$ and $b^2 = b^*b$ are self-adjoint, so $\Phi(a^2)$ and $\Phi(b^2)$ are real (Lemma~\ref{lmm:hall-19.6-real}). Let $z = \Phi(ab) = \Phi(a^*b)$. Lemma~\ref{lmm:cauchy-schwarz-inequality} gives $\Phi(ba) = \Phi(b^*a) = \overline{z}$ and $\lvert z \rvert^2 \le \operatorname{Re}\Phi(a^2)\operatorname{Re}\Phi(b^2)$ (\texttt{Complex.sq\_norm}). Then $\Phi(ab - ba) = z - \overline{z}$, and Lemma~\ref{lmm:abs-sub-conj-le} gives $\lvert z - \overline{z} \rvert^2 \le 4\lvert z \rvert^2$.
 \end{proof}
@@ -262,6 +279,7 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:adjoint-bounded}
     Real multiples of $\mathbf{1}$ are self-adjoint (\texttt{IsSelfAdjoint.algebraMap}, \texttt{IsSelfAdjoint.all} for $\mathbb{R}$), and differences of self-adjoint elements are self-adjoint (\texttt{IsSelfAdjoint.sub}). The identity holds because multiples of $\mathbf{1}$ commute with every operator (\texttt{Algebra.commutes}, \texttt{noncomm\_ring}).
 \end{proof}
@@ -279,6 +297,7 @@ In this subsection, for bounded self-adjoint $A$, $c = \left\| A \right\|$ and $
     \textbf{Extension:} Hall's Theorem~12.4 is stated for vector states; for bounded $A$ and $B$ this form holds in every state, mixed states included, and reduces to Theorem~12.4 for $\Phi = \Phi_\psi$ (Lemma~\ref{lmm:hall-variance-vector-state}).
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-variance-bounded, lmm:state-commutator-bound, lmm:bounded-shift-commutator, lmm:hall-uncertainty-product}
     Let $a = A - \mathbb{E}_\Phi(A)\mathbf{1}$ and $b = B - \mathbb{E}_\Phi(B)\mathbf{1}$. The expectation values are real, so by Lemma~\ref{lmm:bounded-shift-commutator} $a$ and $b$ are self-adjoint and $ab - ba = AB - BA$. By Lemma~\ref{lmm:hall-variance-bounded}, $\operatorname{Re}\Phi(a^2) = \operatorname{Var}_\Phi(A)$ and $\operatorname{Re}\Phi(b^2) = \operatorname{Var}_\Phi(B)$, so Lemma~\ref{lmm:state-commutator-bound} is the first inequality. The second follows from the first by Lemma~\ref{lmm:hall-uncertainty-product} with $c = \frac{1}{2}\lvert \Phi(AB - BA) \rvert$.
 \end{proof}
@@ -297,6 +316,7 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:abs-sub-conj-le}
     With $z = \left< u, v \right>$, $\left< v, u \right> = \overline{z}$ (\texttt{inner\_conj\_symm}), so Lemma~\ref{lmm:abs-sub-conj-le} gives $\lvert z - \overline{z} \rvert^2 \le 4\lvert z \rvert^2$, and $\lvert z \rvert \le \left\| u \right\| \left\| v \right\|$ by the Cauchy--Schwarz inequality (\texttt{norm\_inner\_le\_norm}, \texttt{pow\_le\_pow\_left\textsubscript{0}}, \texttt{mul\_pow}).
 \end{proof}
@@ -312,6 +332,7 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-9.2, def:inner-product}
     Expand both inner products on the left (\texttt{inner\_sub\_left}, \texttt{inner\_sub\_right}, \texttt{inner\_smul\_left}, \texttt{inner\_smul\_right}, \texttt{Complex.conj\_ofReal}). Besides $\left< A\psi, B\psi \right> - \left< B\psi, A\psi \right>$, the difference contains $\beta(\left< \psi, A\psi \right> - \left< A\psi, \psi \right>)$ and $\alpha(\left< B\psi, \psi \right> - \left< \psi, B\psi \right>)$, which vanish by symmetry of $A$ and $B$ with $\phi = \psi$~(\ref{def:hall-9.2}), and the terms $\pm\alpha\beta\left\| \psi \right\|^2$, which cancel (\texttt{ring}).
 \end{proof}
@@ -327,6 +348,7 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:inner-commutator-shift, lmm:inner-commutator-bound}
     By Lemma~\ref{lmm:inner-commutator-shift} the left-hand side is $\lvert \left< u, v \right> - \left< v, u \right> \rvert^2$ with $u = A\psi - \alpha\psi$ and $v = B\psi - \beta\psi$, and Lemma~\ref{lmm:inner-commutator-bound} bounds it by $4\left\| u \right\|^2\left\| v \right\|^2$. This is Hall's chain (12.5)--(12.7) (p.~243).
 \end{proof}
@@ -350,6 +372,7 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-9.2}
     Symmetry of $A$ with $\phi = \psi$ and the vector $B\psi \in \text{Dom}(A)$ gives $\left< A\psi, B\psi \right> = \left< \psi, A(B\psi) \right>$; symmetry of $B$ with the vector $A\psi \in \text{Dom}(B)$ gives $\left< B\psi, A\psi \right> = \left< \psi, B(A\psi) \right>$. Subtract (\texttt{inner\_sub\_right}).
 \end{proof}
@@ -366,6 +389,7 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
     For a unit vector $\psi$, $\alpha = \langle A \rangle_\psi$ and $\beta = \langle B \rangle_\psi$, the left-hand side is Hall's $(\Delta_\psi A)^2(\Delta_\psi B)^2$ of Definition~12.2, and the inequality is Hall's Theorem~12.4 (p.~242) in Hall's generality.
 \end{proposition}
 \begin{proof}
+    \leanok
     \uses{lmm:robertson-vector, lmm:inner-commutator-domain}
     Lemma~\ref{lmm:inner-commutator-domain} rewrites $\left< \psi, [A, B]\psi \right>$ as $\left< A\psi, B\psi \right> - \left< B\psi, A\psi \right>$, and Lemma~\ref{lmm:robertson-vector} bounds its squared modulus by $4\left\| A\psi - \alpha\psi \right\|^2 \left\| B\psi - \beta\psi \right\|^2$; divide by $4$.
 \end{proof}
@@ -382,6 +406,7 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
     This is Hall's Theorem~12.4 (p.~242) in state form. Hall states it for symmetric $A$ and $B$; self-adjointness is what Axiom~6 needs to give $A$ and $B$ distributions, and Proposition~\ref{prpstn:hall-12.4-vector} is the form for symmetric operators.
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{prpstn:hall-12.4-vector, lmm:self-adjoint-is-symmetric, lmm:hall-variance-vector-state}
     $A$ and $B$ are symmetric (Lemma~\ref{lmm:self-adjoint-is-symmetric}). Apply Proposition~\ref{prpstn:hall-12.4-vector} with $\alpha = \operatorname{Re}\left< \psi, A\psi \right>$ and $\beta = \operatorname{Re}\left< \psi, B\psi \right>$; by Lemma~\ref{lmm:hall-variance-vector-state}, $\left\| A\psi - \alpha\psi \right\|^2 = \operatorname{Var}_{\Phi_\psi}(A)$ and $\left\| B\psi - \beta\psi \right\|^2 = \operatorname{Var}_{\Phi_\psi}(B)$.
 \end{proof}
@@ -398,6 +423,7 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
     The left-hand side is Hall's $(\Delta_\psi A)(\Delta_\psi B)$ of Definition~12.2, so this is Hall's Corollary~12.5 (p.~243), with $\hbar = 1$, in Hall's generality; Hall's hypothesis, $[A, B] = iI$ on all of $\text{Dom}(AB) \cap \text{Dom}(BA)$, is the special case in which $[A, B]\psi = i\psi$ holds at every unit vector $\psi$ of that set.
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{prpstn:hall-12.4-vector}
     By hypothesis $\left< \psi, [A, B]\psi \right> = \left< \psi, i\psi \right> = i\left\| \psi \right\|^2 = i$ (\texttt{inner\_smul\_right}, \texttt{inner\_self\_eq\_norm\_sq\_to\_K}), of modulus $1$, so Proposition~\ref{prpstn:hall-12.4-vector} gives $\left( \left\| A\psi - \alpha\psi \right\| \left\| B\psi - \beta\psi \right\| \right)^2 \ge \frac{1}{4} = \left( \frac{1}{2} \right)^2$ (\texttt{mul\_pow}). Both sides are non-negative, so \texttt{pow\_le\_pow\_iff\_left\textsubscript{0}} gives the claim.
 \end{proof}
@@ -414,6 +440,7 @@ This subsection proves Hall's Theorem~12.4 and Corollary~12.5. The inequality is
     This is Hall's Corollary~12.5 (p.~243) in state form, with $\hbar = 1$. Hall assumes $[A, B] = iI$ on all of $\text{Dom}(AB) \cap \text{Dom}(BA)$, which is the special case in which the hypothesis holds at every unit vector $\psi$ of that set. Hall states it for symmetric $A$ and $B$; self-adjointness is what Axiom~6 needs to give $A$ and $B$ distributions, and Corollary~\ref{crllr:hall-12.5-vector} is the form for symmetric operators.
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{crllr:hall-12.5-vector, lmm:self-adjoint-is-symmetric, lmm:hall-variance-vector-state, lmm:hall-variance-nonneg}
     $A$ and $B$ are symmetric (Lemma~\ref{lmm:self-adjoint-is-symmetric}). With $\alpha = \operatorname{Re}\left< \psi, A\psi \right>$, Lemmas~\ref{lmm:hall-variance-vector-state} and~\ref{lmm:hall-variance-nonneg} give $\Delta_{\Phi_\psi}(A) = \sqrt{\left\| A\psi - \alpha\psi \right\|^2} = \left\| A\psi - \alpha\psi \right\|$ (\texttt{Real.sqrt\_sq}, \texttt{norm\_nonneg}), and likewise for $B$. Corollary~\ref{crllr:hall-12.5-vector} gives the claim.
 \end{proof}
@@ -440,6 +467,7 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:exp-derivative-at-zero, lmm:exp-strongly-continuous, lmm:exp-group-law}
     The first limit is Lemma~\ref{lmm:exp-derivative-at-zero}. The map $a \mapsto -a$ sends $\mathcal{N}_{\ne}(0)$ to itself (\texttt{tendsto\_nhdsWithin\_of\_tendsto\_nhds\_of\_eventually\_within}, \texttt{continuous\_neg}, \texttt{neg\_ne\_zero}), and composing gives the second (\texttt{Filter.Tendsto.comp}). For the third, $a \mapsto U(a)\psi$ is continuous (Lemma~\ref{lmm:exp-strongly-continuous}) with $U(0)\psi = \psi$ (Lemma~\ref{lmm:exp-group-law}), and $\mathcal{N}_{\ne}(0) \le \mathcal{N}(0)$ (\texttt{Filter.Tendsto.mono\_left}, \texttt{nhdsWithin\_le\_nhds}).
 \end{proof}
@@ -455,6 +483,7 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-9.2, lmm:unitary-group-inner-adjoint, lmm:exp-group-law}
     Since $U(a)\psi \in \text{Dom}(A)$, symmetry of $A$ and (12.22) give $\left< A\psi, U(a)\psi \right> = \left< \psi, A\,U(a)\psi \right> = \left< \psi, U(a)A\psi \right> - a\left< \psi, U(a)\psi \right>$ (\texttt{inner\_sub\_right}, \texttt{inner\_smul\_right}). Since $U(\cdot)$ is a one-parameter unitary group (Lemma~\ref{lmm:exp-group-law}), $\left< \psi, U(a)A\psi \right> = \left< U(-a)\psi, A\psi \right>$ (Lemma~\ref{lmm:unitary-group-inner-adjoint}). Symmetry of $A$ also gives $\left< A\psi, \psi \right> = \left< \psi, A\psi \right>$; subtracting it from both sides (\texttt{inner\_sub\_left}, \texttt{inner\_sub\_right}) gives the claim.
 \end{proof}
@@ -470,6 +499,7 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-12.8-covariance}
     Here $q(a) = (ia)^{-1}(U(a)\psi - \psi)$ and $q(-a) = (-ia)^{-1}(U(-a)\psi - \psi)$. Multiply the identity of Lemma~\ref{lmm:hall-12.8-covariance} by $(ia)^{-1}$. On the left, $(ia)^{-1}\left< A\psi, U(a)\psi - \psi \right> = \left< A\psi, q(a) \right>$ (\texttt{inner\_smul\_right}). On the right, $\overline{(-ia)^{-1}} = (ia)^{-1}$ for real $a$, so $(ia)^{-1}\left< U(-a)\psi - \psi, A\psi \right> = \left< q(-a), A\psi \right>$ (\texttt{inner\_smul\_left}, \texttt{Complex.conj\_ofReal}, \texttt{map\_inv\textsubscript{0}}), and $-(ia)^{-1}a = -i^{-1} = i$ (\texttt{Complex.inv\_I}, \texttt{field\_simp}).
 \end{proof}
@@ -486,6 +516,7 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
     This is Hall's (12.19) (p.~247) for $A$ and $B$ in place of $X$ and $P$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-12.8-quotient, lmm:hall-12.8-limits, prpstn:continuity-of-norm-and-inner-product}
     Take limits as $a \to 0$, $a \ne 0$, in Lemma~\ref{lmm:hall-12.8-quotient}, along $\mathcal{N}_{\ne}(0)$, which is non-trivial on $\mathbb{R}$; the identity holds on this filter (\texttt{self\_mem\_nhdsWithin}). The limits of $q(a)$, $q(-a)$ and $U(a)\psi$ are those of Lemma~\ref{lmm:hall-12.8-limits}. By continuity of the inner product (Proposition~\ref{prpstn:continuity-of-norm-and-inner-product}, \texttt{Filter.Tendsto.inner}) the left-hand side tends to $\left< A\psi, B\psi \right>$ and the right-hand side to $\left< B\psi, A\psi \right> + i\left< \psi, \psi \right>$. Limits are unique (\texttt{tendsto\_nhds\_unique}), and $\left< \psi, \psi \right> = \left\| \psi \right\|^2$ (\texttt{inner\_self\_eq\_norm\_sq\_to\_K}).
 \end{proof}
@@ -506,6 +537,7 @@ for the difference quotient of Definition~\ref{def:hall-10.13}, so that $q(a) \t
     This is Hall's Theorem~12.8 (p.~248) in state form, with $\hbar = 1$.
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:hall-12.8-commutator, lmm:robertson-vector, lmm:self-adjoint-is-symmetric, lmm:hall-variance-vector-state, lmm:hall-uncertainty-product}
     $A$ and $B$ are symmetric (Lemma~\ref{lmm:self-adjoint-is-symmetric}), and the hypothesis gives (12.22) at $\psi$. Let $\alpha = \operatorname{Re}\left< \psi, A\psi \right>$ and $\beta = \operatorname{Re}\left< \psi, B\psi \right>$. By Lemma~\ref{lmm:hall-12.8-commutator}, $\left< A\psi, B\psi \right> - \left< B\psi, A\psi \right> = i$, of modulus $1$, so Lemma~\ref{lmm:robertson-vector} gives $1 \le 4\left\| A\psi - \alpha\psi \right\|^2\left\| B\psi - \beta\psi \right\|^2 = 4\operatorname{Var}_{\Phi_\psi}(A)\operatorname{Var}_{\Phi_\psi}(B)$, by Lemma~\ref{lmm:hall-variance-vector-state}. Lemma~\ref{lmm:hall-uncertainty-product} with $c = \frac{1}{2}$ gives the claim.
 \end{proof}
