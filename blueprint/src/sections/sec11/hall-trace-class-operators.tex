@@ -1,0 +1,224 @@
+\subsection{Trace Class and Hilbert--Schmidt Factorisations}
+A \emph{Hilbert--Schmidt factorisation in $\{e_j\}$} of $A \in \mathcal{B}(\mathbf{H})$ is a pair $X, Y \in \mathcal{B}(\mathbf{H})$ with finite Hilbert--Schmidt sums in $\{e_j\}$ and $A = X^* Y$. By Lemma~\ref{lmm:hs-sum-basis-independent}, it is then a Hilbert--Schmidt factorisation in every Hilbert basis. Like \emph{finite Hilbert--Schmidt sum}, the term is a phrase used in statements, not a definition.
+
+\begin{lemma}[The Hilbert--Schmidt Sum of $\sqrt{|A|}$]
+    \label{lmm:sqrt-abs-hs-sum}
+    \uses{def:hall-trace-class}
+    For every $A \in \mathcal{B}(\mathbf{H})$ and every Hilbert basis $\{e_j\}$, $\sqrt{|A|}^* = \sqrt{|A|}$, $\sqrt{|A|}\sqrt{|A|} = |A|$, and
+    \begin{align}
+        \sum_j \left\| \sqrt{|A|}\, e_j \right\|^2 = \operatorname{tr}^+|A| \qquad \text{in } [0, \infty].
+    \end{align}
+    In particular, if $A$ is trace class, $\sqrt{|A|}$ has finite Hilbert--Schmidt sum in every Hilbert basis.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:sqrt-inner-eq-norm-sq, lmm:trace-nonneg-eq-tsum}
+    $|A| \ge 0$ (\texttt{ContinuousLinearMap.isPositive\_abs}). Apply Lemma~\ref{lmm:sqrt-inner-eq-norm-sq} and Lemma~\ref{lmm:trace-nonneg-eq-tsum} to $|A|$.
+\end{proof}
+
+\begin{lemma}[The Square-Root Factorisation of $A$]
+    \label{lmm:polar-sqrt-factorisation}
+    \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    Let $A, U \in \mathcal{B}(\mathbf{H})$ with $A = U|A|$ (for instance $U$ from Lemma~\ref{lmm:polar-decomposition}). Then, with $R = \sqrt{|A|}$,
+    \begin{align}
+        (R U^*)^* R = (U R) R = A.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:sqrt-abs-hs-sum, lmm:adjoint-algebra}
+    $(RU^*)^* = U^{**} R^* = UR$ (\texttt{ContinuousLinearMap.adjoint\_comp}, \texttt{ContinuousLinearMap.adjoint\_adjoint}, and $R^* = R$ from Lemma~\ref{lmm:sqrt-abs-hs-sum}). Then $(UR)R = U(RR) = U|A| = A$ by associativity, $RR = |A|$ (Lemma~\ref{lmm:sqrt-abs-hs-sum}, that is, \texttt{CFC.sqrt\_mul\_sqrt\_self} with $0 \le |A|$ from \texttt{ContinuousLinearMap.nonneg\_iff\_isPositive}) and the hypothesis $A = U|A|$.
+\end{proof}
+
+\begin{lemma}[A Trace-Class Operator has a Hilbert--Schmidt Factorisation]
+    \label{lmm:trace-class-hs-factorisation}
+    \uses{def:hall-trace-class, def:adjoint-bounded}
+    Let $A \in \mathcal{B}(\mathbf{H})$ be trace class. Then there are $X, Y \in \mathcal{B}(\mathbf{H})$ with $A = X^* Y$ such that $X$ and $Y$ have finite Hilbert--Schmidt sums in every Hilbert basis.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:polar-decomposition, lmm:polar-sqrt-factorisation, lmm:sqrt-abs-hs-sum, lmm:hs-sum-comp-right}
+    Take $U$ from Lemma~\ref{lmm:polar-decomposition}, $R = \sqrt{|A|}$, $Y = R$ and $X = RU^*$, so $A = X^*Y$ by Lemma~\ref{lmm:polar-sqrt-factorisation}. In a Hilbert basis $\{e_j\}$, the Hilbert--Schmidt sum of $Y$ is $\operatorname{tr}^+|A| < \infty$ (Lemma~\ref{lmm:sqrt-abs-hs-sum}), and that of $X$ is at most $\left\| U^* \right\|^2 \operatorname{tr}^+|A| \le \operatorname{tr}^+|A|$ by Lemma~\ref{lmm:hs-sum-comp-right}, since $\left\| U^* \right\| = \left\| U \right\| \le 1$ (\texttt{LinearIsometryEquiv.norm\_map}).
+\end{proof}
+
+\begin{lemma}[The Diagonal of a Hilbert--Schmidt Factorisation]
+    \label{lmm:hs-factorisation-diagonal-summable}
+    \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$ and let $A = X^*Y$. Then $\left< e_j, A e_j \right> = \left< X e_j, Y e_j \right>$ for every $j$, and $j \mapsto \lvert \left< e_j, A e_j \right> \rvert$ is summable.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-pairing-summable}
+    The identity is \texttt{ContinuousLinearMap.adjoint\_inner\_right}; summability is Lemma~\ref{lmm:hs-pairing-summable}.
+\end{proof}
+
+\begin{lemma}[An Operator with a Hilbert--Schmidt Factorisation is Trace Class]
+    \label{lmm:hs-factorisation-trace-class}
+    \uses{def:hall-trace-class, def:adjoint-bounded}
+    Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$. Then $X^* Y$ is trace class.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:polar-decomposition, lmm:hs-sum-comp-right, lmm:hs-factorisation-diagonal-summable, lmm:trace-finite-of-summable-diagonal, lmm:adjoint-algebra}
+    Let $A = X^*Y$ and take $W$ from Lemma~\ref{lmm:polar-decomposition} for $A$, so $|A| = W^* X^* Y = (XW)^* Y$ (\texttt{ContinuousLinearMap.adjoint\_comp}). $XW$ has finite Hilbert--Schmidt sum in $\{e_j\}$ by Lemma~\ref{lmm:hs-sum-comp-right}, so the diagonal $j \mapsto \lvert \left< e_j, |A| e_j \right> \rvert$ is summable by Lemma~\ref{lmm:hs-factorisation-diagonal-summable}. Since $|A| \ge 0$ (\texttt{ContinuousLinearMap.isPositive\_abs}), Lemma~\ref{lmm:trace-finite-of-summable-diagonal} gives $\operatorname{tr}^+|A| < \infty$.
+\end{proof}
+
+\subsection{The Trace of a Trace-Class Operator}
+
+\begin{definition}[Trace of a Trace-Class Operator]
+    \label{def:hall-trace}
+    \uses{def:hall-19.2, def:hall-trace-class}
+    For $A \in \mathcal{B}(\mathbf{H})$ and the Hilbert basis $\{b_w\}_{w \in W}$ of Definition~\ref{def:hall-19.2}, the \textit{trace} of $A$ is
+    \begin{align}
+        \operatorname{tr}(A) \equiv \sum_{w \in W} \left< b_w, A b_w \right> \in \mathbb{C},
+    \end{align}
+    an unconditional sum (\texttt{tsum}), which is $0$ by Mathlib's convention when the family is not summable. It is meant for trace-class $A$, for which the sum converges absolutely and every Hilbert basis gives the same value (Lemma~\ref{lmm:trace-class-tsum}). This is Hall's $\text{trace}(A)$ of Proposition~19.3 for trace-class $A$.
+\end{definition}
+
+\begin{lemma}[The Trace through a Hilbert--Schmidt Factorisation]
+    \label{lmm:trace-hs-factorisation}
+    \uses{def:hall-trace, def:adjoint-bounded}
+    Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$ and let $A = X^* Y$. Then for every Hilbert basis $\{f_k\}$ the sum $\sum_k \left< f_k, A f_k \right>$ converges absolutely, and
+    \begin{align}
+        \operatorname{tr}(A) = \sum_k \left< f_k, A f_k \right> = \sum_k \left< X f_k, Y f_k \right> = \sum_j \left< X e_j, Y e_j \right>.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-sum-basis-independent, lmm:hs-factorisation-diagonal-summable, lmm:hs-pairing-basis-independent}
+    $X$ and $Y$ have finite Hilbert--Schmidt sums in $\{f_k\}$ and in $\{b_w\}$ (Lemma~\ref{lmm:hs-sum-basis-independent}). Lemma~\ref{lmm:hs-factorisation-diagonal-summable} in $\{f_k\}$ gives absolute convergence and the middle equality termwise, and in $\{b_w\}$ gives $\operatorname{tr}(A) = \sum_w \left< X b_w, Y b_w \right>$. Lemma~\ref{lmm:hs-pairing-basis-independent}, from $\{e_j\}$ to $\{b_w\}$ and to $\{f_k\}$, identifies all the pairing sums.
+\end{proof}
+
+\begin{lemma}[The Trace in Any Basis]
+    \label{lmm:trace-class-tsum}
+    \uses{def:hall-trace}
+    Let $A \in \mathcal{B}(\mathbf{H})$ be trace class and let $\{e_j\}$ be a Hilbert basis. Then $j \mapsto \lvert \left< e_j, A e_j \right> \rvert$ is summable, and $\operatorname{tr}(A) = \sum_j \left< e_j, A e_j \right>$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:trace-class-hs-factorisation, lmm:trace-hs-factorisation}
+    Lemma~\ref{lmm:trace-class-hs-factorisation} gives a Hilbert--Schmidt factorisation of $A$; apply Lemma~\ref{lmm:trace-hs-factorisation}.
+\end{proof}
+
+\begin{lemma}[The Trace of the Adjoint]
+    \label{lmm:trace-adjoint}
+    \uses{def:hall-trace, def:adjoint-bounded}
+    For every $A \in \mathcal{B}(\mathbf{H})$, $\operatorname{tr}(A^*) = \overline{\operatorname{tr}(A)}$.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-trace, def:adjoint-bounded}
+    Termwise $\left< b_w, A^* b_w \right> = \left< A b_w, b_w \right> = \overline{\left< b_w, A b_w \right>}$ (\texttt{ContinuousLinearMap.adjoint\_inner\_right}, \texttt{inner\_conj\_symm}), and conjugation commutes with every unconditional sum, summable or not (\texttt{Complex.conj\_tsum}).
+\end{proof}
+
+\begin{lemma}[The Adjoint of a Trace-Class Operator]
+    \label{lmm:trace-class-adjoint}
+    \uses{def:hall-trace-class, def:adjoint-bounded}
+    If $A \in \mathcal{B}(\mathbf{H})$ is trace class, then $A^*$ is trace class.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:trace-class-hs-factorisation, lmm:hs-factorisation-trace-class, lmm:adjoint-algebra}
+    If $A = X^*Y$ is a Hilbert--Schmidt factorisation (Lemma~\ref{lmm:trace-class-hs-factorisation}), then so is $A^* = Y^* X$ (Lemma~\ref{lmm:adjoint-algebra}), so $A^*$ is trace class by Lemma~\ref{lmm:hs-factorisation-trace-class}.
+\end{proof}
+
+\begin{lemma}[Trace-Class Operators Absorb Bounded Factors]
+    \label{lmm:trace-class-mul}
+    \uses{def:hall-trace-class}
+    Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$ and let $B \in \mathcal{B}(\mathbf{H})$. Then $(X^*Y)B = X^*(YB)$ and $B(X^*Y) = (XB^*)^* Y$, where $YB$ and $XB^*$ have finite Hilbert--Schmidt sums in $\{e_j\}$. Consequently, if $A \in \mathcal{B}(\mathbf{H})$ is trace class, then $AB$ and $BA$ are trace class.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:trace-class-hs-factorisation, lmm:hs-factorisation-trace-class, lmm:hs-sum-comp-right, lmm:adjoint-algebra, prpstn:adjoint-is-bounded}
+    The identities are associativity and $(XB^*)^* = B X^*$ (Lemma~\ref{lmm:adjoint-algebra}). The Hilbert--Schmidt sums of $YB$ and $XB^*$ are finite by Lemma~\ref{lmm:hs-sum-comp-right} (with $\left\| B^* \right\| = \left\| B \right\|$). For trace-class $A$, take the factorisation of Lemma~\ref{lmm:trace-class-hs-factorisation} and conclude with Lemma~\ref{lmm:hs-factorisation-trace-class}.
+\end{proof}
+
+\begin{lemma}[Moving a Bounded Factor across the Pairing]
+    \label{lmm:hs-pairing-mul-swap}
+    \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$ and let $B \in \mathcal{B}(\mathbf{H})$. Then
+    \begin{align}
+        \sum_j \left< X e_j, Y B e_j \right> = \sum_j \left< X B^* e_j, Y e_j \right>.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-pairing-swap, lmm:hs-sum-comp-right, lmm:adjoint-algebra}
+    $YB$ and $XB^*$ have finite Hilbert--Schmidt sums in $\{e_j\}$ (Lemma~\ref{lmm:hs-sum-comp-right}). By Lemma~\ref{lmm:hs-pairing-swap} with $\{f_k\} = \{e_j\}$ and $(YB)^* = B^*Y^*$, the left side is $\sum_j \left< B^* Y^* e_j, X^* e_j \right> = \sum_j \left< Y^* e_j, B X^* e_j \right>$ (\texttt{ContinuousLinearMap.adjoint\_inner\_left}). By the same lemma and $(XB^*)^* = BX^*$, the right side is $\sum_j \left< Y^* e_j, B X^* e_j \right>$.
+\end{proof}
+
+\begin{lemma}[Cyclicity of the Trace]
+    \label{lmm:trace-mul-comm}
+    \uses{def:hall-trace}
+    Let $A \in \mathcal{B}(\mathbf{H})$ be trace class and $B \in \mathcal{B}(\mathbf{H})$. Then $\operatorname{tr}(AB) = \operatorname{tr}(BA)$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:trace-class-hs-factorisation, lmm:trace-class-mul, lmm:trace-hs-factorisation, lmm:hs-pairing-mul-swap}
+    Let $A = X^*Y$ be a Hilbert--Schmidt factorisation in a basis $\{e_j\}$ (Lemma~\ref{lmm:trace-class-hs-factorisation}). By Lemma~\ref{lmm:trace-class-mul}, $AB = X^*(YB)$ and $BA = (XB^*)^*Y$ are Hilbert--Schmidt factorisations in $\{e_j\}$, so by Lemma~\ref{lmm:trace-hs-factorisation} $\operatorname{tr}(AB) = \sum_j \left< X e_j, YB e_j \right>$ and $\operatorname{tr}(BA) = \sum_j \left< XB^* e_j, Y e_j \right>$. These agree by Lemma~\ref{lmm:hs-pairing-mul-swap}.
+\end{proof}
+
+\begin{lemma}[The Trace of a Scalar Multiple]
+    \label{lmm:trace-smul}
+    \uses{def:hall-trace}
+    For every $A \in \mathcal{B}(\mathbf{H})$ and $c \in \mathbb{C}$, $\operatorname{tr}(cA) = c \operatorname{tr}(A)$.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-trace}
+    Termwise $\left< b_w, cA b_w \right> = c\left< b_w, A b_w \right>$ (\texttt{inner\_smul\_right}), and a constant factor comes out of every unconditional sum in $\mathbb{C}$, summable or not (\texttt{tsum\_mul\_left}).
+\end{proof}
+
+\begin{lemma}[Scalar Multiples of Trace-Class Operators]
+    \label{lmm:trace-class-smul}
+    \uses{def:hall-trace-class}
+    If $A \in \mathcal{B}(\mathbf{H})$ is trace class and $c \in \mathbb{C}$, then $cA$ is trace class.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-trace-class}
+    $|cA| = |c|\,|A|$ (\texttt{ContinuousLinearMap.abs\_smul}), so $\texttt{ENNReal.ofReal}\left( \operatorname{Re}\left< b_w, |cA| b_w \right> \right) = \texttt{ENNReal.ofReal}\lvert c \rvert \cdot \texttt{ENNReal.ofReal}\left( \operatorname{Re}\left< b_w, |A| b_w \right> \right)$ (\texttt{inner\_smul\_right}, \texttt{ENNReal.ofReal\_mul}) and $\operatorname{tr}^+|cA| = \texttt{ENNReal.ofReal}\lvert c \rvert \cdot \operatorname{tr}^+|A| < \infty$ (\texttt{ENNReal.tsum\_mul\_left}, \texttt{ENNReal.mul\_lt\_top}).
+\end{proof}
+
+\begin{lemma}[Sums of Trace-Class Operators]
+    \label{lmm:trace-class-add}
+    \uses{def:hall-trace-class}
+    Let $A, B \in \mathcal{B}(\mathbf{H})$ be trace class. Then $A + B$ is trace class.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:polar-decomposition, lmm:trace-class-mul, lmm:trace-class-tsum, lmm:trace-finite-of-summable-diagonal, lmm:adjoint-algebra}
+    Take $W$ from Lemma~\ref{lmm:polar-decomposition} for $A + B$, so $|A + B| = W^*A + W^*B$. The operators $W^*A$ and $W^*B$ are trace class (Lemma~\ref{lmm:trace-class-mul}), so their diagonals in $\{b_w\}$ are absolutely summable (Lemma~\ref{lmm:trace-class-tsum}). The diagonal of $|A+B|$ is their sum (\texttt{inner\_add\_right}), hence absolutely summable (\texttt{norm\_add\_le}, \texttt{Summable.add}, \texttt{Summable.of\_nonneg\_of\_le}). Since $|A+B| \ge 0$ (\texttt{ContinuousLinearMap.isPositive\_abs}), Lemma~\ref{lmm:trace-finite-of-summable-diagonal} gives $\operatorname{tr}^+|A+B| < \infty$.
+\end{proof}
+
+\begin{lemma}[Additivity of the Trace]
+    \label{lmm:trace-add}
+    \uses{def:hall-trace}
+    Let $A, B \in \mathcal{B}(\mathbf{H})$ be such that $w \mapsto \left< b_w, A b_w \right>$ and $w \mapsto \left< b_w, B b_w \right>$ are summable, for the basis $\{b_w\}$ of Definition~\ref{def:hall-19.2}; by Lemma~\ref{lmm:trace-class-tsum} this holds when $A$ and $B$ are trace class. Then $\operatorname{tr}(A + B) = \operatorname{tr}(A) + \operatorname{tr}(B)$.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-trace}
+    $\left< b_w, (A + B) b_w \right> = \left< b_w, A b_w \right> + \left< b_w, B b_w \right>$ (\texttt{inner\_add\_right}); conclude with \texttt{Summable.tsum\_add}.
+\end{proof}
+
+\begin{lemma}[The Two Traces of a Non-Negative Trace-Class Operator Agree]
+    \label{lmm:trace-eq-of-nonneg}
+    \uses{def:hall-19.2, def:hall-trace}
+    Let $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$ and $\operatorname{tr}^+(A) < \infty$. Then $A$ is trace class, $\operatorname{tr}(A)$ is real, and $\operatorname{tr}(A) = \operatorname{tr}^+(A)$, that is, $\operatorname{tr}(A) = \left( \texttt{ENNReal.toReal}\, \operatorname{tr}^+(A) \right) \in \mathbb{R} \subset \mathbb{C}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:trace-class-of-nonneg, lmm:sqrt-inner-eq-norm-sq}
+    $A$ is trace class by Lemma~\ref{lmm:trace-class-of-nonneg}. Each $\left< b_w, A b_w \right>$ is the real number $\operatorname{Re}\left< b_w, A b_w \right> \ge 0$ (Lemma~\ref{lmm:sqrt-inner-eq-norm-sq}). Since $\operatorname{tr}^+(A)$ is finite, $\texttt{ENNReal.toReal}\,\operatorname{tr}^+(A) = \sum_w \operatorname{Re}\left< b_w, A b_w \right>$ (\texttt{ENNReal.tsum\_toReal\_eq}, \texttt{ENNReal.toReal\_ofReal}), and the real sum maps to the complex one (\texttt{Complex.ofReal\_tsum}).
+\end{proof}
+
+\begin{proposition}[Hall's Proposition 19.3]
+    \label{prpstn:hall-19.3}
+    \uses{def:hall-trace, def:hall-trace-class, def:adjoint-bounded}
+    \begin{enumerate}
+        \item If $A \in \mathcal{B}(\mathbf{H})$ is trace class, then for every Hilbert basis $\{e_j\}$ the sum $\sum_j \left< e_j, A e_j \right>$ converges absolutely, and its value $\operatorname{tr}(A)$ does not depend on the basis.
+        \item If $A \in \mathcal{B}(\mathbf{H})$ is trace class, then $A^*$ is trace class and $\operatorname{tr}(A^*) = \overline{\operatorname{tr}(A)}$.
+        \item If $A \in \mathcal{B}(\mathbf{H})$ is trace class, then for every $B \in \mathcal{B}(\mathbf{H})$ the operators $AB$ and $BA$ are trace class, and $\operatorname{tr}(AB) = \operatorname{tr}(BA)$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    \uses{lmm:trace-class-tsum, lmm:trace-class-adjoint, lmm:trace-adjoint, lmm:trace-class-mul, lmm:trace-mul-comm}
+    Point~1 is Lemma~\ref{lmm:trace-class-tsum}, each sum being equal to $\operatorname{tr}(A)$. Point~2 is Lemmas~\ref{lmm:trace-class-adjoint} and~\ref{lmm:trace-adjoint}. Point~3 is Lemmas~\ref{lmm:trace-class-mul} and~\ref{lmm:trace-mul-comm}.
+\end{proof}
+
+\begin{corollary}[Trace-Class Operators form a Two-Sided $*$-Ideal]
+    \label{crllr:trace-class-ideal}
+    \uses{def:hall-trace, def:hall-trace-class, def:adjoint-bounded}
+    The trace-class operators on $\mathbf{H}$ contain $0$ and are closed under sums, scalar multiples, adjoints, and multiplication on either side by elements of $\mathcal{B}(\mathbf{H})$; and $\operatorname{tr}$ is complex-linear on them:
+    \begin{align}
+        \operatorname{tr}(cA + B) = c\operatorname{tr}(A) + \operatorname{tr}(B) \qquad \text{for trace-class } A, B \text{ and } c \in \mathbb{C}.
+    \end{align}
+\end{corollary}
+\begin{proof}
+    \uses{lmm:trace-class-add, lmm:trace-class-smul, lmm:trace-class-adjoint, lmm:trace-class-mul, lmm:trace-add, lmm:trace-smul, lmm:trace-class-tsum}
+    $0$ is trace class since $|0| = 0$ (\texttt{ContinuousLinearMap.abs\_zero}) and $\operatorname{tr}^+(0) = 0$. Closure under sums, scalar multiples, adjoints and products is Lemmas~\ref{lmm:trace-class-add}, \ref{lmm:trace-class-smul}, \ref{lmm:trace-class-adjoint} and~\ref{lmm:trace-class-mul}. For linearity, $cA$ is trace class, so the diagonals of $cA$ and $B$ are summable (Lemma~\ref{lmm:trace-class-tsum}, \texttt{Summable.of\_norm}); then Lemmas~\ref{lmm:trace-add} and~\ref{lmm:trace-smul} give $\operatorname{tr}(cA + B) = \operatorname{tr}(cA) + \operatorname{tr}(B) = c\operatorname{tr}(A) + \operatorname{tr}(B)$.
+\end{proof}

@@ -1,0 +1,301 @@
+\section{Trace-Class Operators}\label{sctn:hall-trace-class}
+This section develops the trace of Section~19.2 of \href{https://doi.org/10.1007/978-1-4614-7116-5}{Quantum Theory for Mathematicians} (pp.~421--422): the trace of a non-negative operator (Hall's Proposition~19.1 and Definition~19.2), trace-class operators (Definition~19.2), and the trace of a trace-class operator with its basic properties (Proposition~19.3). Hall states these results without proof and refers to Chapter~VI of Reed and Simon, \emph{Methods of Modern Mathematical Physics}, Volume~I; the proofs below are the standard ones, through Hilbert--Schmidt sums and the polar decomposition of a bounded operator. Hall's density matrices (Definition~19.7), the states $A \mapsto \text{trace}(\rho A)$ they define (Proposition~19.8), the identification of families of expectation values with density matrices (Theorem~19.9), the partial trace (Theorem~19.13 in density-matrix form) and the Gibbs states $e^{-\beta \hat{H}}/\text{trace}(e^{-\beta \hat{H}})$ of Section~19.5 rest on the theory of this section and are not stated in it.
+
+\paragraph{Design.} The trace is a sum over a Hilbert basis. The trace $\operatorname{tr}^+(A) \in [0, \infty]$ of a non-negative operator~(\ref{def:hall-19.2}) and the trace $\operatorname{tr}(A) \in \mathbb{C}$ of a trace-class operator~(\ref{def:hall-trace}) are the sums $\sum_j \left< e_j, A e_j \right>$ over one fixed Hilbert basis, the one supplied by Mathlib's \texttt{exists\_hilbertBasis}, and lemmas give the same value for every Hilbert basis: Proposition~\ref{prpstn:hall-19.1} and Lemma~\ref{lmm:trace-nonneg-eq-tsum} for $\operatorname{tr}^+$, Lemma~\ref{lmm:trace-class-tsum} for $\operatorname{tr}$. Following Hall's Definition~19.2, an operator $A \in \mathcal{B}(\mathbf{H})$ is trace class when $\operatorname{tr}^+ |A| < \infty$~(\ref{def:hall-trace-class}), with $|A| = \sqrt{A^*A}$ Mathlib's \texttt{ContinuousLinearMap.abs}. Hilbert--Schmidt operators (Hall's Definition~19.4) are not defined: the sum $\sum_j \left\| S e_j \right\|^2$ appears only inside the hypotheses and conclusions of lemmas, and Hall's Proposition~19.5 is not stated. The central device is a \emph{Hilbert--Schmidt factorisation} $A = X^* Y$ with $\sum_j \left\| X e_j \right\|^2$ and $\sum_j \left\| Y e_j \right\|^2$ finite: an operator is trace class exactly when it has one (Lemmas~\ref{lmm:trace-class-hs-factorisation} and~\ref{lmm:hs-factorisation-trace-class}), and then $\operatorname{tr}(A) = \sum_j \left< X e_j, Y e_j \right>$ (Lemma~\ref{lmm:trace-hs-factorisation}). Absolute convergence, basis independence, the adjoint formula, the ideal property and cyclicity all reduce to this pairing.
+
+\paragraph{Conventions.} Throughout, $\mathbf{H}$ is a complex Hilbert space and $\mathcal{B}(\mathbf{H})$ is the algebra of bounded operators on it (Definition~\ref{def:bounded-operator-notation}). Separability is not used: Hilbert bases are Mathlib's \texttt{HilbertBasis}, indexed by arbitrary types, and $\{e_j\}_{j \in J}$ and $\{f_k\}_{k \in K}$ always denote Hilbert bases of $\mathbf{H}$. Sums over an index type are unconditional (\texttt{tsum}); a sum of terms in $[0, \infty]$ (Mathlib's \texttt{ENNReal}) always exists, and the norm of a vector or a complex number is read in $[0, \infty]$ (\texttt{enorm}) when it appears in such a sum. $A \ge 0$ means that $A$ is non-negative in the sense of Definition~\ref{def:non-negative-operator} (Mathlib's \texttt{ContinuousLinearMap.IsPositive}, equivalent to $0 \le A$ in the Loewner order of $\mathcal{B}(\mathbf{H})$ by \texttt{ContinuousLinearMap.nonneg\_iff\_isPositive}); a non-negative operator on a complex Hilbert space is self-adjoint, so Hall's \emph{non-negative and self-adjoint} is $A \ge 0$. For $A \ge 0$, $\sqrt{A}$ is the square root of the continuous functional calculus (\texttt{CFC.sqrt}), and $|A| = \sqrt{A^* A}$ for every $A \in \mathcal{B}(\mathbf{H})$. For $S \in \mathcal{B}(\mathbf{H})$ the \emph{Hilbert--Schmidt sum} of $S$ in the basis $\{e_j\}$ is $\sum_j \left\| S e_j \right\|^2 \in [0, \infty]$; $S$ has \emph{finite Hilbert--Schmidt sum in $\{e_j\}$} when it is finite. By Lemma~\ref{lmm:hs-sum-basis-independent} the sum does not depend on the basis, but hypotheses are stated in one named basis, the weakest form, and the proofs transfer them to other bases. This is a phrase, not a definition.
+
+Hall's remark after Proposition~19.3, that a self-adjoint trace-class operator is compact with an orthonormal basis of eigenvectors whose eigenvalues are absolutely summable, is not stated here.
+
+\subsection{Sums over Hilbert Bases}
+
+\begin{lemma}[A Finite Hilbert--Schmidt Sum is a Real Series]
+    \label{lmm:hs-sum-finite-summable}
+    \uses{def:bounded-operator-notation}
+    Let $S \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sum in $\{e_j\}$, that is, $\sum_j \left\| S e_j \right\|_e^2 < \infty$ in $[0, \infty]$ (\texttt{enorm}). Then $j \mapsto \left\| S e_j \right\|^2$ is summable in $\mathbb{R}$, and its real sum is the image of the sum in $[0, \infty]$:
+    \begin{align}
+        \sum_j \left\| S e_j \right\|^2 = \texttt{ENNReal.toReal}\left( \sum_j \left\| S e_j \right\|_e^2 \right).
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{def:bounded-operator-notation}
+    Termwise, $\left\| S e_j \right\|_e^2 = \texttt{ENNReal.ofReal}\left( \left\| S e_j \right\|^2 \right)$ (\texttt{ofReal\_norm}, \texttt{ENNReal.ofReal\_pow}), a finite value whose \texttt{toReal} is $\left\| S e_j \right\|^2$ (\texttt{ENNReal.toReal\_ofReal}). Summability is \texttt{ENNReal.summable\_toReal}, and the identity is \texttt{ENNReal.tsum\_toReal\_eq}.
+\end{proof}
+
+\begin{lemma}[Hilbert--Schmidt Sums of an Operator and its Adjoint]
+    \label{lmm:hs-sum-adjoint-swap}
+    \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    For every $S \in \mathcal{B}(\mathbf{H})$ and Hilbert bases $\{e_j\}_{j \in J}$, $\{f_k\}_{k \in K}$ of $\mathbf{H}$,
+    \begin{align}
+        \sum_{j \in J} \left\| S e_j \right\|^2 = \sum_{k \in K} \left\| S^* f_k \right\|^2 \qquad \text{in } [0, \infty].
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{def:adjoint-bounded}
+    By Parseval's identity for $\{f_k\}$ (\texttt{HilbertBasis.tsum\_eNorm\_inner\_sq}), $\left\| S e_j \right\|^2 = \sum_k \lvert \left< f_k, S e_j \right> \rvert^2$, and $\lvert \left< f_k, S e_j \right> \rvert = \lvert \left< S^* f_k, e_j \right> \rvert = \lvert \left< e_j, S^* f_k \right> \rvert$ (\texttt{ContinuousLinearMap.adjoint\_inner\_left}, \texttt{norm\_inner\_symm}). The double sum of terms in $[0, \infty]$ may be summed in either order (\texttt{tsum\_comm}, for the complete lattice $[0, \infty]$), and Parseval's identity for $\{e_j\}$ gives $\sum_j \lvert \left< e_j, S^* f_k \right> \rvert^2 = \left\| S^* f_k \right\|^2$.
+\end{proof}
+
+\begin{lemma}[Hilbert--Schmidt Sums are Basis-Independent]
+    \label{lmm:hs-sum-basis-independent}
+    \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    For every $S \in \mathcal{B}(\mathbf{H})$ and Hilbert bases $\{e_j\}$, $\{f_k\}$,
+    \begin{align}
+        \sum_{j} \left\| S e_j \right\|^2 = \sum_{k} \left\| S f_k \right\|^2 = \sum_{j} \left\| S^* e_j \right\|^2 \qquad \text{in } [0, \infty].
+    \end{align}
+    In particular, if $S$ has finite Hilbert--Schmidt sum in $\{e_j\}$, then $S$ and $S^*$ have finite Hilbert--Schmidt sums in every Hilbert basis.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-sum-adjoint-swap, lmm:adjoint-algebra}
+    Lemma~\ref{lmm:hs-sum-adjoint-swap} for $S$ and the bases $\{e_j\}, \{e_j\}$ gives the outer equality. Lemma~\ref{lmm:hs-sum-adjoint-swap} for $S$ and $\{e_j\}, \{f_k\}$, and then for $S^*$ and $\{f_k\}, \{f_k\}$ with $S^{**} = S$ (\texttt{ContinuousLinearMap.adjoint\_adjoint}, Lemma~\ref{lmm:adjoint-algebra}), gives $\sum_j \left\| S e_j \right\|^2 = \sum_k \left\| S^* f_k \right\|^2 = \sum_k \left\| S f_k \right\|^2$.
+\end{proof}
+
+\begin{lemma}[Hilbert--Schmidt Sums under Left Composition]
+    \label{lmm:hs-sum-comp-left}
+    \uses{def:bounded-operator-notation}
+    For $B, S \in \mathcal{B}(\mathbf{H})$ and a Hilbert basis $\{e_j\}$,
+    \begin{align}
+        \sum_j \left\| B S e_j \right\|^2 \le \left\| B \right\|^2 \sum_j \left\| S e_j \right\|^2 \qquad \text{in } [0, \infty].
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{def:bounded-operator-notation}
+    Termwise, $\left\| B S e_j \right\| \le \left\| B \right\| \left\| S e_j \right\|$ (\texttt{ContinuousLinearMap.le\_opNorm}), so $\left\| B S e_j \right\|^2 \le \left\| B \right\|^2 \left\| S e_j \right\|^2$. Sum with \texttt{tsum\_le\_tsum} and take the constant out with \texttt{ENNReal.tsum\_mul\_left}.
+\end{proof}
+
+\begin{lemma}[Hilbert--Schmidt Sums under Right Composition]
+    \label{lmm:hs-sum-comp-right}
+    \uses{def:bounded-operator-notation}
+    For $B, S \in \mathcal{B}(\mathbf{H})$ and a Hilbert basis $\{e_j\}$,
+    \begin{align}
+        \sum_j \left\| S B e_j \right\|^2 \le \left\| B \right\|^2 \sum_j \left\| S e_j \right\|^2 \qquad \text{in } [0, \infty].
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-sum-basis-independent, lmm:hs-sum-comp-left, lmm:adjoint-algebra, prpstn:adjoint-is-bounded}
+    By Lemma~\ref{lmm:hs-sum-basis-independent} and $(SB)^* = B^* S^*$ (\texttt{ContinuousLinearMap.adjoint\_comp}), $\sum_j \left\| S B e_j \right\|^2 = \sum_j \left\| B^* S^* e_j \right\|^2$. By Lemma~\ref{lmm:hs-sum-comp-left} this is at most $\left\| B^* \right\|^2 \sum_j \left\| S^* e_j \right\|^2$, which is $\left\| B \right\|^2 \sum_j \left\| S e_j \right\|^2$ by $\left\| B^* \right\| = \left\| B \right\|$ (\texttt{ContinuousLinearMap.adjoint} is a linear isometry, \texttt{LinearIsometryEquiv.norm\_map}; compare Proposition~\ref{prpstn:adjoint-is-bounded}) and Lemma~\ref{lmm:hs-sum-basis-independent} again.
+\end{proof}
+
+\begin{lemma}[The Hilbert--Schmidt Pairing Converges Absolutely]
+    \label{lmm:hs-pairing-summable}
+    \uses{def:bounded-operator-notation}
+    Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$. Then $j \mapsto \left| \left< X e_j, Y e_j \right> \right|$ is summable, so $\sum_j \left< X e_j, Y e_j \right>$ converges absolutely in $\mathbb{C}$, and
+    \begin{align}
+        \sum_j \left| \left< X e_j, Y e_j \right> \right| \le \frac{1}{2} \left( \sum_j \left\| X e_j \right\|^2 + \sum_j \left\| Y e_j \right\|^2 \right) < \infty.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-sum-finite-summable}
+    Termwise, $\left| \left< X e_j, Y e_j \right> \right| \le \left\| X e_j \right\| \left\| Y e_j \right\| \le \frac{1}{2}\left( \left\| X e_j \right\|^2 + \left\| Y e_j \right\|^2 \right)$ (\texttt{norm\_inner\_le\_norm}, \texttt{two\_mul\_le\_add\_sq}). The majorant is summable in $\mathbb{R}$ by Lemma~\ref{lmm:hs-sum-finite-summable} (\texttt{Summable.add}, \texttt{Summable.mul\_left}), so the norms are summable (\texttt{Summable.of\_nonneg\_of\_le}), with the stated bound (\texttt{Summable.tsum\_le\_tsum}).
+\end{proof}
+
+\begin{lemma}[Squared Coefficients are Summable over Two Bases]
+    \label{lmm:hs-coefficients-summable}
+    \uses{def:bounded-operator-notation}
+    Let $S \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sum in $\{e_j\}_{j \in J}$, and let $\{f_k\}_{k \in K}$ be a Hilbert basis. Then $(j, k) \mapsto \lvert \left< f_k, S e_j \right> \rvert^2$ is summable over $J \times K$ in $\mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-sum-finite-summable}
+    By \texttt{summable\_prod\_of\_nonneg} it suffices that each row is summable and that the row sums are summable. Row $j$ is summable with sum $\left\| S e_j \right\|^2$ by Parseval's identity (\texttt{HilbertBasis.summable\_norm\_inner\_sq}, \texttt{HilbertBasis.tsum\_norm\_inner\_sq}), and $j \mapsto \left\| S e_j \right\|^2$ is summable by Lemma~\ref{lmm:hs-sum-finite-summable}.
+\end{proof}
+
+\begin{lemma}[A Summable Double Family]
+    \label{lmm:hs-double-sum-summable}
+    \uses{def:bounded-operator-notation}
+    Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}_{j \in J}$, and let $\{f_k\}_{k \in K}$ be a Hilbert basis. Then the family
+    \begin{align}
+        (j, k) \mapsto \left< X e_j, f_k \right> \left< f_k, Y e_j \right>
+    \end{align}
+    is summable over $J \times K$, and absolutely so.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-coefficients-summable}
+    The modulus of the $(j, k)$ term is at most $\frac{1}{2}\left( \lvert \left< f_k, X e_j \right> \rvert^2 + \lvert \left< f_k, Y e_j \right> \rvert^2 \right)$ (\texttt{norm\_mul}, \texttt{norm\_inner\_symm}, \texttt{two\_mul\_le\_add\_sq}), a family summable over $J \times K$ by Lemma~\ref{lmm:hs-coefficients-summable} for $X$ and for $Y$. Conclude with \texttt{Summable.of\_norm\_bounded}.
+\end{proof}
+
+\begin{lemma}[Rearranging the Terms of the Pairing]
+    \label{lmm:hs-pairing-swap-term}
+    \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    For $X, Y \in \mathcal{B}(\mathbf{H})$ and Hilbert bases $\{e_j\}$, $\{f_k\}$,
+    \begin{align}
+        \left< X e_j, f_k \right> \left< f_k, Y e_j \right> = \left< Y^* f_k, e_j \right> \left< e_j, X^* f_k \right>,
+    \end{align}
+    and, for each $j$ and each $k$,
+    \begin{align}
+        \sum_k \left< X e_j, f_k \right> \left< f_k, Y e_j \right> = \left< X e_j, Y e_j \right>, \qquad \sum_j \left< Y^* f_k, e_j \right> \left< e_j, X^* f_k \right> = \left< Y^* f_k, X^* f_k \right>.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{def:adjoint-bounded}
+    The identity is \texttt{ContinuousLinearMap.adjoint\_inner\_right}, \texttt{ContinuousLinearMap.adjoint\_inner\_left} and \texttt{mul\_comm}. The two sums are \texttt{HilbertBasis.tsum\_inner\_mul\_inner} for $\{f_k\}$ and for $\{e_j\}$.
+\end{proof}
+
+\begin{lemma}[Exchanging the Hilbert--Schmidt Pairing]
+    \label{lmm:hs-pairing-swap}
+    \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$, and let $\{f_k\}$ be a Hilbert basis. Then
+    \begin{align}
+        \sum_j \left< X e_j, Y e_j \right> = \sum_k \left< Y^* f_k, X^* f_k \right>.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-pairing-swap-term, lmm:hs-double-sum-summable}
+    Expand each side by Lemma~\ref{lmm:hs-pairing-swap-term} into an iterated sum of the same double family, in the two orders. The double family is summable by Lemma~\ref{lmm:hs-double-sum-summable}, so the orders agree (\texttt{Summable.tsum\_comm}).
+\end{proof}
+
+\begin{lemma}[The Hilbert--Schmidt Pairing is Basis-Independent]
+    \label{lmm:hs-pairing-basis-independent}
+    \uses{def:bounded-operator-notation}
+    Let $X, Y \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sums in $\{e_j\}$. Then for every Hilbert basis $\{f_k\}$,
+    \begin{align}
+        \sum_j \left< X e_j, Y e_j \right> = \sum_k \left< X f_k, Y f_k \right>.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:hs-pairing-swap, lmm:hs-sum-basis-independent, lmm:adjoint-algebra}
+    By Lemma~\ref{lmm:hs-pairing-swap}, $\sum_j \left< X e_j, Y e_j \right> = \sum_k \left< Y^* f_k, X^* f_k \right>$. The operators $Y^*$ and $X^*$ have finite Hilbert--Schmidt sums in $\{f_k\}$ by Lemma~\ref{lmm:hs-sum-basis-independent}, so Lemma~\ref{lmm:hs-pairing-swap} applied to the pair $(Y^*, X^*)$ and the bases $\{f_k\}, \{f_k\}$, with $X^{**} = X$ and $Y^{**} = Y$ (Lemma~\ref{lmm:adjoint-algebra}), gives $\sum_k \left< Y^* f_k, X^* f_k \right> = \sum_k \left< X f_k, Y f_k \right>$.
+\end{proof}
+
+\subsection{The Trace of a Non-Negative Operator}
+
+\begin{lemma}[Diagonal Matrix Elements of a Non-Negative Operator]
+    \label{lmm:sqrt-inner-eq-norm-sq}
+    \uses{def:non-negative-operator}
+    Let $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$. Then $\sqrt{A} \ge 0$, $\sqrt{A}^* = \sqrt{A}$, $\sqrt{A}^*\sqrt{A} = A$, and for every $\psi \in \mathbf{H}$
+    \begin{align}
+        \operatorname{Re} \left< \psi, A\psi \right> = \left< \psi, A\psi \right> = \left\| \sqrt{A}\,\psi \right\|^2.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{def:non-negative-operator, def:adjoint-bounded}
+    The hypothesis $A \ge 0$ is \texttt{IsPositive}; it gives $0 \le A$ in the Loewner order by \texttt{ContinuousLinearMap.nonneg\_iff\_isPositive}, the form the square-root lemmas take. Then $0 \le \sqrt{A}$ is \texttt{CFC.sqrt\_nonneg}, so $\sqrt{A}$ is self-adjoint (\texttt{LE.le.isSelfAdjoint}), and $\sqrt{A}\sqrt{A} = A$ is \texttt{CFC.sqrt\_mul\_sqrt\_self}. Hence $\left\| \sqrt{A}\psi \right\|^2 = \operatorname{Re}\left< \psi, \sqrt{A}^*\sqrt{A}\psi \right> = \operatorname{Re}\left< \psi, A\psi \right>$ (\texttt{ContinuousLinearMap.apply\_norm\_sq\_eq\_inner\_adjoint\_right}), and $\left< \psi, A\psi \right>$ is real (\texttt{ContinuousLinearMap.IsPositive.inner\_nonneg\_right}).
+\end{proof}
+
+\begin{proposition}[Hall's Proposition 19.1]
+    \label{prpstn:hall-19.1}
+    \uses{def:non-negative-operator}
+    Let $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$. Then for any two Hilbert bases $\{e_j\}$ and $\{f_k\}$ of $\mathbf{H}$,
+    \begin{align}
+        \sum_j \left< e_j, A e_j \right> = \sum_k \left< f_k, A f_k \right> \qquad \text{in } [0, \infty],
+    \end{align}
+    each term $\left< e_j, A e_j \right> \ge 0$ being read in $[0, \infty]$ as $\texttt{ENNReal.ofReal}\left( \operatorname{Re}\left< e_j, A e_j \right> \right)$.
+\end{proposition}
+\begin{proof}
+    \uses{lmm:sqrt-inner-eq-norm-sq, lmm:hs-sum-basis-independent}
+    By Lemma~\ref{lmm:sqrt-inner-eq-norm-sq}, $\texttt{ENNReal.ofReal}\left( \operatorname{Re}\left< e_j, A e_j \right> \right) = \left\| \sqrt{A}\,e_j \right\|^2$ in $[0, \infty]$ (\texttt{ENNReal.ofReal\_pow}, \texttt{ofReal\_norm}), and likewise for $f_k$. The two sums are then the Hilbert--Schmidt sums of $\sqrt{A}$ in $\{e_j\}$ and $\{f_k\}$, which agree by Lemma~\ref{lmm:hs-sum-basis-independent}.
+\end{proof}
+
+\begin{definition}[Trace of a Non-Negative Operator]
+    \label{def:hall-19.2}
+    \uses{def:bounded-operator-notation, def:inner-product, def:non-negative-operator}
+    Let $\{b_w\}_{w \in W}$ be the Hilbert basis of $\mathbf{H}$ given by Mathlib's \texttt{exists\_hilbertBasis} (indexed by a subset $W \subset \mathbf{H}$, chosen once and for all). For $A \in \mathcal{B}(\mathbf{H})$, the \textit{trace} of $A$ is
+    \begin{align}
+        \operatorname{tr}^+(A) \equiv \sum_{w \in W} \texttt{ENNReal.ofReal}\left( \operatorname{Re} \left< b_w, A b_w \right> \right) \in [0, \infty].
+    \end{align}
+    It is meant for $A \ge 0$, where $\operatorname{Re}\left< b_w, A b_w \right> = \left< b_w, A b_w \right>$ and, by Proposition~\ref{prpstn:hall-19.1}, every Hilbert basis gives the same value (Lemma~\ref{lmm:trace-nonneg-eq-tsum}). This is Hall's $\text{trace}(A)$ of Definition~19.2 for non-negative self-adjoint $A$.
+\end{definition}
+
+\begin{lemma}[The Trace of a Non-Negative Operator in Any Basis]
+    \label{lmm:trace-nonneg-eq-tsum}
+    \uses{def:hall-19.2}
+    Let $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$, and let $\{e_j\}$ be any Hilbert basis. Then
+    \begin{align}
+        \operatorname{tr}^+(A) = \sum_j \texttt{ENNReal.ofReal}\left( \operatorname{Re}\left< e_j, A e_j \right> \right) = \sum_j \left\| \sqrt{A}\, e_j \right\|^2 \qquad \text{in } [0, \infty].
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{prpstn:hall-19.1, lmm:sqrt-inner-eq-norm-sq}
+    The first equality is Proposition~\ref{prpstn:hall-19.1} for the bases $\{b_w\}$ and $\{e_j\}$; the second is Lemma~\ref{lmm:sqrt-inner-eq-norm-sq} termwise.
+\end{proof}
+
+\begin{lemma}[A Summable Diagonal Bounds the Trace]
+    \label{lmm:trace-finite-of-summable-diagonal}
+    \uses{def:hall-19.2}
+    Let $T \in \mathcal{B}(\mathbf{H})$ and let $\{e_j\}$ be a Hilbert basis such that $j \mapsto \lvert \left< e_j, T e_j \right> \rvert$ is summable. Then
+    \begin{align}
+        \sum_j \texttt{ENNReal.ofReal}\left( \operatorname{Re}\left< e_j, T e_j \right> \right) < \infty,
+    \end{align}
+    and if moreover $T \ge 0$, then $\operatorname{tr}^+(T) < \infty$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:trace-nonneg-eq-tsum}
+    Termwise $\texttt{ENNReal.ofReal}\left( \operatorname{Re} z \right) \le \texttt{ENNReal.ofReal} \lvert z \rvert$ (\texttt{Complex.re\_le\_norm}, \texttt{ENNReal.ofReal\_le\_ofReal}), and $\sum_j \texttt{ENNReal.ofReal} \lvert \left< e_j, T e_j \right> \rvert = \texttt{ENNReal.ofReal}\left( \sum_j \lvert \left< e_j, T e_j \right> \rvert \right) < \infty$ (\texttt{ENNReal.ofReal\_tsum\_of\_nonneg}, \texttt{ENNReal.ofReal\_lt\_top}); compare with \texttt{tsum\_le\_tsum}. For $T \ge 0$ the left-hand sum is $\operatorname{tr}^+(T)$ by Lemma~\ref{lmm:trace-nonneg-eq-tsum}.
+\end{proof}
+
+\begin{definition}[Trace-Class Operator]
+    \label{def:hall-trace-class}
+    \uses{def:hall-19.2, def:adjoint-bounded}
+    An operator $A \in \mathcal{B}(\mathbf{H})$ is \textit{trace class} if
+    \begin{align}
+        \operatorname{tr}^+ |A| < \infty, \qquad |A| \equiv \sqrt{A^* A},
+    \end{align}
+    with $|A|$ Mathlib's \texttt{ContinuousLinearMap.abs} $A$, the square root of the non-negative operator $A^*A$ (\texttt{CFC.sqrt}). This is Hall's Definition~19.2 for general $A$: $A$ is trace class if the non-negative self-adjoint operator $\sqrt{A^*A}$ is.
+\end{definition}
+
+\begin{lemma}[Non-Negative Trace-Class Operators]
+    \label{lmm:trace-class-of-nonneg}
+    \uses{def:hall-trace-class}
+    Let $A \in \mathcal{B}(\mathbf{H})$ with $A \ge 0$. Then $|A| = A$, so $A$ is trace class if and only if $\operatorname{tr}^+(A) < \infty$.
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-trace-class}
+    $|A| = A$ for $A \ge 0$ is \texttt{ContinuousLinearMap.IsPositive.abs\_eq\_self}; substitute in Definition~\ref{def:hall-trace-class}.
+\end{proof}
+
+\subsection{Polar Decomposition}
+Throughout this subsection $A \in \mathcal{B}(\mathbf{H})$ and $M \subset \mathbf{H}$ is the closure of the range of $|A|$ (Mathlib's \texttt{Submodule.topologicalClosure} of \texttt{LinearMap.range}), a closed subspace, hence complete (\texttt{Submodule.topologicalClosure.completeSpace}) and the range of an orthogonal projection $P_M$ (\texttt{Submodule.orthogonalProjectionOnto}). Theorem~\ref{thrm:polar-decomposition} treats closed operators that are injective with dense range, where the isometry is unitary; a general bounded $A$ needs the partial isometry constructed here, which vanishes on $M^\perp = \ker A$.
+
+\begin{lemma}[The Corestriction of $|A|$ has Dense Range]
+    \label{lmm:abs-corestrict-dense-range}
+    \uses{def:bounded-operator-notation}
+    Let $\iota : \mathbf{H} \to M$, $x \mapsto |A|x$, be the corestriction of $|A|$ to $M$ (\texttt{LinearMap.codRestrict}, using $|A|x \in \operatorname{range}|A| \subset M$ by \texttt{LinearMap.mem\_range\_self} and \texttt{Submodule.le\_topologicalClosure}). Then $\iota$ has dense range in $M$.
+\end{lemma}
+\begin{proof}
+    \uses{def:bounded-operator-notation}
+    By \texttt{Subtype.dense\_iff} it suffices that $M \subset \overline{\iota(\mathbf{H})}$, closure taken in $\mathbf{H}$ of the image of the range of $\iota$ under the inclusion $M \to \mathbf{H}$. That image is $\operatorname{range}|A|$ (\texttt{LinearMap.codRestrict\_apply}, \texttt{Set.range\_comp}), and $M = \overline{\operatorname{range}|A|}$ (\texttt{Submodule.topologicalClosure\_coe}).
+\end{proof}
+
+\begin{lemma}[$|A|x \mapsto Ax$ Extends to an Isometry]
+    \label{lmm:abs-isometry-extension}
+    \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    There is a linear isometry $V : M \to \mathbf{H}$ with $V(|A|x) = Ax$ for every $x \in \mathbf{H}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:abs-corestrict-dense-range}
+    With $\iota$ from Lemma~\ref{lmm:abs-corestrict-dense-range}, $\iota$ has dense range and $\left\| Ax \right\| = \left\| |A| x \right\| = \left\| \iota x \right\|$ (\texttt{ContinuousLinearMap.norm\_abs\_apply}). So $V = \texttt{LinearMap.extendOfIsometry}$ of $A$ along $\iota$ is a linear isometry with $V(\iota x) = Ax$ (\texttt{LinearMap.extendOfIsometry\_eq}).
+\end{proof}
+
+\begin{lemma}[An Isometry after a Projection is a Contraction]
+    \label{lmm:isometry-comp-projection-norm}
+    \uses{def:bounded-operator-notation}
+    For every linear isometry $V : M \to \mathbf{H}$, the operator $V \circ P_M \in \mathcal{B}(\mathbf{H})$ has $\left\| V \circ P_M \right\| \le 1$.
+\end{lemma}
+\begin{proof}
+    \uses{def:bounded-operator-notation}
+    $\left\| V \circ P_M \right\| \le \left\| V \right\| \left\| P_M \right\| \le 1 \cdot 1$ (\texttt{ContinuousLinearMap.opNorm\_comp\_le}, \texttt{LinearIsometry.norm\_toContinuousLinearMap\_le}, \texttt{Submodule.orthogonalProjectionOnto\_norm\_le}).
+\end{proof}
+
+\begin{lemma}[A Partial Isometry for $A$]
+    \label{lmm:polar-partial-isometry}
+    \uses{def:bounded-operator-notation}
+    There is $U \in \mathcal{B}(\mathbf{H})$ with $\left\| U \right\| \le 1$, $U|A| = A$, and
+    \begin{align}
+        \left< U y, U |A| x \right> = \left< y, |A| x \right> \qquad \text{for all } x, y \in \mathbf{H}.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:abs-isometry-extension, lmm:isometry-comp-projection-norm}
+    Let $U = V \circ P_M$ with $V$ from Lemma~\ref{lmm:abs-isometry-extension}; $\left\| U \right\| \le 1$ is Lemma~\ref{lmm:isometry-comp-projection-norm}. Since $|A|x \in M$, $P_M |A| x = |A| x$ (\texttt{Submodule.orthogonalProjectionOnto\_mem\_subspace\_eq\_self}), so $U|A|x = V(|A|x) = Ax$. Finally $\left< U y, U|A|x \right> = \left< V P_M y, V(|A|x) \right> = \left< P_M y, |A|x \right> = \left< y, |A|x \right>$ (\texttt{LinearIsometry.inner\_map\_map}, \texttt{Submodule.inner\_orthogonalProjectionOnto\_eq\_of\_mem\_right}).
+\end{proof}
+
+\begin{lemma}[Polar Decomposition of a Bounded Operator]
+    \label{lmm:polar-decomposition}
+    \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    For every $A \in \mathcal{B}(\mathbf{H})$ there is $U \in \mathcal{B}(\mathbf{H})$ with
+    \begin{align}
+        \left\| U \right\| \le 1, \qquad A = U|A|, \qquad |A| = U^* A.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:polar-partial-isometry, def:adjoint-bounded}
+    Take $U$ from Lemma~\ref{lmm:polar-partial-isometry}. For $x, y \in \mathbf{H}$, $\left< y, U^* A x \right> = \left< U y, A x \right> = \left< U y, U |A| x \right> = \left< y, |A| x \right>$ (\texttt{ContinuousLinearMap.adjoint\_inner\_right}), so $U^*Ax = |A|x$ (\texttt{ext\_inner\_left}).
+\end{proof}

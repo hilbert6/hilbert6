@@ -57,6 +57,10 @@ The first release, 1.0, is in preparation.
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
   split property (Doplicher–Longo); and Yngvason's examples, in which modular covariance fails.
+- Chapter 11 has a section "Trace-Class Operators" (Hall, Section 19.2): the trace of a
+  non-negative operator and its basis independence (Proposition 19.1), trace-class operators
+  (Definition 19.2), the polar decomposition of a bounded operator, Hilbert–Schmidt
+  factorisations, and Hall's Proposition 19.3.
 - Chapter 11 has a section "The Uncertainty Principle" (Hall, Chapter 12): the variance of an
   observable in a state, Robertson's inequality for bounded observables in every state and, for
   vector states, Hall's Theorem 12.4, Corollary 12.5 and Theorem 12.8. Its declarations are proved
