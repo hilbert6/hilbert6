@@ -1,0 +1,84 @@
+\section{The Partial Trace}\label{sctn:hall-partial-trace}
+This section gives Hall's Theorem~19.13 (\href{https://doi.org/10.1007/978-1-4614-7116-5}{Quantum Theory for Mathematicians}, pp.~430--431) in density-matrix form. The state form is in Section~\ref{sctn:hall-composite-systems}: the reduced states $\Phi^{(1)}$ and $\Phi^{(2)}$ of a state $\Phi$ on $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ (Lemma~\ref{lmm:hall-reduced-state}, Theorem~\ref{thrm:hall-19.13}) and their series along a Hilbert basis of one factor (Theorem~\ref{thrm:reduced-state-basis-sum}). The density-matrix correspondence of Section~\ref{sctn:hall-density-matrices} turns these into statements about density matrices: the partial trace $\rho^{(1)}$ of a density matrix $\rho$ is the density matrix of the reduced state $(\Phi_\rho)^{(1)}$, Hall's equation~(19.5) $\operatorname{tr}(\rho^{(1)}A) = \operatorname{tr}(\rho(A \otimes I))$ characterises it (Theorem~\ref{thrm:hall-19.13-density}), and Hall's formulas (19.6) and~(19.7) are Theorem~\ref{thrm:partial-trace-basis-sum}.
+
+\paragraph{Conventions.} Throughout this section $\mathbf{H}_1$ and $\mathbf{H}_2$ are separable complex Hilbert spaces, so that $\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2$ is separable (Lemma~\ref{lmm:hilbert-tensor-separable}) and the density-matrix correspondence~(\ref{def:hall-19.9}) applies to all three spaces. As in Section~\ref{sctn:hall-density-matrices}, $\mathcal{D}(\mathbf{H})$ is the set of density matrices~(\ref{def:hall-19.7}), $\Phi_\rho$ the state of a density matrix~(\ref{def:density-matrix-state}), $\rho_\Phi$ the density matrix of a state~(\ref{def:state-density-matrix}), $\operatorname{tr}$ the trace of a trace-class operator~(\ref{def:hall-trace}), and $|\phi\rangle\langle\psi|$ the rank-one operator $\chi \mapsto \left< \psi, \chi \right> \phi$. $A \otimes I$ and $I \otimes B$ are the tensor products of Definition~\ref{def:hilbert-tensor-map}.
+
+Hall's special case $\rho = \rho_1 \otimes \rho_2$, with $\rho^{(1)} = \rho_1$ and $\rho^{(2)} = \rho_2$, is not stated here: it needs the tensor product of two density matrices, which is not defined in this blueprint. Its state form, with the product property $\Phi(A \otimes B) = \Phi_1(A)\Phi_2(B)$ as a hypothesis, is Corollary~\ref{crllr:hall-reduced-state-product}.
+
+\begin{definition}[The Partial Trace]
+    \label{def:hall-partial-trace}
+    \uses{def:hall-19.7, def:density-matrix-state, def:state-density-matrix, lmm:hall-reduced-state, lmm:hilbert-tensor-separable}
+    Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$. The \textit{partial trace of $\rho$ with respect to $\mathbf{H}_2$} is the density matrix
+    \begin{align}
+        \rho^{(1)} \equiv \rho_{(\Phi_\rho)^{(1)}} \in \mathcal{D}(\mathbf{H}_1),
+    \end{align}
+    the density matrix~(\ref{def:state-density-matrix}) of the reduced state $(\Phi_\rho)^{(1)}$~(\ref{lmm:hall-reduced-state}) of the state $\Phi_\rho$~(\ref{def:density-matrix-state}). Likewise the \textit{partial trace of $\rho$ with respect to $\mathbf{H}_1$} is $\rho^{(2)} \equiv \rho_{(\Phi_\rho)^{(2)}} \in \mathcal{D}(\mathbf{H}_2)$.
+
+    This is Hall's $\rho^{(1)}$ and $\rho^{(2)}$ of Theorem~19.13. Hall defines $\rho^{(1)}$ as the unique density matrix satisfying (19.5), obtained from the functional $A \mapsto \operatorname{trace}(\rho(A \otimes I))$ by his Theorem~19.9; the definition here is that construction, and the characterisation by (19.5) is Theorem~\ref{thrm:hall-19.13-density}.
+\end{definition}
+
+\begin{lemma}[The State of the Partial Trace]
+    \label{lmm:partial-trace-state}
+    \uses{def:hall-partial-trace, def:density-matrix-state, lmm:hall-reduced-state}
+    Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$. Then
+    \begin{align}
+        \Phi_{\rho^{(1)}} = (\Phi_\rho)^{(1)} \qquad \text{and} \qquad \Phi_{\rho^{(2)}} = (\Phi_\rho)^{(2)}.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{def:hall-partial-trace, lmm:density-state-of-state}
+    Unfold Definition~\ref{def:hall-partial-trace}: $\Phi_{\rho^{(1)}} = \Phi_{\rho_\Psi}$ with $\Psi = (\Phi_\rho)^{(1)}$, and $\Phi_{\rho_\Psi} = \Psi$ by Lemma~\ref{lmm:density-state-of-state}. Likewise for $\rho^{(2)}$ with $\Psi = (\Phi_\rho)^{(2)}$.
+\end{proof}
+
+\begin{lemma}[Hall's Equation (19.5)]
+    \label{lmm:partial-trace-trace}
+    \uses{def:hall-partial-trace, def:hall-trace, def:hilbert-tensor-map}
+    Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$. For every $A \in \mathcal{B}(\mathbf{H}_1)$ and every $B \in \mathcal{B}(\mathbf{H}_2)$,
+    \begin{align}
+        \operatorname{tr}(\rho^{(1)}A) = \operatorname{tr}(\rho(A \otimes I)) \qquad \text{and} \qquad \operatorname{tr}(\rho^{(2)}B) = \operatorname{tr}(\rho(I \otimes B)).
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:partial-trace-state, def:density-matrix-state, lmm:hall-reduced-state}
+    By Definition~\ref{def:density-matrix-state} (\texttt{DensityMatrix.state\_apply}), Lemma~\ref{lmm:partial-trace-state}, the values of the reduced state (Lemma~\ref{lmm:hall-reduced-state}, \texttt{ExpectationFamily.reduced₁\_apply}) and Definition~\ref{def:density-matrix-state} again,
+    \begin{align}
+        \operatorname{tr}(\rho^{(1)}A) = \Phi_{\rho^{(1)}}(A) = (\Phi_\rho)^{(1)}(A) = \Phi_\rho(A \otimes I) = \operatorname{tr}(\rho(A \otimes I)).
+    \end{align}
+    The second identity is the same with $(\Phi_\rho)^{(2)}$ and \texttt{ExpectationFamily.reduced₂\_apply}.
+\end{proof}
+
+\begin{theorem}[Hall's Theorem 19.13]
+    \label{thrm:hall-19.13-density}
+    \uses{def:hall-partial-trace, def:hall-19.7, def:hall-trace, def:hilbert-tensor-map}
+    Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$. There is a unique density matrix $\sigma \in \mathcal{D}(\mathbf{H}_1)$ with
+    \begin{align}
+        \operatorname{tr}(\sigma A) = \operatorname{tr}(\rho(A \otimes I)) \qquad \text{for all } A \in \mathcal{B}(\mathbf{H}_1),
+    \end{align}
+    namely $\sigma = \rho^{(1)}$, and a unique density matrix $\tau \in \mathcal{D}(\mathbf{H}_2)$ with $\operatorname{tr}(\tau B) = \operatorname{tr}(\rho(I \otimes B))$ for all $B \in \mathcal{B}(\mathbf{H}_2)$, namely $\tau = \rho^{(2)}$.
+\end{theorem}
+\begin{proof}
+    \uses{lmm:partial-trace-trace, thrm:hall-19.9, def:density-matrix-state, lmm:hall-reduced-state}
+    Existence: $\rho^{(1)}$ satisfies the identity by Lemma~\ref{lmm:partial-trace-trace}. Uniqueness: if $\sigma$ satisfies it, then $(\Phi_\rho)^{(1)}(A) = \Phi_\rho(A \otimes I) = \operatorname{tr}(\rho(A \otimes I)) = \operatorname{tr}(\sigma A)$ for every $A$ (Lemma~\ref{lmm:hall-reduced-state}, Definition~\ref{def:density-matrix-state}), and the same holds for $\rho^{(1)}$; the uniqueness in Theorem~\ref{thrm:hall-19.9} for the state $(\Phi_\rho)^{(1)}$ gives $\sigma = \rho^{(1)}$ (\texttt{ExistsUnique.unique}). The statement for $\rho^{(2)}$ is the same with the second identity of Lemma~\ref{lmm:partial-trace-trace} and $(\Phi_\rho)^{(2)}$.
+
+    This is Hall's Theorem~19.13 with equation (19.5). Its state form is Theorem~\ref{thrm:hall-19.13}.
+\end{proof}
+
+\begin{theorem}[Hall's Formulas (19.6) and (19.7)]
+    \label{thrm:partial-trace-basis-sum}
+    \uses{def:hall-partial-trace, def:hilbert-tensor}
+    Let $\rho \in \mathcal{D}(\mathbf{H}_1 \hat{\otimes} \mathbf{H}_2)$, let $\phi, \psi \in \mathbf{H}_1$, and let $\{f_k\}_{k \in \iota}$ be a Hilbert basis of $\mathbf{H}_2$. Then
+    \begin{align}
+        \left< \phi, \rho^{(1)}\psi \right> = \sum_{k \in \iota} \left< \phi \otimes f_k, \rho(\psi \otimes f_k) \right>,
+    \end{align}
+    the series converging unconditionally (\texttt{HasSum}). Likewise, for $\phi, \psi \in \mathbf{H}_2$ and a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}_1$, $\left< \phi, \rho^{(2)}\psi \right> = \sum_{j \in \iota} \left< e_j \otimes \phi, \rho(e_j \otimes \psi) \right>$.
+\end{theorem}
+\begin{proof}
+    \uses{lmm:state-density-matrix-inner, lmm:density-state-rank-one, thrm:reduced-state-basis-sum, lmm:orthonormal-countable}
+    The index type $\iota$ is countable by Lemma~\ref{lmm:orthonormal-countable}, since $\mathbf{H}_2$ is separable and $\{f_k\}$ is orthonormal (\texttt{HilbertBasis.orthonormal}). By Lemma~\ref{lmm:state-density-matrix-inner} for the state $(\Phi_\rho)^{(1)}$, the left-hand side is $\left< \phi, \rho^{(1)}\psi \right> = (\Phi_\rho)^{(1)}(|\psi\rangle\langle\phi|)$. Theorem~\ref{thrm:reduced-state-basis-sum} for the state $\Phi_\rho$ gives
+    \begin{align}
+        (\Phi_\rho)^{(1)}(|\psi\rangle\langle\phi|) = \sum_{k \in \iota} \Phi_\rho\left( |\psi \otimes f_k\rangle\langle\phi \otimes f_k| \right),
+    \end{align}
+    and each term is $\left< \phi \otimes f_k, \rho(\psi \otimes f_k) \right>$ by Lemma~\ref{lmm:density-state-rank-one} (\texttt{HasSum} is rewritten termwise, \texttt{funext}). The second formula is the same with $(\Phi_\rho)^{(2)}$, the basis $\{e_j\}$ of the separable space $\mathbf{H}_1$, and the second part of Theorem~\ref{thrm:reduced-state-basis-sum}.
+
+    These are Hall's (19.6) and (19.7), with $\phi$ and $\psi$ in Hall's positions. They justify the name: the trace of $\rho$ is $\sum_{j,k} \left< e_j \otimes f_k, \rho(e_j \otimes f_k) \right>$, and the partial trace sums over a basis of one factor only.
+\end{proof}
