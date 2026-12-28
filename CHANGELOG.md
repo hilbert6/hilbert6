@@ -57,6 +57,9 @@ The first release, 1.0, is in preparation.
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
   split property (Doplicher–Longo); and Yngvason's examples, in which modular covariance fails.
+- Chapter 11 has a section "Density Matrices" (Hall, Section 19.3): density matrices, the state
+  of a density matrix (Proposition 19.8), the density matrix of a state and the correspondence of
+  Theorem 19.9, Proposition 19.10 in trace form, and the Born rule as a trace.
 - Chapter 11 has a section "Trace-Class Operators" (Hall, Section 19.2): the trace of a
   non-negative operator and its basis independence (Proposition 19.1), trace-class operators
   (Definition 19.2), the polar decomposition of a bounded operator, Hilbert–Schmidt
