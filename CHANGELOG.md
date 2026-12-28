@@ -60,7 +60,8 @@ The first release, 1.0, is in preparation.
 - Chapter 11 has a section "Trace-Class Operators" (Hall, Section 19.2): the trace of a
   non-negative operator and its basis independence (Proposition 19.1), trace-class operators
   (Definition 19.2), the polar decomposition of a bounded operator, Hilbert–Schmidt
-  factorisations, and Hall's Proposition 19.3.
+  factorisations, and Hall's Proposition 19.3. Its declarations are proved in Lean, with no
+  `sorry`, in `Hilbert6/Operators/TraceClass.lean`.
 - Chapter 11 has a section "The Uncertainty Principle" (Hall, Chapter 12): the variance of an
   observable in a state, Robertson's inequality for bounded observables in every state and, for
   vector states, Hall's Theorem 12.4, Corollary 12.5 and Theorem 12.8. Its declarations are proved
