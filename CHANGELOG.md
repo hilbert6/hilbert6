@@ -57,6 +57,23 @@ The first release, 1.0, is in preparation.
   Further Hypothesis", with three unformalized remarks: the twisting argument, which shows that the
   axioms with modular covariance cannot force the defect `Z` to be trivial; its exclusion under the
   split property (Doplicher–Longo); and Yngvason's examples, in which modular covariance fails.
+- Chapter 11 has a section "The Partial Trace" (Hall, Section 19.5): the partial traces of a
+  density matrix on a composite system, Hall's Theorem 19.13 in density-matrix form, and his
+  basis formulas (19.6) and (19.7). Its declarations are proved in Lean, with no `sorry`, in
+  `Hilbert6/QM/Hall/DensityMatrix/PartialTrace.lean`, and the state-form Theorem 19.13 in
+  `Composite.lean` points to the density-matrix form.
+  The reference manual's quantum mechanics chapter covers Sections 11.5 to 11.7, and the landing
+  page's Quantum mechanics tab has cards for density matrices with the partial trace and for
+  trace-class operators.
+- Chapter 11 has a section "Density Matrices" (Hall, Section 19.3): density matrices, the state
+  of a density matrix (Proposition 19.8), the density matrix of a state and the correspondence of
+  Theorem 19.9, Proposition 19.10 in trace form, and the Born rule as a trace. Its declarations
+  are proved in Lean, with no `sorry`, in `Hilbert6/QM/Hall/DensityMatrix/DensityMatrix.lean`.
+- Chapter 11 has a section "Trace-Class Operators" (Hall, Section 19.2): the trace of a
+  non-negative operator and its basis independence (Proposition 19.1), trace-class operators
+  (Definition 19.2), the polar decomposition of a bounded operator, Hilbert–Schmidt
+  factorisations, and Hall's Proposition 19.3. Its declarations are proved in Lean, with no
+  `sorry`, in `Hilbert6/Operators/TraceClass.lean`.
 - Chapter 11 has a section "The Uncertainty Principle" (Hall, Chapter 12): the variance of an
   observable in a state, Robertson's inequality for bounded observables in every state and, for
   vector states, Hall's Theorem 12.4, Corollary 12.5 and Theorem 12.8. Its declarations are proved

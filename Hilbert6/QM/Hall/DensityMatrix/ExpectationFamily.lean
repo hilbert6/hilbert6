@@ -16,7 +16,9 @@ post-measurement state of Axiom 7 (the Lüders state) and the evolved state of A
 state conjugated by a unitary) are instances.
 
 A state is a functional `Φ : 𝓑(H) → ℂ` rather than a density matrix `ρ`; Hall's Proposition 19.8
-and Theorem 19.9 identify the two through `Φ(A) = trace(ρ A)`, and are not formalised here.
+and Theorem 19.9 identify the two through `Φ(A) = trace(ρ A)`
+(`Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.equivDensityMatrix`, in
+`Hilbert6/QM/Hall/DensityMatrix/DensityMatrix.lean`).
 
 ## Main definitions
 
@@ -256,7 +258,8 @@ namespace ExpectationFamily
 A state is pure if it is the vector state Φ_ψ of some unit vector ψ (Hall, Definition 19.11).
 
 Hall's other characterisations, as the extreme points of the convex set of states and as the
-density matrices with ρ² = ρ, pass through Hall's Theorem 19.9 and are not formalised.
+density matrices with ρ² = ρ, are not formalised; the density matrix of a vector state is
+`|ψ⟩⟨ψ|` (`toOperator_densityMatrix_vectorState`).
 
 Blueprint: def:hall-19.11
 -/

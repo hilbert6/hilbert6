@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" role="img" aria-label="A block matrix reduced to its partial trace">
+<title>A block matrix reduced to its partial trace</title>
+<path d="M36 36 L58 36 L58 58 L36 58 Z" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.8" fill="currentColor" fill-opacity="0.25"/>
+<path d="M58 36 L80 36 L80 58 L58 58 Z" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.35" fill="currentColor" fill-opacity="0.04"/>
+<path d="M80 36 L102 36 L102 58 L80 58 Z" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.35" fill="currentColor" fill-opacity="0.04"/>
+<path d="M36 58 L58 58 L58 80 L36 80 Z" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.35" fill="currentColor" fill-opacity="0.04"/>
+<path d="M58 58 L80 58 L80 80 L58 80 Z" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.8" fill="currentColor" fill-opacity="0.25"/>
+<path d="M80 58 L102 58 L102 80 L80 80 Z" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.35" fill="currentColor" fill-opacity="0.04"/>
+<path d="M36 80 L58 80 L58 102 L36 102 Z" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.35" fill="currentColor" fill-opacity="0.04"/>
+<path d="M58 80 L80 80 L80 102 L58 102 Z" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.35" fill="currentColor" fill-opacity="0.04"/>
+<path d="M80 80 L102 80 L102 102 L80 102 Z" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.8" fill="currentColor" fill-opacity="0.25"/>
+<g class="a1"><path d="M40 40 L54 40 L54 54 L40 54 Z" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="currentColor" fill-opacity="0.3"/><path d="M62 62 L76 62 L76 76 L62 76 Z" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="currentColor" fill-opacity="0.3"/><path d="M84 84 L98 84 L98 98 L84 98 Z" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="currentColor" fill-opacity="0.3"/></g>
+<path d="M116 69 L154 69 M148.6 71.61 L154 69 L148.6 66.39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="none"/>
+<g class="a2"><path d="M166 52 L200 52 L200 86 L166 86 Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" fill="currentColor" fill-opacity="0.25"/></g>
+</svg>
