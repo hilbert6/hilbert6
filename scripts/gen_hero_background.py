@@ -409,6 +409,26 @@ def card_bw_curved() -> list[str]:
     return body
 
 
+def card_uncertainty() -> list[str]:
+    """The (Δx, Δp) plane: the region Δx Δp < 1/2 below the hyperbola (cool, shaded)
+    contains no state; states (warm dots) lie on or above it, with a minimum-uncertainty state
+    on the curve."""
+    ox, oy = 50, 122
+    k = 1400.0
+    xs = [14 + 2.0 * i for i in range(80)]
+    curve = [(ox + x, oy - k / x) for x in xs if k / x <= 104]
+    body = [path(poly([(ox, oy), (ox, oy - 104), (curve[0][0], oy - 104)] + curve + [(curve[-1][0], oy)],
+                      closed=True), w=0, op=0, fill=0.12),
+            arrow(ox, oy, ox + 172, oy, w=1.2, op=0.6, head=5),
+            arrow(ox, oy, ox, oy - 108, w=1.2, op=0.6, head=5)]
+    body.append(g("a2", [path(poly(curve), w=1.5, dash="5 4")]))
+    on = (ox + 52, oy - k / 52)
+    states = [(ox + 92, oy - 62), (ox + 128, oy - 40), (ox + 70, oy - 84), (ox + 140, oy - 76)]
+    body.append(g("a1", [dot(x, y, 3.2) for x, y in states] + [circle(on[0], on[1], 5.5, w=1.6),
+                                                               dot(on[0], on[1], 2.6)]))
+    return body
+
+
 CARD_DRAWINGS = {
     "gns": (card_gns, "A vector and its cyclic orbit"),
     "spectral-bounded": (card_bounded, "A bounded spectrum with spectral projections"),
@@ -426,6 +446,7 @@ CARD_DRAWINGS = {
     "curved-bisognano-wichmann": (card_bw_curved,
                                   "A Killing horizon with its bifurcation point and Killing orbits"),
     "density-matrix": (card_density, "Pure states on the Bloch sphere and a mixed state inside"),
+    "uncertainty": (card_uncertainty, "An uncertainty ellipse above the bound Δx Δp = 1/2"),
 }
 
 

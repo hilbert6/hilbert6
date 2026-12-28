@@ -3,6 +3,7 @@ import Book.Meta
 import Hilbert6.QM.Hall.DensityMatrix.Composite
 import Hilbert6.QM.Hall.DensityMatrix.Consequences
 import Hilbert6.QM.Hall.DensityMatrix.Existence
+import Hilbert6.QM.Hall.DensityMatrix.Uncertainty
 
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
@@ -22,15 +23,18 @@ file := "The-quantum-mechanics-axioms"
 This chapter describes how the library encodes the axioms of quantum mechanics in the
 density-matrix form of Hall's
 [_Quantum Theory for Mathematicians_](https://doi.org/10.1007/978-1-4614-7116-5), Sections 19.4
-and 19.5, and which of their consequences it proves. It corresponds to
+and 19.5, and which of their consequences it proves, among them the uncertainty principle of
+Hall's Chapter 12. It corresponds to
 [Chapter 11](https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html) of the blueprint:
-[Section 11.1][qm-s1] states the axioms, [Section 11.2][qm-s2] derives their consequences, and
-[Section 11.3][qm-s3] adds composite systems. It builds on the
+[Section 11.1][qm-s1] states the axioms, [Section 11.2][qm-s2] derives their consequences,
+[Section 11.3][qm-s-unc] proves the uncertainty principle, and [Section 11.4][qm-s3] adds composite
+systems. It builds on the
 {ref "unbounded"}[unbounded chapter], whose spectral measure gives the probabilities of the axioms,
 and on {ref "stone"}[Stone's theorem], whose unitary group $`e^{itA}` gives their dynamics.
 
 [qm-s1]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#sctn:hall-density-matrix-axioms
 [qm-s2]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#sctn:hall-density-matrix-consequences
+[qm-s-unc]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#sctn:hall-uncertainty
 [qm-s3]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#sctn:hall-composite-systems
 
 # Overview
@@ -84,6 +88,12 @@ The chapter is formalised in these parts:
   Hall's equation (19.3) in state form, $`\frac{d}{dt}\Phi_t(A) = \Phi_t(i[\hat H, A])`.
 * _Uniqueness and existence._ A system is determined by its Hamiltonian, and every self-adjoint
   operator is the Hamiltonian of a system.
+* _The uncertainty principle._ The variance $`\mathrm{Var}_\Phi(A)` of an observable in a state;
+  Robertson's inequality $`\mathrm{Var}_\Phi(A)\,\mathrm{Var}_\Phi(B) \ge \frac14|\Phi([A,B])|^2`
+  for bounded observables in every state; and for vector states Hall's Theorem 12.4 with the
+  domain $`\mathrm{Dom}(AB) \cap \mathrm{Dom}(BA)`, his Corollary 12.5,
+  $`\Delta A\,\Delta B \ge \frac12` when $`[A,B]\psi = i\psi`, and his Theorem 12.8, the same bound
+  from the exponentiated commutation relation.
 * _The Hilbert tensor product._ $`H_1 \mathbin{\hat\otimes} H_2`, its elementary tensors and
   Hilbert bases, the tensor product $`A \otimes B` of bounded operators, Hall's Lemma 19.14 on
   strong convergence, and Hall's Definition 19.15 of $`A \otimes I + I \otimes B` as a generator.
@@ -242,6 +252,23 @@ $`t \mapsto W^{-1}(e^{it\hat H_1} \otimes e^{it\hat H_2})W`, that is, Hall's
 $`\hat H_1 \otimes I + I \otimes \hat H_2` carried to $`K` by `iso`, here $`W`. Since equality of
 operators includes domains, the predicate holds exactly when the two evolution groups agree
 ({apiDocs Hilbert6.QM.Hall.DensityMatrix.HallComposite.isNoninteracting_iff}[`HallComposite.isNoninteracting_iff`]).
+
+## The variance is the variance of the distribution
+
+Hall defines the uncertainty only for vector states (his Definition 12.2,
+$`(\Delta_\psi A)^2 = \|(A - \langle A\rangle_\psi)\psi\|^2`). The library defines it for every state
+as the variance of the outcome distribution of Axiom 6, Mathlib's
+`ProbabilityTheory.variance` of $`\mu^A_\Phi`, so that the uncertainty principle is a statement
+about measurement statistics; for a vector state it reduces to Hall's definition
+({apiDocs Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.variance_vectorState}[`HallDensityMatrix.variance_vectorState`]).
+Mathlib's variance is $`0` when the outcome has no finite second moment, so every result that
+concludes something about a variance assumes a finite one: $`\psi \in \mathrm{Dom}(A)` for a vector
+state, or $`A` bounded. The inequalities are proved first for symmetric operators, in Hall's
+generality, and then in state form for self-adjoint ones, which is what Axiom 6 needs. The domain
+$`\mathrm{Dom}(AB) \cap \mathrm{Dom}(BA)` of the commutator is a predicate on the vector, not a
+product of unbounded operators:
+
+{docstring Hilbert6.QM.Hall.DensityMatrix.MemCommutatorDomain}
 
 ## Reduced states replace the partial trace
 
@@ -510,6 +537,68 @@ built from the measure of the state, the Lüders state and the conjugated state.
 [qm-ext]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#thrm:hall-density-matrix-ext
 [qm-ne]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#thrm:nonempty-hall-density-matrix
 
+## The uncertainty principle
+%%%
+tag := "qm-uncertainty"
+%%%
+
+Blueprint: [Section 11.3][qm-s-unc].
+
+{docstring Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.variance}
+
+For bounded observables the uncertainty principle holds in every state. Its proof is the
+Cauchy–Schwarz inequality for the positive functional $`\Phi`, applied to $`A` and $`B` shifted by
+their expectation values; the docstring records, in an `**Extension:**` line, that Hall states it
+for vector states only.
+
+```lean (name := checkUncBounded)
+open Hilbert6 QM Hall DensityMatrix in
+#check HallDensityMatrix.uncertainty_bounded
+```
+
+```leanOutput checkUncBounded
+Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_bounded.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] (S : HallDensityMatrix H)
+  (Φ : ExpectationFamily H) {A B : H →L[ℂ] H} (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
+  1 / 4 * ‖Φ (A * B - B * A)‖ ^ 2 ≤ S.variance Φ ((↑A).toPMap ⊤) ⋯ * S.variance Φ ((↑B).toPMap ⊤) ⋯ ∧
+    1 / 2 * ‖Φ (A * B - B * A)‖ ≤ S.uncertainty Φ ((↑A).toPMap ⊤) ⋯ * S.uncertainty Φ ((↑B).toPMap ⊤) ⋯
+```
+
+For unbounded observables, Hall's Theorem 12.4 holds for vector states on the domain of the
+commutator, and his Theorem 12.8 replaces the commutator by the exponentiated relation
+$`Ae^{iaB}\psi = e^{iaB}A\psi - a\,e^{iaB}\psi`, which the position and momentum operators satisfy.
+Hall leaves the proof of Theorem 12.8 as an exercise; the library differentiates the relation at
+$`a = 0` with the generator of $`e^{iaB}`, which gives
+$`\langle A\psi, B\psi\rangle - \langle B\psi, A\psi\rangle = i\|\psi\|^2`, and concludes with
+Robertson's inequality.
+
+```lean (name := checkUnc128)
+open Hilbert6 QM Hall DensityMatrix in
+#check HallDensityMatrix.uncertainty_mul_uncertainty_ge_of_semiexponentiated
+```
+
+```leanOutput checkUnc128
+Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_mul_uncertainty_ge_of_semiexponentiated.{u_1}
+  {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+  (S : HallDensityMatrix H) {A B : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B)
+  (hcov :
+    ∀ (a : ℝ) (φ : H) (hφ : φ ∈ A.domain),
+      ∃ (h : (expUnitary hB a) φ ∈ A.domain),
+        ↑A ⟨(expUnitary hB a) φ, h⟩ = (expUnitary hB a) (↑A ⟨φ, hφ⟩) - ↑a • (expUnitary hB a) φ)
+  {ψ : H} (hψ1 : ‖ψ‖ = 1) (hψA : ψ ∈ A.domain) (hψB : ψ ∈ B.domain) :
+  1 / 2 ≤ S.uncertainty (vectorState ψ hψ1) A hA * S.uncertainty (vectorState ψ hψ1) B hB
+```
+
+Theorem 12.4 is
+{apiDocs Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.variance_mul_variance_vectorState_ge}[`HallDensityMatrix.variance_mul_variance_vectorState_ge`],
+Corollary 12.5 is
+{apiDocs Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_mul_uncertainty_vectorState_ge_of_commutator}[`HallDensityMatrix.uncertainty_mul_uncertainty_vectorState_ge_of_commutator`],
+and zero uncertainty characterises eigenvectors (Hall's Proposition 12.3,
+{apiDocs Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_vectorState_eq_zero_iff}[`HallDensityMatrix.uncertainty_vectorState_eq_zero_iff`]).
+Hall's Theorem 12.7 for the position and momentum operators on $`L^2(\mathbb{R})`, and the
+Gaussian states of minimal uncertainty, need the Schrödinger representation, which the library does
+not have.
+
 ## The Hilbert tensor product
 
 Blueprint: [def:hilbert-tensor][qm-ht], [lmm:hilbert-tensor-tmul][qm-htt],
@@ -720,7 +809,7 @@ checked on elementary tensors. The second subsystem is
 tag := "qm-files"
 %%%
 
-Chapter 11 is formalised in `Hilbert6/QM/Hall/DensityMatrix/`, in seven files, by topic, and in
+Chapter 11 is formalised in `Hilbert6/QM/Hall/DensityMatrix/`, in eight files, by topic, and in
 two general files outside it. Each entry links to the API documentation of a representative
 declaration, from which the rest of the file can be browsed.
 
@@ -739,6 +828,8 @@ declaration, from which the rest of the file can be browsed.
   {apiDocs Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.hasDerivAt_evolution_apply}[`HallDensityMatrix.hasDerivAt_evolution_apply`].
 * `Existence.lean`: uniqueness and existence of systems,
   {apiDocs Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.ext}[`HallDensityMatrix.ext`].
+* `Uncertainty.lean`: variance and uncertainty, Robertson's inequality and Hall's Chapter 12,
+  {apiDocs Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.uncertainty_mul_uncertainty_ge_of_semiexponentiated}[`HallDensityMatrix.uncertainty_mul_uncertainty_ge_of_semiexponentiated`].
 * `Composite.lean`: transport, Axioms 9 and 10, reduced states and the reduced dynamics,
   {apiDocs Hilbert6.QM.Hall.DensityMatrix.HallComposite}[`HallComposite`].
 
