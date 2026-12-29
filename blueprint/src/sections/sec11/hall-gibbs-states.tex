@@ -17,7 +17,8 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[Finite-Rank Operators are Compact]
     \label{lmm:finite-rank-compact}
-    \uses{def:bounded-operator-notation}
+    \lean{Hilbert6.isCompactOperator_rankOne, Hilbert6.isCompactOperator_sum_rankOne}
+    \leanok
     For $\phi, \psi \in \mathbf{H}$ the rank-one operator $|\phi\rangle\langle\psi|$ is compact (Mathlib's \texttt{IsCompactOperator}). Hence every finite sum $\sum_{j \in F} |\phi_j\rangle\langle\psi_j|$ is compact.
 \end{lemma}
 \begin{proof}
@@ -27,7 +28,9 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[The Operator Norm is at most the Hilbert--Schmidt Sum]
     \label{lmm:opnorm-le-hs-sum}
+    \lean{Hilbert6.norm_sq_le_tsum_norm_apply_sq}
     \uses{def:bounded-operator-notation, def:adjoint-bounded}
+    \leanok
     Let $T \in \mathcal{B}(\mathbf{H})$, let $\{e_j\}$ be a Hilbert basis, and let $j \mapsto \left\| T e_j \right\|^2$ be summable. Then $\left\| T \right\|^2 \le \sum_j \left\| T e_j \right\|^2$.
 \end{lemma}
 \begin{proof}
@@ -37,7 +40,9 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[The Truncation Bound]
     \label{lmm:hs-truncation-bound}
+    \lean{Hilbert6.norm_sub_sum_rankOne_sq_le}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $S \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sum in a Hilbert basis $\{e_j\}$, $\sum_j \left\| Se_j \right\|^2 < \infty$, and for a finite set $F$ of indices let $S_F = \sum_{j \in F} |Se_j\rangle\langle e_j|$. Then $(S - S_F)e_j = [j \notin F]\, Se_j$ for every $j$, the family $j \mapsto \left\| (S - S_F)e_j \right\|^2$ is summable, and
     \begin{align}
         \left\| S - S_F \right\|^2 \le \sum_{j \notin F} \left\| Se_j \right\|^2.
@@ -50,7 +55,9 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[The Truncations Converge in Norm]
     \label{lmm:hs-truncation-tendsto}
+    \lean{Hilbert6.tendsto_sum_rankOne_apply}
     \uses{def:bounded-operator-notation}
+    \leanok
     With $S$, $\{e_j\}$ and $S_F$ as in Lemma~\ref{lmm:hs-truncation-bound}, $S_F \to S$ in operator norm as $F$ runs through the finite sets of indices (\texttt{Finset} \texttt{atTop}).
 \end{lemma}
 \begin{proof}
@@ -60,7 +67,9 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[Finite Hilbert--Schmidt Sum Implies Compact]
     \label{lmm:hs-compact}
+    \lean{Hilbert6.isCompactOperator_of_summable_norm_apply_sq}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $S \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sum in a Hilbert basis $\{e_j\}$, $\sum_j \left\| Se_j \right\|^2 < \infty$. Then $S$ is compact.
 \end{lemma}
 \begin{proof}
@@ -70,7 +79,9 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[A Non-Negative Operator of Finite Trace is Compact]
     \label{lmm:finite-trace-compact}
+    \lean{Hilbert6.isCompactOperator_of_traceNonneg_lt_top}
     \uses{def:hall-19.2, def:non-negative-operator}
+    \leanok
     Let $T \in \mathcal{B}(\mathbf{H})$ with $T \ge 0$ and $\operatorname{tr}^+(T) < \infty$. Then $T$ is compact.
 \end{lemma}
 \begin{proof}
@@ -82,7 +93,9 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[Eigenspaces of a Compact Injective Operator are Finite-Dimensional]
     \label{lmm:compact-eigenspaces-finite}
+    \lean{Hilbert6.finiteDimensional_eigenspace_of_injective}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $T \in \mathcal{B}(\mathbf{H})$ be compact and injective. Then every eigenspace $\ker(T - \lambda)$, $\lambda \in \mathbb{C}$, is finite-dimensional.
 \end{lemma}
 \begin{proof}
@@ -92,7 +105,9 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[The Collected Eigenvectors are Orthonormal]
     \label{lmm:compact-eigenvectors-orthonormal}
+    \lean{Hilbert6.orthonormal_sigma_eigenspaces}
     \uses{def:bounded-operator-notation, def:non-negative-operator, lmm:compact-eigenspaces-finite}
+    \leanok
     Let $T \in \mathcal{B}(\mathbf{H})$ be compact, injective and $T \ge 0$. For each $\lambda \in \mathbb{C}$ let $\{v_{\lambda, i}\}_{i < n_\lambda}$ be the orthonormal basis \texttt{stdOrthonormalBasis} of the eigenspace $V_\lambda = \ker(T - \lambda)$, finite-dimensional by Lemma~\ref{lmm:compact-eigenspaces-finite}, with $n_\lambda = \dim V_\lambda$. Then the family $v$ on the sigma type of pairs $(\lambda, i)$, $v_{(\lambda, i)} = v_{\lambda, i} \in \mathbf{H}$, is orthonormal.
 \end{lemma}
 \begin{proof}
@@ -102,7 +117,9 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[The Collected Eigenvectors are Total]
     \label{lmm:compact-eigenvectors-total}
+    \lean{Hilbert6.orthogonal_span_sigma_eigenspaces_eq_bot}
     \uses{def:bounded-operator-notation, def:non-negative-operator, lmm:compact-eigenspaces-finite, lmm:compact-eigenvectors-orthonormal}
+    \leanok
     With $T$ and $v$ as in Lemma~\ref{lmm:compact-eigenvectors-orthonormal}, the orthogonal complement of the span of the range of $v$ is $\{0\}$.
 \end{lemma}
 \begin{proof}
@@ -112,8 +129,10 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
 
 \begin{lemma}[A Hilbert Basis of Eigenvectors]
     \label{lmm:compact-positive-eigenbasis}
+    \lean{Hilbert6.exists_hilbertBasis_eigenvectors_of_isCompactOperator}
     \uses{def:bounded-operator-notation, def:non-negative-operator}
-    Let $T \in \mathcal{B}(\mathbf{H})$ be compact, injective and $T \ge 0$. There are an index type $\iota$ (in \texttt{Type}, the universe of $\mathbf{H}$), a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}$ and real numbers $g_j > 0$ with $Te_j = g_j e_j$ for every $j$.
+    \leanok
+    Let $T \in \mathcal{B}(\mathbf{H})$ be compact, injective and $T \ge 0$. There are an index type $\iota$ (in \texttt{Type}), a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}$ and real numbers $g_j > 0$ with $Te_j = g_j e_j$ for every $j$.
 \end{lemma}
 \begin{proof}
     \uses{lmm:compact-eigenvectors-orthonormal, lmm:compact-eigenvectors-total}
@@ -126,7 +145,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[Expectation Values and Norms of $e^{-\beta\hat{H}}$]
     \label{lmm:gibbs-operator-moments}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbsOperator_moments}
     \uses{def:hall-10.5, def:spectral-measure}
+    \leanok
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$, and let $\psi \in \mathbf{H}$. Then $f_\beta$ and $f_\beta^2$ are $\mu^{\hat{H}}_\psi$-integrable,
     \begin{align}
         \left< \psi, G\psi \right> = \int e^{-\beta x} \, d\mu^{\hat{H}}_\psi(x) \qquad \text{and} \qquad \left\| G\psi \right\|^2 = \int e^{-2\beta x} \, d\mu^{\hat{H}}_\psi(x).
@@ -139,7 +160,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[The Expectation Values of $e^{-\beta\hat{H}}$ are Positive]
     \label{lmm:gibbs-operator-inner-pos}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbsOperator_inner_pos}
     \uses{def:hall-10.5}
+    \leanok
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$. For every $\psi \in \mathbf{H}$, $\left< \psi, G\psi \right>$ is real and non-negative, and it is positive when $\psi \ne 0$.
 \end{lemma}
 \begin{proof}
@@ -149,7 +172,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[$e^{-\beta\hat{H}}$ is Non-Negative and Injective]
     \label{lmm:gibbs-operator-positive}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbsOperator_isPositive_injective}
     \uses{def:hall-10.5, def:non-negative-operator}
+    \leanok
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$. Then $G \ge 0$ and $G$ is injective.
 \end{lemma}
 \begin{proof}
@@ -159,7 +184,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[The Second Moment about $g$]
     \label{lmm:gibbs-operator-moment-expansion}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbsOperator_moment_expansion}
     \uses{def:hall-10.5, def:spectral-measure}
+    \leanok
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$, let $\psi \in \mathbf{H}$ and $g \in \mathbb{R}$. Then $x \mapsto (e^{-\beta x} - g)^2$ is $\mu^{\hat{H}}_\psi$-integrable and
     \begin{align}
         \int \left( e^{-\beta x} - g \right)^2 d\mu^{\hat{H}}_\psi(x) = \left\| G\psi \right\|^2 - 2g\operatorname{Re}\left< \psi, G\psi \right> + g^2\left\| \psi \right\|^2.
@@ -172,7 +199,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[The Variance of $e^{-\beta\hat{H}}$]
     \label{lmm:gibbs-operator-variance}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbsOperator_variance}
     \uses{def:hall-10.5, def:spectral-measure}
+    \leanok
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$, let $\psi \in \mathbf{H}$ and $g \in \mathbb{R}$. Then $x \mapsto (e^{-\beta x} - g)^2$ is $\mu^{\hat{H}}_\psi$-integrable and
     \begin{align}
         \int \left( e^{-\beta x} - g \right)^2 d\mu^{\hat{H}}_\psi(x) = \left\| G\psi - g\psi \right\|^2.
@@ -185,7 +214,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[Eigenvectors of $e^{-\beta\hat{H}}$ are Spectrally Concentrated]
     \label{lmm:gibbs-eigenvector-concentrated}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbsOperator_spectralMeasure_singleton_apply}
     \uses{def:hall-10.5, def:spectral-measure}
+    \leanok
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$, let $g > 0$, and let $G\psi = g\psi$. Let $E = -(\log g)/\beta$, so that $g = e^{-\beta E}$. Then $\mu^{\hat{H}}(\{E\})\psi = \psi$.
 \end{lemma}
 \begin{proof}
@@ -195,7 +226,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[Vectors of an Atom are Eigenvectors]
     \label{lmm:spectral-atom-eigenvector}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.eigenvector_of_spectralMeasure_singleton_apply}
     \uses{def:hall-9.5, def:spectral-measure}
+    \leanok
     Let $A$ be self-adjoint, $c \in \mathbb{R}$, and $\psi \in \mathbf{H}$ with $\mu^A(\{c\})\psi = \psi$. Then $\psi \in \operatorname{Dom}(A)$ and $A\psi = c\psi$.
 \end{lemma}
 \begin{proof}
@@ -205,7 +238,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[Eigenvectors of $e^{-\beta\hat{H}}$ are Eigenvectors of $\hat{H}$]
     \label{lmm:gibbs-eigenvector-hamiltonian}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbsOperator_eigenvector_hamiltonian}
     \uses{def:hall-10.5, def:hall-9.5}
+    \leanok
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$, let $g > 0$, and let $G\psi = g\psi$. Then there is $E \in \mathbb{R}$ with $g = e^{-\beta E}$, $\psi \in \operatorname{Dom}(\hat{H})$ and $\hat{H}\psi = E\psi$.
 \end{lemma}
 \begin{proof}
@@ -215,7 +250,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[The Trace in an Eigenbasis]
     \label{lmm:gibbs-trace-eigenbasis}
+    \lean{Hilbert6.traceNonneg_eq_tsum_of_eigenbasis}
     \uses{def:hall-19.2, def:non-negative-operator}
+    \leanok
     Let $T \in \mathcal{B}(\mathbf{H})$ with $T \ge 0$, and let $\{e_j\}_{j \in \iota}$ be a Hilbert basis with $Te_j = g_je_j$, $g_j > 0$ real, for every $j$. Then $\operatorname{tr}^+(T) = \sum_j \texttt{ENNReal.ofReal}\, g_j$ in $[0, \infty]$. If moreover $\operatorname{tr}^+(T) < \infty$, then $j \mapsto g_j$ is summable and $\texttt{ENNReal.toReal}\,\operatorname{tr}^+(T) = \sum_j g_j$.
 \end{lemma}
 \begin{proof}
@@ -223,10 +260,20 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     $\left< e_j, Te_j \right> = g_j\left\| e_j \right\|^2 = g_j$ (\texttt{inner\_smul\_right}, \texttt{HilbertBasis.orthonormal}, \texttt{inner\_self\_eq\_norm\_sq\_to\_K}), so Lemma~\ref{lmm:trace-nonneg-eq-tsum} in the basis $\{e_j\}$ gives $\operatorname{tr}^+(T) = \sum_j \texttt{ENNReal.ofReal}\,\operatorname{Re}\left< e_j, Te_j \right> = \sum_j \texttt{ENNReal.ofReal}\,g_j$. If this is finite, the family $\texttt{ENNReal.toReal}(\texttt{ENNReal.ofReal}\,g_j) = g_j$ is summable with the stated sum (\texttt{ENNReal.summable\_toReal}, \texttt{ENNReal.tsum\_toReal\_eq}, \texttt{ENNReal.toReal\_ofReal}).
 \end{proof}
 
+\begin{definition}[Gibbs Eigenbasis]
+    \label{def:gibbs-eigenbasis}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.IsGibbsEigenbasis}
+    \uses{def:hall-9.5}
+    \leanok
+    Let $\hat{H}$ be self-adjoint, $\beta \in \mathbb{R}$ and $G \in \mathcal{B}(\mathbf{H})$. A Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}$ with real numbers $E_j$ is a \textit{Gibbs eigenbasis} for $(\hat{H}, \beta, G)$ if, for every $j$, $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_j e_j$ and $Ge_j = e^{-\beta E_j}e_j$, and $j \mapsto e^{-\beta E_j}$ is summable. It bundles the eigenbasis data of form~(A) of the Gibbs hypothesis.
+\end{definition}
+
 \begin{proposition}[The Eigenbasis of a Gibbs Hamiltonian]
     \label{prpstn:gibbs-eigenbasis}
-    \uses{def:hall-10.5, def:hall-trace-class, def:hall-9.5}
-    Assume~(G). There are an index type $\iota$ (in \texttt{Type}), a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}$ and real numbers $E_j$ such that, for every $j$, $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_j e_j$ and $Ge_j = e^{-\beta E_j}e_j$; moreover $j \mapsto e^{-\beta E_j}$ is summable.
+    \lean{Hilbert6.QM.Hall.DensityMatrix.exists_gibbs_eigenbasis}
+    \uses{def:hall-10.5, def:hall-trace-class, def:hall-9.5, def:gibbs-eigenbasis}
+    \leanok
+    Assume~(G). There are an index type $\iota$ (in \texttt{Type}), a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}$ and real numbers $E_j$ forming a Gibbs eigenbasis for $(\hat{H}, \beta, G)$ (Definition~\ref{def:gibbs-eigenbasis}): for every $j$, $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_j e_j$ and $Ge_j = e^{-\beta E_j}e_j$, and $j \mapsto e^{-\beta E_j}$ is summable.
 \end{proposition}
 \begin{proof}
     \uses{lmm:gibbs-operator-positive, lmm:trace-class-of-nonneg, lmm:finite-trace-compact, lmm:compact-positive-eigenbasis, lmm:gibbs-eigenvector-hamiltonian, lmm:gibbs-trace-eigenbasis}
@@ -237,7 +284,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[The Trace of a Non-Negative Multiple]
     \label{lmm:trace-nonneg-smul}
+    \lean{Hilbert6.traceNonneg_smul}
     \uses{def:hall-19.2}
+    \leanok
     For every $T \in \mathcal{B}(\mathbf{H})$ and every real $c \ge 0$, $\operatorname{tr}^+(cT) = c\operatorname{tr}^+(T)$ in $[0, \infty]$.
 \end{lemma}
 \begin{proof}
@@ -247,7 +296,8 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[The Partition Function]
     \label{lmm:gibbs-partition-function}
-    \uses{def:hall-19.2, def:hall-trace}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_partitionFunction, Hilbert6.QM.Hall.DensityMatrix.gibbs_partitionFunction_eq_tsum}
+    \leanok
     Assume~(G) and $\mathbf{H} \ne \{0\}$, and let $Z = \texttt{ENNReal.toReal}\,\operatorname{tr}^+(G)$. Then $0 < Z$, $\operatorname{tr}^+(G) = \texttt{ENNReal.ofReal}\, Z$ and $\operatorname{tr}(G) = Z$. Moreover $Z = \sum_j g_j$ for every Hilbert basis $\{e_j\}$ with $Ge_j = g_je_j$, $g_j > 0$, in particular $Z = \sum_j e^{-\beta E_j}$ for the eigenbasis of Proposition~\ref{prpstn:gibbs-eigenbasis}.
 \end{lemma}
 \begin{proof}
@@ -257,7 +307,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{definition}[The Gibbs Density Matrix]
     \label{def:gibbs-density-matrix}
+    \lean{Hilbert6.DensityMatrix.gibbs}
     \uses{def:hall-19.7, lmm:gibbs-partition-function, lmm:trace-nonneg-smul, lmm:gibbs-operator-positive}
+    \leanok
     Assume~(G) and $\mathbf{H} \ne \{0\}$, and let $Z = \texttt{ENNReal.toReal}\,\operatorname{tr}^+(G) > 0$ (Lemma~\ref{lmm:gibbs-partition-function}). The \textit{Gibbs density matrix} is $\rho_\beta \in \mathcal{D}(\mathbf{H})$ with operator
     \begin{align}
         \rho_\beta = Z^{-1}\, G = \frac{e^{-\beta\hat{H}}}{Z(\beta)}.
@@ -267,7 +319,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[A State Forces a Nonzero Space]
     \label{lmm:expectation-family-nontrivial}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.nontrivial}
     \uses{def:hall-19.6}
+    \leanok
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. Then $\mathbf{1} \ne 0$ in $\mathcal{B}(\mathbf{H})$, so $\mathcal{B}(\mathbf{H})$ and $\mathbf{H}$ are nontrivial.
 \end{lemma}
 \begin{proof}
@@ -277,7 +331,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{definition}[The C*-State of a Family of Expectation Values]
     \label{def:expectation-family-gns-state}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.toState, Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.toState_apply}
     \uses{def:hall-19.6, def:state, lmm:state-norm-le, lmm:expectation-family-nontrivial, thrm:norm-positive-functional}
+    \leanok
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. The \textit{C*-state of $\Phi$} is the state $\omega_\Phi$ of the C*-algebra $\mathcal{B}(\mathbf{H})$ (Definition~\ref{def:state}) with $\omega_\Phi(A) = \Phi(A)$. Its three components are:
     \begin{enumerate}
         \item the continuous linear functional $\Phi^c$ given by \texttt{toContinuousLinearMap} of the positive linear map \texttt{PositiveLinearMap.mk}$_0$ built from $\Phi$ and its positivity field \texttt{nonneg}, the explicit functional of the proof of Lemma~\ref{lmm:state-norm-le}, so that $\Phi^c(A) = \Phi(A)$ holds by definition and no choice is made;
@@ -289,7 +345,9 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
 
 \begin{lemma}[Values of the Gibbs State]
     \label{lmm:gibbs-state-apply}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_state_toState_apply}
     \uses{def:gibbs-density-matrix, def:density-matrix-state, def:expectation-family-gns-state}
+    \leanok
     Assume~(G), $\mathbf{H} \ne \{0\}$ and $\mathbf{H}$ separable, and let $\omega_\beta$ be the C*-state~(\ref{def:expectation-family-gns-state}) of the state $\Phi_{\rho_\beta}$~(\ref{def:density-matrix-state}) of the Gibbs density matrix. For every $A \in \mathcal{B}(\mathbf{H})$,
     \begin{align}
         \omega_\beta(A) = \frac{\operatorname{tr}\left( e^{-\beta\hat{H}}A \right)}{Z}.
@@ -307,7 +365,9 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
 
 \begin{definition}[The Heisenberg Flow]
     \label{def:heisenberg-flow}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.heisenbergFlow}
     \uses{def:exp-unitary-group, def:unitary-conjugation}
+    \leanok
     The \textit{Heisenberg flow} of $\hat{H}$ is the family $\alpha : \mathbb{R} \to (\mathcal{B}(\mathbf{H}) \simeq_{\star\mathrm{a}} \mathcal{B}(\mathbf{H}))$ of $*$-automorphisms
     \begin{align}
         \alpha_t(A) = U(t)\, A\, U(t)^{-1},
@@ -317,7 +377,9 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
 
 \begin{lemma}[The Heisenberg Flow on Operators]
     \label{lmm:heisenberg-flow-apply}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.heisenbergFlow_apply}
     \uses{def:heisenberg-flow}
+    \leanok
     For every $t \in \mathbb{R}$ and $A \in \mathcal{B}(\mathbf{H})$, $\alpha_t(A) = U(t)\,A\,U(-t)$.
 \end{lemma}
 \begin{proof}
@@ -327,7 +389,9 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
 
 \begin{lemma}[The Heisenberg Flow is a One-Parameter Automorphism Group]
     \label{lmm:heisenberg-flow-one-parameter}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.isOneParameterAut_heisenbergFlow}
     \uses{def:heisenberg-flow, def:one-parameter-aut}
+    \leanok
     $t \mapsto \alpha_t$ is a one-parameter group of $*$-automorphisms of $\mathcal{B}(\mathbf{H})$ (Definition~\ref{def:one-parameter-aut}).
 \end{lemma}
 \begin{proof}
@@ -337,7 +401,9 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
 
 \begin{lemma}[Hall's Dynamics is the Heisenberg Flow]
     \label{lmm:heisenberg-flow-evolution}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.HallDensityMatrix.evolution_apply_eq_heisenbergFlow}
     \uses{def:hall-density-matrix, def:heisenberg-flow}
+    \leanok
     Let $S$ be a Hall density-matrix system~(\ref{def:hall-density-matrix}) with Hamiltonian $\hat{H}$, and let $\alpha$ be the Heisenberg flow of $\hat{H}$. For every $t \in \mathbb{R}$, $\Phi \in \mathcal{S}(\mathbf{H})$ and $A \in \mathcal{B}(\mathbf{H})$, $\Phi_t(A) = \Phi(\alpha_t(A))$.
 \end{lemma}
 \begin{proof}
@@ -347,7 +413,9 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
 
 \begin{lemma}[The Unitary Group on Eigenvectors]
     \label{lmm:exp-unitary-eigenvector}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.expUnitary_apply_of_eigenvector}
     \uses{def:exp-unitary-group, def:hall-9.5}
+    \leanok
     Let $e \in \operatorname{Dom}(\hat{H})$ with $\hat{H}e = Ee$, $E \in \mathbb{R}$. Then $U(t)e = e^{itE}e$ for every $t \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
@@ -357,7 +425,9 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
 
 \begin{lemma}[Matrix Elements of the Flow]
     \label{lmm:heisenberg-flow-matrix-element}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.inner_heisenbergFlow_apply_of_eigenvector}
     \uses{def:heisenberg-flow, def:hall-9.5}
+    \leanok
     Let $e, e' \in \operatorname{Dom}(\hat{H})$ with $\hat{H}e = Ee$ and $\hat{H}e' = E'e'$, $E, E' \in \mathbb{R}$. For every $b \in \mathcal{B}(\mathbf{H})$ and $t \in \mathbb{R}$,
     \begin{align}
         \left< e', \alpha_t(b)\, e \right> = e^{it(E' - E)} \left< e', b\, e \right>.
@@ -374,7 +444,9 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
 
 \begin{lemma}[The Gibbs Trace in the Eigenbasis]
     \label{lmm:gibbs-trace-diagonal}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_trace_comp_eq_tsum}
     \uses{def:hall-trace, prpstn:gibbs-eigenbasis}
+    \leanok
     For every $X \in \mathcal{B}(\mathbf{H})$, $j \mapsto g_j\left< e_j, Xe_j \right>$ is summable and $\operatorname{tr}(GX) = \sum_j g_j \left< e_j, Xe_j \right>$.
 \end{lemma}
 \begin{proof}
@@ -384,7 +456,9 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
 
 \begin{lemma}[Matrix Elements of a Product]
     \label{lmm:matrix-element-product}
+    \lean{Hilbert6.hasSum_inner_mul_apply}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $\{e_j\}$ be a Hilbert basis and $a, c \in \mathcal{B}(\mathbf{H})$. For every $j$, $\left< e_j, ac\, e_j \right> = \sum_k a_{jk}\, c_{kj}$, the series converging unconditionally (\texttt{HasSum}).
 \end{lemma}
 \begin{proof}
@@ -394,7 +468,9 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
 
 \begin{lemma}[Rows and Columns are Square-Summable]
     \label{lmm:matrix-row-bessel}
+    \lean{Hilbert6.summable_norm_inner_apply_sq}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $\{e_j\}$ be a Hilbert basis and $a \in \mathcal{B}(\mathbf{H})$. For every $j$, the families $k \mapsto |a_{jk}|^2$ and $k \mapsto |a_{kj}|^2$ are summable, with sums at most $\left\| a \right\|^2$.
 \end{lemma}
 \begin{proof}
@@ -404,7 +480,9 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
 
 \begin{lemma}[The Weighted Majorant]
     \label{lmm:gibbs-weighted-majorant}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_summable_weighted_majorant}
     \uses{prpstn:gibbs-eigenbasis}
+    \leanok
     For all $a, b \in \mathcal{B}(\mathbf{H})$, the family $(j, k) \mapsto g_j\, |a_{jk}|\, |b_{kj}|$ is summable over $\iota \times \iota$.
 \end{lemma}
 \begin{proof}
@@ -414,7 +492,9 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
 
 \begin{lemma}[The Double Series of the Gibbs State]
     \label{lmm:gibbs-double-series}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_toState_mul_eq_tsum}
     \uses{lmm:gibbs-state-apply, prpstn:gibbs-eigenbasis}
+    \leanok
     For all $a, c \in \mathcal{B}(\mathbf{H})$, the family $(j, k) \mapsto g_j\, a_{jk}\, c_{kj}$ is summable over $\iota \times \iota$ and
     \begin{align}
         \omega_\beta(ac) = Z^{-1} \sum_{(j, k) \in \iota \times \iota} g_j\, a_{jk}\, c_{kj}.
@@ -427,7 +507,9 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
 
 \begin{corollary}[The Reversed Product]
     \label{crllr:gibbs-double-series-swap}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_toState_mul_swap_eq_tsum}
     \uses{lmm:gibbs-state-apply, prpstn:gibbs-eigenbasis}
+    \leanok
     For all $a, c \in \mathcal{B}(\mathbf{H})$, the family $(j, k) \mapsto g_k\, a_{jk}\, c_{kj}$ is summable over $\iota \times \iota$ and
     \begin{align}
         \omega_\beta(ca) = Z^{-1} \sum_{(j, k) \in \iota \times \iota} g_k\, a_{jk}\, c_{kj}.
@@ -446,7 +528,9 @@ It is a function written inside the statements below, not a definition. The clos
 
 \begin{lemma}[The Exponential Bound on the Strip]
     \label{lmm:kms-strip-exponential-bound}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.norm_exp_mul_exp_le_of_mem_kmsStrip}
     \uses{def:kms-state}
+    \leanok
     Let $E, E' \in \mathbb{R}$ and $z$ in the closed strip, $0 \le \operatorname{Im} z \le \beta$. Then $\left| e^{-\beta E}\, e^{iz(E' - E)} \right| \le e^{-\beta E} + e^{-\beta E'}$.
 \end{lemma}
 \begin{proof}
@@ -456,7 +540,9 @@ It is a function written inside the statements below, not a definition. The clos
 
 \begin{lemma}[The Strip Majorant]
     \label{lmm:gibbs-kms-majorant}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_kms_majorant}
     \uses{prpstn:gibbs-eigenbasis}
+    \leanok
     Let $a, b \in \mathcal{B}(\mathbf{H})$ and $u_{jk} = Z^{-1}(g_j + g_k)|a_{jk}||b_{kj}|$. Then $(j, k) \mapsto u_{jk}$ is summable over $\iota \times \iota$, and $\left| Z^{-1}g_ja_{jk}b_{kj}e^{iz(E_k - E_j)} \right| \le u_{jk}$ for all $j, k$ and all $z$ with $0 \le \operatorname{Im} z \le \beta$.
 \end{lemma}
 \begin{proof}
@@ -466,7 +552,9 @@ It is a function written inside the statements below, not a definition. The clos
 
 \begin{lemma}[The Gibbs KMS Function is Continuous on the Strip]
     \label{lmm:gibbs-kms-continuous}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_kms_continuousOn}
     \uses{def:kms-state, prpstn:gibbs-eigenbasis}
+    \leanok
     For all $a, b \in \mathcal{B}(\mathbf{H})$, $F_{ab}$ is continuous on the closed strip $0 \le \operatorname{Im} z \le \beta$.
 \end{lemma}
 \begin{proof}
@@ -476,7 +564,9 @@ It is a function written inside the statements below, not a definition. The clos
 
 \begin{lemma}[The Gibbs KMS Function is Holomorphic in the Strip]
     \label{lmm:gibbs-kms-holomorphic}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_kms_differentiableOn}
     \uses{def:kms-state, prpstn:gibbs-eigenbasis}
+    \leanok
     For all $a, b \in \mathcal{B}(\mathbf{H})$, $F_{ab}$ is holomorphic on the open strip $0 < \operatorname{Im} z < \beta$.
 \end{lemma}
 \begin{proof}
@@ -486,7 +576,9 @@ It is a function written inside the statements below, not a definition. The clos
 
 \begin{lemma}[The Gibbs KMS Function is Bounded on the Strip]
     \label{lmm:gibbs-kms-bounded}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_kms_bounded}
     \uses{def:kms-state, prpstn:gibbs-eigenbasis}
+    \leanok
     For all $a, b \in \mathcal{B}(\mathbf{H})$ there is $C \in \mathbb{R}$ with $|F_{ab}(z)| \le C$ whenever $0 \le \operatorname{Im} z \le \beta$.
 \end{lemma}
 \begin{proof}
@@ -496,7 +588,9 @@ It is a function written inside the statements below, not a definition. The clos
 
 \begin{lemma}[The Lower Boundary Value]
     \label{lmm:gibbs-kms-lower-boundary}
-    \uses{def:kms-state, lmm:gibbs-state-apply, def:heisenberg-flow}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_kms_lower_boundary}
+    \uses{def:kms-state, lmm:gibbs-state-apply, def:heisenberg-flow, def:gibbs-eigenbasis}
+    \leanok
     For all $a, b \in \mathcal{B}(\mathbf{H})$ and $t \in \mathbb{R}$, $F_{ab}(t) = \omega_\beta(a\,\alpha_t(b))$.
 \end{lemma}
 \begin{proof}
@@ -506,7 +600,9 @@ It is a function written inside the statements below, not a definition. The clos
 
 \begin{lemma}[The Boltzmann Factor at the Upper Edge]
     \label{lmm:gibbs-upper-edge-weight}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_upper_edge_weight}
     \uses{def:kms-state}
+    \leanok
     On the upper edge $\operatorname{Im} z = \beta$ of the KMS strip, the weights exchange: for all $E, E', t \in \mathbb{R}$ and $\beta \in \mathbb{R}$,
     \begin{align}
         e^{-\beta E}\, e^{i(t + i\beta)(E' - E)} = e^{-\beta E'}\, e^{it(E' - E)}.
@@ -519,7 +615,9 @@ It is a function written inside the statements below, not a definition. The clos
 
 \begin{lemma}[The Upper Boundary Value]
     \label{lmm:gibbs-kms-upper-boundary}
-    \uses{def:kms-state, lmm:gibbs-state-apply, def:heisenberg-flow}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_kms_upper_boundary}
+    \uses{def:kms-state, lmm:gibbs-state-apply, def:heisenberg-flow, def:gibbs-eigenbasis}
+    \leanok
     For all $a, b \in \mathcal{B}(\mathbf{H})$ and $t \in \mathbb{R}$, $F_{ab}(t + i\beta) = \omega_\beta(\alpha_t(b)\,a)$.
 \end{lemma}
 \begin{proof}
@@ -529,7 +627,9 @@ It is a function written inside the statements below, not a definition. The clos
 
 \begin{theorem}[Gibbs States are KMS States]
     \label{thrm:gibbs-kms}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_isKMSState}
     \uses{def:kms-state, def:one-parameter-aut, def:heisenberg-flow, def:gibbs-density-matrix, def:expectation-family-gns-state, def:density-matrix-state}
+    \leanok
     Let $\mathbf{H} \ne \{0\}$ be separable, $\hat{H}$ self-adjoint and $\beta > 0$, and assume~(G): $e^{-\beta\hat{H}}$ is a bounded operator $G$ and it is trace class. Let $\omega_\beta$ be the state $A \mapsto \operatorname{tr}(e^{-\beta\hat{H}}A)/\operatorname{tr}(e^{-\beta\hat{H}})$ of $\mathcal{B}(\mathbf{H})$, the C*-state~(\ref{def:expectation-family-gns-state}) of the state of the Gibbs density matrix~(\ref{def:gibbs-density-matrix}), and $\alpha$ the Heisenberg flow of $\hat{H}$~(\ref{def:heisenberg-flow}). Then $\alpha$ is a one-parameter group of $*$-automorphisms and $\omega_\beta$ is an $(\alpha, \beta)$-KMS state (Definition~\ref{def:kms-state}).
 \end{theorem}
 \begin{proof}
