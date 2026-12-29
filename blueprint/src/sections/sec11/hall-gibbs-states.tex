@@ -22,6 +22,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     For $\phi, \psi \in \mathbf{H}$ the rank-one operator $|\phi\rangle\langle\psi|$ is compact (Mathlib's \texttt{IsCompactOperator}). Hence every finite sum $\sum_{j \in F} |\phi_j\rangle\langle\psi_j|$ is compact.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:bounded-operator-notation}
     $|\phi\rangle\langle\psi|$ is the composite of $\chi \mapsto \left< \psi, \chi \right>$, a continuous linear map into the locally compact space $\mathbb{C}$, hence compact (\texttt{isCompactOperator\_of\_locallyCompactSpace\_dom}), with the continuous linear map $c \mapsto c\phi$ (\texttt{InnerProductSpace.rankOne\_def'}, \texttt{IsCompactOperator.clm\_comp}). Finite sums: induction on $F$ with \texttt{isCompactOperator\_zero} and \texttt{IsCompactOperator.add}.
 \end{proof}
@@ -34,6 +35,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     Let $T \in \mathcal{B}(\mathbf{H})$, let $\{e_j\}$ be a Hilbert basis, and let $j \mapsto \left\| T e_j \right\|^2$ be summable. Then $\left\| T \right\|^2 \le \sum_j \left\| T e_j \right\|^2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:adjoint-bounded}
     For $y \in \mathbf{H}$, Parseval's identity, the equality $\sum_j \left< x, e_j \right>\left< e_j, x \right> = \left< x, x \right>$ for $x = T^*y$ (\texttt{HilbertBasis.tsum\_inner\_mul\_inner} with both vectors equal to $T^*y$; Bessel's inequality would give the wrong direction), and \texttt{ContinuousLinearMap.adjoint\_inner\_right} give $\left\| T^*y \right\|^2 = \sum_j |\left< e_j, T^*y \right>|^2 = \sum_j |\left< Te_j, y \right>|^2 \le \left\| y \right\|^2 \sum_j \left\| Te_j \right\|^2$ (\texttt{norm\_inner\_le\_norm}, \texttt{Summable.tsum\_le\_tsum}). So $\left\| T^* \right\|^2 \le \sum_j \left\| Te_j \right\|^2$ (\texttt{ContinuousLinearMap.opNorm\_le\_bound}), and $\left\| T^* \right\| = \left\| T \right\|$ since the adjoint is a linear isometry (\texttt{LinearIsometryEquiv.norm\_map}).
 \end{proof}
@@ -49,6 +51,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:opnorm-le-hs-sum, lmm:hs-sum-finite-summable}
     $S_Fe_j = \sum_{i \in F} \left< e_i, e_j \right> Se_i$, which is $Se_j$ for $j \in F$ and $0$ otherwise (\texttt{InnerProductSpace.rankOne\_apply}, \texttt{orthonormal\_iff\_ite}, \texttt{Finset.sum\_ite\_eq'}). So $\left\| (S - S_F)e_j \right\|^2 = [j \notin F]\left\| Se_j \right\|^2$, dominated by the family $\left\| Se_j \right\|^2$, summable in $\mathbb{R}$ by Lemma~\ref{lmm:hs-sum-finite-summable} (\texttt{Summable.of\_nonneg\_of\_le}). Lemma~\ref{lmm:opnorm-le-hs-sum} for $T = S - S_F$ gives $\left\| S - S_F \right\|^2 \le \sum_j [j \notin F]\left\| Se_j \right\|^2 = \sum_{j \notin F} \left\| Se_j \right\|^2$ (\texttt{tsum\_subtype}).
 \end{proof}
@@ -61,6 +64,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     With $S$, $\{e_j\}$ and $S_F$ as in Lemma~\ref{lmm:hs-truncation-bound}, $S_F \to S$ in operator norm as $F$ runs through the finite sets of indices (\texttt{Finset} \texttt{atTop}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:hs-truncation-bound, lmm:hs-sum-finite-summable}
     The tails $\sum_{j \notin F} \left\| Se_j \right\|^2$ of the summable family of Lemma~\ref{lmm:hs-sum-finite-summable} tend to $0$ (\texttt{tendsto\_tsum\_compl\_atTop\_zero}). By Lemma~\ref{lmm:hs-truncation-bound}, $\left\| S_F - S \right\| \le \left( \sum_{j \notin F} \left\| Se_j \right\|^2 \right)^{1/2}$ (\texttt{Real.le\_sqrt}, \texttt{norm\_sub\_rev}), which tends to $0$ (\texttt{Real.continuous\_sqrt}, \texttt{Real.sqrt\_zero}); conclude by \texttt{tendsto\_iff\_norm\_sub\_tendsto\_zero} and \texttt{squeeze\_zero}.
 \end{proof}
@@ -73,6 +77,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     Let $S \in \mathcal{B}(\mathbf{H})$ have finite Hilbert--Schmidt sum in a Hilbert basis $\{e_j\}$, $\sum_j \left\| Se_j \right\|^2 < \infty$. Then $S$ is compact.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:finite-rank-compact, lmm:hs-truncation-tendsto}
     Each $S_F = \sum_{j \in F} |Se_j\rangle\langle e_j|$ is compact by Lemma~\ref{lmm:finite-rank-compact}, and $S_F \to S$ in norm by Lemma~\ref{lmm:hs-truncation-tendsto}, so $S$ is compact (\texttt{isCompactOperator\_of\_tendsto}, with \texttt{Filter.atTop\_neBot} on \texttt{Finset}).
 \end{proof}
@@ -85,6 +90,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     Let $T \in \mathcal{B}(\mathbf{H})$ with $T \ge 0$ and $\operatorname{tr}^+(T) < \infty$. Then $T$ is compact.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:sqrt-finite-trace-hs, lmm:hs-compact, lmm:sqrt-inner-eq-norm-sq}
     Choose a Hilbert basis (\texttt{exists\_hilbertBasis}). By Lemma~\ref{lmm:sqrt-finite-trace-hs}, $\sqrt{T}$ has finite Hilbert--Schmidt sum in it, so $\sqrt{T}$ is compact by Lemma~\ref{lmm:hs-compact}. By Lemma~\ref{lmm:sqrt-inner-eq-norm-sq}, $T = \sqrt{T}^*\sqrt{T} = \sqrt{T}\sqrt{T}$, the composite of a compact operator with a bounded one, hence compact (\texttt{IsCompactOperator.clm\_comp}).
 \end{proof}
@@ -99,6 +105,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     Let $T \in \mathcal{B}(\mathbf{H})$ be compact and injective. Then every eigenspace $\ker(T - \lambda)$, $\lambda \in \mathbb{C}$, is finite-dimensional.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:bounded-operator-notation}
     For $\lambda \ne 0$ this is \texttt{ContinuousLinearMap.finite\_dimensional\_eigenspace}. For $\lambda = 0$ the eigenspace is $\ker T = \{0\}$ (\texttt{Module.End.eigenspace\_zero}, \texttt{LinearMap.ker\_eq\_bot}), which is finite-dimensional.
 \end{proof}
@@ -111,6 +118,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     Let $T \in \mathcal{B}(\mathbf{H})$ be compact, injective and $T \ge 0$. For each $\lambda \in \mathbb{C}$ let $\{v_{\lambda, i}\}_{i < n_\lambda}$ be the orthonormal basis \texttt{stdOrthonormalBasis} of the eigenspace $V_\lambda = \ker(T - \lambda)$, finite-dimensional by Lemma~\ref{lmm:compact-eigenspaces-finite}, with $n_\lambda = \dim V_\lambda$. Then the family $v$ on the sigma type of pairs $(\lambda, i)$, $v_{(\lambda, i)} = v_{\lambda, i} \in \mathbf{H}$, is orthonormal.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:compact-eigenspaces-finite}
     $T$ is symmetric (\texttt{ContinuousLinearMap.IsPositive.isSymmetric}), so its eigenspaces are mutually orthogonal (\texttt{LinearMap.IsSymmetric.orthogonalFamily\_eigenspaces}), and orthonormal bases of the members of an orthogonal family form an orthonormal family on the sigma type (\texttt{OrthonormalBasis.orthonormal}, \texttt{OrthogonalFamily.orthonormal\_sigma\_orthonormal}).
 \end{proof}
@@ -123,6 +131,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     With $T$ and $v$ as in Lemma~\ref{lmm:compact-eigenvectors-orthonormal}, the orthogonal complement of the span of the range of $v$ is $\{0\}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:compact-eigenvectors-orthonormal}
     Each $V_\lambda$ lies in the span: the basis $\{v_{\lambda, i}\}_i$ spans $V_\lambda$ (\texttt{OrthonormalBasis.span\_eq}), and mapping through the inclusion $V_\lambda \to \mathbf{H}$ (\texttt{Submodule.subtype}$_{\ell i}$, \texttt{Submodule.span\_image}, \texttt{Submodule.map\_top}, \texttt{Submodule.range\_subtype}) gives $V_\lambda \le \operatorname{span}(\operatorname{range} v)$. Hence $\bigsqcup_\lambda V_\lambda \le \operatorname{span}(\operatorname{range} v)$ (\texttt{iSup\_le}), and the orthogonal complement reverses this, $\operatorname{span}(\operatorname{range} v)^\perp \le (\bigsqcup_\lambda V_\lambda)^\perp$ (\texttt{Submodule.orthogonal\_le}). The right-hand side is $\{0\}$ by the spectral theorem for compact self-adjoint operators (\texttt{ContinuousLinearMap.orthogonalComplement\_iSup\_eigenspaces\_eq\_bot}, which takes \texttt{IsCompactOperator} $T$ and \texttt{IsSymmetric}; not the finite-dimensional \texttt{LinearMap.IsSymmetric} version).
 \end{proof}
@@ -135,6 +144,7 @@ We then write $G = e^{-\beta\hat{H}}$. The operator $G$ is determined by $\hat{H
     Let $T \in \mathcal{B}(\mathbf{H})$ be compact, injective and $T \ge 0$. There are an index type $\iota$ (in \texttt{Type}), a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}$ and real numbers $g_j > 0$ with $Te_j = g_j e_j$ for every $j$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:compact-eigenvectors-orthonormal, lmm:compact-eigenvectors-total}
     The family $v$ is orthonormal (Lemma~\ref{lmm:compact-eigenvectors-orthonormal}) and total (Lemma~\ref{lmm:compact-eigenvectors-total}), so it is a Hilbert basis (\texttt{HilbertBasis.mkOfOrthogonalEqBot}), indexed by a sigma type over $\mathbb{C}$ of types \texttt{Fin} $n_\lambda$, and $e_{(\lambda, i)} \in V_\lambda$ gives $Te_{(\lambda, i)} = \lambda e_{(\lambda, i)}$ (\texttt{Module.End.mem\_eigenspace\_iff}). Since $\left\| e \right\| = 1$, $\lambda = \left< e, Te \right>$, which is real and non-negative by $T \ge 0$ (\texttt{ContinuousLinearMap.isPositive\_iff\_complex}; alternatively \texttt{eigenvalue\_nonneg\_of\_nonneg}), and $\lambda \ne 0$ since $T$ is injective and $e \ne 0$. Take $g_{(\lambda, i)} = \operatorname{Re}\lambda$.
 \end{proof}
@@ -154,6 +164,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{prpstn:hall-10.1, def:hall-10.5}
     Every $\psi$ lies in $W_{f_\beta}$, so $f_\beta \in L^2(\mu^{\hat{H}}_\psi)$ (\texttt{mem\_integralDomain}); the measure is finite (\texttt{assoc\_univ\_eq}), so $f_\beta$ and $f_\beta^2 = |f_\beta|^2$ are integrable (\texttt{MemLp.integrable}, \texttt{MemLp.integrable\_norm\_pow}). By (G), $G\psi = f_\beta(\hat{H})\psi$ (\texttt{LinearMap.toPMap\_apply}), and Proposition~\ref{prpstn:hall-10.1} gives the two identities (\texttt{inner\_self\_pmapIntegral}, \texttt{norm\_sq\_pmapIntegral}, with \texttt{integral\_ofReal}).
 \end{proof}
@@ -166,6 +177,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$. For every $\psi \in \mathbf{H}$, $\left< \psi, G\psi \right>$ is real and non-negative, and it is positive when $\psi \ne 0$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-operator-moments}
     By Lemma~\ref{lmm:gibbs-operator-moments}, $\left< \psi, G\psi \right> = \int e^{-\beta x}\, d\mu^{\hat{H}}_\psi$, the integral of an integrable positive real function (\texttt{integral\_ofReal}, \texttt{integral\_nonneg}) against a measure of total mass $\left\| \psi \right\|^2$ (\texttt{assoc\_univ\_eq}). For $\psi \ne 0$ the measure is nonzero and the support of the integrand is $\mathbb{R}$, so the integral is positive (\texttt{integral\_pos\_iff\_support\_of\_nonneg}, \texttt{Real.exp\_pos}).
 \end{proof}
@@ -178,6 +190,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$. Then $G \ge 0$ and $G$ is injective.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-operator-inner-pos}
     By Lemma~\ref{lmm:gibbs-operator-inner-pos} and $\left< G\psi, \psi \right> = \overline{\left< \psi, G\psi \right>}$ (\texttt{inner\_conj\_symm}), $\left< G\psi, \psi \right>$ is real and non-negative, so $G \ge 0$ (\texttt{ContinuousLinearMap.isPositive\_iff\_complex}). If $G\psi = 0$, then $\left< \psi, G\psi \right> = 0$ (\texttt{inner\_zero\_right}), so $\psi = 0$ by the positive case of Lemma~\ref{lmm:gibbs-operator-inner-pos}; hence $G$ is injective (\texttt{injective\_iff\_map\_eq\_zero}).
 \end{proof}
@@ -193,6 +206,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-operator-moments}
     Expand $(e^{-\beta x} - g)^2 = e^{-2\beta x} - 2g e^{-\beta x} + g^2 \cdot 1$ (\texttt{ring}); the three functions are integrable (Lemma~\ref{lmm:gibbs-operator-moments}, \texttt{integrable\_const}), so the integral splits (\texttt{integral\_add}, \texttt{integral\_sub}, \texttt{integral\_const\_mul}) into $\left\| G\psi \right\|^2$, $2g\operatorname{Re}\left< \psi, G\psi \right>$ (Lemma~\ref{lmm:gibbs-operator-moments}, \texttt{Complex.ofReal\_re}) and $g^2\mu^{\hat{H}}_\psi(\mathbb{R}) = g^2\left\| \psi \right\|^2$ (\texttt{integral\_const}, \texttt{assoc\_univ\_eq}). This is the computation of Lemma~\ref{lmm:spectral-eigenvector-variance} with $f_\beta$ in place of the identity function.
 \end{proof}
@@ -208,6 +222,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-operator-moment-expansion}
     $\left\| G\psi - g\psi \right\|^2 = \left\| G\psi \right\|^2 - 2\operatorname{Re}\left< G\psi, g\psi \right> + \left\| g\psi \right\|^2$ (\texttt{norm\_sub\_sq}), with $\operatorname{Re}\left< G\psi, g\psi \right> = g\operatorname{Re}\left< \psi, G\psi \right>$ (\texttt{inner\_smul\_right}, \texttt{Complex.re\_ofReal\_mul}, \texttt{inner\_conj\_symm}, \texttt{Complex.conj\_re}) and $\left\| g\psi \right\|^2 = g^2\left\| \psi \right\|^2$ (\texttt{norm\_smul}, \texttt{mul\_pow}, \texttt{sq\_abs}). Lemma~\ref{lmm:gibbs-operator-moment-expansion} concludes.
 \end{proof}
@@ -217,9 +232,10 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     \lean{Hilbert6.QM.Hall.DensityMatrix.gibbsOperator_spectralMeasure_singleton_apply}
     \uses{def:hall-10.5, def:spectral-measure}
     \leanok
-    Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$, let $g > 0$, and let $G\psi = g\psi$. Let $E = -(\log g)/\beta$, so that $g = e^{-\beta E}$. Then $\mu^{\hat{H}}(\{E\})\psi = \psi$.
+    Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$, let $g \in \mathbb{R}$, and let $G\psi = g\psi$. Let $E = -(\log g)/\beta$, so that $g = e^{-\beta E}$ when $g > 0$. Then $\mu^{\hat{H}}(\{E\})\psi = \psi$. (No sign condition on $g$ is needed: for $g \le 0$ the vector $\psi$ is $0$, since $G$ is positive definite.)
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-operator-variance, lmm:pvm-null-set-vector}
     By Lemma~\ref{lmm:gibbs-operator-variance}, $\int (e^{-\beta x} - g)^2\, d\mu^{\hat{H}}_\psi = 0$, so the non-negative integrand vanishes $\mu^{\hat{H}}_\psi$-almost everywhere (\texttt{integral\_eq\_zero\_iff\_of\_nonneg}). Since $\beta > 0$, $e^{-\beta x} = g$ only for $x = E$ (\texttt{Real.exp\_log}, \texttt{Real.exp\_injective}), so $\mu^{\hat{H}}_\psi(\{E\}^c) = 0$, and Lemma~\ref{lmm:pvm-null-set-vector} gives $\mu^{\hat{H}}(\{E\})\psi = \mu^{\hat{H}}(\{E\}^{cc})\psi = \psi$ (\texttt{compl\_compl}).
 \end{proof}
@@ -232,6 +248,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     Let $A$ be self-adjoint, $c \in \mathbb{R}$, and $\psi \in \mathbf{H}$ with $\mu^A(\{c\})\psi = \psi$. Then $\psi \in \operatorname{Dom}(A)$ and $A\psi = c\psi$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:bounded-on-set-range-in-domain, def:spectral-measure, lmm:spectral-eigenvector-variance, lmm:range-membership-concentrates-measure}
     $\psi$ lies in the range of $\mu^A(\{c\})$, on which the identity function is bounded by $|c|$, so $\psi \in W_x = \operatorname{Dom}(A)$ (Lemma~\ref{lmm:bounded-on-set-range-in-domain}, \texttt{domain\_eq\_integralDomain\_spectralMeasure}). By Lemma~\ref{lmm:spectral-eigenvector-variance}, $\left\| A\psi - c\psi \right\|^2 = \int (x - c)^2\, d\mu^A_\psi$, and the integrand vanishes off $\{c\}$, a set of full $\mu^A_\psi$-measure (Lemma~\ref{lmm:range-membership-concentrates-measure}), so the integral is $0$ (\texttt{integral\_eq\_zero\_of\_ae}).
 \end{proof}
@@ -244,6 +261,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     Let $G$ satisfy $f_\beta(\hat{H}) = G$ with domain $\mathbf{H}$, let $g > 0$, and let $G\psi = g\psi$. Then there is $E \in \mathbb{R}$ with $g = e^{-\beta E}$, $\psi \in \operatorname{Dom}(\hat{H})$ and $\hat{H}\psi = E\psi$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-eigenvector-concentrated, lmm:spectral-atom-eigenvector}
     Take $E = -(\log g)/\beta$ (\texttt{Real.exp\_log}). Lemma~\ref{lmm:gibbs-eigenvector-concentrated} gives $\mu^{\hat{H}}(\{E\})\psi = \psi$, and Lemma~\ref{lmm:spectral-atom-eigenvector} concludes.
 \end{proof}
@@ -256,6 +274,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     Let $T \in \mathcal{B}(\mathbf{H})$ with $T \ge 0$, and let $\{e_j\}_{j \in \iota}$ be a Hilbert basis with $Te_j = g_je_j$, $g_j > 0$ real, for every $j$. Then $\operatorname{tr}^+(T) = \sum_j \texttt{ENNReal.ofReal}\, g_j$ in $[0, \infty]$. If moreover $\operatorname{tr}^+(T) < \infty$, then $j \mapsto g_j$ is summable and $\texttt{ENNReal.toReal}\,\operatorname{tr}^+(T) = \sum_j g_j$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:trace-nonneg-eq-tsum}
     $\left< e_j, Te_j \right> = g_j\left\| e_j \right\|^2 = g_j$ (\texttt{inner\_smul\_right}, \texttt{HilbertBasis.orthonormal}, \texttt{inner\_self\_eq\_norm\_sq\_to\_K}), so Lemma~\ref{lmm:trace-nonneg-eq-tsum} in the basis $\{e_j\}$ gives $\operatorname{tr}^+(T) = \sum_j \texttt{ENNReal.ofReal}\,\operatorname{Re}\left< e_j, Te_j \right> = \sum_j \texttt{ENNReal.ofReal}\,g_j$. If this is finite, the family $\texttt{ENNReal.toReal}(\texttt{ENNReal.ofReal}\,g_j) = g_j$ is summable with the stated sum (\texttt{ENNReal.summable\_toReal}, \texttt{ENNReal.tsum\_toReal\_eq}, \texttt{ENNReal.toReal\_ofReal}).
 \end{proof}
@@ -276,6 +295,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     Assume~(G). There are an index type $\iota$ (in \texttt{Type}), a Hilbert basis $\{e_j\}_{j \in \iota}$ of $\mathbf{H}$ and real numbers $E_j$ forming a Gibbs eigenbasis for $(\hat{H}, \beta, G)$ (Definition~\ref{def:gibbs-eigenbasis}): for every $j$, $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_j e_j$ and $Ge_j = e^{-\beta E_j}e_j$, and $j \mapsto e^{-\beta E_j}$ is summable.
 \end{proposition}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-operator-positive, lmm:trace-class-of-nonneg, lmm:finite-trace-compact, lmm:compact-positive-eigenbasis, lmm:gibbs-eigenvector-hamiltonian, lmm:gibbs-trace-eigenbasis}
     $G \ge 0$ and $G$ is injective (Lemma~\ref{lmm:gibbs-operator-positive}), so $\operatorname{tr}^+(G) < \infty$ by Lemma~\ref{lmm:trace-class-of-nonneg}, $G$ is compact by Lemma~\ref{lmm:finite-trace-compact}, and Lemma~\ref{lmm:compact-positive-eigenbasis} gives a Hilbert basis with $Ge_j = g_je_j$, $g_j > 0$. Lemma~\ref{lmm:gibbs-eigenvector-hamiltonian} gives $E_j$ with $g_j = e^{-\beta E_j}$ and $\hat{H}e_j = E_je_j$, and Lemma~\ref{lmm:gibbs-trace-eigenbasis} gives summability.
 \end{proof}
@@ -290,6 +310,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     For every $T \in \mathcal{B}(\mathbf{H})$ and every real $c \ge 0$, $\operatorname{tr}^+(cT) = c\operatorname{tr}^+(T)$ in $[0, \infty]$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-19.2}
     Termwise, $\operatorname{Re}\left< b_w, cTb_w \right> = c\operatorname{Re}\left< b_w, Tb_w \right>$ (\texttt{inner\_smul\_right}, \texttt{Complex.re\_ofReal\_mul}) and $\texttt{ENNReal.ofReal}(cx) = \texttt{ENNReal.ofReal}(c)\,\texttt{ENNReal.ofReal}(x)$ (\texttt{ENNReal.ofReal\_mul}); the constant leaves the sum by \texttt{ENNReal.tsum\_mul\_left}.
 \end{proof}
@@ -301,6 +322,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     Assume~(G) and $\mathbf{H} \ne \{0\}$, and let $Z = \texttt{ENNReal.toReal}\,\operatorname{tr}^+(G)$. Then $0 < Z$, $\operatorname{tr}^+(G) = \texttt{ENNReal.ofReal}\, Z$ and $\operatorname{tr}(G) = Z$. Moreover $Z = \sum_j g_j$ for every Hilbert basis $\{e_j\}$ with $Ge_j = g_je_j$, $g_j > 0$, in particular $Z = \sum_j e^{-\beta E_j}$ for the eigenbasis of Proposition~\ref{prpstn:gibbs-eigenbasis}.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{prpstn:gibbs-eigenbasis, lmm:gibbs-trace-eigenbasis, lmm:trace-class-of-nonneg, lmm:trace-eq-of-nonneg, lmm:gibbs-operator-positive}
     $G \ge 0$ (Lemma~\ref{lmm:gibbs-operator-positive}) and $\operatorname{tr}^+(G) < \infty$ (Lemma~\ref{lmm:trace-class-of-nonneg}), so $\operatorname{tr}^+(G) = \texttt{ENNReal.ofReal}\,Z$ (\texttt{ENNReal.ofReal\_toReal}), $\operatorname{tr}(G) = Z$ (Lemma~\ref{lmm:trace-eq-of-nonneg}), and $Z = \sum_j g_j$ for every basis as stated (Lemma~\ref{lmm:gibbs-trace-eigenbasis}). For positivity take the eigenbasis of Proposition~\ref{prpstn:gibbs-eigenbasis}: its index type is nonempty, since otherwise every vector $x = \sum_j \left< e_j, x \right> e_j$ (\texttt{HilbertBasis.hasSum\_repr}) is $0$, and a sum of a summable family of positive reals over a nonempty type is positive (\texttt{Summable.tsum\_pos}, \texttt{Real.exp\_pos}).
 \end{proof}
@@ -325,6 +347,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     Let $\mathbf{H}$ be separable and $\Phi \in \mathcal{S}(\mathbf{H})$. Then $\mathbf{1} \ne 0$ in $\mathcal{B}(\mathbf{H})$, so $\mathcal{B}(\mathbf{H})$ and $\mathbf{H}$ are nontrivial.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-19.6}
     If $\mathbf{1} = 0$, then $1 = \Phi(\mathbf{1}) = \Phi(0) = 0$ (\texttt{map\_zero}). If $\mathbf{H}$ were trivial, every operator would be $0$; so some $\psi$ has $\mathbf{1}\psi \ne 0$.
 \end{proof}
@@ -354,6 +377,7 @@ In this subsection $G$ satisfies the first half of~(G): $f_\beta(\hat{H}) = G$ w
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:density-matrix-state, lmm:trace-smul}
     $\omega_\beta(A) = \Phi_{\rho_\beta}(A) = \operatorname{tr}((Z^{-1}G)A)$ by Definitions~\ref{def:expectation-family-gns-state} and~\ref{def:density-matrix-state}, and $(Z^{-1}G)A = Z^{-1}(GA)$ (\texttt{ContinuousLinearMap.smul\_comp}), so Lemma~\ref{lmm:trace-smul} gives $Z^{-1}\operatorname{tr}(GA)$.
 \end{proof}
@@ -383,6 +407,7 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
     For every $t \in \mathbb{R}$ and $A \in \mathcal{B}(\mathbf{H})$, $\alpha_t(A) = U(t)\,A\,U(-t)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:exp-group-law}
     $\alpha_t(A)\psi = U(t)(A(U(t)^{-1}\psi))$ (\texttt{LinearIsometryEquiv.conjStarAlgEquiv\_apply\_apply}), and $U(t)^{-1} = U(-t)$, since $U(t)U(-t) = U(0) = \mathbf{1}$ by Lemma~\ref{lmm:exp-group-law} (\texttt{LinearIsometryEquiv.symm\_apply\_eq}). Conclude by \texttt{ContinuousLinearMap.ext}.
 \end{proof}
@@ -395,6 +420,7 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
     $t \mapsto \alpha_t$ is a one-parameter group of $*$-automorphisms of $\mathcal{B}(\mathbf{H})$ (Definition~\ref{def:one-parameter-aut}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:heisenberg-flow-apply, lmm:exp-group-law}
     By Lemma~\ref{lmm:heisenberg-flow-apply} and Lemma~\ref{lmm:exp-group-law}, $\alpha_0(A) = \mathbf{1}A\mathbf{1} = A$ and $\alpha_{s+t}(A) = U(s)U(t)\,A\,U(-t)U(-s) = \alpha_s(\alpha_t(A))$, using $-(s+t) = -t + -s$.
 \end{proof}
@@ -407,6 +433,7 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
     Let $S$ be a Hall density-matrix system~(\ref{def:hall-density-matrix}) with Hamiltonian $\hat{H}$, and let $\alpha$ be the Heisenberg flow of $\hat{H}$. For every $t \in \mathbb{R}$, $\Phi \in \mathcal{S}(\mathbf{H})$ and $A \in \mathcal{B}(\mathbf{H})$, $\Phi_t(A) = \Phi(\alpha_t(A))$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:hall-axiom-8, lmm:heisenberg-flow-apply}
     Axiom~8 (Definition~\ref{def:hall-axiom-8}) gives $\Phi_t(A) = \Phi(U(t)AU(-t))$, which is $\Phi(\alpha_t(A))$ by Lemma~\ref{lmm:heisenberg-flow-apply}.
 \end{proof}
@@ -419,6 +446,7 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
     Let $e \in \operatorname{Dom}(\hat{H})$ with $\hat{H}e = Ee$, $E \in \mathbb{R}$. Then $U(t)e = e^{itE}e$ for every $t \in \mathbb{R}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:exp-unitary-group, lmm:spectral-eigenvector-bounded-fc}
     $U(t) = \int f_t\, d\mu^{\hat{H}}$ with $f_t(x) = e^{itx}$ bounded and measurable (Definition~\ref{def:exp-unitary-group}, \texttt{expUnitary\_apply}, \texttt{expFun\_mem\_bddMeasurable}), so Lemma~\ref{lmm:spectral-eigenvector-bounded-fc} gives $U(t)e = f_t(E)e = e^{itE}e$.
 \end{proof}
@@ -434,6 +462,7 @@ As in Section~\ref{sctn:hall-density-matrix-axioms}, $U(t) = e^{it\hat{H}}$ is t
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:heisenberg-flow-apply, lmm:hall-unitary-adjoint, lmm:exp-unitary-eigenvector}
     By Lemmas~\ref{lmm:heisenberg-flow-apply} and~\ref{lmm:hall-unitary-adjoint}, $\left< e', \alpha_t(b)e \right> = \left< U(-t)e', b\,U(-t)e \right>$ (\texttt{ContinuousLinearMap.adjoint\_inner\_left}). Lemma~\ref{lmm:exp-unitary-eigenvector} at $-t$ gives $U(-t)e' = e^{-itE'}e'$ and $U(-t)e = e^{-itE}e$, and $\overline{e^{-itE'}}\, e^{-itE} = e^{it(E' - E)}$ (\texttt{inner\_smul\_left}, \texttt{inner\_smul\_right}, \texttt{Complex.exp\_conj}, \texttt{Complex.exp\_add}).
 \end{proof}
@@ -450,6 +479,7 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
     For every $X \in \mathcal{B}(\mathbf{H})$, $j \mapsto g_j\left< e_j, Xe_j \right>$ is summable and $\operatorname{tr}(GX) = \sum_j g_j \left< e_j, Xe_j \right>$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:trace-class-mul, lmm:trace-class-tsum, lmm:gibbs-operator-positive}
     $GX$ is trace class (Lemma~\ref{lmm:trace-class-mul}), so Lemma~\ref{lmm:trace-class-tsum} in the basis $\{e_j\}$ gives $\operatorname{tr}(GX) = \sum_j \left< e_j, GXe_j \right>$ with absolute summability. Since $G$ is self-adjoint (Lemma~\ref{lmm:gibbs-operator-positive}, \texttt{ContinuousLinearMap.IsPositive.isSelfAdjoint}), $\left< e_j, GXe_j \right> = \left< Ge_j, Xe_j \right> = g_j\left< e_j, Xe_j \right>$ (\texttt{ContinuousLinearMap.adjoint\_inner\_left}, \texttt{inner\_smul\_left}, \texttt{Complex.conj\_ofReal}).
 \end{proof}
@@ -462,6 +492,7 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
     Let $\{e_j\}$ be a Hilbert basis and $a, c \in \mathcal{B}(\mathbf{H})$. For every $j$, $\left< e_j, ac\, e_j \right> = \sum_k a_{jk}\, c_{kj}$, the series converging unconditionally (\texttt{HasSum}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:adjoint-bounded}
     $\left< e_j, a(ce_j) \right> = \left< a^*e_j, ce_j \right>$ (\texttt{ContinuousLinearMap.adjoint\_inner\_left}), and Parseval's identity (\texttt{HilbertBasis.hasSum\_inner\_mul\_inner}) expands it as $\sum_k \left< a^*e_j, e_k \right>\left< e_k, ce_j \right>$, with $\left< a^*e_j, e_k \right> = \left< e_j, ae_k \right> = a_{jk}$ (\texttt{ContinuousLinearMap.adjoint\_inner\_left}).
 \end{proof}
@@ -474,6 +505,7 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
     Let $\{e_j\}$ be a Hilbert basis and $a \in \mathcal{B}(\mathbf{H})$. For every $j$, the families $k \mapsto |a_{jk}|^2$ and $k \mapsto |a_{kj}|^2$ are summable, with sums at most $\left\| a \right\|^2$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:adjoint-bounded}
     $|a_{jk}| = |\left< e_k, a^*e_j \right>|$ (\texttt{ContinuousLinearMap.adjoint\_inner\_left}, \texttt{norm\_inner\_symm}) and $|a_{kj}| = |\left< e_k, ae_j \right>|$. Bessel's inequality (\texttt{Orthonormal.inner\_products\_summable}, \texttt{Orthonormal.tsum\_inner\_products\_le}) bounds the sums by $\left\| a^*e_j \right\|^2$ and $\left\| ae_j \right\|^2$, both at most $\left\| a \right\|^2$ (\texttt{ContinuousLinearMap.le\_opNorm}, \texttt{LinearIsometryEquiv.norm\_map} for the adjoint).
 \end{proof}
@@ -486,6 +518,7 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
     For all $a, b \in \mathcal{B}(\mathbf{H})$, the family $(j, k) \mapsto g_j\, |a_{jk}|\, |b_{kj}|$ is summable over $\iota \times \iota$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:matrix-row-bessel}
     $|a_{jk}||b_{kj}| \le \tfrac{1}{2}(|a_{jk}|^2 + |b_{kj}|^2)$ (\texttt{two\_mul\_le\_add\_sq}), so by Lemma~\ref{lmm:matrix-row-bessel} each row $k \mapsto g_j|a_{jk}||b_{kj}|$ is summable with sum at most $C g_j$, $C = \tfrac{1}{2}(\left\| a \right\|^2 + \left\| b \right\|^2)$ (\texttt{Summable.of\_nonneg\_of\_le}, \texttt{Summable.tsum\_le\_tsum}), and $j \mapsto Cg_j$ is summable (\texttt{Summable.mul\_left}). A non-negative family on a product with summable rows and summable row sums is summable (\texttt{summable\_prod\_of\_nonneg}).
 \end{proof}
@@ -501,6 +534,7 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-state-apply, lmm:gibbs-trace-diagonal, lmm:matrix-element-product, lmm:gibbs-weighted-majorant}
     The norms of the terms are $g_j|a_{jk}||c_{kj}|$ (\texttt{norm\_mul}), summable by Lemma~\ref{lmm:gibbs-weighted-majorant}, so the family is summable (\texttt{Summable.of\_norm}). By Lemmas~\ref{lmm:gibbs-state-apply}, \ref{lmm:gibbs-trace-diagonal} and~\ref{lmm:matrix-element-product}, $Z\omega_\beta(ac) = \sum_j g_j \sum_k a_{jk}c_{kj} = \sum_j \sum_k g_ja_{jk}c_{kj}$ (\texttt{tsum\_mul\_left}, \texttt{HasSum.tsum\_eq}). Each row $k \mapsto g_ja_{jk}c_{kj}$ is summable by Lemma~\ref{lmm:matrix-element-product} (\texttt{HasSum.summable}, \texttt{Summable.mul\_left}), so the iterated sum is the sum over $\iota \times \iota$ (\texttt{Summable.tsum\_prod'}).
 \end{proof}
@@ -516,6 +550,7 @@ In this subsection~(G) holds, $\mathbf{H}$ is separable and $\mathbf{H} \ne \{0\
     \end{align}
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-double-series}
     Lemma~\ref{lmm:gibbs-double-series} for the pair $(c, a)$ gives summability of $(j, k) \mapsto g_jc_{jk}a_{kj}$ and $\omega_\beta(ca) = Z^{-1}\sum_{(j,k)} g_jc_{jk}a_{kj}$. Reindexing by the swap $(j, k) \mapsto (k, j)$ (\texttt{Equiv.prodComm}, \texttt{Equiv.summable\_iff}, \texttt{Equiv.tsum\_eq}) turns the family into $(j, k) \mapsto g_kc_{kj}a_{jk} = g_ka_{jk}c_{kj}$ (\texttt{mul\_comm}).
 \end{proof}
@@ -534,6 +569,7 @@ It is a function written inside the statements below, not a definition. The clos
     Let $E, E' \in \mathbb{R}$ and $z$ in the closed strip, $0 \le \operatorname{Im} z \le \beta$. Then $\left| e^{-\beta E}\, e^{iz(E' - E)} \right| \le e^{-\beta E} + e^{-\beta E'}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:kms-state}
     $|e^{iz(E' - E)}| = e^{-\operatorname{Im} z\,(E' - E)}$ (\texttt{Complex.norm\_exp}, \texttt{Complex.mul\_re}). With $s = \operatorname{Im} z/\beta \in [0, 1]$ the exponent $-\beta E - \operatorname{Im} z\,(E' - E) = (1 - s)(-\beta E) + s(-\beta E')$ is at most $\max(-\beta E, -\beta E')$, so the left side is at most $\max(e^{-\beta E}, e^{-\beta E'}) \le e^{-\beta E} + e^{-\beta E'}$ (\texttt{Real.exp\_le\_exp}, \texttt{Real.exp\_add}, \texttt{Real.exp\_pos}, \texttt{max\_le\_add\_of\_nonneg}).
 \end{proof}
@@ -546,6 +582,7 @@ It is a function written inside the statements below, not a definition. The clos
     Let $a, b \in \mathcal{B}(\mathbf{H})$ and $u_{jk} = Z^{-1}(g_j + g_k)|a_{jk}||b_{kj}|$. Then $(j, k) \mapsto u_{jk}$ is summable over $\iota \times \iota$, and $\left| Z^{-1}g_ja_{jk}b_{kj}e^{iz(E_k - E_j)} \right| \le u_{jk}$ for all $j, k$ and all $z$ with $0 \le \operatorname{Im} z \le \beta$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:kms-strip-exponential-bound, lmm:gibbs-weighted-majorant}
     The bound is Lemma~\ref{lmm:kms-strip-exponential-bound} with $E = E_j$, $E' = E_k$ (\texttt{norm\_mul}). The family $g_j|a_{jk}||b_{kj}|$ is summable by Lemma~\ref{lmm:gibbs-weighted-majorant}, and $g_k|a_{jk}||b_{kj}|$ is the family $g_k|b_{kj}||a_{jk}|$ of that lemma for the pair $(b, a)$, reindexed by $(j, k) \mapsto (k, j)$ (\texttt{Equiv.prodComm}, \texttt{Equiv.summable\_iff}); add them and multiply by $Z^{-1}$ (\texttt{Summable.add}, \texttt{Summable.mul\_left}).
 \end{proof}
@@ -558,6 +595,7 @@ It is a function written inside the statements below, not a definition. The clos
     For all $a, b \in \mathcal{B}(\mathbf{H})$, $F_{ab}$ is continuous on the closed strip $0 \le \operatorname{Im} z \le \beta$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-kms-majorant}
     Each term is a constant times $z \mapsto e^{iz(E_k - E_j)}$, continuous (\texttt{Continuous.cexp}, \texttt{Continuous.continuousOn}), and the terms are dominated on the strip by the summable majorant of Lemma~\ref{lmm:gibbs-kms-majorant}; \texttt{continuousOn\_tsum} concludes.
 \end{proof}
@@ -570,6 +608,7 @@ It is a function written inside the statements below, not a definition. The clos
     For all $a, b \in \mathcal{B}(\mathbf{H})$, $F_{ab}$ is holomorphic on the open strip $0 < \operatorname{Im} z < \beta$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-kms-majorant}
     The open strip is open, the preimage of $(0, \beta)$ under the continuous map $\operatorname{Im}$ (\texttt{isOpen\_Ioo}, \texttt{IsOpen.preimage}, \texttt{Complex.continuous\_im}), and it lies in the closed strip. Each term is entire (\texttt{Differentiable.cexp}, \texttt{Differentiable.differentiableOn}), and the terms are dominated there by the summable majorant of Lemma~\ref{lmm:gibbs-kms-majorant}; \texttt{differentiableOn\_tsum\_of\_summable\_norm} concludes.
 \end{proof}
@@ -582,6 +621,7 @@ It is a function written inside the statements below, not a definition. The clos
     For all $a, b \in \mathcal{B}(\mathbf{H})$ there is $C \in \mathbb{R}$ with $|F_{ab}(z)| \le C$ whenever $0 \le \operatorname{Im} z \le \beta$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-kms-majorant}
     Take $C = \sum_{(j, k)} u_{jk}$ with $u$ the majorant of Lemma~\ref{lmm:gibbs-kms-majorant}. Then $|F_{ab}(z)| \le \sum_{(j,k)} |\text{term}_{jk}(z)| \le C$ (\texttt{norm\_tsum\_le\_tsum\_norm}, \texttt{Summable.of\_nonneg\_of\_le}, \texttt{Summable.tsum\_le\_tsum}).
 \end{proof}
@@ -594,6 +634,7 @@ It is a function written inside the statements below, not a definition. The clos
     For all $a, b \in \mathcal{B}(\mathbf{H})$ and $t \in \mathbb{R}$, $F_{ab}(t) = \omega_\beta(a\,\alpha_t(b))$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-double-series, lmm:heisenberg-flow-matrix-element}
     By Lemma~\ref{lmm:heisenberg-flow-matrix-element}, $\alpha_t(b)_{kj} = e^{it(E_k - E_j)}b_{kj}$. Lemma~\ref{lmm:gibbs-double-series} with $c = \alpha_t(b)$ gives $\omega_\beta(a\,\alpha_t(b)) = Z^{-1}\sum_{(j,k)} g_ja_{jk}e^{it(E_k - E_j)}b_{kj}$, which is $F_{ab}(t)$ term by term (\texttt{tsum\_mul\_left}, \texttt{tsum\_congr}, \texttt{mul\_comm}).
 \end{proof}
@@ -609,6 +650,7 @@ It is a function written inside the statements below, not a definition. The clos
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:kms-state}
     $i(t + i\beta)(E' - E) = it(E' - E) - \beta(E' - E)$ (\texttt{Complex.I\_mul\_I}, \texttt{ring}), so the left side is $e^{-\beta E - \beta(E' - E)}e^{it(E' - E)} = e^{-\beta E'}e^{it(E' - E)}$ (\texttt{Complex.exp\_add}, \texttt{Complex.ofReal\_exp}, \texttt{ring}).
 \end{proof}
@@ -621,6 +663,7 @@ It is a function written inside the statements below, not a definition. The clos
     For all $a, b \in \mathcal{B}(\mathbf{H})$ and $t \in \mathbb{R}$, $F_{ab}(t + i\beta) = \omega_\beta(\alpha_t(b)\,a)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:gibbs-upper-edge-weight, crllr:gibbs-double-series-swap, lmm:heisenberg-flow-matrix-element}
     By Lemma~\ref{lmm:gibbs-upper-edge-weight} with $E = E_j$, $E' = E_k$, and Lemma~\ref{lmm:heisenberg-flow-matrix-element}, the $(j, k)$ term of $F_{ab}(t + i\beta)$ is $Z^{-1}g_ka_{jk}\,\alpha_t(b)_{kj}$ (\texttt{tsum\_congr}). So $F_{ab}(t + i\beta) = Z^{-1}\sum_{(j,k)} g_ka_{jk}\,\alpha_t(b)_{kj}$ (\texttt{tsum\_mul\_left}), which is $\omega_\beta(\alpha_t(b)\,a)$ by Corollary~\ref{crllr:gibbs-double-series-swap} with $c = \alpha_t(b)$.
 \end{proof}
@@ -633,6 +676,7 @@ It is a function written inside the statements below, not a definition. The clos
     Let $\mathbf{H} \ne \{0\}$ be separable, $\hat{H}$ self-adjoint and $\beta > 0$, and assume~(G): $e^{-\beta\hat{H}}$ is a bounded operator $G$ and it is trace class. Let $\omega_\beta$ be the state $A \mapsto \operatorname{tr}(e^{-\beta\hat{H}}A)/\operatorname{tr}(e^{-\beta\hat{H}})$ of $\mathcal{B}(\mathbf{H})$, the C*-state~(\ref{def:expectation-family-gns-state}) of the state of the Gibbs density matrix~(\ref{def:gibbs-density-matrix}), and $\alpha$ the Heisenberg flow of $\hat{H}$~(\ref{def:heisenberg-flow}). Then $\alpha$ is a one-parameter group of $*$-automorphisms and $\omega_\beta$ is an $(\alpha, \beta)$-KMS state (Definition~\ref{def:kms-state}).
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:heisenberg-flow-one-parameter, prpstn:gibbs-eigenbasis, lmm:gibbs-kms-continuous, lmm:gibbs-kms-holomorphic, lmm:gibbs-kms-bounded, lmm:gibbs-kms-lower-boundary, lmm:gibbs-kms-upper-boundary}
     $\alpha$ is a one-parameter group by Lemma~\ref{lmm:heisenberg-flow-one-parameter}. Fix an eigenbasis by Proposition~\ref{prpstn:gibbs-eigenbasis}; for $a, b \in \mathcal{B}(\mathbf{H})$ take $F = F_{ab}$. The five clauses of Definition~\ref{def:kms-state} are Lemmas~\ref{lmm:gibbs-kms-continuous}, \ref{lmm:gibbs-kms-holomorphic}, \ref{lmm:gibbs-kms-bounded}, \ref{lmm:gibbs-kms-lower-boundary} and~\ref{lmm:gibbs-kms-upper-boundary}.
 

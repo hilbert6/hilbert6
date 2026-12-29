@@ -61,6 +61,8 @@ The first release, 1.0, is in preparation.
   `e^{−βĤ}` trace class, an orthonormal eigenbasis of the Hamiltonian, the Gibbs state
   `tr(e^{−βĤ}A)/Z`, and the theorem that it is a KMS state at inverse temperature `β` for the
   dynamics `Ad e^{itĤ}`, linking Hall's quantum mechanics to the KMS states of Chapter 10.
+  Its declarations are proved in Lean, with no `sorry`, in
+  `Hilbert6/QM/Hall/DensityMatrix/Gibbs.lean`.
 - Chapter 11 has a section "The Partial Trace" (Hall, Section 19.5): the partial traces of a
   density matrix on a composite system, Hall's Theorem 19.13 in density-matrix form, and his
   basis formulas (19.6) and (19.7). Its declarations are proved in Lean, with no `sorry`, in
