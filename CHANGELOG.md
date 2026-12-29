@@ -63,6 +63,8 @@ The first release, 1.0, is in preparation.
   dynamics `Ad e^{itĤ}`, linking Hall's quantum mechanics to the KMS states of Chapter 10.
   Its declarations are proved in Lean, with no `sorry`, in
   `Hilbert6/QM/Hall/DensityMatrix/Gibbs.lean`.
+  The reference manual's quantum mechanics chapter has a section on Gibbs states, and the
+  landing page's Quantum mechanics tab has a card for them.
 - Chapter 11 has a section "The Partial Trace" (Hall, Section 19.5): the partial traces of a
   density matrix on a composite system, Hall's Theorem 19.13 in density-matrix form, and his
   basis formulas (19.6) and (19.7). Its declarations are proved in Lean, with no `sorry`, in

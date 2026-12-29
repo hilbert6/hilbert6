@@ -476,6 +476,28 @@ def card_partial_trace() -> list[str]:
     return body
 
 
+def card_gibbs() -> list[str]:
+    """Energy levels (horizontal lines) populated with Boltzmann weights e^{-βE} (warm bars
+    shrinking with energy), under the exponential profile (cool, dashed)."""
+    body = []
+    x0, x1, ybot = 82, 182, 120
+    levels = [0, 18, 34, 52, 72, 96]
+    for k, h in enumerate(levels):
+        y = ybot - h
+        body.append(path(poly([(x0, y), (x1, y)]), w=1.1, op=0.55))
+    bars = []
+    for k, h in enumerate(levels):
+        y = ybot - h
+        w = 70 * math.exp(-h / 28.0)
+        bars.append(path(poly([(x0, y - 4), (x0 + w, y - 4), (x0 + w, y + 0), (x0, y + 0)],
+                              closed=True), w=0.8, fill=0.55))
+    body.append(g("a1", bars))
+    prof = [(x0 + 70 * math.exp(-h / 28.0), ybot - h) for h in [i * 2.0 for i in range(0, 50)]]
+    body.append(g("a2", [path(poly(prof), w=1.4, dash="4 3")]))
+    body.append(arrow(x0 - 14, ybot + 4, x0 - 14, ybot - 104, w=1.2, op=0.6, head=5))
+    return body
+
+
 CARD_DRAWINGS = {
     "gns": (card_gns, "A vector and its cyclic orbit"),
     "spectral-bounded": (card_bounded, "A bounded spectrum with spectral projections"),
@@ -496,6 +518,7 @@ CARD_DRAWINGS = {
     "uncertainty": (card_uncertainty, "An uncertainty ellipse above the bound Δx Δp = 1/2"),
     "trace-class": (card_trace_class, "The diagonal of an infinite matrix, whose sum is the trace"),
     "partial-trace": (card_partial_trace, "A block matrix reduced to its partial trace"),
+    "gibbs": (card_gibbs, "Energy levels populated with Boltzmann weights"),
 }
 
 
