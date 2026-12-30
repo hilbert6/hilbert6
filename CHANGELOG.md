@@ -65,6 +65,11 @@ The first release, 1.0, is in preparation.
   `Hilbert6/QM/Hall/DensityMatrix/Gibbs.lean`.
   The reference manual's quantum mechanics chapter has a section on Gibbs states, and the
   landing page's Quantum mechanics tab has a card for them.
+- The Gibbs-state section of Chapter 11 has a subsection "Uniqueness of the Gibbs KMS State":
+  under the same trace-class hypothesis and `β > 0`, a density matrix whose state is KMS at `β`
+  for `Ad e^{itĤ}` is the Gibbs density matrix, so exactly one density matrix is KMS. A general
+  lemma for any C*-dynamical system, `ω(ba) = e^{−βλ}ω(ab)` when `α_t(b) = e^{iλt}b`, carries
+  the argument. Uniqueness among singular states of `B(H)` is not stated.
 - Chapter 11 has a section "The Partial Trace" (Hall, Section 19.5): the partial traces of a
   density matrix on a composite system, Hall's Theorem 19.13 in density-matrix form, and his
   basis formulas (19.6) and (19.7). Its declarations are proved in Lean, with no `sorry`, in
