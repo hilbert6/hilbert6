@@ -38,6 +38,13 @@ The first release, 1.0, is in preparation.
 
   All declarations are proved, with no `sorry`; hypotheses the proofs do not use are dropped from
   both the Lean statements and the blueprint.
+- The blueprint statement of the exact Bisognano–Wichmann theorem assumes, as its Lean statement
+  does, that `Ω` is cyclic and separating for `R(W_R)`, in place of weak additivity, which implies
+  it. `IsCovariantVacuumRep.boostFlow_setting` takes the same hypothesis.
+- Chapter 10 has a section "Wedge Duality": Takesaki's theorem on invariant subalgebras in the
+  cyclic case (a von Neumann subalgebra invariant under the modular group, with `Ω` cyclic for
+  it, is the whole algebra), and wedge duality `R(W_R)′ = R(W_L)` for every wedge under modular
+  covariance, hence under wedge passivity with a unique vacuum.
 - The blueprint has a Section 10.14, "Exact Bisognano–Wichmann in Curved Spacetime", stating stage 1
   of curved-spacetime Route P: representations of the curved net and their region algebras,
   covariance for a Killing flow, algebras that are not finite, and exact Bisognano–Wichmann up to

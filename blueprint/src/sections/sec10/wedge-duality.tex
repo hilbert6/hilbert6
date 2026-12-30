@@ -1,0 +1,278 @@
+\section{Wedge Duality}\label{sctn:wedge-duality}
+
+This section proves \emph{wedge duality}, $R(W_R)' = R(W_L)$ and $R(W_L)' = R(W_R)$, for a covariant vacuum representation in which $\Omega$ is cyclic and separating for $R(W_R)$ and modular covariance (MC) for the right wedge holds (Definition~\ref{def:wedge-modular-covariance}). (MC) is the hypothesis of BW-a (\ref{thrm:bisognano-wichmann-internal}), so wedge duality holds in that setting, where the modular group is geometric only up to an internal symmetry. Exact Bisognano--Wichmann implies (MC), so wedge duality also holds under the passivity hypotheses of Theorem~\ref{thrm:exact-bw-passivity} (Corollary~\ref{crllr:wedge-duality-passivity}). Weak additivity is not assumed.
+
+Write $\mathcal{M} = R(W_R)'$ and $\mathcal{N} = R(W_L)$. The argument has four steps.
+\begin{enumerate}
+    \item Locality gives $\mathcal{N} \subseteq \mathcal{M}$ (\ref{crllr:opposite-wedge-locality}).
+    \item $\Omega$ is cyclic for $\mathcal{N}$: the rotation by $180^\circ$ in the $(x^1, x^2)$-plane maps $W_R$ onto $W_L$ and its unitary fixes $\Omega$, so it carries the cyclicity of $\Omega$ for $R(W_R)$ to $R(W_L)$.
+    \item $\mathcal{N}$ is invariant under the modular group of $\mathcal{M}$. The modular group of the commutant is $\Delta_{\mathcal{M}}^{it} = \Delta_{W_R}^{-it}$ (\ref{lmm:commutant-modular-unitary-group}); under (MC), $\Delta_{W_R}^{it}$ moves every region algebra as the boost $b(-2\pi t)$ does, and the boosts preserve $W_L$.
+    \item Takesaki's theorem, in the case where $\Omega$ is cyclic for the subalgebra, gives $\mathcal{N} = \mathcal{M}$ (Theorem~\ref{thrm:takesaki-invariant-subalgebra}).
+\end{enumerate}
+Subsection~\ref{sbsctn:invariant-subalgebras} proves step~4 for an arbitrary von Neumann algebra, and Subsection~\ref{sbsctn:wedge-duality-theorem} assembles the steps for the wedges. Two related results are not stated. Haag duality for diamonds, $R(\mathbf{B})' = R(\mathbf{B}')$, is a stronger property that does not follow from wedge duality without further hypotheses. Takesaki's general theorem, which characterises invariance of a subalgebra by the existence of a normal conditional expectation, is recalled in the remarks of Subsection~\ref{sbsctn:invariant-subalgebras} and is not part of the formal development.
+
+\subsection{Invariant Subalgebras}\label{sbsctn:invariant-subalgebras}
+
+\emph{Notation.} An \emph{antiunitary involution} is an antiunitary operator $C$ (\ref{def:antiunitary-operator}) with $C(C\phi) = \phi$ for all $\phi \in \mathbf{H}$, such as the reference conjugation (\ref{def:reference-conjugation}, \ref{lmm:reference-conjugation-properties}); the modular objects are formed with one, and by Lemma~\ref{lmm:tomita-operator-independent-of-c} and Theorem~\ref{thrm:modular-objects-independent-of-c} the choice does not matter. For a von Neumann algebra $\mathcal{M}$ on $\mathbf{H}$ (\ref{def:von-neumann-algebra-commutant-convention}) with a cyclic and separating vector $\Omega$ (\ref{def:cyclic-separating-vector}), $\Delta_{\mathcal{M}}$, $\Delta_{\mathcal{M}}^{1/2}$, $\Delta_{\mathcal{M}}^{it}$ and $J_{\mathcal{M}}$ are the modular objects of $(\mathcal{M}, \Omega)$, $S_{\mathcal{M}}$ is its Tomita operator, and $S_{\mathcal{M}}'$ is the closure of its linearized Tomita pre-operator $S'_{0,\mathcal{M}}$ (Definitions~\ref{def:linearized-tomita-pre-operator} and~\ref{def:tomita-operator}). For a unitary $X$ and a set $\mathcal{T}$ of operators, $X\mathcal{T}X^{-1} = \{ XTX^{-1} \mid T \in \mathcal{T} \}$.
+
+The results of this subsection concern a pair $\mathcal{N} \subseteq \mathcal{M}$ with the following hypotheses, which each statement repeats:
+\begin{align}
+    \mathcal{N} \subseteq \mathcal{M} \text{ von Neumann algebras}, \quad \Omega \text{ cyclic and separating for } \mathcal{M}, \quad \mathcal{N}\Omega \text{ dense}, \quad \Delta_{\mathcal{M}}^{it}\,\mathcal{N}\,\Delta_{\mathcal{M}}^{-it} \subseteq \mathcal{N} \ (t \in \mathbb{R}). \label{eq:invariant-subalgebra}
+\end{align}
+The proof shows that $S_{\mathcal{N}}' = S_{\mathcal{M}}'$. Then $\mathcal{N}$ and $\mathcal{M}$ have the same modular conjugation $J$, and Tomita's theorem gives $\mathcal{N}' = J\mathcal{N}J \subseteq J\mathcal{M}J = \mathcal{M}'$. The equality of the closures holds because $\mathcal{N}\Omega$ is a core for $\Delta_{\mathcal{M}}^{1/2}$, which is where the invariance enters, through Lemma~\ref{lmm:invariant-subspace-core}. No KMS condition and no conditional expectation is used.
+
+\begin{lemma}[$\Omega$ is Cyclic and Separating for $\mathcal{N}$]
+    \label{lmm:invariant-subalgebra-cyclic-separating}
+    \uses{def:von-neumann-algebra-commutant-convention, def:cyclic-separating-vector}
+    Let $\mathcal{M}$ be a von Neumann algebra on $\mathbf{H}$ with $\Omega$ cyclic and separating, and $\mathcal{N} \subseteq \mathcal{M}$ a von Neumann algebra on $\mathbf{H}$ with $\mathcal{N}\Omega$ dense. Then $\mathcal{M}' \subseteq \mathcal{N}'$, and $\Omega$ is cyclic and separating for $\mathcal{N}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:cyclic-separating-of-commutant}
+    The commutant is antitone (Mathlib's \texttt{Set.centralizer\_subset}), so $\mathcal{M}' \subseteq \mathcal{N}'$. $\mathcal{M}'\Omega$ is dense (\ref{def:cyclic-separating-vector}), and Lemma~\ref{lmm:cyclic-separating-of-commutant}, with $\mathcal{N}$ in place of $\mathcal{M}$ and the set $\mathcal{M}' \subseteq \mathcal{N}'$, gives the claim.
+\end{proof}
+
+\begin{lemma}[The Tomita Operator of $\mathcal{N}$ is a Restriction of that of $\mathcal{M}$]
+    \label{lmm:invariant-subalgebra-tomita-le}
+    \uses{def:linearized-tomita-pre-operator, def:tomita-operator, def:cyclic-separating-vector}
+    Let $\mathcal{N} \subseteq \mathcal{M}$ be von Neumann algebras on $\mathbf{H}$ with $\Omega$ cyclic and separating for both, and $C$ an antiunitary involution. Then $\Gamma(S'_{0,\mathcal{N}}) \subseteq \Gamma(S'_{0,\mathcal{M}})$ and $\Gamma(S_{\mathcal{N}}') \subseteq \Gamma(S_{\mathcal{M}}')$; that is, $S'_{0,\mathcal{M}}$ extends $S'_{0,\mathcal{N}}$ and $S_{\mathcal{M}}'$ extends $S_{\mathcal{N}}'$.
+\end{lemma}
+\begin{proof}
+    \uses{crllr:linearized-tomita-closable}
+    The graph of $S'_{0,\mathcal{N}}$ is the image of the linear span of $\mathcal{N}$ under the linear map $a \mapsto (a\Omega, C(a^*\Omega))$ (Definition~\ref{def:linearized-tomita-pre-operator}), and that of $S'_{0,\mathcal{M}}$ is the image of the span of $\mathcal{M}$ under the same map. As $\mathcal{N} \subseteq \mathcal{M}$, the first span is contained in the second (Mathlib's \texttt{Submodule.span\_mono}), hence so are the graphs (\texttt{Submodule.map\_mono}), and $S'_{0,\mathcal{N}} \le S'_{0,\mathcal{M}}$ (\texttt{LinearPMap.le\_of\_le\_graph}). $S'_{0,\mathcal{M}}$ is closable (Corollary~\ref{crllr:linearized-tomita-closable}), and closure is monotone (\texttt{LinearPMap.IsClosable.closure\_mono}).
+\end{proof}
+
+\begin{lemma}[$\mathcal{N}\Omega$ Lies in Both Domains, with Equal Norms]
+    \label{lmm:invariant-subalgebra-norm-identity}
+    \uses{def:modular-operator, def:tomita-operator, def:cyclic-separating-vector}
+    Let $\mathcal{N} \subseteq \mathcal{M}$ be von Neumann algebras on $\mathbf{H}$ with $\Omega$ cyclic and separating for both, $C$ an antiunitary involution, and $x \in \mathcal{N}$. Then $x\Omega \in \text{Dom}(\Delta_{\mathcal{M}}^{1/2}) \cap \text{Dom}(S_{\mathcal{N}}')$ and
+    \begin{align}
+        \|\Delta_{\mathcal{M}}^{1/2}x\Omega\| = \|x^*\Omega\| = \|S_{\mathcal{N}}'x\Omega\|.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{lmm:modular-sqrt-on-algebra, lmm:tomita-pre-operators-apply, lmm:antiunitary-isometric, thrm:modular-conjugation-polar}
+    Since $x \in \mathcal{M}$, Lemma~\ref{lmm:modular-sqrt-on-algebra} gives $x\Omega \in \text{Dom}(\Delta_{\mathcal{M}}^{1/2})$ and $\Delta_{\mathcal{M}}^{1/2}x\Omega = J_{\mathcal{M}}x^*\Omega$, and $J_{\mathcal{M}}$ is isometric (Theorem~\ref{thrm:modular-conjugation-polar}, Lemma~\ref{lmm:antiunitary-isometric}). By Lemma~\ref{lmm:tomita-pre-operators-apply} for $(\mathcal{N}, \Omega)$, $x\Omega \in \text{Dom}(S'_{0,\mathcal{N}})$ with $S'_{0,\mathcal{N}}x\Omega = C(x^*\Omega)$; $S_{\mathcal{N}}'$ extends $S'_{0,\mathcal{N}}$ (\texttt{LinearPMap.le\_closure}), and $C$ is isometric (Lemma~\ref{lmm:antiunitary-isometric}).
+\end{proof}
+
+\begin{lemma}[$\mathcal{N}\Omega$ is Invariant under $\Delta_{\mathcal{M}}^{it}$]
+    \label{lmm:invariant-subalgebra-vectors-invariant}
+    \uses{def:von-neumann-algebra-commutant-convention, def:cyclic-separating-vector, def:modular-unitary-group}
+    Let $\mathcal{M}$ be a von Neumann algebra on $\mathbf{H}$ with $\Omega$ cyclic and separating, $C$ an antiunitary involution, and $\mathcal{N} \subseteq \mathcal{M}$ a set of operators with $\Delta_{\mathcal{M}}^{it}\mathcal{N}\Delta_{\mathcal{M}}^{-it} \subseteq \mathcal{N}$ for every $t \in \mathbb{R}$. Then $\Delta_{\mathcal{M}}^{it}x\Omega \in \mathcal{N}\Omega$ for every $x \in \mathcal{N}$ and $t \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:modular-unitary-group-fixes-omega}
+    $\Delta_{\mathcal{M}}^{-it}\Omega = \Omega$ (Lemma~\ref{lmm:modular-unitary-group-fixes-omega}), so $\Delta_{\mathcal{M}}^{it}x\Omega = (\Delta_{\mathcal{M}}^{it}x\Delta_{\mathcal{M}}^{-it})\Omega$, and $\Delta_{\mathcal{M}}^{it}x\Delta_{\mathcal{M}}^{-it} \in \mathcal{N}$ by hypothesis.
+\end{proof}
+
+Lemma~\ref{lmm:invariant-subspace-core} is stated for $e^{-A/2} = \rho(A)$, $\rho(\lambda) = e^{-\lambda/2}$, with $A$ self-adjoint and the subspace invariant under $e^{itA}$. The next two lemmas write $\Delta^{1/2}$ and $\Delta^{it}$ in this form, with $A = -\log\Delta$.
+
+\begin{lemma}[$\Delta^{1/2} = e^{-K/2}$ with $K = -\log\Delta$]
+    \label{lmm:modular-sqrt-exp-half}
+    \uses{def:modular-operator, lmm:modular-log-self-adjoint, def:hall-10.5, def:hall-9.5}
+    Let $\mathcal{M}$ be a von Neumann algebra on $\mathbf{H}$ with $\Omega$ cyclic and separating, $C$ an antiunitary involution, and $\Delta$ the modular operator of $(\mathcal{M}, \Omega)$. Let $L = \ell(\Delta) = \log\Delta$ with $\ell(\lambda) = \log\lambda$ (self-adjoint by Lemma~\ref{lmm:modular-log-self-adjoint}), $n(\lambda) = -\lambda$, $K = n(L)$ and $\rho(\lambda) = e^{-\lambda/2}$, all functions of a self-adjoint operator being taken in the functional calculus of Definition~\ref{def:hall-10.5}. Then $K$ is self-adjoint and $\rho(K) = \Delta^{1/2}$, including domains.
+\end{lemma}
+\begin{proof}
+    \uses{crllr:fc-of-fc, lmm:modular-sqrt-exp-log}
+    $n$ is real and measurable, so $K$ is self-adjoint and $\rho(K) = (\rho \circ n)(L)$ (Corollary~\ref{crllr:fc-of-fc}). $(\rho \circ n)(\lambda) = e^{\lambda/2}$, so $\rho(K) = \Delta^{1/2}$ by Lemma~\ref{lmm:modular-sqrt-exp-log}.
+\end{proof}
+
+\begin{lemma}[$e^{itK} = \Delta^{-it}$ with $K = -\log\Delta$]
+    \label{lmm:modular-unitary-group-neg-log}
+    \uses{def:modular-operator, def:modular-unitary-group, def:exp-unitary-group, lmm:modular-sqrt-exp-half}
+    Let $\mathcal{M}$ be a von Neumann algebra on $\mathbf{H}$ with $\Omega$ cyclic and separating, $C$ an antiunitary involution, $\Delta$ and $\Delta^{it}$ the modular operator and the modular unitary group of $(\mathcal{M}, \Omega)$, and $K = n(\log\Delta)$ with $n(\lambda) = -\lambda$, the self-adjoint operator of Lemma~\ref{lmm:modular-sqrt-exp-half}. Then $e^{itK} = \Delta^{-it}$ for every $t \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{crllr:fc-of-fc}
+    Let $L = \log\Delta$ and $f_t(\lambda) = e^{it\lambda}$. By Definition~\ref{def:exp-unitary-group} (in Lean, \texttt{functionalCalculus\_expFun} identifies $e^{itA}$ with $f_t(A)$) and Corollary~\ref{crllr:fc-of-fc}, $e^{itK} = f_t(n(L)) = (f_t \circ n)(L)$, and $f_t(-\lambda) = f_{-t}(\lambda)$, so $e^{itK} = f_{-t}(L) = e^{-itL} = \Delta^{-it}$ (Definition~\ref{def:modular-unitary-group}).
+\end{proof}
+
+\begin{lemma}[$\mathcal{N}\Omega$ is a Core for $\Delta_{\mathcal{M}}^{1/2}$]
+    \label{lmm:invariant-subalgebra-core}
+    \uses{def:core, def:modular-operator, def:modular-unitary-group, def:von-neumann-algebra-commutant-convention, def:cyclic-separating-vector}
+    Let $\mathcal{N} \subseteq \mathcal{M}$ be von Neumann algebras on $\mathbf{H}$ with $\Omega$ cyclic and separating for $\mathcal{M}$ and $\mathcal{N}\Omega$ dense, $C$ an antiunitary involution, and $\Delta_{\mathcal{M}}^{it}\mathcal{N}\Delta_{\mathcal{M}}^{-it} \subseteq \mathcal{N}$ for every $t \in \mathbb{R}$. Then the subspace $\mathcal{N}\Omega$ is a core for $\Delta_{\mathcal{M}}^{1/2}$ (\ref{def:core}).
+\end{lemma}
+\begin{proof}
+    \uses{lmm:tomita-pre-operators-apply, lmm:invariant-subalgebra-cyclic-separating, lmm:modular-sqrt-exp-half, lmm:modular-unitary-group-neg-log, lmm:invariant-subspace-core, lmm:invariant-subalgebra-norm-identity, lmm:invariant-subalgebra-vectors-invariant}
+    Let $D$ be the domain of $S'_{0,\mathcal{N}}$, the image of the span of $\mathcal{N}$ under $a \mapsto a\Omega$. As $\mathcal{N}$ is a von Neumann algebra, its span is $\mathcal{N}$, so $D = \mathcal{N}\Omega$ as a set (Lemma~\ref{lmm:tomita-pre-operators-apply}, \texttt{span\_eq\_of\_isVonNeumannSet}), and $D$ is dense. By Lemmas~\ref{lmm:modular-sqrt-exp-half} and~\ref{lmm:modular-unitary-group-neg-log} for $(\mathcal{M}, \Omega)$, $\Delta_{\mathcal{M}}^{1/2} = e^{-K/2}$ and $e^{itK} = \Delta_{\mathcal{M}}^{-it}$. $D \subseteq \text{Dom}(\Delta_{\mathcal{M}}^{1/2})$ by Lemma~\ref{lmm:invariant-subalgebra-norm-identity}, applicable by Lemma~\ref{lmm:invariant-subalgebra-cyclic-separating}, and $e^{itK}D = \Delta_{\mathcal{M}}^{-it}D \subseteq D$ (Lemma~\ref{lmm:invariant-subalgebra-vectors-invariant} at $-t$). Lemma~\ref{lmm:invariant-subspace-core} with $A = K$ applies.
+\end{proof}
+
+\begin{lemma}[$S_{\mathcal{N}}' = S_{\mathcal{M}}'$]
+    \label{lmm:invariant-subalgebra-closure-eq}
+    \uses{def:tomita-operator, def:modular-unitary-group, def:von-neumann-algebra-commutant-convention, def:cyclic-separating-vector, lmm:invariant-subalgebra-cyclic-separating}
+    Let $\mathcal{N} \subseteq \mathcal{M}$ be von Neumann algebras on $\mathbf{H}$ with $\Omega$ cyclic and separating for $\mathcal{M}$ and $\mathcal{N}\Omega$ dense, $C$ an antiunitary involution, and $\Delta_{\mathcal{M}}^{it}\mathcal{N}\Delta_{\mathcal{M}}^{-it} \subseteq \mathcal{N}$ for every $t \in \mathbb{R}$. Then the closures of the linearized Tomita pre-operators of $(\mathcal{N}, \Omega)$ and $(\mathcal{M}, \Omega)$ are equal, $S_{\mathcal{N}}' = S_{\mathcal{M}}'$, including domains.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:invariant-subalgebra-cyclic-separating, lmm:invariant-subalgebra-tomita-le, lmm:invariant-subalgebra-core, lmm:invariant-subalgebra-norm-identity, lmm:closure-transfer-one-direction, lmm:absolute-value-closed, crllr:linearized-tomita-properties, thrm:modular-operator-properties}
+    $\Omega$ is cyclic and separating for $\mathcal{N}$ (Lemma~\ref{lmm:invariant-subalgebra-cyclic-separating}). $\Delta_{\mathcal{M}}^{1/2} = |S_{\mathcal{M}}'|$ is closed (Lemma~\ref{lmm:absolute-value-closed}) and $S_{\mathcal{N}}'$ is closed (Corollary~\ref{crllr:linearized-tomita-properties}). $\mathcal{N}\Omega$ is a core for $\Delta_{\mathcal{M}}^{1/2}$ (Lemma~\ref{lmm:invariant-subalgebra-core}), contained in $\text{Dom}(S_{\mathcal{N}}')$ with equal norms (Lemma~\ref{lmm:invariant-subalgebra-norm-identity}). Lemma~\ref{lmm:closure-transfer-one-direction} with $A = \Delta_{\mathcal{M}}^{1/2}$ and $B = S_{\mathcal{N}}'$ gives $\text{Dom}(S_{\mathcal{M}}') = \text{Dom}(\Delta_{\mathcal{M}}^{1/2}) \subseteq \text{Dom}(S_{\mathcal{N}}')$ (Theorem~\ref{thrm:modular-operator-properties}). $S_{\mathcal{M}}'$ extends $S_{\mathcal{N}}'$ (Lemma~\ref{lmm:invariant-subalgebra-tomita-le}), so the two have the same domain and are equal (Mathlib's \texttt{LinearPMap.eq\_of\_le\_of\_domain\_eq}).
+\end{proof}
+
+The argument shows in passing that $\mathcal{N}\Omega$ is a core for $S_{\mathcal{M}}' = CJ_{\mathcal{M}}\Delta_{\mathcal{M}}^{1/2}$; it passes through the norms of Lemma~\ref{lmm:invariant-subalgebra-norm-identity} rather than through $J_{\mathcal{M}}$.
+
+\begin{lemma}[Equal Closures Give Equal $S$ and $\Delta^{1/2}$]
+    \label{lmm:modular-objects-of-closure}
+    \uses{def:tomita-operator, def:modular-operator, def:von-neumann-algebra-commutant-convention, def:cyclic-separating-vector}
+    Let $\mathcal{M}_1$ and $\mathcal{M}_2$ be von Neumann algebras on $\mathbf{H}$ with $\Omega$ cyclic and separating for both, and $C$ an antiunitary involution. If the closures of their linearized Tomita pre-operators, formed with $C$, are equal, $S_1' = S_2'$, then their Tomita operators are equal, $S_1 = S_2$, and $\Delta_1^{1/2} = \Delta_2^{1/2}$, including domains.
+\end{lemma}
+\begin{proof}
+    $S_k = CS_k'$ (Definition~\ref{def:tomita-operator}) and $\Delta_k^{1/2} = |S_k'|$ (Definition~\ref{def:modular-operator}) are functions of $S_k'$ alone.
+\end{proof}
+
+\begin{lemma}[Equal Closures Give Equal $J$]
+    \label{lmm:modular-conjugation-of-closure}
+    \uses{def:tomita-operator, def:modular-conjugation, def:von-neumann-algebra-commutant-convention, def:cyclic-separating-vector}
+    Let $\mathcal{M}_1$ and $\mathcal{M}_2$ be von Neumann algebras on $\mathbf{H}$ with $\Omega$ cyclic and separating for both, and $C$ an antiunitary involution. If the closures of their linearized Tomita pre-operators, formed with $C$, are equal, $S_1' = S_2'$, then their modular conjugations are equal, $J_1 = J_2$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:modular-objects-of-closure, lmm:modular-conjugation-intrinsic, thrm:modular-conjugation-polar, lmm:antiunitary-isometric}
+    By Lemma~\ref{lmm:modular-objects-of-closure}, $S_1 = S_2$ and $\Delta_1^{1/2} = \Delta_2^{1/2}$. $J_1$ is continuous (Theorem~\ref{thrm:modular-conjugation-polar}, Lemma~\ref{lmm:antiunitary-isometric}) and $J_1\Delta_2^{1/2}\psi = J_1\Delta_1^{1/2}\psi = S_1\psi = S_2\psi$ for $\psi \in \text{Dom}(\Delta_2^{1/2})$, so $J_1 = J_2$ by Lemma~\ref{lmm:modular-conjugation-intrinsic} for $(\mathcal{M}_2, \Omega)$.
+\end{proof}
+
+\begin{lemma}[$\mathcal{N}' = \mathcal{M}'$]
+    \label{lmm:invariant-subalgebra-commutant-eq}
+    \uses{def:von-neumann-algebra-commutant-convention, def:cyclic-separating-vector, def:modular-unitary-group}
+    Let $\mathcal{N} \subseteq \mathcal{M}$ be von Neumann algebras on $\mathbf{H}$ with $\Omega$ cyclic and separating for $\mathcal{M}$ and $\mathcal{N}\Omega$ dense, $C$ an antiunitary involution, and $\Delta_{\mathcal{M}}^{it}\mathcal{N}\Delta_{\mathcal{M}}^{-it} \subseteq \mathcal{N}$ for every $t \in \mathbb{R}$. Then $\mathcal{N}' = \mathcal{M}'$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:invariant-subalgebra-cyclic-separating, lmm:invariant-subalgebra-closure-eq, lmm:modular-conjugation-of-closure, thrm:tomita}
+    By Lemmas~\ref{lmm:invariant-subalgebra-closure-eq} and~\ref{lmm:modular-conjugation-of-closure}, $J_{\mathcal{N}} = J_{\mathcal{M}} = J$. Tomita's theorem (\ref{thrm:tomita}) for $(\mathcal{N}, \Omega)$ and $(\mathcal{M}, \Omega)$, applicable by Lemma~\ref{lmm:invariant-subalgebra-cyclic-separating}, gives $\mathcal{N}' = J\mathcal{N}J$ and $\mathcal{M}' = J\mathcal{M}J$, so $\mathcal{N}' \subseteq \mathcal{M}'$ from $\mathcal{N} \subseteq \mathcal{M}$ (\texttt{Set.image\_mono}). The reverse inclusion is Lemma~\ref{lmm:invariant-subalgebra-cyclic-separating}.
+\end{proof}
+
+\begin{theorem}[Takesaki's Theorem for an Invariant Subalgebra with a Cyclic Vector]
+    \label{thrm:takesaki-invariant-subalgebra}
+    \uses{def:von-neumann-algebra-commutant-convention, def:cyclic-separating-vector, def:antiunitary-operator, def:modular-unitary-group}
+    Let $\mathcal{M}$ be a von Neumann algebra on $\mathbf{H}$ with a cyclic and separating vector $\Omega$, and let $\Delta_{\mathcal{M}}^{it}$ be its modular unitary group, formed with an antiunitary involution $C$. Let $\mathcal{N} \subseteq \mathcal{M}$ be a von Neumann algebra on $\mathbf{H}$ such that $\mathcal{N}\Omega$ is dense in $\mathbf{H}$ and $\Delta_{\mathcal{M}}^{it}\,\mathcal{N}\,\Delta_{\mathcal{M}}^{-it} \subseteq \mathcal{N}$ for every $t \in \mathbb{R}$. Then $\mathcal{N} = \mathcal{M}$.
+\end{theorem}
+\begin{proof}
+    \uses{lmm:invariant-subalgebra-commutant-eq}
+    $\mathcal{N}' = \mathcal{M}'$ by Lemma~\ref{lmm:invariant-subalgebra-commutant-eq}, so $\mathcal{N} = \mathcal{N}'' = \mathcal{M}'' = \mathcal{M}$, both being von Neumann algebras (\ref{def:von-neumann-algebra-commutant-convention}).
+\end{proof}
+
+\emph{Remarks.} The hypothesis is the inclusion~\eqref{eq:invariant-subalgebra} for every $t$; applied at $-t$ and conjugated, it is equivalent to the equality $\Delta_{\mathcal{M}}^{it}\mathcal{N}\Delta_{\mathcal{M}}^{-it} = \mathcal{N}$. Theorem~\ref{thrm:takesaki-invariant-subalgebra} is the case of a cyclic vector for $\mathcal{N}$ of Takesaki's theorem on conditional expectations (M.~Takesaki, \emph{Conditional expectations in von Neumann algebras}, J.\ Funct.\ Anal.\ 9 (1972) 306--321): for a von Neumann subalgebra $\mathcal{N} \subseteq \mathcal{M}$ and a faithful normal state $\omega$ of $\mathcal{M}$, $\mathcal{N}$ is invariant under the modular group of $\omega$ if and only if there is a normal conditional expectation $E : \mathcal{M} \to \mathcal{N}$ with $\omega \circ E = \omega$. With $\omega = \omega_\Omega$ and $\Omega$ cyclic for $\mathcal{N}$, $E(x)\Omega$ is the orthogonal projection of $x\Omega$ onto $\overline{\mathcal{N}\Omega} = \mathbf{H}$, so $E(x) = x$ and $\mathcal{N} = \mathcal{M}$. The general theorem is not stated here.
+
+\subsection{Wedge Duality from Modular Covariance}\label{sbsctn:wedge-duality-theorem}
+
+\emph{Notation.} $R(\mathbf{O})$ is the von Neumann algebra of a region $\mathbf{O} \subseteq \mathbb{R}^4$ and $\mathcal{S}(\mathbf{O})$ its generating set (\ref{def:region-algebra}); $b(s)$ is the boost of the right wedge (\ref{def:wedge-boost}); and $R$ is the rotation by $180^\circ$ in the $(x^1, x^2)$-plane (\ref{lmm:rotation-pi-lorentz}). For a unitary $X$ and a set $\mathcal{T}$ of operators, $X\mathcal{T}X^{-1} = \{ XTX^{-1} \mid T \in \mathcal{T} \}$. When $\Omega$ is cyclic and separating for $R(W_R)$ and $C$ is an antiunitary involution, $\Delta^{it} = \Delta_{W_R}^{it}$ is the modular unitary group of $(R(W_R), \Omega)$ formed with $C$, and (MC) refers to Definition~\ref{def:wedge-modular-covariance} for this $C$. By Theorem~\ref{thrm:wedge-cyclic-separating}, $\Omega$ is cyclic and separating for $R(W_R)$ whenever $\pi$ is weakly additive in the von Neumann sense.
+
+\begin{lemma}[Covariance Transports Cyclicity]
+    \label{lmm:region-cyclic-covariance}
+    \uses{def:covariant-vacuum-representation, def:region-algebra, def:inhomogeneous-lorentz-group}
+    Let $(\pi, \Omega, U)$ be a covariant vacuum representation (\ref{def:covariant-vacuum-representation}). For every $g$ in the inhomogeneous Lorentz group and every $\mathbf{O} \subseteq \mathbb{R}^4$, $R(g\mathbf{O})\Omega = U(g)\big(R(\mathbf{O})\Omega\big)$. In particular, if $R(\mathbf{O})\Omega$ is dense in $\mathbf{H}$, so is $R(g\mathbf{O})\Omega$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:region-algebra-covariance}
+    By Theorem~\ref{thrm:region-algebra-covariance}, every element of $R(g\mathbf{O})$ is $U(g)xU(g)^{-1}$ with $x \in R(\mathbf{O})$, and conversely. $U(g)\Omega = \Omega$ by invariance, so $U(g)^{-1}\Omega = \Omega$ and $U(g)xU(g)^{-1}\Omega = U(g)x\Omega$. $U(g)$ is continuous and surjective, so it maps dense sets to dense sets (Mathlib's \texttt{DenseRange.dense\_image}).
+\end{proof}
+
+\begin{lemma}[$\Omega$ is Cyclic for the Left Wedge]
+    \label{lmm:left-wedge-cyclic}
+    \uses{def:covariant-vacuum-representation, def:region-algebra, def:left-wedge, def:right-wedge}
+    Let $(\pi, \Omega, U)$ be a covariant vacuum representation. If $R(W_R)\Omega$ is dense in $\mathbf{H}$, then $R(W_L)\Omega$ is dense in $\mathbf{H}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:rotation-pi-lorentz, lmm:left-wedge-is-wedge, lmm:region-cyclic-covariance}
+    $(R, 0)$ is in the inhomogeneous Lorentz group (\ref{lmm:rotation-pi-lorentz}) and $(R, 0)W_R = W_L$ (\ref{lmm:left-wedge-is-wedge}). Apply Lemma~\ref{lmm:region-cyclic-covariance} with $g = (R, 0)$ and $\mathbf{O} = W_R$.
+\end{proof}
+
+\begin{lemma}[A Unitary Moving the Local Algebras Moves the Generating Sets]
+    \label{lmm:unitary-moves-generating-sets}
+    \uses{def:haag-kastler-net, def:region-algebra, def:local-von-neumann, def:inhomogeneous-lorentz-group, lmm:poincare-maps-diamonds}
+    Let $\pi$ be a $*$-representation of the quasilocal algebra of a Haag--Kastler net on $\mathbf{H}$, $g$ in the inhomogeneous Lorentz group, and $X$ a unitary on $\mathbf{H}$ with $XR(\mathbf{B})X^{-1} = R(g\mathbf{B})$ for every diamond $\mathbf{B}$. Then $X\mathcal{S}(\mathbf{O})X^{-1} = \mathcal{S}(g\mathbf{O})$ for every $\mathbf{O} \subseteq \mathbb{R}^4$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:region-generating-set-reindex}
+    Conjugation commutes with unions (Mathlib's \texttt{Set.image\_iUnion\ensuremath{_2}}), so $X\mathcal{S}(\mathbf{O})X^{-1}$ is the union of the $R(g\mathbf{B})$ over the diamonds $\mathbf{B} \subseteq \mathbf{O}$, which is $\mathcal{S}(g\mathbf{O})$ by Lemma~\ref{lmm:region-generating-set-reindex}.
+\end{proof}
+
+\begin{lemma}[A Unitary Moving the Local Algebras Moves the Region Algebras]
+    \label{lmm:unitary-moves-region-algebras}
+    \uses{def:haag-kastler-net, def:region-algebra, def:local-von-neumann, def:inhomogeneous-lorentz-group, lmm:poincare-maps-diamonds}
+    Let $\pi$ be a $*$-representation of the quasilocal algebra of a Haag--Kastler net on $\mathbf{H}$, $g$ in the inhomogeneous Lorentz group, and $X$ a unitary on $\mathbf{H}$ with $XR(\mathbf{B})X^{-1} = R(g\mathbf{B})$ for every diamond $\mathbf{B}$. Then $XR(\mathbf{O})X^{-1} = R(g\mathbf{O})$ for every $\mathbf{O} \subseteq \mathbb{R}^4$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:unitary-moves-generating-sets, lmm:automorphism-commutant, def:unitary-conjugation}
+    Conjugation by $X$ is a multiplicative automorphism of $\mathcal{B}(\mathbf{H})$ (\ref{def:unitary-conjugation}), so it maps bicommutants to bicommutants (\ref{lmm:automorphism-commutant}): $XR(\mathbf{O})X^{-1} = (X\mathcal{S}(\mathbf{O})X^{-1})''$, which is $\mathcal{S}(g\mathbf{O})'' = R(g\mathbf{O})$ by Lemma~\ref{lmm:unitary-moves-generating-sets}, as in Theorem~\ref{thrm:region-algebra-covariance}.
+\end{proof}
+
+\begin{lemma}[Under (MC) the Modular Group Preserves $R(W_L)$]
+    \label{lmm:modular-covariance-regions}
+    \uses{def:haag-kastler-net, def:wedge-modular-covariance, def:region-algebra, def:right-wedge, def:left-wedge, def:wedge-boost, def:cyclic-separating-vector, def:antiunitary-operator, def:modular-unitary-group}
+    Let $\pi$ be a $*$-representation of the quasilocal algebra of a Haag--Kastler net on $\mathbf{H}$, $\Omega \in \mathbf{H}$ cyclic and separating for $R(W_R)$, $C$ an antiunitary involution, and $\Delta^{it}$ the modular unitary group of $(R(W_R), \Omega)$ formed with $C$. Assume that $(\pi, \Omega)$ satisfies (MC) for $C$ (\ref{def:wedge-modular-covariance}). Then for every $t \in \mathbb{R}$ and every $\mathbf{O} \subseteq \mathbb{R}^4$, $\Delta^{it}R(\mathbf{O})\Delta^{-it} = R(b(-2\pi t)\mathbf{O})$. In particular $\Delta^{it}R(W_L)\Delta^{-it} = R(W_L)$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:unitary-moves-region-algebras, lmm:boost-preserves-wedge, lmm:modular-unitary-group-props}
+    $\Delta^{it}$ is unitary with $(\Delta^{it})^{-1} = \Delta^{-it}$ (Lemma~\ref{lmm:modular-unitary-group-props}), and (MC) is the hypothesis of Lemma~\ref{lmm:unitary-moves-region-algebras} with $X = \Delta^{it}$ and $g = b(-2\pi t)$. The last claim is the case $\mathbf{O} = W_L$, since $b(-2\pi t)W_L = W_L$ (Lemma~\ref{lmm:boost-preserves-wedge}).
+\end{proof}
+
+\begin{lemma}[$R(W_L)$ is Invariant under the Modular Group of $R(W_R)'$]
+    \label{lmm:wedge-commutant-modular-invariance}
+    \uses{def:haag-kastler-net, def:wedge-modular-covariance, def:region-algebra, def:right-wedge, def:left-wedge, def:cyclic-separating-vector, def:antiunitary-operator, def:modular-unitary-group, lmm:commutant-cyclic-separating}
+    Let $\pi$ be a $*$-representation of the quasilocal algebra of a Haag--Kastler net on $\mathbf{H}$, $\Omega \in \mathbf{H}$ cyclic and separating for $R(W_R)$, and $C$ an antiunitary involution, and assume that $(\pi, \Omega)$ satisfies (MC) for $C$. Let $\Delta_{\mathcal{M}}^{it}$ be the modular unitary group of $(\mathcal{M}, \Omega)$ with $\mathcal{M} = R(W_R)'$, formed with $C$ (\ref{lmm:commutant-cyclic-separating}). Then $\Delta_{\mathcal{M}}^{it}R(W_L)\Delta_{\mathcal{M}}^{-it} = R(W_L)$ for every $t \in \mathbb{R}$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:commutant-modular-unitary-group, lmm:modular-covariance-regions}
+    By Lemma~\ref{lmm:commutant-modular-unitary-group}, $\Delta_{\mathcal{M}}^{it} = \Delta^{-it}$ and $\Delta_{\mathcal{M}}^{-it} = \Delta^{it}$, with $\Delta^{it}$ the modular unitary group of $(R(W_R), \Omega)$. Lemma~\ref{lmm:modular-covariance-regions} at $-t$ concludes.
+\end{proof}
+
+\begin{theorem}[Wedge Duality]
+    \label{thrm:wedge-duality}
+    \uses{def:covariant-vacuum-representation, def:region-algebra, def:right-wedge, def:left-wedge, def:cyclic-separating-vector, def:antiunitary-operator, def:wedge-modular-covariance, def:von-neumann-algebra-commutant-convention}
+    Let $(\pi, \Omega, U)$ be a covariant vacuum representation with $\Omega$ cyclic and separating for $R(W_R)$, and assume that, for some antiunitary involution $C$, $(\pi, \Omega)$ satisfies modular covariance for the right wedge (MC) (\ref{def:wedge-modular-covariance}) with the modular unitary group of $(R(W_R), \Omega)$ formed with $C$. Then
+    \begin{align}
+        R(W_R)' = R(W_L).
+    \end{align}
+\end{theorem}
+\begin{proof}
+    \uses{lmm:commutant-cyclic-separating, lmm:region-algebra-von-neumann, crllr:opposite-wedge-locality, lmm:left-wedge-cyclic, lmm:wedge-commutant-modular-invariance, thrm:takesaki-invariant-subalgebra}
+    Apply Theorem~\ref{thrm:takesaki-invariant-subalgebra} to $\mathcal{M} = R(W_R)'$ and $\mathcal{N} = R(W_L)$, with the same $C$. $\mathcal{M}$ is a von Neumann algebra with $\Omega$ cyclic and separating (Lemma~\ref{lmm:commutant-cyclic-separating}). $\mathcal{N}$ is a von Neumann algebra (Lemma~\ref{lmm:region-algebra-von-neumann}); $\mathcal{N} \subseteq \mathcal{M}$ is Corollary~\ref{crllr:opposite-wedge-locality} at $g = 1$ (\texttt{one\_smul}); $\mathcal{N}\Omega$ is dense (Lemma~\ref{lmm:left-wedge-cyclic}, as $R(W_R)\Omega$ is dense); and $\Delta_{\mathcal{M}}^{it}\mathcal{N}\Delta_{\mathcal{M}}^{-it} = \mathcal{N}$ for every $t$ (Lemma~\ref{lmm:wedge-commutant-modular-invariance}). So $R(W_L) = R(W_R)'$.
+\end{proof}
+
+\begin{corollary}[Wedge Duality for the Left Wedge]
+    \label{crllr:wedge-duality-left}
+    \uses{def:covariant-vacuum-representation, def:region-algebra, def:right-wedge, def:left-wedge, def:cyclic-separating-vector, def:antiunitary-operator, def:wedge-modular-covariance}
+    Let $(\pi, \Omega, U)$ be a covariant vacuum representation with $\Omega$ cyclic and separating for $R(W_R)$, and assume that $(\pi, \Omega)$ satisfies (MC) for some antiunitary involution $C$. Then $R(W_L)' = R(W_R)$.
+\end{corollary}
+\begin{proof}
+    \uses{thrm:wedge-duality, lmm:region-algebra-von-neumann}
+    $R(W_L)' = R(W_R)'' = R(W_R)$ by Theorem~\ref{thrm:wedge-duality} and Lemma~\ref{lmm:region-algebra-von-neumann}.
+\end{proof}
+
+\begin{corollary}[Wedge Duality for Every Wedge]
+    \label{crllr:wedge-duality-all-wedges}
+    \uses{def:covariant-vacuum-representation, def:region-algebra, def:right-wedge, def:left-wedge, def:wedge, def:cyclic-separating-vector, def:antiunitary-operator, def:wedge-modular-covariance}
+    Let $(\pi, \Omega, U)$ be a covariant vacuum representation with $\Omega$ cyclic and separating for $R(W_R)$, and assume that $(\pi, \Omega)$ satisfies (MC) for some antiunitary involution $C$. Then for every $g$ in the inhomogeneous Lorentz group,
+    \begin{align}
+        R(gW_R)' = R(gW_L), \qquad R(gW_L)' = R(gW_R).
+    \end{align}
+\end{corollary}
+\begin{proof}
+    \uses{thrm:wedge-duality, crllr:wedge-duality-left, thrm:region-algebra-covariance, lmm:automorphism-commutant, def:unitary-conjugation}
+    Conjugation by $U(g)$ is a multiplicative automorphism of $\mathcal{B}(\mathbf{H})$ (\ref{def:unitary-conjugation}), so it maps commutants to commutants (\ref{lmm:automorphism-commutant}). With Theorem~\ref{thrm:region-algebra-covariance} and Theorem~\ref{thrm:wedge-duality},
+    \begin{align}
+        R(gW_R)' = \big(U(g)R(W_R)U(g)^{-1}\big)' = U(g)R(W_R)'U(g)^{-1} = U(g)R(W_L)U(g)^{-1} = R(gW_L),
+    \end{align}
+    and the same computation with Corollary~\ref{crllr:wedge-duality-left} gives the second identity.
+\end{proof}
+
+\subsection{Wedge Duality from Passivity}\label{sbsctn:wedge-duality-passivity}
+
+\begin{lemma}[Exact Bisognano--Wichmann Implies (MC)]
+    \label{lmm:exact-bw-modular-covariance}
+    \uses{def:covariant-vacuum-representation, def:region-algebra, def:right-wedge, def:cyclic-separating-vector, def:antiunitary-operator, def:wedge-modular-covariance, def:modular-unitary-group, def:wedge-boost}
+    Let $(\pi, \Omega, U)$ be a covariant vacuum representation with $\Omega$ cyclic and separating for $R(W_R)$, $C$ an antiunitary involution, and $\Delta^{it}$ the modular unitary group of $(R(W_R), \Omega)$ formed with $C$. If $\Delta^{it} = U(b(-2\pi t))$ for every $t \in \mathbb{R}$, then $(\pi, \Omega)$ satisfies (MC) for $C$.
+\end{lemma}
+\begin{proof}
+    \uses{thrm:von-neumann-geometric-covariance, lmm:poincare-maps-diamonds}
+    For every $t$ and every diamond $\mathbf{B}$, $\Delta^{it}R(\mathbf{B})\Delta^{-it} = U(b(-2\pi t))R(\mathbf{B})U(b(-2\pi t))^{-1}$, which is $R(b(-2\pi t)\mathbf{B})$ by Theorem~\ref{thrm:von-neumann-geometric-covariance}, whose hypothesis is the covariance clause of Definition~\ref{def:covariant-vacuum-representation}; $b(-2\pi t)\mathbf{B}$ is a diamond (\ref{lmm:poincare-maps-diamonds}).
+\end{proof}
+
+\begin{corollary}[Wedge Duality from Passivity]
+    \label{crllr:wedge-duality-passivity}
+    \uses{thrm:exact-bw-passivity, def:covariant-vacuum-representation, def:cyclic-separating-vector, def:unique-vacuum, def:wedge-passivity, def:region-algebra, def:wedge}
+    Let $(\pi, \Omega, U)$ be a covariant vacuum representation with $\Omega$ cyclic and separating for $R(W_R)$ and $\|\Omega\| = 1$, with a unique vacuum (\ref{def:unique-vacuum}) and passive for the right wedge (\ref{def:wedge-passivity}). Then $R(gW_R)' = R(gW_L)$ and $R(gW_L)' = R(gW_R)$ for every $g$ in the inhomogeneous Lorentz group; in particular $R(W_R)' = R(W_L)$ and $R(W_L)' = R(W_R)$.
+\end{corollary}
+\begin{proof}
+    \uses{def:reference-conjugation, lmm:reference-conjugation-properties, thrm:exact-bw-passivity, lmm:exact-bw-modular-covariance, crllr:wedge-duality-all-wedges}
+    Let $C$ be the reference conjugation (\ref{def:reference-conjugation}), an antiunitary involution (\ref{lmm:reference-conjugation-properties}). By Theorem~\ref{thrm:exact-bw-passivity}, the modular unitary group of $(R(W_R), \Omega)$ formed with $C$ is $\Delta^{it} = U(b(-2\pi t))$, so $(\pi, \Omega)$ satisfies (MC) for $C$ (Lemma~\ref{lmm:exact-bw-modular-covariance}). Apply Corollary~\ref{crllr:wedge-duality-all-wedges}; the case $g = 1$ is the last claim (\texttt{one\_smul}).
+\end{proof}
+
+\emph{Remarks.} Theorem~\ref{thrm:wedge-duality} has the hypotheses of BW-a (\ref{thrm:bisognano-wichmann-internal}) except that the cyclicity and separation of $\Omega$ for $R(W_R)$ replace weak additivity. Together with Lemma~\ref{lmm:commutant-modular-unitary-group}, it identifies the modular objects of the left wedge: $\Delta_{W_L}^{it} = \Delta_{W_R}^{-it}$ and $J_{W_L} = J_{W_R}$; this consequence is not stated separately. A covariant vacuum representation with $\Omega$ cyclic and separating for $R(W_R)$ that violates wedge duality therefore violates (MC), and with it exact Bisognano--Wichmann (Lemma~\ref{lmm:exact-bw-modular-covariance}); this is the case of some of Yngvason's examples (Subsection~\ref{sbsbsctn:bw-independence}).
