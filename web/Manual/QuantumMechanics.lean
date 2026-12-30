@@ -4,6 +4,7 @@ import Hilbert6.QM.Hall.DensityMatrix.Composite
 import Hilbert6.QM.Hall.DensityMatrix.Consequences
 import Hilbert6.QM.Hall.DensityMatrix.Existence
 import Hilbert6.QM.Hall.DensityMatrix.Gibbs
+import Hilbert6.QM.Hall.DensityMatrix.GibbsUniqueness
 import Hilbert6.QM.Hall.DensityMatrix.PartialTrace
 import Hilbert6.QM.Hall.DensityMatrix.Uncertainty
 
@@ -31,7 +32,8 @@ Hall's Chapter 12. It corresponds to
 [Section 11.1][qm-s1] states the axioms, [Section 11.2][qm-s2] derives their consequences,
 [Section 11.3][qm-s-unc] proves the uncertainty principle, [Section 11.4][qm-s3] adds composite
 systems, Sections 11.5 to 11.7 develop trace-class operators, density matrices and the partial
-trace, and Section 11.8 proves that Gibbs states are KMS states. It builds on the
+trace, and Section 11.8 proves that the Gibbs state is a KMS state and the only KMS density
+matrix. It builds on the
 {ref "unbounded"}[unbounded chapter], whose spectral measure gives the probabilities of the axioms,
 and on {ref "stone"}[Stone's theorem], whose unitary group $`e^{itA}` gives their dynamics.
 
@@ -113,7 +115,8 @@ The chapter is formalised in these parts:
   composite, Hall's Theorem 19.13 in density-matrix form, and his formulas (19.6) and (19.7).
 * _Gibbs states._ For $`e^{-\beta\hat H}` trace class, an orthonormal eigenbasis of $`\hat H`, the
   Gibbs state $`\operatorname{trace}(e^{-\beta\hat H}A)/Z`, and the theorem that it is a KMS state
-  at inverse temperature $`\beta` for the dynamics $`e^{it\hat H} \cdot e^{-it\hat H}`.
+  at inverse temperature $`\beta` for the dynamics $`e^{it\hat H} \cdot e^{-it\hat H}`, and
+  that no other density matrix is.
 
 Every statement of the chapter is proved in Lean, with no `sorry`. The setting assumes $`H`
 complete and separable, as Hall does; the tensor-product constructions assume completeness only.
@@ -993,8 +996,38 @@ $`F(z) = Z^{-1}\sum_{j,k} e^{-\beta E_j} a_{jk} b_{kj} e^{iz(E_k - E_j)}`. On th
 $`0 \le \operatorname{Im} z \le \beta` each weight is at most $`e^{-\beta E_j} + e^{-\beta E_k}`, which
 gives a summable majorant uniform on the strip; continuity, holomorphy and boundedness follow, and
 the upper edge turns the weight $`e^{-\beta E_j}` into $`e^{-\beta E_k}`, which is
-$`\omega(\alpha_t(b)a)`. The converse, that this is the only KMS state for the flow, is not
-formalised.
+$`\omega(\alpha_t(b)a)`.
+
+Conversely, the Gibbs state is the only density matrix whose state is KMS at $`\beta` for the
+flow:
+
+```lean (name := checkGibbsUnique)
+#check Hilbert6.QM.Hall.DensityMatrix.existsUnique_isKMSState
+```
+
+```leanOutput checkGibbsUnique
+Hilbert6.QM.Hall.DensityMatrix.existsUnique_isKMSState.{u_1} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] [Nontrivial H] {Ĥ : H →ₗ.[ℂ] H}
+  (hĤ : IsSelfAdjoint Ĥ) {β : ℝ} (hβ : 0 < β) {G : H →L[ℂ] H}
+  (hG : (functionalCalculus hĤ fun x => ↑(Real.exp (-β * x))) = (↑G).toPMap ⊤) (hGtr : IsTraceClass G) :
+  ∃! ρ, AQFT.IsKMSState (heisenbergFlow hĤ) β ρ.state.toState
+```
+
+The argument rests on a lemma that holds for any C\*-algebra and any family of automorphisms: if
+$`\alpha_t(b) = e^{it\nu} b` for all $`t`, then every KMS state at $`\beta > 0` satisfies
+$`\omega(ba) = e^{-\beta\nu}\omega(ab)`
+({apiDocs Hilbert6.AQFT.IsKMSState.apply_mul_eq_of_eigenoperator}[`IsKMSState.apply_mul_eq_of_eigenoperator`]).
+Its proof twists the KMS function by $`e^{-i\nu z}`, which makes it constant on each edge of the
+strip, and the two constants agree by the strip-reflection principle. In the eigenbasis, the matrix
+units $`|e_l\rangle\langle e_k|` satisfy this with $`\nu = E_l - E_k`. Applied to the products of
+matrix units, the lemma gives
+$`[j = k]\,\langle e_l, \rho e_l\rangle = e^{-\beta(E_l - E_k)}\langle e_k, \rho e_j\rangle`, so
+$`\rho` is diagonal with weights proportional to $`e^{-\beta E_j}`, and trace one fixes the
+constant as $`1/Z`. The same holds for families of expectation values
+({apiDocs Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.eq_gibbs_state_of_isKMSState}[`ExpectationFamily.eq_gibbs_state_of_isKMSState`]).
+The theorem is about normal states, those given by a density matrix, as in the
+literature: a singular state of $`\mathcal{B}(H)` vanishes on every compact operator, so the
+matrix units do not see it.
 
 [qm-s-gibbs]: https://hilbert6.org/blueprint/chptr-quantum-mechanics-axioms.html#sctn:hall-gibbs-states
 
@@ -1003,7 +1036,7 @@ formalised.
 tag := "qm-files"
 %%%
 
-Chapter 11 is formalised in `Hilbert6/QM/Hall/DensityMatrix/`, in eleven files, by topic, and in
+Chapter 11 is formalised in `Hilbert6/QM/Hall/DensityMatrix/`, in twelve files, by topic, and in
 three general files outside it. Each entry links to the API documentation of a representative
 declaration, from which the rest of the file can be browsed.
 
@@ -1034,6 +1067,9 @@ declaration, from which the rest of the file can be browsed.
 * `Gibbs.lean`: compact operators of finite trace and their eigenbases, the Gibbs state, the
   Heisenberg flow, the passage to GNS states, and the KMS theorem,
   {apiDocs Hilbert6.QM.Hall.DensityMatrix.gibbs_isKMSState}[`gibbs_isKMSState`].
+* `GibbsUniqueness.lean`: matrix units, the diagonal form of a KMS density matrix, and uniqueness
+  of the Gibbs KMS state,
+  {apiDocs Hilbert6.QM.Hall.DensityMatrix.existsUnique_isKMSState}[`existsUnique_isKMSState`].
 
 The three general files are independent of quantum mechanics:
 

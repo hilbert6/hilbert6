@@ -149,9 +149,14 @@ tag := "not-proved-qm"
   of the convex set of states and as the density matrices with $`\rho^2 = \rho` are not formalised;
   the library proves that the density matrix of a vector state is $`|\psi\rangle\langle\psi|`
   ({ref "qm-density-matrices"}[quantum mechanics chapter]).
-* _Uniqueness of the KMS state of a Gibbs system._ The library proves that the Gibbs state
-  $`\operatorname{trace}(e^{-\beta\hat H}A)/Z` is a KMS state at $`\beta` for the dynamics
-  $`e^{it\hat H} \cdot e^{-it\hat H}`, but not the converse, that it is the only one
+* _Uniqueness of the Gibbs KMS state among all states._ The library proves that the Gibbs state
+  $`\operatorname{trace}(e^{-\beta\hat H}A)/Z` is the only density matrix whose state is KMS at
+  $`\beta` for the dynamics $`e^{it\hat H} \cdot e^{-it\hat H}`, but not that no singular state of
+  $`\mathcal{B}(H)`, one vanishing on the compact operators, is KMS
+  ({ref "qm-gibbs"}[quantum mechanics chapter]).
+* _Existence of a KMS density matrix forces a trace-class Gibbs operator._ The uniqueness theorem
+  assumes that $`e^{-\beta\hat H}` is trace class; the converse, that a density matrix whose state
+  is KMS at $`\beta > 0` exists only if $`e^{-\beta\hat H}` is trace class, is not formalised
   ({ref "qm-gibbs"}[quantum mechanics chapter]).
 * _Product states._ The product $`\Phi_1 \otimes \Phi_2` of two states, as a state on all of
   $`\mathcal{B}(H_1 \mathbin{\hat\otimes} H_2)`, needs the tensor product $`\rho_1 \otimes \rho_2` of density matrices, which is not defined;
