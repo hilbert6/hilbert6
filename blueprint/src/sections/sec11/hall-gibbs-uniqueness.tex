@@ -12,6 +12,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\beta, \lambda \in \mathbb{R}$, and let $F : \mathbb{C} \to \mathbb{C}$ be admissible. Then $z \mapsto e^{-i\lambda z}F(z)$ is admissible.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:kms-state}
     $z \mapsto e^{-i\lambda z}$ is entire (\texttt{Differentiable.cexp}, \texttt{Differentiable.const\_mul}, \texttt{differentiable\_id}), so the product is continuous and holomorphic where $F$ is (\texttt{ContinuousOn.mul}, \texttt{DifferentiableOn.mul}). On the closed strip, $|e^{-i\lambda z}| = e^{\operatorname{Re}(-i\lambda z)} = e^{\lambda\operatorname{Im} z} \le e^{|\lambda|\beta}$, since $0 \le \operatorname{Im} z \le \beta$ (\texttt{Complex.norm\_exp}, \texttt{Complex.mul\_re}, \texttt{le\_abs\_self}, \texttt{Real.exp\_le\_exp}), so $|e^{-i\lambda z}F(z)| \le e^{|\lambda|\beta}C$ when $|F| \le C$ there (\texttt{norm\_mul}). For $\beta < 0$ the strip is empty and the claim holds vacuously.
 \end{proof}
@@ -24,6 +25,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\beta \in \mathbb{R}$, let $f : \mathbb{C} \to \mathbb{C}$ be admissible with $|f| \le C$ on the closed strip, and let $a, c \in \mathbb{C}$. Then $z \mapsto a(f(z) - c)$ is admissible, with $|a(f(z) - c)| \le |a|(C + |c|)$ on the closed strip.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:kms-state}
     Continuity and holomorphy: \texttt{ContinuousOn.sub}, \texttt{continuousOn\_const}, \texttt{ContinuousOn.mul}, \texttt{DifferentiableOn.sub\_const}, \texttt{DifferentiableOn.const\_mul}. The bound: $|a(f(z) - c)| = |a|\,|f(z) - c| \le |a|(|f(z)| + |c|) \le |a|(C + |c|)$ (\texttt{norm\_mul}, \texttt{norm\_sub\_le}, \texttt{mul\_le\_mul\_of\_nonneg\_left}).
 \end{proof}
@@ -36,6 +38,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\beta > 0$, let $f : \mathbb{C} \to \mathbb{C}$ be admissible, and let $c, d \in \mathbb{C}$ with $f(t) = c$ and $f(t + i\beta) = d$ for every $t \in \mathbb{R}$. Then $c = d$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:strip-affine-regular, lmm:strip-real-boundary-constant}
     Let $h(z) = \overline{(d - c)}\,(f(z) - c)$, admissible by Lemma~\ref{lmm:strip-affine-regular}. On the lower edge $h(t) = 0$, and on the upper edge $h(t + i\beta) = \overline{(d - c)}\,(d - c) = |d - c|^2$ (\texttt{Complex.mul\_conj}, \texttt{mul\_comm}); both are real. The closed strip of Definition~\ref{def:kms-state} is the set $\Sigma_\beta$ of Lemma~\ref{lmm:strip-real-boundary-constant}, so that lemma gives $h(i\beta) = h(0)$, that is $|d - c|^2 = 0$ (the upper edge at $t = 0$), hence $d = c$ (\texttt{Complex.normSq\_eq\_zero}, \texttt{sub\_eq\_zero}).
 \end{proof}
@@ -52,6 +55,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Then $c_2 = e^{-\beta\lambda}c_1$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:strip-exp-twist-regular, lmm:strip-constant-edges}
     Let $f(z) = e^{-i\lambda z}F(z)$, admissible by Lemma~\ref{lmm:strip-exp-twist-regular}. Then $f(t) = e^{-i\lambda t}e^{i\lambda t}c_1 = c_1$, and $f(t + i\beta) = e^{-i\lambda(t + i\beta)}e^{i\lambda t}c_2 = e^{\beta\lambda}c_2$, since $-i\lambda(t + i\beta) + i\lambda t = \beta\lambda$ (\texttt{Complex.exp\_add}, \texttt{Complex.I\_mul\_I}, \texttt{ring}). Lemma~\ref{lmm:strip-constant-edges} gives $c_1 = e^{\beta\lambda}c_2$, so $c_2 = e^{-\beta\lambda}c_1$ (\texttt{Complex.exp\_neg}, \texttt{Complex.exp\_ne\_zero}).
 \end{proof}
@@ -67,6 +71,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:strip-exponential-edges, def:state}
     The KMS condition for the pair $(a, b)$ gives an admissible $F$ with $F(t) = \omega(a\,\alpha_t(b)) = \omega(ab)\,e^{i\lambda t}$ and $F(t + i\beta) = \omega(\alpha_t(b)\,a) = \omega(ba)\,e^{i\lambda t}$, by linearity of $\omega$ (\texttt{mul\_smul\_comm}, \texttt{smul\_mul\_assoc}, \texttt{map\_smul}, \texttt{smul\_eq\_mul}, \texttt{mul\_comm}). Lemma~\ref{lmm:strip-exponential-edges} with $c_1 = \omega(ab)$ and $c_2 = \omega(ba)$ concludes. Neither the group law of $\alpha$ nor the $\alpha$-invariance of $\omega$ is used.
 \end{proof}
@@ -81,6 +86,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\hat{H}$ be self-adjoint with Heisenberg flow $\alpha$ and $U(t) = e^{it\hat{H}}$. For all $\phi, \psi \in \mathbf{H}$ and $t \in \mathbb{R}$, $\alpha_t(|\phi\rangle\langle\psi|) = |U(t)\phi\rangle\langle U(t)\psi|$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:heisenberg-flow-apply, lmm:hall-unitary-adjoint}
     By Lemma~\ref{lmm:heisenberg-flow-apply}, $\alpha_t(|\phi\rangle\langle\psi|) = U(t)\,|\phi\rangle\langle\psi|\,U(-t)$. Composing on the left moves $U(t)$ into the first slot, $U(t)\,|\phi\rangle\langle\psi| = |U(t)\phi\rangle\langle\psi|$ (\texttt{InnerProductSpace.comp\_rankOne}), and composing on the right moves the adjoint into the second, $|\chi\rangle\langle\psi|\,U(-t) = |\chi\rangle\langle U(-t)^*\psi|$ (\texttt{InnerProductSpace.rankOne\_comp}), with $U(-t)^* = U(t)$ by Lemma~\ref{lmm:hall-unitary-adjoint} (\texttt{neg\_neg}).
 \end{proof}
@@ -96,6 +102,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:heisenberg-flow-rank-one, lmm:exp-unitary-eigenvector}
     By Lemmas~\ref{lmm:heisenberg-flow-rank-one} and~\ref{lmm:exp-unitary-eigenvector}, $\alpha_t(|e\rangle\langle e'|) = |e^{itE}e\rangle\langle e^{itE'}e'|$. The rank-one operator is linear in its first and conjugate-linear in its second argument (\texttt{map\_smul}, \texttt{map\_smul}$_{s\ell}$, \texttt{smul\_apply}, \texttt{smul\_smul}), so this is $e^{itE}\,\overline{e^{itE'}}\,|e\rangle\langle e'|$, and $e^{itE}\,\overline{e^{itE'}} = e^{itE}e^{-itE'} = e^{it(E - E')}$ (\texttt{Complex.exp\_conj}, \texttt{Complex.conj\_ofReal}, \texttt{Complex.conj\_I}, \texttt{Complex.exp\_add}, \texttt{ring}).
 \end{proof}
@@ -112,6 +119,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     where $[k = j]$ is $1$ if $k = j$ and $0$ otherwise.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:bounded-operator-notation}
     Multiplication in $\mathcal{B}(\mathbf{H})$ is composition (\texttt{ContinuousLinearMap.mul\_def}), and $|x\rangle\langle y|\,|z\rangle\langle w| = \left< y, z \right>|x\rangle\langle w|$ (\texttt{InnerProductSpace.rankOne\_comp\_rankOne}). Orthonormality gives $\left< e_l, e_l \right> = 1$ and $\left< e_k, e_j \right> = [k = j]$ (\texttt{orthonormal\_iff\_ite}, \texttt{ite\_smul}, \texttt{one\_smul}, \texttt{zero\_smul}).
 \end{proof}
@@ -124,6 +132,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\mathbf{H}$ be separable and $\rho \in \mathcal{D}(\mathbf{H})$, with C*-state $\omega_\rho$ of $\Phi_\rho$. For all $\phi, \psi \in \mathbf{H}$, $\omega_\rho(|\phi\rangle\langle\psi|) = \left< \psi, \rho\phi \right>$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:expectation-family-gns-state, lmm:density-state-rank-one}
     $\omega_\rho(|\phi\rangle\langle\psi|) = \Phi_\rho(|\phi\rangle\langle\psi|)$ by Definition~\ref{def:expectation-family-gns-state} (\texttt{toState\_apply}), which is $\left< \psi, \rho\phi \right>$ by Lemma~\ref{lmm:density-state-rank-one}.
 \end{proof}
@@ -138,6 +147,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:kms-eigenoperator, lmm:heisenberg-flow-matrix-unit, lmm:matrix-unit-products, lmm:density-cstar-state-rank-one}
     Write $\epsilon_{jk} = |e_j\rangle\langle e_k|$. By Lemma~\ref{lmm:heisenberg-flow-matrix-unit} with $e = e_l$, $e' = e_k$, $b = \epsilon_{lk}$ satisfies $\alpha_t(b) = e^{i\lambda t}b$ with $\lambda = E_l - E_k$. Lemma~\ref{lmm:kms-eigenoperator} with $a = \epsilon_{jl}$ gives $\omega_\rho(\epsilon_{lk}\epsilon_{jl}) = e^{-\beta(E_l - E_k)}\omega_\rho(\epsilon_{jl}\epsilon_{lk})$. By Lemma~\ref{lmm:matrix-unit-products} the left side is $\omega_\rho([k = j]\,\epsilon_{ll}) = [j = k]\,\omega_\rho(\epsilon_{ll})$ (\texttt{map\_smul}, or a case split with \texttt{map\_zero}) and the right side is $e^{-\beta(E_l - E_k)}\omega_\rho(\epsilon_{jk})$. Lemma~\ref{lmm:density-cstar-state-rank-one} evaluates $\omega_\rho(\epsilon_{ll}) = \left< e_l, \rho e_l \right>$ and $\omega_\rho(\epsilon_{jk}) = \left< e_k, \rho e_j \right>$.
 \end{proof}
@@ -150,6 +160,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\mathbf{H}$ be separable, $\hat{H}$ self-adjoint with Heisenberg flow $\alpha$, $\beta > 0$, $\rho \in \mathcal{D}(\mathbf{H})$ with $\omega_\rho$ $(\alpha, \beta)$-KMS, and $\{e_j\}_{j \in \iota}$ an orthonormal family with $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_je_j$, $E_j \in \mathbb{R}$. For all $j \ne k$ in $\iota$, $\left< e_k, \rho e_j \right> = 0$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:kms-matrix-unit-relation}
     Lemma~\ref{lmm:kms-matrix-unit-relation} with $l = j$ gives $0 = e^{-\beta(E_j - E_k)}\left< e_k, \rho e_j \right>$, since $[j = k] = 0$ (\texttt{if\_neg}, \texttt{zero\_mul}), and the exponential is nonzero (\texttt{Complex.ofReal\_ne\_zero}, \texttt{Real.exp\_ne\_zero}, \texttt{mul\_eq\_zero}).
 \end{proof}
@@ -162,6 +173,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\mathbf{H}$ be separable, $\hat{H}$ self-adjoint with Heisenberg flow $\alpha$, $\beta > 0$, $\rho \in \mathcal{D}(\mathbf{H})$ with $\omega_\rho$ $(\alpha, \beta)$-KMS, and $\{e_j\}_{j \in \iota}$ an orthonormal family with $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_je_j$, $E_j \in \mathbb{R}$; let $g_j = e^{-\beta E_j}$. There is $c \in \mathbb{C}$ with $\left< e_j, \rho e_j \right> = c\,g_j$ for every $j \in \iota$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:kms-matrix-unit-relation}
     Lemma~\ref{lmm:kms-matrix-unit-relation} with $j = k = m$ gives $\left< e_l, \rho e_l \right> = e^{-\beta(E_l - E_m)}\left< e_m, \rho e_m \right> = g_l\, g_m^{-1}\left< e_m, \rho e_m \right>$ for all $l, m$ (\texttt{if\_pos}, \texttt{one\_mul}, \texttt{Real.exp\_sub}, \texttt{div\_eq\_mul\_inv}, \texttt{Complex.ofReal\_mul}, \texttt{Complex.ofReal\_inv}). If $\iota$ is empty take $c = 0$; otherwise fix $m \in \iota$ and take $c = g_m^{-1}\left< e_m, \rho e_m \right>$ (\texttt{isEmpty\_or\_nonempty}, \texttt{mul\_comm}).
 \end{proof}
@@ -174,6 +186,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\{e_j\}_{j \in \iota}$ be a Hilbert basis, $T \in \mathcal{B}(\mathbf{H})$ and $d : \iota \to \mathbb{C}$ with $\left< e_k, Te_j \right> = [k = j]\,d_j$ for all $j, k$. Then $Te_j = d_je_j$ for every $j$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:bounded-operator-notation}
     The basis expansion $Te_j = \sum_k \left< e_k, Te_j \right> e_k$ converges (\texttt{HilbertBasis.hasSum\_repr}, \texttt{HilbertBasis.repr\_apply\_apply}). Its terms are $[k = j]\,d_je_k$, a family with the single nonzero term $d_je_j$, whose sum is $d_je_j$ (\texttt{ite\_smul}, \texttt{zero\_smul}, \texttt{hasSum\_ite\_eq}); conclude by \texttt{HasSum.unique}.
 \end{proof}
@@ -186,6 +199,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\mathbf{H}$ be separable, $\hat{H}$ self-adjoint with Heisenberg flow $\alpha$, $\beta > 0$, and $\rho \in \mathcal{D}(\mathbf{H})$ with $\omega_\rho$ $(\alpha, \beta)$-KMS. Let $\{e_j\}_{j \in \iota}$ be a Hilbert basis with $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_je_j$, $E_j \in \mathbb{R}$, and let $g_j = e^{-\beta E_j}$. There is $c \in \mathbb{C}$ with $\rho e_j = (c\,g_j)\,e_j$ for every $j \in \iota$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:kms-density-off-diagonal, lmm:kms-density-diagonal, lmm:diagonal-operator-apply}
     A Hilbert basis is orthonormal (\texttt{HilbertBasis.orthonormal}). Take $c$ from Lemma~\ref{lmm:kms-density-diagonal}. With Lemma~\ref{lmm:kms-density-off-diagonal}, $\left< e_k, \rho e_j \right> = [k = j]\,c\,g_j$ for all $j, k$ (case split on $k = j$, \texttt{if\_pos}, \texttt{if\_neg}, \texttt{Ne.symm}), and Lemma~\ref{lmm:diagonal-operator-apply} with $d_j = c\,g_j$ concludes.
 \end{proof}
@@ -198,6 +212,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Assume~(G), let $\{e_j\}_{j \in \iota}$ with $E_j$ be a Gibbs eigenbasis for $(\hat{H}, \beta, G)$ (Definition~\ref{def:gibbs-eigenbasis}), $g_j = e^{-\beta E_j}$ and $Z = \texttt{ENNReal.toReal}\,\operatorname{tr}^+(G)$. Let $\sigma \in \mathcal{D}(\mathbf{H})$ and $c \in \mathbb{C}$ with $\sigma e_j = (c\,g_j)\,e_j$ for every $j \in \iota$. Then $c = Z^{-1}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:density-matrix-trace-one, lmm:trace-class-tsum, lmm:gibbs-partition-function}
     $\sigma$ is trace class with $\operatorname{tr}(\sigma) = 1$ (Lemma~\ref{lmm:density-matrix-trace-one}), and Lemma~\ref{lmm:trace-class-tsum} in the basis $\{e_j\}$ gives $\operatorname{tr}(\sigma) = \sum_j \left< e_j, \sigma e_j \right> = \sum_j c\,g_j$ (\texttt{inner\_smul\_right}, \texttt{HilbertBasis.orthonormal}, \texttt{orthonormal\_iff\_ite}). This is $c\sum_j g_j = cZ$ (\texttt{tsum\_mul\_left}, \texttt{Complex.ofReal\_tsum}, Lemma~\ref{lmm:gibbs-partition-function}, with $g_j > 0$ and $Ge_j = g_je_j$). So $cZ = 1$, which forces $Z \ne 0$, and $c = Z^{-1}$ (\texttt{eq\_inv\_of\_mul\_eq\_one\_left}). The computation is in $\mathbb{C}$ through the trace $\operatorname{tr}$ of trace-class operators; the $[0, \infty]$-valued $\operatorname{tr}^+$ enters only through the value of $Z$.
 \end{proof}
@@ -210,6 +225,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Assume~(G) and $\mathbf{H} \ne \{0\}$, let $\{e_j\}_{j \in \iota}$ with $E_j$ be a Gibbs eigenbasis for $(\hat{H}, \beta, G)$, $g_j = e^{-\beta E_j}$ and $Z = \texttt{ENNReal.toReal}\,\operatorname{tr}^+(G)$. For every $j \in \iota$, $\rho_\beta e_j = (Z^{-1}g_j)\,e_j$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:gibbs-density-matrix, def:gibbs-eigenbasis}
     The operator of $\rho_\beta$ is $Z^{-1}G$ (Definition~\ref{def:gibbs-density-matrix}) and $Ge_j = g_je_j$ (Definition~\ref{def:gibbs-eigenbasis}), so $\rho_\beta e_j = Z^{-1}(g_je_j) = (Z^{-1}g_j)\,e_j$ (\texttt{smul\_apply}, \texttt{smul\_smul}, \texttt{Complex.ofReal\_mul}).
 \end{proof}
@@ -222,6 +238,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\{e_j\}_{j \in \iota}$ be a Hilbert basis and $S, T \in \mathcal{B}(\mathbf{H})$ with $Se_j = Te_j$ for every $j$. Then $S = T$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:bounded-operator-notation}
     The span of the basis is dense (\texttt{HilbertBasis.dense\_span}, \texttt{Submodule.dense\_iff\_topologicalClosure\_eq\_top}), and continuous linear maps that agree on a set with dense span are equal (\texttt{ContinuousLinearMap.ext\_on}, with \texttt{Set.forall\_mem\_range} for the agreement on \texttt{Set.range}).
 \end{proof}
@@ -234,6 +251,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Let $\mathbf{H} \ne \{0\}$ be separable, $\hat{H}$ self-adjoint and $\beta > 0$, and assume~(G): $e^{-\beta\hat{H}}$ is a bounded operator $G$ and it is trace class. Let $\alpha$ be the Heisenberg flow of $\hat{H}$~(\ref{def:heisenberg-flow}) and $\rho \in \mathcal{D}(\mathbf{H})$ a density matrix whose C*-state $\omega_\rho$~(\ref{def:expectation-family-gns-state}, \ref{def:density-matrix-state}) is an $(\alpha, \beta)$-KMS state (Definition~\ref{def:kms-state}). Then $\rho = \rho_\beta$, the Gibbs density matrix~(\ref{def:gibbs-density-matrix}).
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{prpstn:gibbs-eigenbasis, lmm:kms-density-diagonalised, lmm:kms-density-normalisation, lmm:gibbs-density-matrix-apply, lmm:clm-ext-hilbert-basis, lmm:density-matrix-ext}
     Fix a Gibbs eigenbasis $\{e_j\}$, $E_j$ by Proposition~\ref{prpstn:gibbs-eigenbasis}; its field \texttt{hamiltonian\_apply} gives $e_j \in \operatorname{Dom}(\hat{H})$ and $\hat{H}e_j = E_je_j$. Lemma~\ref{lmm:kms-density-diagonalised} gives $c$ with $\rho e_j = (c\,g_j)\,e_j$, and $c = Z^{-1}$ by Lemma~\ref{lmm:kms-density-normalisation} with $\sigma = \rho$. So $\rho e_j = (Z^{-1}g_j)\,e_j = \rho_\beta e_j$ for every $j$ (Lemma~\ref{lmm:gibbs-density-matrix-apply}); the operators agree by Lemma~\ref{lmm:clm-ext-hilbert-basis}, and $\rho = \rho_\beta$ by Lemma~\ref{lmm:density-matrix-ext}.
 
@@ -250,6 +268,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     Under the hypotheses of Theorem~\ref{thrm:gibbs-kms-unique} on $\mathbf{H}$, $\hat{H}$, $\beta$ and~(G), there is exactly one density matrix $\rho \in \mathcal{D}(\mathbf{H})$ whose C*-state $\omega_\rho$ is $(\alpha, \beta)$-KMS (\texttt{ExistsUnique}), namely $\rho_\beta$.
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{thrm:gibbs-kms, thrm:gibbs-kms-unique}
     Existence: $\omega_{\rho_\beta} = \omega_\beta$ is $(\alpha, \beta)$-KMS by Theorem~\ref{thrm:gibbs-kms}. Uniqueness: Theorem~\ref{thrm:gibbs-kms-unique}.
 \end{proof}
@@ -266,6 +285,7 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
     \end{enumerate}
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{lmm:density-state-of-state, def:state-density-matrix, thrm:gibbs-kms-unique, lmm:gibbs-state-apply}
     Point~1: let $\rho_\Phi$ be the density matrix of $\Phi$~(\ref{def:state-density-matrix}). Since $\Phi_{\rho_\Phi} = \Phi$ (Lemma~\ref{lmm:density-state-of-state}), the C*-state of $\Phi_{\rho_\Phi}$ is $\omega_\Phi$, which is $(\alpha, \beta)$-KMS, so $\rho_\Phi = \rho_\beta$ by Theorem~\ref{thrm:gibbs-kms-unique}, and $\Phi = \Phi_{\rho_\Phi} = \Phi_{\rho_\beta}$. Point~2: by point~1, $\Phi(A) = \Phi_{\rho_\beta}(A) = \omega_\beta(A)$ (\texttt{toState\_apply}), which is $\operatorname{tr}(GA)/Z$ by Lemma~\ref{lmm:gibbs-state-apply}.
 \end{proof}

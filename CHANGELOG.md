@@ -69,7 +69,9 @@ The first release, 1.0, is in preparation.
   under the same trace-class hypothesis and `β > 0`, a density matrix whose state is KMS at `β`
   for `Ad e^{itĤ}` is the Gibbs density matrix, so exactly one density matrix is KMS. A general
   lemma for any C*-dynamical system, `ω(ba) = e^{−βλ}ω(ab)` when `α_t(b) = e^{iλt}b`, carries
-  the argument. Uniqueness among singular states of `B(H)` is not stated.
+  the argument. Uniqueness among singular states of `B(H)` is not stated. The declarations are
+  proved in Lean, with no `sorry`: the general lemmas in `Hilbert6/AQFT/KMS.lean`, the rest in
+  `Hilbert6/QM/Hall/DensityMatrix/GibbsUniqueness.lean`.
 - Chapter 11 has a section "The Partial Trace" (Hall, Section 19.5): the partial traces of a
   density matrix on a composite system, Hall's Theorem 19.13 in density-matrix form, and his
   basis formulas (19.6) and (19.7). Its declarations are proved in Lean, with no `sorry`, in

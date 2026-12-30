@@ -255,7 +255,18 @@ theorem kmsStrip_exp_mul_regular {β ν : ℝ} {F : ℂ → ℂ}
       DifferentiableOn ℂ (fun z => Complex.exp (-Complex.I * ν * z) * F z)
         (kmsStripInterior β) ∧
       ∃ C : ℝ, ∀ z ∈ kmsStrip β, ‖Complex.exp (-Complex.I * ν * z) * F z‖ ≤ C := by
-  sorry
+  obtain ⟨C, hC⟩ := hFb
+  have he : Differentiable ℂ fun z : ℂ => Complex.exp (-Complex.I * ν * z) := by fun_prop
+  refine ⟨he.continuous.continuousOn.mul hFc, he.differentiableOn.mul hFd,
+    Real.exp (|ν| * β) * max C 0, fun z hz => ?_⟩
+  rw [norm_mul, Complex.norm_exp]
+  have hre : (-Complex.I * ν * z).re = ν * z.im := by simp
+  refine mul_le_mul (Real.exp_le_exp.2 ?_) ((hC z hz).trans (le_max_left _ _)) (norm_nonneg _)
+    (Real.exp_pos _).le
+  rw [hre]
+  have : |ν| * |z.im| ≤ |ν| * β :=
+    mul_le_mul_of_nonneg_left ((abs_of_nonneg hz.1).trans_le hz.2) (abs_nonneg _)
+  exact (le_abs_self _).trans (abs_mul ν z.im ▸ this)
 
 /-- **Affine images of admissible functions.** If `f` is admissible with `‖f‖ ≤ C` on the
 closed strip and `a c : ℂ`, then `z ↦ a (f(z) - c)` is admissible, with
@@ -268,7 +279,11 @@ theorem kmsStrip_const_mul_sub_regular {β C : ℝ} {f : ℂ → ℂ}
     ContinuousOn (fun z => a * (f z - c)) (kmsStrip β) ∧
       DifferentiableOn ℂ (fun z => a * (f z - c)) (kmsStripInterior β) ∧
       ∀ z ∈ kmsStrip β, ‖a * (f z - c)‖ ≤ ‖a‖ * (C + ‖c‖) := by
-  sorry
+  refine ⟨(hfc.sub continuousOn_const).const_smul a, (hfd.sub_const c).const_mul a,
+    fun z hz => ?_⟩
+  rw [norm_mul]
+  exact mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans (by gcongr; exact hfC z hz))
+    (norm_nonneg _)
 
 /-- **Constant boundary values on a strip.** For `β > 0`, if `f` is admissible, `f(t) = c` and
 `f(t + iβ) = d` for every real `t`, then `c = d`.
@@ -279,7 +294,17 @@ theorem eq_of_kmsStrip_constant_edges {β : ℝ} (hβ : 0 < β) {f : ℂ → ℂ
     (hfb : ∃ C : ℝ, ∀ z ∈ kmsStrip β, ‖f z‖ ≤ C) {c d : ℂ}
     (hc : ∀ t : ℝ, f (t : ℂ) = c) (hd : ∀ t : ℝ, f ((t : ℂ) + (β : ℂ) * Complex.I) = d) :
     c = d := by
-  sorry
+  obtain ⟨C, hC⟩ := hfb
+  obtain ⟨h1, h2, h3⟩ := kmsStrip_const_mul_sub_regular hfc hfd hC (starRingEnd ℂ (d - c)) c
+  have hf0 : f 0 = c := by simpa using hc 0
+  have hfβ : f ((β : ℂ) * Complex.I) = d := by simpa using hd 0
+  have key := Hilbert6.eq_of_real_strip_boundary hβ h1 ⟨_, h3⟩ h2
+    (fun t => by simp [hc t]) (fun t => by
+      rw [hd t, mul_comm, Complex.mul_conj]; exact Complex.ofReal_im _)
+    ((β : ℂ) * Complex.I) ⟨by simp [hβ.le], by simp⟩
+  rw [hf0, hfβ, sub_self, mul_zero, mul_comm, Complex.mul_conj, Complex.ofReal_eq_zero,
+    Complex.normSq_eq_zero, sub_eq_zero] at key
+  exact key.symm
 
 /-- **Exponential boundary values on a strip.** For `β > 0` and real `ν`, if `F` is admissible,
 `F(t) = c₁ e^{iνt}` and `F(t + iβ) = c₂ e^{iνt}` for every real `t`, then `c₂ = e^{-βν} c₁`.
@@ -291,7 +316,17 @@ theorem eq_of_kmsStrip_exponential_edges {β ν : ℝ} (hβ : 0 < β) {F : ℂ �
     (h₁ : ∀ t : ℝ, F (t : ℂ) = c₁ * Complex.exp (Complex.I * t * ν))
     (h₂ : ∀ t : ℝ, F ((t : ℂ) + (β : ℂ) * Complex.I) = c₂ * Complex.exp (Complex.I * t * ν)) :
     c₂ = (Real.exp (-β * ν) : ℂ) * c₁ := by
-  sorry
+  obtain ⟨hGc, hGd, hGb⟩ := kmsStrip_exp_mul_regular (ν := ν) hFc hFd hFb
+  have key := eq_of_kmsStrip_constant_edges hβ hGc hGd hGb (c := c₁)
+    (d := c₂ * Complex.exp (β * ν))
+    (fun t => by
+      rw [h₁ t, mul_left_comm, ← Complex.exp_add]
+      ring_nf; rw [Complex.exp_zero, mul_one])
+    (fun t => by
+      rw [h₂ t, mul_left_comm, ← Complex.exp_add]
+      congr 2; ring_nf; rw [Complex.I_sq]; ring)
+  rw [key, Complex.ofReal_exp, mul_comm, mul_assoc, ← Complex.exp_add]
+  push_cast; ring_nf; rw [Complex.exp_zero, mul_one]
 
 /-- **The KMS condition for an eigenoperator.** Let `β > 0` and `ω` be an `(α, β)`-KMS state.
 If `α_t(b) = e^{iνt} b` for every real `t`, then `ω(b a) = e^{-βν} ω(a b)` for every `a`.
@@ -302,7 +337,12 @@ theorem IsKMSState.apply_mul_eq_of_eigenoperator {α : ℝ → (A ≃⋆ₐ[ℂ]
     {ω : State A} (h : IsKMSState α β ω) (hβ : 0 < β) {ν : ℝ} {b : A}
     (hb : ∀ t : ℝ, α t b = Complex.exp (Complex.I * t * ν) • b) (a : A) :
     (ω (b * a) : ℂ) = (Real.exp (-β * ν) : ℂ) * ω (a * b) := by
-  sorry
+  have hs : ∀ (c : ℂ) (x : A), ω (c • x) = c * ω x := fun c x =>
+    map_smul ω.toContinuousLinearMap c x
+  obtain ⟨F, hc, hd, hF, hlo, hup⟩ := h a b
+  exact eq_of_kmsStrip_exponential_edges hβ hc hd hF
+    (fun t => by rw [hlo t, hb t, mul_smul_comm, hs, mul_comm])
+    (fun t => by rw [hup t, hb t, smul_mul_assoc, hs, mul_comm])
 
 end AQFT
 end Hilbert6
