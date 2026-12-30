@@ -1,6 +1,7 @@
 import VersoManual
 import Book.Meta
 import Hilbert6.AQFT.HaagKastler.ExactBisognanoWichmann
+import Hilbert6.AQFT.HaagKastler.WedgeDuality
 import Hilbert6.AQFT.HaagKastlerCurved.Temperature
 
 open Verso.Genre Manual
@@ -20,11 +21,13 @@ file := "Passive-states-and-exact-Bisognano-Wichmann"
 
 This chapter describes how the library proves the theorem of Pusz and Woronowicz on passive states
 and, from it, the exact Bisognano–Wichmann theorem for a vacuum that is passive for the boosts of
-a wedge, in Minkowski spacetime and, up to the temperature, in curved spacetime. It corresponds to
+a wedge, in Minkowski spacetime and, up to the temperature, in curved spacetime, together with its
+consequence, wedge duality. It corresponds to
 [Section 10.12](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:passive-states),
-[Section 10.13](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-passivity)
+[Section 10.13](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-passivity),
+[Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:wedge-duality)
 and
-[Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-curved)
+[Section 10.15](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-curved)
 of the blueprint. It builds on the {ref "tomita-takesaki"}[Tomita–Takesaki chapter], which supplies
 the modular objects, Takesaki's KMS theorem and its converse, Takesaki's
 {ref "tomita-takesaki-uniqueness"}[uniqueness theorem], on the
@@ -72,6 +75,12 @@ Exact Bisognano–Wichmann is false for general Haag–Kastler nets (Yngvason's 
 in the {ref "borchers-wedges-overview"}[previous chapter]), so some hypothesis beyond the axioms is
 needed. Here it is wedge passivity, together with uniqueness of the vacuum.
 
+A geometric modular group has a structural consequence: _wedge duality_, $`R(W_R)' = R(W_L)`, the
+algebra of the right wedge is exactly the commutant of the algebra of the left wedge, and likewise
+for every wedge ({ref "passivity-bw-wedge-duality"}[below]). The library proves it under modular
+covariance, the hypothesis of BW-a, and hence under wedge passivity, through Takesaki's theorem on
+subalgebras invariant under the modular group.
+
 In curved spacetime there are no translations, so neither the uniqueness of the boost-invariant
 vector nor the temperature $`2\pi` comes for free. The library proves the curved theorem in two
 stages ({ref "passivity-bw-curved"}[below]). First, for a Killing flow $`\varphi_t` preserving a
@@ -81,9 +90,10 @@ $`\kappa` the surface gravity, defined through the differential of the flow at a
 under an interface hypothesis that records the outcome of the scaling-limit argument at that
 point.
 
-Every statement of Sections 10.12, 10.13 and 10.14 is proved in Lean, with no `sorry`. The theorem
-of Pusz and Woronowicz is in the namespace `Hilbert6.Modular`, the Minkowski wedge theorem in
-`Hilbert6.AQFT.HaagKastler`, and the curved theorem in `Hilbert6.AQFT.HaagKastlerCurved`.
+Every statement of Sections 10.12 to 10.15 is proved in Lean, with no `sorry`. The theorems of
+Pusz and Woronowicz and of Takesaki on invariant subalgebras are in the namespace
+`Hilbert6.Modular`, the Minkowski wedge theorems in `Hilbert6.AQFT.HaagKastler`, and the curved
+theorem in `Hilbert6.AQFT.HaagKastlerCurved`.
 
 # Design
 %%%
@@ -207,6 +217,60 @@ The corollary `IsCovariantVacuumRep.wedgeModularDefect_eq_refl_of_isWedgePassive
 first conclusion as $`Z(t) = \mathbf{1}` for the defect of BW-a. Conversely, in every covariant
 vacuum representation, KMS at $`2\pi` for the boost flow gives $`\Delta_{W_R}^{it} = U(b(-2\pi t))`
 (`IsCovariantVacuumRep.modularUnitaryGroup_eq_wedgeBoost_of_isKMSState`).
+
+# Wedge duality
+%%%
+tag := "passivity-bw-wedge-duality"
+%%%
+
+Blueprint: [Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:wedge-duality).
+
+Locality gives one inclusion for free: the left wedge $`W_L` is the causal complement of $`W_R`,
+so $`R(W_L) \subseteq R(W_R)'`. Wedge duality is the statement that nothing else commutes with
+$`R(W_R)`:
+
+```lean (name := checkWedgeDuality)
+open Hilbert6 AQFT HaagKastler HaagKastlerNet in
+#check IsCovariantVacuumRep.wedgeDuality
+```
+
+```leanOutput checkWedgeDuality
+Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.wedgeDuality.{u_1, u_2} {H : Type u_1}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {N : HaagKastlerNet}
+  {π : N.quasilocal.carrier →⋆ₐ[ℂ] H →L[ℂ] H} {Ω : H} {U : InhomogeneousLorentzGroup → H ≃ₗᵢ[ℂ] H}
+  (h : N.IsCovariantVacuumRep π Ω U) (hΩ : IsCyclicSeparatingVector (N.regionVonNeumann π rightWedge) Ω)
+  (C : H ≃ₗᵢ⋆[ℂ] H) (hC : ∀ (x : H), C (C x) = x) (hMC : N.IsWedgeModularCovariant π hΩ C hC) :
+  (N.regionVonNeumann π rightWedge).centralizer = N.regionVonNeumann π leftWedge
+```
+
+The hypothesis `hMC` is modular covariance (MC) for the right wedge, the hypothesis of the
+{ref "borchers-wedges-bw-internal"}[BW-a theorem], under which the modular group is geometric up to
+an internal symmetry. The vacuum need not be unique and $`\pi` need not be weakly additive.
+`wedgeDuality_left` gives $`R(W_L)' = R(W_R)`, and `wedgeDuality_smul` the same for every wedge
+$`gW_R` and its opposite $`gW_L`. Under the hypotheses of exact Bisognano–Wichmann the modular group
+is the boost group, which implies (MC), so wedge duality holds for every wedge of a passive vacuum
+with a unique vacuum (`wedgeDuality_of_isWedgePassive`).
+
+The new ingredient is the cyclic case of Takesaki's theorem on invariant subalgebras
+(M. Takesaki, "Conditional expectations in von Neumann algebras", _J. Funct. Anal._ 9 (1972)
+306–321): if $`\mathcal{N} \subseteq \mathcal{M}` are von Neumann algebras, $`\Omega` is cyclic and
+separating for $`\mathcal{M}` and cyclic for $`\mathcal{N}`, and the modular group of
+$`\mathcal{M}` maps $`\mathcal{N}` into itself, then $`\mathcal{N} = \mathcal{M}`
+({apiDocs Hilbert6.Modular.eq_of_modularUnitaryGroup_invariant}[`eq_of_modularUnitaryGroup_invariant`]).
+The proof needs neither conditional expectations nor the KMS condition. The dense subspace
+$`\mathcal{N}\Omega` lies in the domain of $`\Delta_{\mathcal{M}}^{1/2}` and is invariant under
+$`\Delta_{\mathcal{M}}^{it}`, so it is a core for $`\Delta_{\mathcal{M}}^{1/2}`, the lemma behind
+Takesaki's uniqueness theorem. On this core the Tomita operators of $`\mathcal{N}` and
+$`\mathcal{M}` agree and have the same norm, so their closures coincide, and with them the modular
+conjugations. Tomita's theorem then gives $`\mathcal{N}' = J\mathcal{N}J \subseteq J\mathcal{M}J =
+\mathcal{M}'`, so $`\mathcal{N}' = \mathcal{M}'` and $`\mathcal{N} = \mathcal{M}`.
+
+Wedge duality is the case $`\mathcal{M} = R(W_R)'`, $`\mathcal{N} = R(W_L)`. The modular group of
+$`R(W_R)'` is $`\Delta_{W_R}^{-it}`, and under (MC) it acts on $`R(W_L)` by boosts, which preserve
+$`W_L`. The vacuum is cyclic for $`R(W_L)` because a rotation by $`\pi` maps $`W_R` onto $`W_L` and
+fixes $`\Omega`. Some of Yngvason's nets violate wedge duality; by the theorem they violate (MC),
+and hence exact Bisognano–Wichmann. Haag duality for diamonds, $`R(\mathbf{B})' = R(\mathbf{B}')`,
+does not follow and is not formalised.
 
 # Exact Bisognano–Wichmann in curved spacetime
 %%%
@@ -389,7 +453,7 @@ invariant under a nontrivial dilation, hence trivial, and the Hilbert space is a
 tag := "passivity-bw-files"
 %%%
 
-The three sections are formalised in five files. Each entry links to the API documentation of a
+The four sections are formalised in seven files. Each entry links to the API documentation of a
 representative declaration.
 
 * `Hilbert6/Operators/Modular/Passive.lean`: the implemented flow, smooth elements, (P) and the
@@ -400,6 +464,13 @@ representative declaration.
   boost-invariant vectors, the exclusion of the trivial cases, the temperature and exact
   Bisognano–Wichmann,
   {apiDocs Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.exactBisognanoWichmann}[`exactBisognanoWichmann`].
+* `Hilbert6/Operators/Modular/InvariantSubalgebra.lean`: the Tomita operator of a subalgebra, the
+  core argument, modular objects determined by the closure, and Takesaki's theorem in the cyclic
+  case,
+  {apiDocs Hilbert6.Modular.eq_of_modularUnitaryGroup_invariant}[`eq_of_modularUnitaryGroup_invariant`].
+* `Hilbert6/AQFT/HaagKastler/WedgeDuality.lean`: cyclicity for the left wedge, modular covariance
+  of region algebras, and wedge duality,
+  {apiDocs Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.wedgeDuality}[`wedgeDuality`].
 * `Hilbert6/AQFT/HaagKastlerCurved/NetRepresentation.lean`: representations of the curved net,
   their region algebras and the covariance of region algebras under an isometry,
   {apiDocs Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.NetRepresentation.conj_image_regionVonNeumann}[`conj_image_regionVonNeumann`].
@@ -416,7 +487,8 @@ chapter]).
 
 The blueprint sections are
 [Section 10.12](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:passive-states),
-[Section 10.13](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-passivity)
+[Section 10.13](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-passivity),
+[Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:wedge-duality)
 and
-[Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-curved),
+[Section 10.15](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-curved),
 and each entry there links to the Lean declarations that formalise it.

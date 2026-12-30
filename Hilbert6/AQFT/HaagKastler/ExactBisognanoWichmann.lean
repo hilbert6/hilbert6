@@ -251,13 +251,14 @@ local notation "ωΩ" =>
   GNS.vectorState (modularAlgebra (N.regionVonNeumann π rightWedge)) Ω hΩ1
 
 /-- **The boosts as a flow on the wedge algebra.** `V_b(t) = U(b(t))` is a strongly continuous
-one-parameter unitary group with `V_b(t) R(W_R) V_b(t)* = R(W_R)` and `V_b(t)Ω = Ω`; if `π` is
-weakly additive in the von Neumann sense, `R(W_R)` is a von Neumann algebra for which `Ω` is
-cyclic and separating. So `(R(W_R), Ω, V_b)` is in the setting of the passive-states chapter.
+one-parameter unitary group with `V_b(t) R(W_R) V_b(t)* = R(W_R)` and `V_b(t)Ω = Ω`, and `R(W_R)`
+is a von Neumann algebra; if `Ω` is cyclic and separating for `R(W_R)` (which holds when `π` is
+weakly additive in the von Neumann sense, `wedge_isCyclicSeparatingVector`), `(R(W_R), Ω, V_b)` is
+in the setting of the passive-states chapter.
 
 Blueprint: lmm:boost-flow-setting -/
 theorem IsCovariantVacuumRep.boostFlow_setting (h : N.IsCovariantVacuumRep π Ω U)
-    (hwa : N.IsWeaklyAdditiveVonNeumann π) :
+    (hΩ : IsCyclicSeparatingVector (N.regionVonNeumann π rightWedge) Ω) :
     IsOneParameterUnitaryGroup (fun t => U (wedgeBoost t)) ∧
       IsStronglyContinuous (fun t => U (wedgeBoost t)) ∧
       (∀ t : ℝ, (fun a => conj[U (wedgeBoost t)] a) '' N.regionVonNeumann π rightWedge =
@@ -269,8 +270,7 @@ theorem IsCovariantVacuumRep.boostFlow_setting (h : N.IsCovariantVacuumRep π Ω
       rw [wedgeBoost_groupLaw.2 s t, h.map_mul]; rfl⟩,
     h.continuous_apply _ isContinuousOneParameterSubgroup_wedgeBoost,
     h.conj_image_wedgeBoost_rightWedge, fun t => h.invariant _,
-    (N.regionVonNeumann_isVonNeumannSet π rightWedge).2,
-    ((h.wedge_isCyclicSeparatingVector hwa).2 _ ⟨_, (wedgeBoost_smul_wedge 0).1.symm⟩).2⟩
+    (N.regionVonNeumann_isVonNeumannSet π rightWedge).2, hΩ⟩
 
 /-! ### Boost-invariant vectors -/
 

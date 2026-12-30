@@ -334,6 +334,14 @@ def featureCards : Array FeatureCard := #[
     sections := #["§10.12", "§10.13"]
     url := manualChapterUrl "Passive-states-and-exact-Bisognano-Wichmann"
     image := "exact-bisognano-wichmann" },
+  { systems := #[.minkowski]
+    row := .headline
+    title := "Wedge duality"
+    desc := "The algebra of a wedge is the commutant of the algebra of the opposite wedge: R(W_R)′ = R(W_L)."
+    sections := #["§10.14"]
+    url := manualChapterUrl "Passive-states-and-exact-Bisognano-Wichmann" ++
+      "#passivity-bw-wedge-duality"
+    image := "wedge-duality" },
   { systems := #[.curved]
     row := .headline
     title := "The axioms in curved spacetime"
@@ -345,7 +353,7 @@ def featureCards : Array FeatureCard := #[
     row := .headline
     title := "Exact Bisognano–Wichmann in curved spacetime"
     desc := "A passive vacuum is thermal for a Killing flow, at the temperature 2π/κ set by the surface gravity."
-    sections := #["§10.14"]
+    sections := #["§10.15"]
     url := manualChapterUrl "Passive-states-and-exact-Bisognano-Wichmann" ++ "#passivity-bw-curved"
     image := "curved-bisognano-wichmann" },
   { systems := #[.quantum]
