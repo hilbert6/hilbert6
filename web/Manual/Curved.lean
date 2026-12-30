@@ -2,6 +2,7 @@ import VersoManual
 import Book.Meta
 import Hilbert6.AQFT.HaagKastlerCurved.Spacetime
 import Hilbert6.AQFT.HaagKastlerCurved.Net
+import Hilbert6.AQFT.HaagKastlerCurved.ObservableBridge
 import Hilbert6.AQFT.HaagKastlerCurved.Concrete
 import Hilbert6.AQFT.HaagKastlerCurved.IdentityComponent
 import Hilbert6.AQFT.HaagKastlerCurved.EinsteinCausality
@@ -63,12 +64,13 @@ geometric spacetime to it by `toAbstractIdentityComponent`. Six declarations car
   $`i_{(\mathbf{B}_1\mathbf{B}_2)} : \mathfrak{U}(\mathbf{B}_1) \to \mathfrak{U}(\mathbf{B}_2)`;
 * `LocalCommutativity`, Axiom 3: the algebras of completely spacelike basis sets commute in the
   algebra of every basis set containing both;
-* `LocalAlgebra`, Axiom 4: every self-adjoint operator in a representation of a local algebra is
-  a local observable;
+* `ObservableCorrespondence`, Axiom 4: every physical observable is measured in a basis set and
+  answered by a self-adjoint element of its local algebra;
 * `IsometricCovariance`, Axiom 5: the isometries $`\varphi` connected to the identity act by
   \*-isomorphisms $`\alpha_\varphi : \mathfrak{U}(\mathbf{B}) \to \mathfrak{U}(\varphi(\mathbf{B}))`
   that respect isotony;
-* `HaagKastlerNet`, which bundles the five.
+* `HaagKastlerNet`, which bundles Axioms 1, 2, 3 and 5. As in Minkowski spacetime, Axiom 4 relates
+  the formalism to the world and is not a field.
 
 General covariance is not a sixth axiom. A _net theory_ (`NetTheory`) assigns a net to every
 geometric Lorentzian spacetime, and it is _generally covariant_ (`IsGenerallyCovariant`) when the
@@ -191,11 +193,15 @@ through $`\mathfrak{U}(\mathbf{B}_2)` for every net; Axiom 3 uses the same famil
 assumes the factorisation separately (blueprint [def:isotony-in-curved-spacetime][bp-iso], design
 note).
 
-Without a quasilocal algebra, Axiom 4 is read locally: in every representation $`\pi` of a
-local algebra $`\mathfrak{U}(\mathbf{B})`, every self-adjoint operator in the range of $`\pi` is
-$`\pi(a)` for a self-adjoint $`a \in \mathfrak{U}(\mathbf{B})`. Read this way it holds for every
-net (`localAlgebra_of`), since a self-adjoint $`\pi(b)` is also $`\pi\big((b + b^*)/2\big)`. It
-is a field of `HaagKastlerNet`, unlike the Minkowski Axiom 4.
+Axiom 4, that all observables are local observables, is a bridge principle, as in Minkowski
+spacetime: it joins the physical observables, an uninterpreted type, to the formalism. Without a
+quasilocal algebra there is no single algebra to land in, so `ObservableCorrespondence` assigns
+each observable the basis set $`\mathbf{B}` in which it is measured and a self-adjoint element of
+$`\mathfrak{U}(\mathbf{B})` that answers it; isotony carries it to every larger basis set. No
+theorem about nets uses it, and `HaagKastlerNet` has no field for it. The axiom read inside the
+formalism alone, that in every representation $`\pi` of a local algebra every self-adjoint
+operator in the range of $`\pi` is a local observable, holds for every net (`localAlgebra_of`),
+since a self-adjoint $`\pi(b)` is also $`\pi\big((b + b^*)/2\big)`.
 
 ## Isometric covariance and stabilisers
 
@@ -243,8 +249,8 @@ choices here (blueprint [def:net-equivalence-in-curved-spacetime][bp-neq] and
   dilations of Minkowski space preserve diamonds but are not isometries, and would demand scale
   covariance, which a massive theory does not have.
 
-General covariance is a postulate, not a consequence of Axioms 1 to 5, which constrain one net on
-one spacetime. Unlike Axiom 5, it is not restricted to diffeomorphisms connected to the identity:
+General covariance is a postulate, not a consequence of the axioms of a net, which constrain one
+net on one spacetime. Unlike Axiom 5, it is not restricted to diffeomorphisms connected to the identity:
 it compares two nets, and makes no group act on one. Nor is it the locally covariant
 framework of Brunetti, Fredenhagen and Verch
 ([Commun. Math. Phys. 237 (2003) 31–68](https://doi.org/10.1007/s00220-003-0815-7); compared in
@@ -312,6 +318,10 @@ Axiom 3:
 Axiom 4 and the local observables it refers to:
 
 {docstring Hilbert6.AQFT.HaagKastlerCurved.IsLocalObservable}
+
+{docstring Hilbert6.AQFT.HaagKastlerCurved.ObservableCorrespondence}
+
+The local reading of Axiom 4, which holds for every net (`localAlgebra_of`):
 
 {docstring Hilbert6.AQFT.HaagKastlerCurved.LocalAlgebra}
 
@@ -611,8 +621,10 @@ The axioms:
   {apiDocs Hilbert6.AQFT.HaagKastlerCurved.LorentzianSpacetime}[`LorentzianSpacetime`].
 * `LocalAlgebras.lean`, `Isotony.lean`, `LocalCommutativity.lean`: Axioms 1 to 3,
   {apiDocs Hilbert6.AQFT.HaagKastlerCurved.LocalNet}[`LocalNet`].
-* `LocalAlgebra.lean`: local observables and Axiom 4, which holds for every net,
-  {apiDocs Hilbert6.AQFT.HaagKastlerCurved.localAlgebra_of}[`localAlgebra_of`].
+* `LocalAlgebra.lean`: local observables and the local reading of Axiom 4, which holds for every
+  net, {apiDocs Hilbert6.AQFT.HaagKastlerCurved.localAlgebra_of}[`localAlgebra_of`].
+* `ObservableBridge.lean`: Axiom 4,
+  {apiDocs Hilbert6.AQFT.HaagKastlerCurved.ObservableCorrespondence}[`ObservableCorrespondence`].
 * `IsometricCovariance.lean`: Axiom 5,
   {apiDocs Hilbert6.AQFT.HaagKastlerCurved.IsometricCovariance}[`IsometricCovariance`].
 * `Net.lean`: the bundled net, the maps `commIsotony` and `covEquiv`, and the trivial net,

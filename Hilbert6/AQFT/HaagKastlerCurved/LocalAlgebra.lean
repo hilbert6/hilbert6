@@ -7,29 +7,27 @@ import Hilbert6.AQFT.HaagKastlerCurved.LocalAlgebras
 import Hilbert6.GNS.Construction
 
 /-!
-# Axiom 4 (Local Algebra) and local observables, curved spacetime
+# Local observables in curved spacetime
 
 This file formalises the blueprint declarations
-`def:local-observable` and
-`def:local-completeness-in-curved-spacetime` (Axiom 4 of the
-Haag-Kastler axioms on a Lorentzian spacetime, Chapter 10
-(`sections/sec10/haag-kastler-axioms-in-curved-spacetime`) of the
-AQFT-in-Lean blueprint):
+`def:local-observable` and `lmm:local-completeness-local-reading` (Chapter 10,
+`sections/sec10/haag-kastler-axioms-in-curved-spacetime`, of the AQFT-in-Lean blueprint):
 
 > **Local Observable.** The image `π_ω(a)` of a self-adjoint member
 > `a` of a local algebra `𝔘(𝐁)` under the GNS `*`-homomorphism
 > `π_ω` of a state `ω` on `𝔘(𝐁)` is self-adjoint and corresponds to
 > an observable, called a *local observable*.
->
-> **Axiom 4 (Local Algebra).** All "observables" are local
-> observables.
+
+Axiom 4, that all "observables" are local observables, is a statement about physical observables
+and is the structure `ObservableCorrespondence`
+(`Hilbert6.AQFT.HaagKastlerCurved.ObservableBridge`).
 
 ## Main definitions
 
 * `Hilbert6.AQFT.HaagKastlerCurved.IsLocalObservable`
   (`def:local-observable`).
-* `Hilbert6.AQFT.HaagKastlerCurved.LocalAlgebra` (Axiom 4,
-  `def:local-completeness-in-curved-spacetime`).
+* `Hilbert6.AQFT.HaagKastlerCurved.LocalAlgebra`: the local reading of Axiom 4, which holds for
+  every net (`localAlgebra_of`, `lmm:local-completeness-local-reading`).
 
 ## Supporting lemmas
 
@@ -41,20 +39,15 @@ AQFT-in-Lean blueprint):
 
 ## Modelling notes
 
-* On a generic Lorentzian spacetime there is **no** quasilocal
-  algebra (see Axiom 3), so — unlike the Minkowski Axiom 4
-  (`ObservableCorrespondence`, whose `measure` lands in the one
-  ambient quasilocal algebra `𝔘`) — "all observables are local
-  observables" cannot be phrased through a single ambient algebra.
+* On a generic Lorentzian spacetime there is no quasilocal algebra (see Axiom 3), so the curved
+  Axiom 4 (`ObservableCorrespondence`) assigns each physical observable a basis set and lands its
+  answer in the local algebra of that basis set, not in one ambient algebra.
 
-* We therefore relativise the statement to the *local* GNS
-  representations that the framework actually provides: Axiom 4
-  asserts that in **every** GNS representation `π` of **every** local
-  algebra `𝔘(B)`, every self-adjoint operator lying in the range of
-  `π` is a local observable. This is the faithful curved reading of
-  "all observables are local observables", and (like the Minkowski
-  axioms for the trivial net) it is satisfiable — see
-  `localAlgebra_of` below, which proves it holds for *every* net.
+* `LocalAlgebra` relativises "all observables are local observables" to the operators that the
+  local representations provide: in every representation `π` of every local algebra `𝔘(B)`,
+  every self-adjoint operator in the range of `π` is a local observable. Read this way the
+  statement holds for every net (`localAlgebra_of`), so it is a theorem about nets, not an axiom,
+  and `HaagKastlerNet` has no field for it.
 -/
 
 namespace Hilbert6
@@ -113,14 +106,14 @@ theorem exists_isLocalObservable {U : LocalNet.{u, v} M} {B : Set M.Carrier}
     IsLocalObservable.isSelfAdjoint ⟨a, ha, rfl⟩⟩
 
 /--
-Axiom 4 in curved spacetime (local completeness): each observable of a local representation is
-a local observable.
+The local reading of Axiom 4: each self-adjoint operator of a local representation is a local
+observable.
 
-The blueprint's axiom says that all observables are local observables. Curved spacetime has no
-quasilocal algebra, so there is no single algebra in which "all observables" live; the axiom is
-read locally instead. For every basis set B, every *-representation π of 𝔘(B) on a Hilbert space
-H, and every self-adjoint operator T in the range of π, T is a local observable: T = π(a) for a
-self-adjoint a ∈ 𝔘(B).
+The blueprint's axiom says that all observables are local observables; it is the structure
+`ObservableCorrespondence`. Curved spacetime has no quasilocal algebra, so there is no single
+algebra in which "all observables" live. This predicate reads the axiom locally instead. For
+every basis set B, every *-representation π of 𝔘(B) on a Hilbert space H, and every self-adjoint
+operator T in the range of π, T is a local observable: T = π(a) for a self-adjoint a ∈ 𝔘(B).
 
 Read this way the axiom holds for every local net (`localAlgebra_of`): if T = π(b) is
 self-adjoint, then T is also the image of the self-adjoint part (b + b*)/2 of b.
@@ -129,7 +122,7 @@ Implementation note: the Hilbert spaces H range over `Type v`, the universe of t
 algebras, which is where `gns_construction` puts the GNS spaces of their states (as in the
 Minkowski net). π is any unital *-homomorphism 𝔘(B) → B(H).
 
-Blueprint: def:local-completeness-in-curved-spacetime
+Blueprint: lmm:local-completeness-local-reading
 -/
 def LocalAlgebra (U : LocalNet.{u, v} M) : Prop :=
   ∀ ⦃B : Set M.Carrier⦄, M.IsBasisSet B →
@@ -137,11 +130,11 @@ def LocalAlgebra (U : LocalNet.{u, v} M) : Prop :=
       (π : U.algebra B →⋆ₐ[ℂ] (H →L[ℂ] H)) (T : H →L[ℂ] H),
         IsSelfAdjoint T → T ∈ Set.range π → IsLocalObservable π T
 
-/-- **Axiom 4 holds for every local net.** Given a self-adjoint
-operator `T = π b` in the range of a GNS representation, replacing `b`
-by its self-adjoint part `2⁻¹ • (b + star b)` (which `π` still sends
-to `T`) exhibits `T` as a local observable. In particular the axiom is
-satisfiable. -/
+/-- **The local reading of Axiom 4 holds for every local net.** Given a self-adjoint operator
+`T = π b` in the range of a representation, replacing `b` by its self-adjoint part
+`2⁻¹ • (b + star b)` (which `π` still sends to `T`) exhibits `T` as a local observable.
+
+Blueprint: lmm:local-completeness-local-reading -/
 theorem localAlgebra_of (U : LocalNet M) : LocalAlgebra U := by
   intro B _ H _ _ _ π T hT hmem
   obtain ⟨b, rfl⟩ := hmem

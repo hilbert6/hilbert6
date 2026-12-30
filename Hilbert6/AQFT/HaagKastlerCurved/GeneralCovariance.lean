@@ -191,9 +191,10 @@ nets 𝔘_(ψ\*L) and 𝔘_L are equivalent (`NetEquivalence`) for every such L 
 bijection from the points of ψ\*L to those of L (`pullbackCarrierEquiv`). That ψ carries the
 diamonds of ψ\*L to those of L is `toAbstractIdentityComponent_pullback_isBasisSet`.
 
-This is a postulate, not a consequence of Axioms 1 to 5, which each constrain a single net over a
-single spacetime. It encodes Leibniz equivalence, the resolution of the hole argument: the choice
-of representative within a diffeomorphism class is gauge and can have no observable consequences.
+This is a postulate, not a consequence of the axioms of a net, which each constrain a single net
+over a single spacetime. It encodes Leibniz equivalence, the resolution of the hole argument: the
+choice of representative within a diffeomorphism class is gauge and can have no observable
+consequences.
 It is a property of the theory L ↦ 𝔘_L, not an extra field of `HaagKastlerNet`, and it says
 nothing about backgrounds that are not related by a diffeomorphism. Unlike Axiom 5, it is not
 restricted to diffeomorphisms connected to the identity, since it compares two nets rather than

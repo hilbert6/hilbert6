@@ -8,6 +8,13 @@ file is where its history lives.
 
 The first release, 1.0, is in preparation.
 
+- Axiom 4 in curved spacetime is the structure `HaagKastlerCurved.ObservableCorrespondence`
+  (`Hilbert6/AQFT/HaagKastlerCurved/ObservableBridge.lean`), as in Minkowski spacetime: every
+  physical observable is measured in a basis set and answered by a self-adjoint element of its local
+  algebra. `HaagKastlerCurved.HaagKastlerNet` bundles Axioms 1, 2, 3 and 5 and has no field
+  `localAlgebra`; the local reading of the axiom, which holds for every net, is the predicate
+  `LocalAlgebra` with the theorem `localAlgebra_of` (blueprint
+  `lmm:local-completeness-local-reading`).
 - The project builds against Lean and Mathlib `v4.37.1` (doc-gen4 `v4.37.1`); the website builds
   with Verso and verso-web-components `v4.37.0` on the same toolchain. Proofs follow Mathlib API
   changes:

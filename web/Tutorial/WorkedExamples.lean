@@ -221,9 +221,10 @@ Hilbert6.AQFT.HaagKastlerCurved.trivialHaagKastlerNet.{u} (M : AQFT.HaagKastlerC
 It takes as argument an interface, `HaagKastlerCurved.LorentzianSpacetime`, recording only what
 the axioms use: points, diamonds, complete spacelike separation, and a group, standing for the
 isometries connected to the identity, acting on the points. The net again assigns `ℂ` to every
-region, and its proofs repeat those above. Two fields differ: `localAlgebra` (the curved Axiom 4,
-which holds for every net by `HaagKastlerCurved.localAlgebra_of`) and `isometricCovariance`. A
-one-point spacetime, `HaagKastlerCurved.trivialSpacetime`, gives the curved axioms a model.
+region, and its proofs repeat those above. One field differs: `isometricCovariance`, in place of
+Lorentz covariance. As in Minkowski spacetime, Axiom 4 is not a field: it is the structure
+`HaagKastlerCurved.ObservableCorrespondence`, and its local reading holds for every net
+(`HaagKastlerCurved.localAlgebra_of`). A one-point spacetime, `HaagKastlerCurved.trivialSpacetime`, gives the curved axioms a model.
 
 :::::exercise
 Show that every local algebra of the trivial net is commutative. As in the worked proof, name the
