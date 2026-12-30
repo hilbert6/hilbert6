@@ -498,6 +498,29 @@ def card_gibbs() -> list[str]:
     return body
 
 
+def card_wedge_duality() -> list[str]:
+    """The right wedge (warm) and the left wedge (cool), each the commutant of the other, with
+    their boost orbits, which the modular group of either wedge preserves."""
+    cx, cy = 120, 70
+    reach = 66
+    right = [(cx, cy), (cx + reach, cy - reach), (cx + 120, cy - reach),
+             (cx + 120, cy + reach), (cx + reach, cy + reach)]
+    left = [(2 * cx - x, y) for x, y in right]
+    body = [path(poly([(cx - reach, cy + reach), (cx + reach, cy - reach)]), w=1.3),
+            path(poly([(cx - reach, cy - reach), (cx + reach, cy + reach)]), w=1.3)]
+    warm = [path(poly(right, closed=True), w=0, op=0, fill=0.12)]
+    cool = [path(poly(left, closed=True), w=0, op=0, fill=0.12)]
+    for k, a in enumerate((30.0, 60.0, 90.0)):
+        warm.append(path(poly(hyperbola_space(cx, cy, a * a, 1, reach, 48)), w=1.4,
+                         op=1.0 - 0.25 * k))
+        cool.append(path(poly(hyperbola_space(cx, cy, a * a, -1, reach, 48)), w=1.4,
+                         op=1.0 - 0.25 * k))
+    body.append(g("a1", warm))
+    body.append(g("a2", cool))
+    body.append(dot(cx, cy, 3))
+    return body
+
+
 CARD_DRAWINGS = {
     "gns": (card_gns, "A vector and its cyclic orbit"),
     "spectral-bounded": (card_bounded, "A bounded spectrum with spectral projections"),
@@ -512,6 +535,8 @@ CARD_DRAWINGS = {
     "bisognano-wichmann": (card_bw, "A wedge with its boost orbits"),
     "exact-bisognano-wichmann": (card_bw_exact,
                                  "A wedge with boost orbits and a rotation by 2π"),
+    "wedge-duality": (card_wedge_duality,
+                      "The right and left wedges, each the commutant of the other"),
     "curved-bisognano-wichmann": (card_bw_curved,
                                   "A Killing horizon with its bifurcation point and Killing orbits"),
     "density-matrix": (card_density, "Pure states on the Bloch sphere and a mixed state inside"),

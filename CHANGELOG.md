@@ -47,6 +47,10 @@ The first release, 1.0, is in preparation.
   covariance, hence under wedge passivity with a unique vacuum. The declarations are proved in
   Lean, with no `sorry`, in `Hilbert6/Operators/Modular/InvariantSubalgebra.lean` and
   `Hilbert6/AQFT/HaagKastler/WedgeDuality.lean`.
+  The reference manual's chapter on passive states has a section on wedge duality, and the
+  landing page's Minkowski tab has a card for it. The blueprint numbers it Section 10.14, so the
+  curved Bisognano–Wichmann section is Section 10.15, and the manual and the landing page cite it
+  so.
 - The blueprint has a Section 10.14, "Exact Bisognano–Wichmann in Curved Spacetime", stating stage 1
   of curved-spacetime Route P: representations of the curved net and their region algebras,
   covariance for a Killing flow, algebras that are not finite, and exact Bisognano–Wichmann up to
