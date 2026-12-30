@@ -28,6 +28,7 @@ import Hilbert6.AQFT.HaagKastler.ReehSchlieder.Translations
 import Hilbert6.AQFT.HaagKastler.RegionAlgebra
 import Hilbert6.AQFT.HaagKastler.StrongDensity
 import Hilbert6.AQFT.HaagKastler.VacuumState
+import Hilbert6.AQFT.HaagKastler.WedgeDuality
 import Hilbert6.AQFT.HaagKastler.Wedges
 import Hilbert6.AQFT.HaagKastlerCurved.Concrete
 import Hilbert6.AQFT.HaagKastlerCurved.CovariantState
@@ -88,6 +89,7 @@ import Hilbert6.Operators.DensityTheorem
 import Hilbert6.Operators.LpDiagonal
 import Hilbert6.Operators.Modular.Antiunitary
 import Hilbert6.Operators.Modular.Intertwining
+import Hilbert6.Operators.Modular.InvariantSubalgebra
 import Hilbert6.Operators.Modular.Modular
 import Hilbert6.Operators.Modular.Passive
 import Hilbert6.Operators.Modular.Takesaki
