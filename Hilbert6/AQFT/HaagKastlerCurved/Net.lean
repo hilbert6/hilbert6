@@ -14,7 +14,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.IsometricCovariance
 
 This file bundles the data of Axiom 1
 (`def:local-algebras-in-curved-spacetime`) together with the
-propositional content of Axioms 2-5 into a single structure
+propositional content of Axioms 2, 3 and 5 into a single structure
 `HaagKastlerNet`, formalising the blueprint declaration
 `def:haag-kastler-net-in-curved-spacetime` (Chapter 10,
 `sections/sec10/haag-kastler-axioms-in-curved-spacetime`, of the
@@ -24,8 +24,9 @@ AQFT-in-Lean blueprint).
 
 * `Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet`: a structure
   consisting of a `LocalNet M` (Axiom 1 data) plus proofs of
-  `Isotony`, `LocalCommutativity`, `LocalAlgebra`, and
-  `IsometricCovariance`.
+  `Isotony`, `LocalCommutativity` and `IsometricCovariance`. Axiom 4, that every physical
+  observable is a local observable, is the separate structure `ObservableCorrespondence`
+  (`Hilbert6.AQFT.HaagKastlerCurved.ObservableBridge`).
 
 ## Supporting lemmas
 
@@ -56,15 +57,21 @@ open scoped Pointwise
 universe u v
 
 /--
-A Haag–Kastler net on a curved spacetime M: a net of local algebras satisfying Axioms 1 to 5.
+A Haag–Kastler net on a curved spacetime M: a net of local algebras satisfying Axioms 1, 2, 3
+and 5.
 
 The structure bundles the local algebras B ↦ 𝔘(B) of Axiom 1, the isotony family of Axiom 2, and
-proofs of local commutativity (Axiom 3), local completeness (Axiom 4) and isometric covariance
-(Axiom 5). Theorems about a theory on M take a `HaagKastlerNet M` as hypothesis and use each axiom
-as a field. Unlike the Minkowski net, there is no quasilocal algebra: results are stated in the
-algebra 𝔘(B) of a basis set B containing the regions involved, or in a representation of it.
-Axiom 4, read locally, is a field here and holds for every net (`localAlgebra_of`).
-`nonempty_haagKastlerNet` shows that the axioms are consistent over every spacetime.
+proofs of local commutativity (Axiom 3) and isometric covariance (Axiom 5). Theorems about a theory
+on M take a `HaagKastlerNet M` as hypothesis and use each axiom as a field. Unlike the Minkowski
+net, there is no quasilocal algebra: results are stated in the algebra 𝔘(B) of a basis set B
+containing the regions involved, or in a representation of it.
+
+Axiom 4, that every physical observable is a local observable, relates the formalism to the world
+rather than constraining the net; as in Minkowski spacetime it is the separate structure
+`ObservableCorrespondence`. Its local reading, that every self-adjoint operator in the range of a
+representation of a local algebra is a local observable, holds for every net (`localAlgebra_of`),
+so it is a theorem, not a field. `nonempty_haagKastlerNet` shows that the axioms are consistent
+over every spacetime.
 
 Implementation note: `HaagKastlerNet.{u, v} M` has its spacetime M in universe u and its local
 algebras in universe v, independent of u.
@@ -84,9 +91,6 @@ structure HaagKastlerNet (M : LorentzianSpacetime.{u}) where
   set B ⊇ B₁ ∪ B₂, the images of 𝔘(B₁) and 𝔘(B₂) in 𝔘(B) under the embeddings of `isotony`
   commute. -/
   localCommutativity : LocalCommutativity U isotony
-  /-- Local completeness (Axiom 4): in every representation of a local algebra 𝔘(B), every
-  self-adjoint operator in its range is a local observable. -/
-  localAlgebra : LocalAlgebra U
   /-- Isometric covariance (Axiom 5): the isometries connected to the identity act on the net,
   compatibly with `isotony`. -/
   isometricCovariance : IsometricCovariance U isotony
@@ -283,14 +287,14 @@ variable {B : Set M.Carrier} {H : Type v}
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   (π : N.algebra B →⋆ₐ[ℂ] (H →L[ℂ] H))
 
-/-- **Net-level Axiom 4 (Local Algebra).** In every GNS representation `π`
-of a local algebra `𝔘(B)` of the net (over an Alexandrov-basis set `B`),
-every self-adjoint operator in the range of `π` is a local observable.
-This applies the net's `localAlgebra` field. -/
+/-- **Self-adjoint operators of a local representation are local observables.** In every
+representation `π` of a local algebra `𝔘(B)` of the net (over a basis set `B`), every self-adjoint
+operator in the range of `π` is a local observable. This is `localAlgebra_of`, which holds for
+every local net. -/
 theorem isLocalObservable_of_isSelfAdjoint (hB : M.IsBasisSet B)
     (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (hmem : T ∈ Set.range π) :
     IsLocalObservable π T :=
-  N.localAlgebra hB π T hT hmem
+  localAlgebra_of N.U hB π T hT hmem
 
 /-- The identity operator is a local observable of the net. -/
 theorem isLocalObservable_one : IsLocalObservable π (1 : H →L[ℂ] H) :=
@@ -350,7 +354,7 @@ def trivialSpacetime : LorentzianSpacetime where
 /-- The trivial local net over any spacetime M: the algebra ℂ for every region.
 
 The normalisation 𝔘(∅) = ℂ·1 is the identity of ℂ. Together with the identity maps for isotony
-and covariance it satisfies all five axioms (`trivialHaagKastlerNet`).
+and covariance it satisfies the axioms of a net, Axioms 1, 2, 3 and 5 (`trivialHaagKastlerNet`).
 
 Implementation note: its algebras live in universe 0, because `ℂ : Type`.
 
@@ -386,10 +390,6 @@ theorem trivialLocalNet_localCommutativity (M : LorentzianSpacetime) :
       = (StarAlgHom.id ℂ ℂ b) * (StarAlgHom.id ℂ ℂ a)
   exact mul_comm _ _
 
-theorem trivialLocalNet_localAlgebra (M : LorentzianSpacetime) :
-    LocalAlgebra (trivialLocalNet M) :=
-  localAlgebra_of (trivialLocalNet M)
-
 theorem trivialLocalNet_isometricCovariance (M : LorentzianSpacetime) :
     IsometricCovariance (trivialLocalNet M) (trivialLocalNetIsotony M) := by
   refine ⟨fun _ _ => StarAlgEquiv.refl ℂ ℂ, ?_, ?_, ?_⟩
@@ -401,8 +401,8 @@ theorem trivialLocalNet_isometricCovariance (M : LorentzianSpacetime) :
 throughout.
 
 Each axiom holds for a simple reason. Isotony holds because the identity is functorial; local
-commutativity because ℂ is commutative; local completeness because it holds for every net
-(`localAlgebra_of`); and isometric covariance because every α_φ is the identity of ℂ, so its
+commutativity because ℂ is commutative; and isometric covariance because every α_φ is the
+identity of ℂ, so its
 three conditions hold by definition.
 
 Implementation note: its algebras live in universe 0, because `ℂ : Type`.
@@ -413,7 +413,6 @@ noncomputable def trivialHaagKastlerNet (M : LorentzianSpacetime.{u}) :
   U := trivialLocalNet M
   isotony := trivialLocalNetIsotony M
   localCommutativity := trivialLocalNet_localCommutativity M
-  localAlgebra := trivialLocalNet_localAlgebra M
   isometricCovariance := trivialLocalNet_isometricCovariance M
 
 /-- The curved-spacetime Haag–Kastler axioms are consistent: every spacetime carries a net.

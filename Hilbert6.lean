@@ -45,6 +45,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.LocalCommutativity
 import Hilbert6.AQFT.HaagKastlerCurved.LocalVonNeumann
 import Hilbert6.AQFT.HaagKastlerCurved.Net
 import Hilbert6.AQFT.HaagKastlerCurved.NetRepresentation
+import Hilbert6.AQFT.HaagKastlerCurved.ObservableBridge
 import Hilbert6.AQFT.HaagKastlerCurved.Purity
 import Hilbert6.AQFT.HaagKastlerCurved.Spacetime
 import Hilbert6.AQFT.HaagKastlerCurved.StabilizerAction
