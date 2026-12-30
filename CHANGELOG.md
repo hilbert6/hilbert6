@@ -44,7 +44,9 @@ The first release, 1.0, is in preparation.
 - Chapter 10 has a section "Wedge Duality": Takesaki's theorem on invariant subalgebras in the
   cyclic case (a von Neumann subalgebra invariant under the modular group, with `Ω` cyclic for
   it, is the whole algebra), and wedge duality `R(W_R)′ = R(W_L)` for every wedge under modular
-  covariance, hence under wedge passivity with a unique vacuum.
+  covariance, hence under wedge passivity with a unique vacuum. The declarations are proved in
+  Lean, with no `sorry`, in `Hilbert6/Operators/Modular/InvariantSubalgebra.lean` and
+  `Hilbert6/AQFT/HaagKastler/WedgeDuality.lean`.
 - The blueprint has a Section 10.14, "Exact Bisognano–Wichmann in Curved Spacetime", stating stage 1
   of curved-spacetime Route P: representations of the curved net and their region algebras,
   covariance for a Killing flow, algebras that are not finite, and exact Bisognano–Wichmann up to

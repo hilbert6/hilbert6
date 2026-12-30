@@ -90,7 +90,12 @@ theorem IsCovariantVacuumRep.image_vacuum_regionVonNeumann_smul
         U g '' ((fun T => T Ω) '' N.regionVonNeumann π O) ∧
       (Dense ((fun T => T Ω) '' N.regionVonNeumann π O) →
         Dense ((fun T => T Ω) '' N.regionVonNeumann π (g • O))) := by
-  sorry
+  have himg : (fun T => T Ω) '' N.regionVonNeumann π (g • O) =
+      U g '' ((fun T => T Ω) '' N.regionVonNeumann π O) := by
+    rw [← h.conj_image_regionVonNeumann g O, Set.image_image, Set.image_image]
+    refine Set.image_congr fun a _ => ?_
+    simp [(U g).symm_apply_eq.2 (h.invariant g).symm]
+  exact ⟨himg, fun hd => himg ▸ (U g).surjective.denseRange.dense_image (U g).continuous hd⟩
 
 /-- In a covariant vacuum representation, if `R(W_R)Ω` is dense, then `R(W_L)Ω` is dense.
 
@@ -99,7 +104,8 @@ theorem IsCovariantVacuumRep.dense_leftWedge_of_dense_rightWedge
     (h : N.IsCovariantVacuumRep π Ω U)
     (hR : Dense ((fun T => T Ω) '' N.regionVonNeumann π rightWedge)) :
     Dense ((fun T => T Ω) '' N.regionVonNeumann π leftWedge) := by
-  sorry
+  obtain ⟨r, hr⟩ := leftWedge_isWedge.2.1
+  exact hr ▸ (h.image_vacuum_regionVonNeumann_smul r rightWedge).2 hR
 
 /-! ### Unitaries moving the local algebras -/
 
@@ -115,7 +121,9 @@ theorem conj_image_regionGeneratingSet_smul_of_conj_image_localVonNeumann
         N.localVonNeumann π (isAlexandrovBasisSet_smul g hB))
     (O : Set StandardMinkowskiSpacetime.Carrier) :
     (fun a => conj[X] a) '' N.regionGeneratingSet π O = N.regionGeneratingSet π (g • O) := by
-  sorry
+  rw [← N.regionGeneratingSet_smul π g O, regionGeneratingSet]
+  simp only [Set.image_iUnion]
+  exact Set.iUnion_congr fun B => Set.iUnion_congr fun hB => Set.iUnion_congr fun _ => hX B hB
 
 /-- A unitary `X` with `X R(B) X⁻¹ = R(g B)` for every diamond `B` moves the region algebras:
 `X R(O) X⁻¹ = R(g O)` for every `O ⊆ ℝ⁴`.
@@ -129,7 +137,11 @@ theorem conj_image_regionVonNeumann_smul_of_conj_image_localVonNeumann
         N.localVonNeumann π (isAlexandrovBasisSet_smul g hB))
     (O : Set StandardMinkowskiSpacetime.Carrier) :
     (fun a => conj[X] a) '' N.regionVonNeumann π O = N.regionVonNeumann π (g • O) := by
-  sorry
+  have hfun : (fun a => conj[X] a) = Hilbert6.lieConj X := by
+    funext a; ext x; simp
+  rw [regionVonNeumann, regionVonNeumann,
+    ← conj_image_regionGeneratingSet_smul_of_conj_image_localVonNeumann π g X hX O, hfun,
+    (Hilbert6.lieConj X).image_centralizer_centralizer]
 
 /-! ### Invariance of the left wedge under the modular group -/
 
@@ -148,7 +160,12 @@ theorem IsWedgeModularCovariant.modularUnitaryGroup_conj_image_regionVonNeumann
         N.regionVonNeumann π (wedgeBoost (-(2 * Real.pi * t)) • O)) ∧
       ∀ t : ℝ, (fun x => Δ[t] ∘L x ∘L Δ[-t]) '' N.regionVonNeumann π leftWedge =
         N.regionVonNeumann π leftWedge := by
-  sorry
+  have hO : ∀ (t : ℝ) (O : Set StandardMinkowskiSpacetime.Carrier),
+      (fun x => Δ[t] ∘L x ∘L Δ[-t]) '' N.regionVonNeumann π O =
+        N.regionVonNeumann π (wedgeBoost (-(2 * Real.pi * t)) • O) := fun t O => by
+    rw [← ((modularUnitaryGroup_properties _ hΩ C hC).2.2 t).2]
+    exact conj_image_regionVonNeumann_smul_of_conj_image_localVonNeumann π _ _ (hMC t) O
+  exact ⟨hO, fun t => by rw [hO, (wedgeBoost_smul_wedge _).2]⟩
 
 /-- **`R(W_L)` is invariant under the modular group of `R(W_R)'`.** If `Ω` is cyclic and
 separating for `R(W_R)` and `(π, Ω)` satisfies (MC) for `C`, then
@@ -162,7 +179,12 @@ theorem IsWedgeModularCovariant.centralizer_modularUnitaryGroup_conj_image_leftW
     (t : ℝ) :
     (fun x => ΔM[t] ∘L x ∘L ΔM[-t]) '' N.regionVonNeumann π leftWedge =
       N.regionVonNeumann π leftWedge := by
-  sorry
+  have hM := (commutant_modularUnitaryGroup
+    (N.regionVonNeumann_isVonNeumannSet π rightWedge).2 hΩ C hC).2.1
+  have h := hMC.modularUnitaryGroup_conj_image_regionVonNeumann.2 (-t)
+  rw [neg_neg] at h
+  rw [hM, hM, neg_neg]
+  exact h
 
 /-! ### Wedge duality from modular covariance -/
 
@@ -176,7 +198,15 @@ theorem IsCovariantVacuumRep.wedgeDuality (h : N.IsCovariantVacuumRep π Ω U)
     (hΩ : IsCyclicSeparatingVector (N.regionVonNeumann π rightWedge) Ω)
     (C : H ≃ₗᵢ⋆[ℂ] H) (hC : ∀ x, C (C x) = x) (hMC : N.IsWedgeModularCovariant π hΩ C hC) :
     Set.centralizer (N.regionVonNeumann π rightWedge) = N.regionVonNeumann π leftWedge := by
-  sorry
+  have hc := isCyclicSeparatingVector_centralizer
+    (N.regionVonNeumann_isVonNeumannSet π rightWedge).2 hΩ
+  refine (eq_of_modularUnitaryGroup_invariant hc.1 hc.2 C hC
+    (N.regionVonNeumann_isVonNeumannSet π leftWedge).2 ?_ ?_ ?_).symm
+  · simpa only [one_smul] using ((N.regionVonNeumann_oppositeWedge_subset_centralizer π).1 1).2
+  · exact h.dense_leftWedge_of_dense_rightWedge hΩ.1
+  · intro t x hx
+    rw [← hMC.centralizer_modularUnitaryGroup_conj_image_leftWedge t]
+    exact Set.mem_image_of_mem _ hx
 
 /-- **Wedge duality for the left wedge.** Under the hypotheses of
 `IsCovariantVacuumRep.wedgeDuality`, `R(W_L)' = R(W_R)`.
@@ -186,7 +216,7 @@ theorem IsCovariantVacuumRep.wedgeDuality_left (h : N.IsCovariantVacuumRep π Ω
     (hΩ : IsCyclicSeparatingVector (N.regionVonNeumann π rightWedge) Ω)
     (C : H ≃ₗᵢ⋆[ℂ] H) (hC : ∀ x, C (C x) = x) (hMC : N.IsWedgeModularCovariant π hΩ C hC) :
     Set.centralizer (N.regionVonNeumann π leftWedge) = N.regionVonNeumann π rightWedge := by
-  sorry
+  rw [← h.wedgeDuality hΩ C hC hMC, (N.regionVonNeumann_isVonNeumannSet π rightWedge).2.2]
 
 /-- **Wedge duality for every wedge.** Under the hypotheses of
 `IsCovariantVacuumRep.wedgeDuality`, `R(g W_R)' = R(g W_L)` and `R(g W_L)' = R(g W_R)` for every
@@ -201,7 +231,13 @@ theorem IsCovariantVacuumRep.wedgeDuality_smul (h : N.IsCovariantVacuumRep π Ω
         N.regionVonNeumann π (g • leftWedge) ∧
       Set.centralizer (N.regionVonNeumann π (g • leftWedge)) =
         N.regionVonNeumann π (g • rightWedge) := by
-  sorry
+  have hφ : ∀ O, Hilbert6.lieConj (U g) '' N.regionVonNeumann π O = N.regionVonNeumann π (g • O) :=
+    fun O => by
+      have hfun : (fun a => conj[U g] a) = Hilbert6.lieConj (U g) := by funext a; ext x; simp
+      rw [← hfun]; exact h.conj_image_regionVonNeumann g O
+  refine ⟨?_, ?_⟩
+  · rw [← hφ, ← hφ, ← MulEquiv.image_centralizer, h.wedgeDuality hΩ C hC hMC]
+  · rw [← hφ, ← hφ, ← MulEquiv.image_centralizer, h.wedgeDuality_left hΩ C hC hMC]
 
 /-! ### Wedge duality from passivity -/
 
@@ -217,7 +253,12 @@ theorem IsCovariantVacuumRep.isWedgeModularCovariant_of_modularUnitaryGroup_eq
     (C : H ≃ₗᵢ⋆[ℂ] H) (hC : ∀ x, C (C x) = x)
     (hBW : ∀ t : ℝ, ΔR[t] = U (wedgeBoost (-(2 * Real.pi * t)))) :
     N.IsWedgeModularCovariant π hΩ C hC := by
-  sorry
+  intro t B hB
+  have hfun : (fun a => conj[U (wedgeBoost (-(2 * Real.pi * t)))] a) =
+      Hilbert6.lieConj (U (wedgeBoost (-(2 * Real.pi * t)))) := by
+    funext a; ext x; simp
+  rw [hBW t, hfun]
+  exact lieConj_image_localVonNeumann N π _ _ hB (h.covariant _)
 
 /-- **Wedge duality from passivity.** Let `(π, Ω, U)` be a covariant vacuum representation with
 `Ω` cyclic and separating for `R(W_R)` and `‖Ω‖ = 1`, with a unique vacuum and passive for the
@@ -238,7 +279,11 @@ theorem IsCovariantVacuumRep.wedgeDuality_of_isWedgePassive (h : N.IsCovariantVa
           N.regionVonNeumann π (g • rightWedge)) ∧
       Set.centralizer (N.regionVonNeumann π rightWedge) = N.regionVonNeumann π leftWedge ∧
       Set.centralizer (N.regionVonNeumann π leftWedge) = N.regionVonNeumann π rightWedge := by
-  sorry
+  obtain ⟨_, b, _⟩ := exists_hilbertBasis ℂ H
+  have hC := (referenceConjugation_properties b).1
+  have hall := h.wedgeDuality_smul hΩ _ hC (h.isWedgeModularCovariant_of_modularUnitaryGroup_eq hΩ
+    _ hC (h.exactBisognanoWichmann hΩ _ hC hΩ1 hvac hP).1)
+  simpa only [one_smul] using And.intro hall (hall 1)
 
 end HaagKastlerNet
 
