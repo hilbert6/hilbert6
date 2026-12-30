@@ -6,6 +6,7 @@ Authors: Lean Community
 import Hilbert6.GNS.Basic
 import Hilbert6.GNS.ExtremeState
 import Hilbert6.Analysis.StripPeriodicExtension
+import Hilbert6.Analysis.StripRealBoundary
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Complex.Liouville
 
@@ -38,6 +39,15 @@ strip `{0 ≤ Im z ≤ β}`, holomorphic in the interior, with `F(t) = ω(a α_t
 and `F(t + iβ) = ω(α_t b · a)`. KMS states are automatically `α`-invariant
 (`IsKMSState.invariant`, given a `StripLiouville β` hypothesis; `IsKMSState.invariant_of_pos`
 discharges that extra hypothesis automatically whenever `β > 0`).
+
+A function on the closed strip is *admissible* if it is continuous and bounded on `kmsStrip β`
+and holomorphic on `kmsStripInterior β`. Admissibility is preserved by twisting with an
+exponential (`kmsStrip_exp_mul_regular`) and by affine maps (`kmsStrip_const_mul_sub_regular`).
+For `β > 0`, an admissible function with constant boundary values has equal boundary constants
+(`eq_of_kmsStrip_constant_edges`), and one with boundary values `c₁ e^{iνt}` and `c₂ e^{iνt}`
+satisfies `c₂ = e^{-βν} c₁` (`eq_of_kmsStrip_exponential_edges`). For an eigenoperator `b` of
+the flow, `α_t(b) = e^{iνt} b`, a KMS state satisfies `ω(b a) = e^{-βν} ω(a b)`
+(`IsKMSState.apply_mul_eq_of_eigenoperator`).
 -/
 
 namespace Hilbert6
@@ -227,6 +237,72 @@ theorem IsKMSState.invariant_of_pos {α : ℝ → (A ≃⋆ₐ[ℂ] A)} {β : �
     (h : IsKMSState α β ω) (hα : IsOneParameterAut α) (hβ : 0 < β) (a : A) (t : ℝ) :
     (ω (α t a) : ℂ) = (ω a : ℂ) :=
   h.invariant hα (stripLiouville_of_pos hβ) a t
+
+/-! ### Admissible functions and eigenoperators
+
+A function on the closed strip `kmsStrip β` is *admissible* if it is continuous and bounded on
+`kmsStrip β` and holomorphic on `kmsStripInterior β`. The lemmas below state admissibility as
+these three conditions. -/
+
+/-- **Twisting by an exponential.** If `F` is admissible, so is `z ↦ e^{-iνz} F(z)`, for every
+real `ν`.
+
+Blueprint: lmm:strip-exp-twist-regular -/
+theorem kmsStrip_exp_mul_regular {β ν : ℝ} {F : ℂ → ℂ}
+    (hFc : ContinuousOn F (kmsStrip β)) (hFd : DifferentiableOn ℂ F (kmsStripInterior β))
+    (hFb : ∃ C : ℝ, ∀ z ∈ kmsStrip β, ‖F z‖ ≤ C) :
+    ContinuousOn (fun z => Complex.exp (-Complex.I * ν * z) * F z) (kmsStrip β) ∧
+      DifferentiableOn ℂ (fun z => Complex.exp (-Complex.I * ν * z) * F z)
+        (kmsStripInterior β) ∧
+      ∃ C : ℝ, ∀ z ∈ kmsStrip β, ‖Complex.exp (-Complex.I * ν * z) * F z‖ ≤ C := by
+  sorry
+
+/-- **Affine images of admissible functions.** If `f` is admissible with `‖f‖ ≤ C` on the
+closed strip and `a c : ℂ`, then `z ↦ a (f(z) - c)` is admissible, with
+`‖a (f(z) - c)‖ ≤ ‖a‖ (C + ‖c‖)` on the closed strip.
+
+Blueprint: lmm:strip-affine-regular -/
+theorem kmsStrip_const_mul_sub_regular {β C : ℝ} {f : ℂ → ℂ}
+    (hfc : ContinuousOn f (kmsStrip β)) (hfd : DifferentiableOn ℂ f (kmsStripInterior β))
+    (hfC : ∀ z ∈ kmsStrip β, ‖f z‖ ≤ C) (a c : ℂ) :
+    ContinuousOn (fun z => a * (f z - c)) (kmsStrip β) ∧
+      DifferentiableOn ℂ (fun z => a * (f z - c)) (kmsStripInterior β) ∧
+      ∀ z ∈ kmsStrip β, ‖a * (f z - c)‖ ≤ ‖a‖ * (C + ‖c‖) := by
+  sorry
+
+/-- **Constant boundary values on a strip.** For `β > 0`, if `f` is admissible, `f(t) = c` and
+`f(t + iβ) = d` for every real `t`, then `c = d`.
+
+Blueprint: lmm:strip-constant-edges -/
+theorem eq_of_kmsStrip_constant_edges {β : ℝ} (hβ : 0 < β) {f : ℂ → ℂ}
+    (hfc : ContinuousOn f (kmsStrip β)) (hfd : DifferentiableOn ℂ f (kmsStripInterior β))
+    (hfb : ∃ C : ℝ, ∀ z ∈ kmsStrip β, ‖f z‖ ≤ C) {c d : ℂ}
+    (hc : ∀ t : ℝ, f (t : ℂ) = c) (hd : ∀ t : ℝ, f ((t : ℂ) + (β : ℂ) * Complex.I) = d) :
+    c = d := by
+  sorry
+
+/-- **Exponential boundary values on a strip.** For `β > 0` and real `ν`, if `F` is admissible,
+`F(t) = c₁ e^{iνt}` and `F(t + iβ) = c₂ e^{iνt}` for every real `t`, then `c₂ = e^{-βν} c₁`.
+
+Blueprint: lmm:strip-exponential-edges -/
+theorem eq_of_kmsStrip_exponential_edges {β ν : ℝ} (hβ : 0 < β) {F : ℂ → ℂ}
+    (hFc : ContinuousOn F (kmsStrip β)) (hFd : DifferentiableOn ℂ F (kmsStripInterior β))
+    (hFb : ∃ C : ℝ, ∀ z ∈ kmsStrip β, ‖F z‖ ≤ C) {c₁ c₂ : ℂ}
+    (h₁ : ∀ t : ℝ, F (t : ℂ) = c₁ * Complex.exp (Complex.I * t * ν))
+    (h₂ : ∀ t : ℝ, F ((t : ℂ) + (β : ℂ) * Complex.I) = c₂ * Complex.exp (Complex.I * t * ν)) :
+    c₂ = (Real.exp (-β * ν) : ℂ) * c₁ := by
+  sorry
+
+/-- **The KMS condition for an eigenoperator.** Let `β > 0` and `ω` be an `(α, β)`-KMS state.
+If `α_t(b) = e^{iνt} b` for every real `t`, then `ω(b a) = e^{-βν} ω(a b)` for every `a`.
+Neither the group law of `α` nor the `α`-invariance of `ω` is used.
+
+Blueprint: lmm:kms-eigenoperator -/
+theorem IsKMSState.apply_mul_eq_of_eigenoperator {α : ℝ → (A ≃⋆ₐ[ℂ] A)} {β : ℝ}
+    {ω : State A} (h : IsKMSState α β ω) (hβ : 0 < β) {ν : ℝ} {b : A}
+    (hb : ∀ t : ℝ, α t b = Complex.exp (Complex.I * t * ν) • b) (a : A) :
+    (ω (b * a) : ℂ) = (Real.exp (-β * ν) : ℂ) * ω (a * b) := by
+  sorry
 
 end AQFT
 end Hilbert6

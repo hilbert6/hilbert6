@@ -6,7 +6,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[Twisting by an Exponential]
     \label{lmm:strip-exp-twist-regular}
+    \lean{Hilbert6.AQFT.kmsStrip_exp_mul_regular}
     \uses{def:kms-state}
+    \leanok
     Let $\beta, \lambda \in \mathbb{R}$, and let $F : \mathbb{C} \to \mathbb{C}$ be admissible. Then $z \mapsto e^{-i\lambda z}F(z)$ is admissible.
 \end{lemma}
 \begin{proof}
@@ -16,7 +18,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[Affine Images of Admissible Functions]
     \label{lmm:strip-affine-regular}
+    \lean{Hilbert6.AQFT.kmsStrip_const_mul_sub_regular}
     \uses{def:kms-state}
+    \leanok
     Let $\beta \in \mathbb{R}$, let $f : \mathbb{C} \to \mathbb{C}$ be admissible with $|f| \le C$ on the closed strip, and let $a, c \in \mathbb{C}$. Then $z \mapsto a(f(z) - c)$ is admissible, with $|a(f(z) - c)| \le |a|(C + |c|)$ on the closed strip.
 \end{lemma}
 \begin{proof}
@@ -26,7 +30,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[Constant Boundary Values on a Strip]
     \label{lmm:strip-constant-edges}
+    \lean{Hilbert6.AQFT.eq_of_kmsStrip_constant_edges}
     \uses{def:kms-state}
+    \leanok
     Let $\beta > 0$, let $f : \mathbb{C} \to \mathbb{C}$ be admissible, and let $c, d \in \mathbb{C}$ with $f(t) = c$ and $f(t + i\beta) = d$ for every $t \in \mathbb{R}$. Then $c = d$.
 \end{lemma}
 \begin{proof}
@@ -36,7 +42,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[Exponential Boundary Values on a Strip]
     \label{lmm:strip-exponential-edges}
+    \lean{Hilbert6.AQFT.eq_of_kmsStrip_exponential_edges}
     \uses{def:kms-state}
+    \leanok
     Let $\beta > 0$, $\lambda \in \mathbb{R}$, let $F : \mathbb{C} \to \mathbb{C}$ be admissible, and let $c_1, c_2 \in \mathbb{C}$ with
     \begin{align}
         F(t) = c_1 e^{i\lambda t} \qquad \text{and} \qquad F(t + i\beta) = c_2 e^{i\lambda t} \qquad \text{for every } t \in \mathbb{R}.
@@ -50,7 +58,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[The KMS Condition for an Eigenoperator]
     \label{lmm:kms-eigenoperator}
+    \lean{Hilbert6.AQFT.IsKMSState.apply_mul_eq_of_eigenoperator}
     \uses{def:kms-state, def:state}
+    \leanok
     Let $A$ be a C*-algebra, $\alpha : \mathbb{R} \to (A \simeq_{\star\mathrm{a}} A)$ a family of $*$-automorphisms, $\beta > 0$, and $\omega$ an $(\alpha, \beta)$-KMS state (Definition~\ref{def:kms-state}). Let $\lambda \in \mathbb{R}$ and $b \in A$ with $\alpha_t(b) = e^{i\lambda t}b$ for every $t \in \mathbb{R}$. Then for every $a \in A$,
     \begin{align}
         \omega(ba) = e^{-\beta\lambda}\,\omega(ab).
@@ -65,7 +75,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[The Heisenberg Flow on Rank-One Operators]
     \label{lmm:heisenberg-flow-rank-one}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.heisenbergFlow_rankOne}
     \uses{def:heisenberg-flow, def:hall-9.5}
+    \leanok
     Let $\hat{H}$ be self-adjoint with Heisenberg flow $\alpha$ and $U(t) = e^{it\hat{H}}$. For all $\phi, \psi \in \mathbf{H}$ and $t \in \mathbb{R}$, $\alpha_t(|\phi\rangle\langle\psi|) = |U(t)\phi\rangle\langle U(t)\psi|$.
 \end{lemma}
 \begin{proof}
@@ -75,7 +87,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[Matrix Units are Eigenoperators of the Flow]
     \label{lmm:heisenberg-flow-matrix-unit}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.heisenbergFlow_rankOne_of_eigenvector}
     \uses{def:heisenberg-flow, def:hall-9.5}
+    \leanok
     Let $\hat{H}$ be self-adjoint with Heisenberg flow $\alpha$, and let $e, e' \in \operatorname{Dom}(\hat{H})$ with $\hat{H}e = Ee$ and $\hat{H}e' = E'e'$, $E, E' \in \mathbb{R}$. For every $t \in \mathbb{R}$,
     \begin{align}
         \alpha_t(|e\rangle\langle e'|) = e^{it(E - E')}\,|e\rangle\langle e'|.
@@ -88,7 +102,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[Products of Matrix Units]
     \label{lmm:matrix-unit-products}
+    \lean{Hilbert6.rankOne_mul_rankOne_of_orthonormal}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $\{e_j\}_{j \in \iota}$ be an orthonormal family and $j, k, l \in \iota$. Then
     \begin{align}
         |e_j\rangle\langle e_l|\,|e_l\rangle\langle e_k| = |e_j\rangle\langle e_k| \qquad \text{and} \qquad |e_l\rangle\langle e_k|\,|e_j\rangle\langle e_l| = [k = j]\,|e_l\rangle\langle e_l|,
@@ -102,7 +118,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[The C*-State of a Density Matrix on Rank-One Operators]
     \label{lmm:density-cstar-state-rank-one}
+    \lean{Hilbert6.DensityMatrix.state_toState_rankOne}
     \uses{def:expectation-family-gns-state, def:density-matrix-state}
+    \leanok
     Let $\mathbf{H}$ be separable and $\rho \in \mathcal{D}(\mathbf{H})$, with C*-state $\omega_\rho$ of $\Phi_\rho$. For all $\phi, \psi \in \mathbf{H}$, $\omega_\rho(|\phi\rangle\langle\psi|) = \left< \psi, \rho\phi \right>$.
 \end{lemma}
 \begin{proof}
@@ -112,7 +130,8 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[The Matrix-Unit Relation]
     \label{lmm:kms-matrix-unit-relation}
-    \uses{def:kms-state, def:heisenberg-flow, def:hall-9.5, def:hall-19.7, def:expectation-family-gns-state, def:density-matrix-state}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ite_mul_inner_apply_eq_of_isKMSState}
+    \leanok
     Let $\mathbf{H}$ be separable, $\hat{H}$ self-adjoint with Heisenberg flow $\alpha$, $\beta > 0$, and $\rho \in \mathcal{D}(\mathbf{H})$ with $\omega_\rho$ an $(\alpha, \beta)$-KMS state. Let $\{e_j\}_{j \in \iota}$ be an orthonormal family with $e_j \in \operatorname{Dom}(\hat{H})$ and $\hat{H}e_j = E_je_j$, $E_j \in \mathbb{R}$. For all $j, k, l \in \iota$,
     \begin{align}
         [j = k]\,\left< e_l, \rho e_l \right> = e^{-\beta(E_l - E_k)}\left< e_k, \rho e_j \right>.
@@ -125,7 +144,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[The Off-Diagonal Matrix Elements Vanish]
     \label{lmm:kms-density-off-diagonal}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.inner_apply_eq_zero_of_isKMSState}
     \uses{def:kms-state, def:heisenberg-flow, def:hall-9.5, def:hall-19.7, def:expectation-family-gns-state, def:density-matrix-state}
+    \leanok
     Let $\mathbf{H}$ be separable, $\hat{H}$ self-adjoint with Heisenberg flow $\alpha$, $\beta > 0$, $\rho \in \mathcal{D}(\mathbf{H})$ with $\omega_\rho$ $(\alpha, \beta)$-KMS, and $\{e_j\}_{j \in \iota}$ an orthonormal family with $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_je_j$, $E_j \in \mathbb{R}$. For all $j \ne k$ in $\iota$, $\left< e_k, \rho e_j \right> = 0$.
 \end{lemma}
 \begin{proof}
@@ -135,7 +156,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[The Diagonal Matrix Elements are Boltzmann Weights]
     \label{lmm:kms-density-diagonal}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.exists_inner_apply_self_eq_of_isKMSState}
     \uses{def:kms-state, def:heisenberg-flow, def:hall-9.5, def:hall-19.7, def:expectation-family-gns-state, def:density-matrix-state}
+    \leanok
     Let $\mathbf{H}$ be separable, $\hat{H}$ self-adjoint with Heisenberg flow $\alpha$, $\beta > 0$, $\rho \in \mathcal{D}(\mathbf{H})$ with $\omega_\rho$ $(\alpha, \beta)$-KMS, and $\{e_j\}_{j \in \iota}$ an orthonormal family with $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_je_j$, $E_j \in \mathbb{R}$; let $g_j = e^{-\beta E_j}$. There is $c \in \mathbb{C}$ with $\left< e_j, \rho e_j \right> = c\,g_j$ for every $j \in \iota$.
 \end{lemma}
 \begin{proof}
@@ -145,7 +168,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[An Operator with Diagonal Matrix]
     \label{lmm:diagonal-operator-apply}
+    \lean{Hilbert6.apply_eq_smul_of_inner_apply_eq_ite}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $\{e_j\}_{j \in \iota}$ be a Hilbert basis, $T \in \mathcal{B}(\mathbf{H})$ and $d : \iota \to \mathbb{C}$ with $\left< e_k, Te_j \right> = [k = j]\,d_j$ for all $j, k$. Then $Te_j = d_je_j$ for every $j$.
 \end{lemma}
 \begin{proof}
@@ -155,7 +180,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[A KMS Density Matrix is Diagonal in an Eigenbasis]
     \label{lmm:kms-density-diagonalised}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.exists_apply_eq_smul_of_isKMSState}
     \uses{def:kms-state, def:heisenberg-flow, def:hall-9.5, def:hall-19.7, def:expectation-family-gns-state, def:density-matrix-state}
+    \leanok
     Let $\mathbf{H}$ be separable, $\hat{H}$ self-adjoint with Heisenberg flow $\alpha$, $\beta > 0$, and $\rho \in \mathcal{D}(\mathbf{H})$ with $\omega_\rho$ $(\alpha, \beta)$-KMS. Let $\{e_j\}_{j \in \iota}$ be a Hilbert basis with $e_j \in \operatorname{Dom}(\hat{H})$, $\hat{H}e_j = E_je_j$, $E_j \in \mathbb{R}$, and let $g_j = e^{-\beta E_j}$. There is $c \in \mathbb{C}$ with $\rho e_j = (c\,g_j)\,e_j$ for every $j \in \iota$.
 \end{lemma}
 \begin{proof}
@@ -165,17 +192,21 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[The Normalising Constant]
     \label{lmm:kms-density-normalisation}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.eq_inv_partitionFunction_of_apply_eq_smul}
     \uses{def:hall-19.7, def:hall-10.5, def:hall-trace-class, def:hall-19.2, def:gibbs-eigenbasis}
-    Assume~(G) and $\mathbf{H} \ne \{0\}$, let $\{e_j\}_{j \in \iota}$ with $E_j$ be a Gibbs eigenbasis for $(\hat{H}, \beta, G)$ (Definition~\ref{def:gibbs-eigenbasis}), $g_j = e^{-\beta E_j}$ and $Z = \texttt{ENNReal.toReal}\,\operatorname{tr}^+(G)$. Let $\sigma \in \mathcal{D}(\mathbf{H})$ and $c \in \mathbb{C}$ with $\sigma e_j = (c\,g_j)\,e_j$ for every $j \in \iota$. Then $c = Z^{-1}$.
+    \leanok
+    Assume~(G), let $\{e_j\}_{j \in \iota}$ with $E_j$ be a Gibbs eigenbasis for $(\hat{H}, \beta, G)$ (Definition~\ref{def:gibbs-eigenbasis}), $g_j = e^{-\beta E_j}$ and $Z = \texttt{ENNReal.toReal}\,\operatorname{tr}^+(G)$. Let $\sigma \in \mathcal{D}(\mathbf{H})$ and $c \in \mathbb{C}$ with $\sigma e_j = (c\,g_j)\,e_j$ for every $j \in \iota$. Then $c = Z^{-1}$.
 \end{lemma}
 \begin{proof}
     \uses{lmm:density-matrix-trace-one, lmm:trace-class-tsum, lmm:gibbs-partition-function}
-    $\sigma$ is trace class with $\operatorname{tr}(\sigma) = 1$ (Lemma~\ref{lmm:density-matrix-trace-one}), and Lemma~\ref{lmm:trace-class-tsum} in the basis $\{e_j\}$ gives $\operatorname{tr}(\sigma) = \sum_j \left< e_j, \sigma e_j \right> = \sum_j c\,g_j$ (\texttt{inner\_smul\_right}, \texttt{HilbertBasis.orthonormal}, \texttt{orthonormal\_iff\_ite}). This is $c\sum_j g_j = cZ$ (\texttt{tsum\_mul\_left}, \texttt{Complex.ofReal\_tsum}, Lemma~\ref{lmm:gibbs-partition-function}, with $g_j > 0$ and $Ge_j = g_je_j$). So $cZ = 1$ with $Z > 0$, and $c = Z^{-1}$ (\texttt{eq\_inv\_of\_mul\_eq\_one\_left}). The computation is in $\mathbb{C}$ through the trace $\operatorname{tr}$ of trace-class operators; the $[0, \infty]$-valued $\operatorname{tr}^+$ enters only through the value of $Z$.
+    $\sigma$ is trace class with $\operatorname{tr}(\sigma) = 1$ (Lemma~\ref{lmm:density-matrix-trace-one}), and Lemma~\ref{lmm:trace-class-tsum} in the basis $\{e_j\}$ gives $\operatorname{tr}(\sigma) = \sum_j \left< e_j, \sigma e_j \right> = \sum_j c\,g_j$ (\texttt{inner\_smul\_right}, \texttt{HilbertBasis.orthonormal}, \texttt{orthonormal\_iff\_ite}). This is $c\sum_j g_j = cZ$ (\texttt{tsum\_mul\_left}, \texttt{Complex.ofReal\_tsum}, Lemma~\ref{lmm:gibbs-partition-function}, with $g_j > 0$ and $Ge_j = g_je_j$). So $cZ = 1$, which forces $Z \ne 0$, and $c = Z^{-1}$ (\texttt{eq\_inv\_of\_mul\_eq\_one\_left}). The computation is in $\mathbb{C}$ through the trace $\operatorname{tr}$ of trace-class operators; the $[0, \infty]$-valued $\operatorname{tr}^+$ enters only through the value of $Z$.
 \end{proof}
 
 \begin{lemma}[The Gibbs Density Matrix in the Eigenbasis]
     \label{lmm:gibbs-density-matrix-apply}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.gibbs_toOperator_apply_of_isGibbsEigenbasis}
     \uses{def:gibbs-density-matrix, def:gibbs-eigenbasis, def:hall-10.5, def:hall-trace-class}
+    \leanok
     Assume~(G) and $\mathbf{H} \ne \{0\}$, let $\{e_j\}_{j \in \iota}$ with $E_j$ be a Gibbs eigenbasis for $(\hat{H}, \beta, G)$, $g_j = e^{-\beta E_j}$ and $Z = \texttt{ENNReal.toReal}\,\operatorname{tr}^+(G)$. For every $j \in \iota$, $\rho_\beta e_j = (Z^{-1}g_j)\,e_j$.
 \end{lemma}
 \begin{proof}
@@ -185,7 +216,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{lemma}[Bounded Operators Agreeing on a Hilbert Basis are Equal]
     \label{lmm:clm-ext-hilbert-basis}
+    \lean{Hilbert6.ext_of_hilbertBasis}
     \uses{def:bounded-operator-notation}
+    \leanok
     Let $\{e_j\}_{j \in \iota}$ be a Hilbert basis and $S, T \in \mathcal{B}(\mathbf{H})$ with $Se_j = Te_j$ for every $j$. Then $S = T$.
 \end{lemma}
 \begin{proof}
@@ -195,7 +228,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{theorem}[Uniqueness of the Gibbs KMS State]
     \label{thrm:gibbs-kms-unique}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.eq_gibbs_of_isKMSState}
     \uses{def:kms-state, def:heisenberg-flow, def:hall-19.7, def:gibbs-density-matrix, def:expectation-family-gns-state, def:density-matrix-state}
+    \leanok
     Let $\mathbf{H} \ne \{0\}$ be separable, $\hat{H}$ self-adjoint and $\beta > 0$, and assume~(G): $e^{-\beta\hat{H}}$ is a bounded operator $G$ and it is trace class. Let $\alpha$ be the Heisenberg flow of $\hat{H}$~(\ref{def:heisenberg-flow}) and $\rho \in \mathcal{D}(\mathbf{H})$ a density matrix whose C*-state $\omega_\rho$~(\ref{def:expectation-family-gns-state}, \ref{def:density-matrix-state}) is an $(\alpha, \beta)$-KMS state (Definition~\ref{def:kms-state}). Then $\rho = \rho_\beta$, the Gibbs density matrix~(\ref{def:gibbs-density-matrix}).
 \end{theorem}
 \begin{proof}
@@ -209,7 +244,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{corollary}[Exactly One Density Matrix is KMS]
     \label{crllr:gibbs-kms-exists-unique}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.existsUnique_isKMSState}
     \uses{def:kms-state, def:heisenberg-flow, def:hall-19.7, def:expectation-family-gns-state, def:density-matrix-state}
+    \leanok
     Under the hypotheses of Theorem~\ref{thrm:gibbs-kms-unique} on $\mathbf{H}$, $\hat{H}$, $\beta$ and~(G), there is exactly one density matrix $\rho \in \mathcal{D}(\mathbf{H})$ whose C*-state $\omega_\rho$ is $(\alpha, \beta)$-KMS (\texttt{ExistsUnique}), namely $\rho_\beta$.
 \end{corollary}
 \begin{proof}
@@ -219,7 +256,9 @@ The argument evaluates the KMS condition on the matrix units $|e_j\rangle\langle
 
 \begin{corollary}[Uniqueness among Families of Expectation Values]
     \label{crllr:gibbs-kms-unique-expectation-family}
+    \lean{Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily.eq_gibbs_state_of_isKMSState}
     \uses{def:kms-state, def:heisenberg-flow, def:hall-19.6, def:gibbs-density-matrix, def:expectation-family-gns-state, def:density-matrix-state, def:hall-19.2, def:hall-trace}
+    \leanok
     Under the hypotheses of Theorem~\ref{thrm:gibbs-kms-unique} on $\mathbf{H}$, $\hat{H}$, $\beta$ and~(G), let $Z = \texttt{ENNReal.toReal}\,\operatorname{tr}^+(G)$ and let $\Phi \in \mathcal{S}(\mathbf{H})$ be a family of expectation values (Definition~\ref{def:hall-19.6}) whose C*-state $\omega_\Phi$~(\ref{def:expectation-family-gns-state}) is $(\alpha, \beta)$-KMS. Then
     \begin{enumerate}
         \item $\Phi = \Phi_{\rho_\beta}$, the state of the Gibbs density matrix, and

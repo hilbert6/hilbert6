@@ -106,6 +106,7 @@ import Hilbert6.QM.Hall.DensityMatrix.Dynamics
 import Hilbert6.QM.Hall.DensityMatrix.Existence
 import Hilbert6.QM.Hall.DensityMatrix.ExpectationFamily
 import Hilbert6.QM.Hall.DensityMatrix.Gibbs
+import Hilbert6.QM.Hall.DensityMatrix.GibbsUniqueness
 import Hilbert6.QM.Hall.DensityMatrix.PartialTrace
 import Hilbert6.QM.Hall.DensityMatrix.SpectralState
 import Hilbert6.QM.Hall.DensityMatrix.Uncertainty
