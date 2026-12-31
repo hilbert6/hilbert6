@@ -135,10 +135,14 @@ tag := "not-proved-curved"
   spacetime, and it defines $`\kappa` through the differential of the flow rather than through a
   Killing vector field on a bifurcate horizon, which needs flows of vector fields
   ({ref "passivity-bw-curved-temperature"}[chapter on passive states]).
-* _A generally covariant theory._ The library states general covariance and proves the geometry it
-  rests on, but proves no net theory generally covariant. The trivial theory is, mathematically;
-  the library has no lemma for it
-  ([curved chapter](The-axioms-in-curved-spacetime-and-general-covariance/#hilbert6-reference-manual--The-axioms-in-curved-spacetime-and-general-covariance--Main-definitions-and-theorems--General-covariance)).
+* _General covariance beyond diffeomorphisms connected to the identity._ General covariance is
+  stated for relabellings by diffeomorphisms of one manifold that are connected to the identity.
+  Isometric spacetimes on different manifolds, or related by a diffeomorphism that is not
+  connected to the identity, are not required to have equivalent nets: requiring it without
+  forcing parity invariance needs an orientation as part of the spacetime data, which the library
+  does not have. The locally covariant framework, with isometric embeddings of globally hyperbolic
+  spacetimes, is not formalised either
+  ([curved chapter](The-axioms-in-curved-spacetime-and-general-covariance/#hilbert6-reference-manual--The-axioms-in-curved-spacetime-and-general-covariance--Design--General-covariance-relates-nets-over-different-spacetimes)).
 
 # Quantum mechanics
 %%%

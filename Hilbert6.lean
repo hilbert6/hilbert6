@@ -35,6 +35,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.CovariantState
 import Hilbert6.AQFT.HaagKastlerCurved.EinsteinCausality
 import Hilbert6.AQFT.HaagKastlerCurved.ExactBisognanoWichmann
 import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovariance
+import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceLaws
 import Hilbert6.AQFT.HaagKastlerCurved.GeometricCovariance
 import Hilbert6.AQFT.HaagKastlerCurved.IdentityComponent
 import Hilbert6.AQFT.HaagKastlerCurved.IsometricCovariance
@@ -122,6 +123,7 @@ import Hilbert6.Spacetime.CrossMetricIsometry
 import Hilbert6.Spacetime.Curves
 import Hilbert6.Spacetime.Diffeo
 import Hilbert6.Spacetime.DiffeoPath
+import Hilbert6.Spacetime.DiffeomorphismTopology
 import Hilbert6.Spacetime.Isometry
 import Hilbert6.Spacetime.IsometryCausality
 import Hilbert6.Spacetime.IsometryTopology
@@ -135,6 +137,7 @@ import Hilbert6.Spacetime.MinkowskiCausalCone
 import Hilbert6.Spacetime.MinkowskiDilation
 import Hilbert6.Spacetime.MinkowskiDirected
 import Hilbert6.Spacetime.Pullback
+import Hilbert6.Spacetime.PullbackFunctoriality
 import Hilbert6.Spectral.Basic
 import Hilbert6.Spectral.BorelCalculus
 import Hilbert6.Spectral.BorelClasses

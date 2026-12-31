@@ -8,6 +8,19 @@ file is where its history lives.
 
 The first release, 1.0, is in preparation.
 
+- The blueprint states general covariance in curved spacetime with composition laws: a general
+  covariance structure chooses a net equivalence for every relabelling (a diffeomorphism connected
+  to the identity that carries the metric and the future cones), with identity and composition
+  laws, and general covariance is the existence of such a structure. The restriction to
+  diffeomorphisms connected to the identity, in the topology Axiom 5 uses for isometries, excludes
+  spatial reflections: covariance under every diffeomorphism would force parity invariance. A
+  covariance structure gives each net a witness of Axiom 5, and the trivial net theory admits one.
+  Net theories have their own blueprint definition. In Lean, `IsGenerallyCovariant` is the
+  existence of a `GeneralCovarianceStructure` (`Hilbert6/AQFT/HaagKastlerCurved/GeneralCovarianceLaws.lean`),
+  on the diffeomorphism group `DiffeoGroup` (`Hilbert6/Spacetime/DiffeomorphismTopology.lean`) and
+  the pullback lemmas of `Hilbert6/Spacetime/PullbackFunctoriality.lean`; all its declarations are
+  proved, with no `sorry`. The reference manual's curved chapter and its appendix of results not
+  proved describe the new form.
 - Axiom 4 in curved spacetime is the structure `HaagKastlerCurved.ObservableCorrespondence`
   (`Hilbert6/AQFT/HaagKastlerCurved/ObservableBridge.lean`), as in Minkowski spacetime: every
   physical observable is measured in a basis set and answered by a self-adjoint element of its local
