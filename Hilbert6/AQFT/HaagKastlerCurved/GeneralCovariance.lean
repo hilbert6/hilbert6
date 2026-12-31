@@ -68,8 +68,9 @@ points of ψ\*L to the points of L.
 The pullback ψ\*L has the same manifold as L, with the pulled-back metric ψ\*g and time orientation
 ψ\*t. As a map from ψ\*L to L, the diffeomorphism ψ is an isometry, and it carries the causal
 diamonds of ψ\*L to those of L (`toAbstractIdentityComponent_pullback_isBasisSet`). It is ψ, not
-its inverse, that does this. General covariance compares the nets over ψ\*L and over L along this
-bijection.
+its inverse, that does this. For ψ connected to the identity this bijection is the basic
+relabelling of general covariance (`isRelabelling_pullback`), along which a covariance structure
+compares the nets over ψ\*L and over L.
 
 Implementation note: the two carriers are definitionally equal (`pullback` changes only the
 metric and the time orientation), but the blueprint relates the two spacetimes by data rather

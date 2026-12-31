@@ -92,61 +92,61 @@ noncomputable instance instGroup : Group (DiffeoGroup M) where
 /-- `toDiffeo ∘ ofDiffeo = id`.
 
 Blueprint: lmm:diffeomorphism-group-api -/
-@[simp] theorem toDiffeo_ofDiffeo (ψ : Diffeo M M) : toDiffeo (ofDiffeo ψ) = ψ := by
-  sorry
+@[simp] theorem toDiffeo_ofDiffeo (ψ : Diffeo M M) : toDiffeo (ofDiffeo ψ) = ψ :=
+  rfl
 
 /-- `ofDiffeo ∘ toDiffeo = id`.
 
 Blueprint: lmm:diffeomorphism-group-api -/
-@[simp] theorem ofDiffeo_toDiffeo (ψ : DiffeoGroup M) : ofDiffeo (toDiffeo ψ) = ψ := by
-  sorry
+@[simp] theorem ofDiffeo_toDiffeo (ψ : DiffeoGroup M) : ofDiffeo (toDiffeo ψ) = ψ :=
+  rfl
 
 /-- Two elements of Diff(M) are equal if they agree at every point.
 
 Blueprint: lmm:diffeomorphism-group-api -/
 @[ext] theorem ext {ψ₁ ψ₂ : DiffeoGroup M}
-    (h : ∀ x : M.Carrier, ψ₁.toDiffeo x = ψ₂.toDiffeo x) : ψ₁ = ψ₂ := by
-  sorry
+    (h : ∀ x : M.Carrier, ψ₁.toDiffeo x = ψ₂.toDiffeo x) : ψ₁ = ψ₂ :=
+  Diffeomorph.ext h
 
 /-- (ψ₁ ψ₂)(x) = ψ₁(ψ₂(x)).
 
 Blueprint: lmm:diffeomorphism-group-api -/
 @[simp] theorem mul_apply (ψ₁ ψ₂ : DiffeoGroup M) (x : M.Carrier) :
-    (ψ₁ * ψ₂).toDiffeo x = ψ₁.toDiffeo (ψ₂.toDiffeo x) := by
-  sorry
+    (ψ₁ * ψ₂).toDiffeo x = ψ₁.toDiffeo (ψ₂.toDiffeo x) :=
+  rfl
 
 /-- 1(x) = x.
 
 Blueprint: lmm:diffeomorphism-group-api -/
-@[simp] theorem one_apply (x : M.Carrier) : (1 : DiffeoGroup M).toDiffeo x = x := by
-  sorry
+@[simp] theorem one_apply (x : M.Carrier) : (1 : DiffeoGroup M).toDiffeo x = x :=
+  rfl
 
 /-- ψ⁻¹(x) = (toDiffeo ψ).symm x.
 
 Blueprint: lmm:diffeomorphism-group-api -/
 @[simp] theorem inv_apply (ψ : DiffeoGroup M) (x : M.Carrier) :
-    ψ⁻¹.toDiffeo x = ψ.toDiffeo.symm x := by
-  sorry
+    ψ⁻¹.toDiffeo x = ψ.toDiffeo.symm x :=
+  rfl
 
 /-- toDiffeo (ψ₁ ψ₂) = (toDiffeo ψ₂).trans (toDiffeo ψ₁).
 
 Blueprint: lmm:diffeomorphism-group-api -/
 theorem toDiffeo_mul (ψ₁ ψ₂ : DiffeoGroup M) :
-    (ψ₁ * ψ₂).toDiffeo = ψ₂.toDiffeo.trans ψ₁.toDiffeo := by
-  sorry
+    (ψ₁ * ψ₂).toDiffeo = ψ₂.toDiffeo.trans ψ₁.toDiffeo :=
+  rfl
 
 /-- toDiffeo 1 = Diffeomorph.refl.
 
 Blueprint: lmm:diffeomorphism-group-api -/
 theorem toDiffeo_one :
-    (1 : DiffeoGroup M).toDiffeo = Diffeomorph.refl M.model M.Carrier ∞ := by
-  sorry
+    (1 : DiffeoGroup M).toDiffeo = Diffeomorph.refl M.model M.Carrier ∞ :=
+  rfl
 
 /-- toDiffeo ψ⁻¹ = (toDiffeo ψ).symm.
 
 Blueprint: lmm:diffeomorphism-group-api -/
-theorem toDiffeo_inv (ψ : DiffeoGroup M) : ψ⁻¹.toDiffeo = ψ.toDiffeo.symm := by
-  sorry
+theorem toDiffeo_inv (ψ : DiffeoGroup M) : ψ⁻¹.toDiffeo = ψ.toDiffeo.symm :=
+  rfl
 
 /-! ### The topology -/
 
@@ -176,7 +176,12 @@ noncomputable instance instTopologicalSpace : TopologicalSpace (DiffeoGroup M) :
 
 Blueprint: lmm:diffeomorphism-inversion-continuous -/
 protected theorem continuous_inv : Continuous (fun ψ : DiffeoGroup M => ψ⁻¹) := by
-  sorry
+  rw [continuous_induced_rng]
+  have h : toProd ∘ (fun ψ : DiffeoGroup M => ψ⁻¹) = Prod.swap ∘ toProd := by
+    funext ψ
+    simp only [Function.comp_apply, toProd, Prod.swap_prod_mk, inv_inv]
+  rw [h]
+  exact continuous_swap.comp continuous_induced_dom
 
 noncomputable instance instContinuousInv : ContinuousInv (DiffeoGroup M) :=
   ⟨DiffeoGroup.continuous_inv⟩
@@ -188,8 +193,8 @@ Blueprint: lmm:diffeomorphism-pair-mul -/
 theorem toProd_mul (ψ₁ ψ₂ : DiffeoGroup M) :
     toProd (ψ₁ * ψ₂) =
       ((toContinuousMap ψ₁).comp (toContinuousMap ψ₂),
-        (toContinuousMap ψ₂⁻¹).comp (toContinuousMap ψ₁⁻¹)) := by
-  sorry
+        (toContinuousMap ψ₂⁻¹).comp (toContinuousMap ψ₁⁻¹)) :=
+  rfl
 
 /-- **Composition of diffeomorphisms is continuous**: (ψ₁, ψ₂) ↦ ψ₁ ψ₂ is continuous from
 Diff(M) × Diff(M) to Diff(M).
@@ -197,7 +202,17 @@ Diff(M) × Diff(M) to Diff(M).
 Blueprint: lmm:diffeomorphism-multiplication-continuous -/
 protected theorem continuous_mul :
     Continuous (fun p : DiffeoGroup M × DiffeoGroup M => p.1 * p.2) := by
-  sorry
+  have hc : Continuous (toContinuousMap : DiffeoGroup M → _) :=
+    continuous_fst.comp (continuous_induced_dom (f := toProd))
+  have hc' : Continuous (fun ψ : DiffeoGroup M => toContinuousMap ψ⁻¹) :=
+    continuous_snd.comp (continuous_induced_dom (f := toProd))
+  rw [continuous_induced_rng, show (toProd ∘ fun p : DiffeoGroup M × DiffeoGroup M => p.1 * p.2)
+      = fun p => ((toContinuousMap p.1).comp (toContinuousMap p.2),
+        (toContinuousMap p.2⁻¹).comp (toContinuousMap p.1⁻¹)) from
+    funext fun p => toProd_mul p.1 p.2]
+  exact (ContinuousMap.continuous_comp'.comp ((hc.comp continuous_snd).prodMk
+    (hc.comp continuous_fst))).prodMk (ContinuousMap.continuous_comp'.comp
+      ((hc'.comp continuous_fst).prodMk (hc'.comp continuous_snd)))
 
 noncomputable instance instContinuousMul : ContinuousMul (DiffeoGroup M) :=
   ⟨DiffeoGroup.continuous_mul⟩
@@ -212,7 +227,7 @@ instance instIsTopologicalGroup : IsTopologicalGroup (DiffeoGroup M) := ⟨⟩
 Blueprint: lmm:diffeomorphism-identity-component-subgroup -/
 protected theorem one_mem_connectedComponent_one :
     (1 : DiffeoGroup M) ∈ connectedComponent (1 : DiffeoGroup M) := by
-  sorry
+  exact mem_connectedComponent
 
 /-- The connected component of the identity in Diff(M) is closed under composition.
 
@@ -221,7 +236,7 @@ protected theorem mul_mem_connectedComponent_one {ψ₁ ψ₂ : DiffeoGroup M}
     (h₁ : ψ₁ ∈ connectedComponent (1 : DiffeoGroup M))
     (h₂ : ψ₂ ∈ connectedComponent (1 : DiffeoGroup M)) :
     ψ₁ * ψ₂ ∈ connectedComponent (1 : DiffeoGroup M) := by
-  sorry
+  exact _root_.mul_mem_connectedComponent_one h₁ h₂
 
 /-- The connected component of the identity in Diff(M) is closed under inverses.
 
@@ -229,7 +244,7 @@ Blueprint: lmm:diffeomorphism-identity-component-subgroup -/
 protected theorem inv_mem_connectedComponent_one {ψ : DiffeoGroup M}
     (h : ψ ∈ connectedComponent (1 : DiffeoGroup M)) :
     ψ⁻¹ ∈ connectedComponent (1 : DiffeoGroup M) := by
-  sorry
+  exact _root_.inv_mem_connectedComponent_one h
 
 /--
 The identity component Diff₀(M): the connected component of the identity in Diff(M), with the
@@ -264,14 +279,14 @@ noncomputable def toDiffeoGroup : Isometry M →* DiffeoGroup M :=
 Blueprint: lmm:isometry-inclusion-continuous -/
 theorem toDiffeoGroup_apply (φ : Isometry M) :
     toDiffeoGroup φ = DiffeoGroup.ofDiffeo φ.toDiffeo := by
-  sorry
+  rfl
 
 /-- **The inclusion of isometries is continuous**, from the topology of Axiom 5 on Isom(M) to
 the topology of Diff(M), both induced by g ↦ (g, g⁻¹) ∈ C(M, M) × C(M, M).
 
 Blueprint: lmm:isometry-inclusion-continuous -/
 theorem continuous_toDiffeoGroup : Continuous (toDiffeoGroup : Isometry M → DiffeoGroup M) := by
-  sorry
+  exact continuous_induced_rng.2 continuous_toProd
 
 /-- **Isometries in the identity component are connected to the identity**: for φ in the
 identity component of Isom(M), `ofDiffeo φ.toDiffeo ∈ Diff₀(M)`.
@@ -279,7 +294,9 @@ identity component of Isom(M), `ofDiffeo φ.toDiffeo ∈ Diff₀(M)`.
 Blueprint: lmm:isometry-identity-component-in-diffeomorphism-identity-component -/
 theorem ofDiffeo_mem_identityComponent {φ : Isometry M} (hφ : φ ∈ identityComponent M) :
     DiffeoGroup.ofDiffeo φ.toDiffeo ∈ DiffeoGroup.identityComponent M := by
-  sorry
+  have h := continuous_toDiffeoGroup.image_connectedComponent_subset (1 : Isometry M)
+  rw [map_one] at h
+  exact h ⟨φ, hφ, rfl⟩
 
 /-- **Axiom 5's isometries are connected to the identity**: for φ in the oriented identity
 component of Isom(M) for the time orientation t, `ofDiffeo φ.toDiffeo ∈ Diff₀(M)`.
@@ -288,7 +305,7 @@ Blueprint: lmm:isometry-identity-component-in-diffeomorphism-identity-component 
 theorem ofDiffeo_mem_identityComponent_of_mem_orientedIdentityComponent
     {t : M.TimeOrientation} {φ : Isometry M} (hφ : φ ∈ orientedIdentityComponent M t) :
     DiffeoGroup.ofDiffeo φ.toDiffeo ∈ DiffeoGroup.identityComponent M := by
-  sorry
+  exact ofDiffeo_mem_identityComponent (inf_le_left (a := identityComponent M) hφ)
 
 end Isometry
 

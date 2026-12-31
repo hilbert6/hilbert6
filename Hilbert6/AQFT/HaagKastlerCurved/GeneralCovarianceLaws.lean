@@ -81,14 +81,14 @@ noncomputable def regionTransport {B B' : Set M.Carrier} (h : B = B') :
 Blueprint: def:net-region-transport -/
 theorem regionTransport_apply {B B' : Set M.Carrier} (h : B = B') (a : N.algebra B) :
     N.regionTransport h a = (congrArg N.algebra h).mp a := by
-  sorry
+  subst h; rfl
 
 /-- The region transport along a reflexivity proof is the identity.
 
 Blueprint: def:net-region-transport -/
 @[simp] theorem regionTransport_rfl {B : Set M.Carrier} (a : N.algebra B) :
-    N.regionTransport (rfl : B = B) a = a := by
-  sorry
+    N.regionTransport (rfl : B = B) a = a :=
+  rfl
 
 /-- **Region transport is isotony.** For basis sets B = B', the region transport τ_(B,B') is the
 isotony embedding i(B, B').
@@ -97,7 +97,7 @@ Blueprint: lmm:net-region-transport-isotony -/
 theorem regionTransport_eq_commIsotony {B B' : Set M.Carrier} (h : B = B')
     (hB : M.IsBasisSet B) (hB' : M.IsBasisSet B') (a : N.algebra B) :
     N.regionTransport h a = N.commIsotony hB hB' h.subset a := by
-  sorry
+  subst h; exact (DFunLike.congr_fun (N.commIsotony_self hB) a).symm
 
 /-- **Region transport commutes with isotony.** For basis sets B₁ ⊆ B₂ and B₁' ⊆ B₂' with
 B₁ = B₁' and B₂ = B₂', τ_(B₂,B₂') ∘ i(B₁, B₂) = i(B₁', B₂') ∘ τ_(B₁,B₁').
@@ -114,7 +114,7 @@ theorem regionTransport_commIsotony {B₁ B₂ B₁' B₂' : Set M.Carrier}
     (h : B₁ ⊆ B₂) (h' : B₁' ⊆ B₂') (a : N.algebra B₁) :
     N.regionTransport e₂ (N.commIsotony hB₁ hB₂ h a)
       = N.commIsotony hB₁' hB₂' h' (N.regionTransport e₁ a) := by
-  sorry
+  subst e₁ e₂; rfl
 
 /-- **Region transports compose**: τ_(B',B'') ∘ τ_(B,B') = τ_(B,B''). Since the transport
 depends on the equality only through a proof, any two composites of region transports from 𝔘(B)
@@ -124,7 +124,7 @@ Blueprint: lmm:net-region-transport-trans -/
 theorem regionTransport_trans {B B' B'' : Set M.Carrier} (h : B = B') (h' : B' = B'')
     (a : N.algebra B) :
     N.regionTransport h' (N.regionTransport h a) = N.regionTransport (h.trans h') a := by
-  sorry
+  subst h h'; rfl
 
 end HaagKastlerNet
 
@@ -142,7 +142,10 @@ Blueprint: lmm:net-equivalence-ext -/
     (h : ∀ ⦃B : Set M₁.Carrier⦄ (hB : M₁.IsBasisSet B) (a : N₁.algebra B),
       Θ.theta hB a = Θ'.theta hB a) :
     Θ = Θ' := by
-  sorry
+  cases Θ; cases Θ'
+  congr
+  funext B hB
+  exact StarAlgEquiv.ext (h hB)
 
 /-- **Net equivalences commute with region transport**: for an equivalence Θ along e and basis
 sets B = B', Θ_(B') ∘ τ_(B,B') = τ_(e(B),e(B')) ∘ Θ_B.
@@ -155,7 +158,7 @@ theorem theta_regionTransport {e : M₁.Carrier ≃ M₂.Carrier}
     (a : N₁.algebra B) :
     Θ.theta hB' (N₁.regionTransport h a)
       = N₂.regionTransport (congrArg (⇑e '' ·) h) (Θ.theta hB a) := by
-  sorry
+  subst h; rfl
 
 /-- The identity bijection carries basis sets to basis sets. -/
 theorem isBasisSet_image_refl ⦃B : Set M₁.Carrier⦄ (hB : M₁.IsBasisSet B) :
@@ -209,7 +212,8 @@ theorem trans_naturality (Θ₁₂ : NetEquivalence e₁₂ he₁₂ N₁ N₂)
           (Set.image_mono h)
           (N₃.regionTransport (Set.image_comp e₂₃ e₁₂ B₁).symm
             (Θ₂₃.theta (he₁₂ h₁) (Θ₁₂.theta h₁ a))) := by
-  sorry
+  rw [Θ₁₂.naturality h₁ h₂ h, Θ₂₃.naturality (he₁₂ h₁) (he₁₂ h₂) (Set.image_mono h)]
+  exact N₃.regionTransport_commIsotony _ _ _ _ _ _ _ _ _
 
 /--
 The composite Θ₂₃ ∘ Θ₁₂ of an equivalence Θ₁₂ of N₁ with N₂ along e₁₂ and an equivalence Θ₂₃ of
@@ -257,15 +261,15 @@ Blueprint: lmm:relabelling-isometry-apply -/
 theorem relabellingIsometry_apply {M₁ M₂ : Spacetime} (ψ : Diffeo M₂ M₂)
     (h : M₂.pullback ψ = M₁) (x : M₁.Carrier) :
     (relabellingIsometry ψ h).toDiffeo x = ψ (cast (congrArg Spacetime.Carrier h).symm x) := by
-  sorry
+  subst h; rfl
 
 /-- **The isometry of a self-relabelling**: for h : ψ\*M = M, Ψ_(ψ,h) = ψ as diffeomorphisms
 of M.
 
 Blueprint: lmm:relabelling-isometry-self -/
 theorem relabellingIsometry_self {M : Spacetime} (ψ : Diffeo M M) (h : M.pullback ψ = M) :
-    (relabellingIsometry ψ h).toDiffeo = ψ := by
-  sorry
+    (relabellingIsometry ψ h).toDiffeo = ψ :=
+  Diffeomorph.ext fun x => (relabellingIsometry_apply ψ h x).trans (congrArg ψ (cast_eq _ x))
 
 namespace LorentzianSpacetime
 
@@ -301,7 +305,13 @@ theorem IsRelabelling.isBasisSet_image {e : L₁.Carrier ≃ L₂.Carrier}
     ∀ ⦃B : Set L₁.toAbstractIdentityComponent.Carrier⦄,
       L₁.toAbstractIdentityComponent.IsBasisSet B →
         L₂.toAbstractIdentityComponent.IsBasisSet (⇑e '' B) := by
-  sorry
+  obtain ⟨ψ, -, h, he, hor⟩ := he
+  intro B hB
+  have hEq : (⇑e '' B : Set L₂.Carrier) = (relabellingIsometry ψ.toDiffeo h).toDiffeo '' B :=
+    Set.image_congr fun x _ => he x
+  have key := CrossIsometry.alexandrovBasis_image _ L₁.timeOrientation L₂.timeOrientation hor hB
+  rw [← hEq] at key
+  exact key
 
 /-- **The pullback bijection is a relabelling**: for ψ ∈ Diff₀(M), the diffeomorphism ψ, read as
 a bijection from the carrier of ψ\*L to that of L (`pullbackCarrierEquiv`), is a relabelling from
@@ -310,8 +320,9 @@ a bijection from the carrier of ψ\*L to that of L (`pullbackCarrierEquiv`), is 
 Blueprint: lmm:relabelling-pullback -/
 theorem isRelabelling_pullback (L : LorentzianSpacetime) {ψ : DiffeoGroup L.toSpacetime}
     (hψ : ψ ∈ DiffeoGroup.identityComponent L.toSpacetime) :
-    IsRelabelling (L.pullback ψ.toDiffeo) L (L.pullbackCarrierEquiv ψ.toDiffeo) := by
-  sorry
+    IsRelabelling (L.pullback ψ.toDiffeo) L (L.pullbackCarrierEquiv ψ.toDiffeo) :=
+  ⟨ψ, hψ, rfl, fun _ => rfl,
+    pullback_preservesFutureOrientationTwoSided L.toSpacetime ψ.toDiffeo L.timeOrientation⟩
 
 /-- **Identities are relabellings**: the identity bijection of the carrier of L is a relabelling
 from L to L.
@@ -319,7 +330,12 @@ from L to L.
 Blueprint: lmm:relabelling-refl -/
 theorem isRelabelling_refl (L : LorentzianSpacetime) :
     IsRelabelling L L (Equiv.refl L.Carrier) := by
-  sorry
+  have h : L.toSpacetime.pullback (1 : DiffeoGroup L.toSpacetime).toDiffeo = L.toSpacetime :=
+    pullback_refl L.toSpacetime
+  refine ⟨1, one_mem _, h, fun x => ?_, ?_⟩
+  · exact (congrArg (fun f => f x) (relabellingIsometry_self _ h)).symm
+  · rw [relabellingIsometry_self]
+    exact preservesFutureOrientationTwoSided_refl_self _ _
 
 /-- **Composites of relabellings**: if e₁₂ is a relabelling from L₁ to L₂ and e₂₃ one from L₂
 to L₃, then e₂₃ ∘ e₁₂ is a relabelling from L₁ to L₃.
@@ -328,7 +344,28 @@ Blueprint: lmm:relabelling-trans -/
 theorem IsRelabelling.trans {e₁₂ : L₁.Carrier ≃ L₂.Carrier} {e₂₃ : L₂.Carrier ≃ L₃.Carrier}
     (h₁₂ : IsRelabelling L₁ L₂ e₁₂) (h₂₃ : IsRelabelling L₂ L₃ e₂₃) :
     IsRelabelling L₁ L₃ (e₁₂.trans e₂₃) := by
-  sorry
+  obtain ⟨M₁, t₁, a₁⟩ := L₁
+  obtain ⟨M₂, t₂, a₂⟩ := L₂
+  obtain ⟨ψ₂, hψ₂, h₂, he₂, hor₂⟩ := h₂₃
+  dsimp only at h₂
+  subst h₂
+  obtain ⟨ψ₁, hψ₁, h₁, he₁, hor₁⟩ := h₁₂
+  dsimp only at h₁
+  subst h₁
+  let φ : DiffeoGroup L₃.toSpacetime := ψ₁
+  have hφ : φ ∈ DiffeoGroup.identityComponent L₃.toSpacetime := hψ₁
+  have h : L₃.toSpacetime.pullback (ψ₂ * φ).toDiffeo
+      = (L₃.toSpacetime.pullback ψ₂.toDiffeo).pullback ψ₁.toDiffeo :=
+    pullback_trans L₃.toSpacetime ψ₂.toDiffeo φ.toDiffeo
+  refine ⟨ψ₂ * φ, mul_mem hψ₂ hφ, h, ?_⟩
+  have hΨ : (relabellingIsometry (ψ₂ * φ).toDiffeo h).toDiffeo
+      = (relabellingIsometry ψ₁.toDiffeo rfl).toDiffeo.trans
+          (relabellingIsometry ψ₂.toDiffeo rfl).toDiffeo :=
+    Diffeomorph.ext fun x =>
+      (relabellingIsometry_apply _ h x).trans (congrArg _ (cast_eq _ _))
+  refine ⟨fun x => ?_, hΨ ▸ hor₁.trans hor₂⟩
+  rw [hΨ, Equiv.trans_apply, he₁, he₂]
+  rfl
 
 /-- **Inverses of relabellings**: if e is a relabelling from L₁ to L₂, then e⁻¹ is a relabelling
 from L₂ to L₁.
@@ -336,7 +373,24 @@ from L₂ to L₁.
 Blueprint: lmm:relabelling-symm -/
 theorem IsRelabelling.symm {e : L₁.Carrier ≃ L₂.Carrier} (h : IsRelabelling L₁ L₂ e) :
     IsRelabelling L₂ L₁ e.symm := by
-  sorry
+  obtain ⟨M₁, t₁, a₁⟩ := L₁
+  obtain ⟨ψ, hψ, h, he, hor⟩ := h
+  dsimp only at h
+  subst h
+  let φ : DiffeoGroup (L₂.toSpacetime.pullback ψ.toDiffeo) := ψ⁻¹
+  have hφ : φ ∈ DiffeoGroup.identityComponent (L₂.toSpacetime.pullback ψ.toDiffeo) :=
+    inv_mem hψ
+  have h' : (L₂.toSpacetime.pullback ψ.toDiffeo).pullback φ.toDiffeo = L₂.toSpacetime :=
+    (pullback_trans L₂.toSpacetime ψ.toDiffeo ψ⁻¹.toDiffeo).symm.trans (by
+      rw [DiffeoGroup.toDiffeo_inv, Diffeomorph.symm_trans_self, pullback_refl])
+  refine ⟨φ, hφ, h', ?_⟩
+  have hΨ : (relabellingIsometry φ.toDiffeo h').toDiffeo
+      = (relabellingIsometry ψ.toDiffeo rfl).toDiffeo.symm :=
+    Diffeomorph.ext fun x =>
+      (relabellingIsometry_apply _ h' x).trans (congrArg _ (cast_eq _ _))
+  refine ⟨fun x => ?_, hΨ ▸ hor.symm⟩
+  rw [hΨ, Equiv.symm_apply_eq, he]
+  exact ((relabellingIsometry ψ.toDiffeo rfl).toDiffeo.apply_symm_apply x).symm
 
 /-- **Isometries preserving the future cones are self-relabellings**: if ψ ∈ Diff₀(M) is an
 isometry of the metric g of L and satisfies the two-sided orientation hypothesis from (g, t) to
@@ -352,7 +406,9 @@ theorem isRelabelling_self (L : LorentzianSpacetime) {ψ : DiffeoGroup L.toSpace
         = L.toSpacetime.val x v w)
     (hor : PreservesFutureOrientationTwoSided ψ.toDiffeo L.timeOrientation L.timeOrientation) :
     IsRelabelling L L ψ.toDiffeo.toEquiv := by
-  sorry
+  refine ⟨ψ, hψ, L.toSpacetime.pullback_eq_self_of_preserves ψ.toDiffeo hiso, ?_⟩
+  rw [relabellingIsometry_self]
+  exact ⟨fun _ => rfl, hor⟩
 
 /-- **Isometries of Axiom 5 are relabellings**: the underlying diffeomorphism of an isometry φ in
 the oriented identity component (the group of Axiom 5), as a bijection L → L, is a relabelling
@@ -363,7 +419,10 @@ theorem isRelabelling_of_mem_orientedIdentityComponent (L : LorentzianSpacetime)
     {φ : Isometry L.toSpacetime}
     (hφ : φ ∈ Isometry.orientedIdentityComponent L.toSpacetime L.timeOrientation) :
     IsRelabelling L L φ.toDiffeo.toEquiv := by
-  sorry
+  have hor := Isometry.mem_futureOrientationPreserving.mp hφ.2
+  exact isRelabelling_self L (ψ := DiffeoGroup.ofDiffeo φ.toDiffeo)
+    (Isometry.ofDiffeo_mem_identityComponent_of_mem_orientedIdentityComponent hφ) φ.preserves
+    ⟨hor.1, hor.2⟩
 
 /-- The underlying isometry of an element φ of the group of Axiom 5 of
 `toAbstractIdentityComponent`, the oriented identity component.
@@ -400,8 +459,8 @@ B is.
 Blueprint: lmm:isom-smul-basis-set-iff -/
 theorem LorentzianSpacetime.isBasisSet_smul_iff (M : LorentzianSpacetime) (φ : M.Isom)
     (B : Set M.Carrier) :
-    M.IsBasisSet (φ • B) ↔ M.IsBasisSet B := by
-  sorry
+    M.IsBasisSet (φ • B) ↔ M.IsBasisSet B :=
+  ⟨fun h => inv_smul_smul φ B ▸ M.isBasisSet_smul φ⁻¹ h, M.isBasisSet_smul φ⟩
 
 /--
 A general covariance structure for a net theory 𝔘: a chosen equivalence of nets Θ_e of 𝔘_(L₁)
@@ -490,7 +549,10 @@ theorem NetEquivalence.eq_of_trivialHaagKastlerNet {M₁ M₂ : LorentzianSpacet
     {he : ∀ ⦃B : Set M₁.Carrier⦄, M₁.IsBasisSet B → M₂.IsBasisSet (⇑e '' B)}
     (Θ Θ' : NetEquivalence e he (trivialHaagKastlerNet M₁) (trivialHaagKastlerNet M₂)) :
     Θ = Θ' := by
-  sorry
+  refine NetEquivalence.ext fun B hB a => ?_
+  have key : ∀ (f : StarAlgEquiv ℂ ℂ ℂ) (z : ℂ), f z = z := fun f z =>
+    AlgHomClass.commutes f z
+  exact (key (Θ.theta hB) a).trans (key (Θ'.theta hB) a).symm
 
 /-- **The trivial net theory has a general covariance structure** in which every Θ_e is the
 identity equivalence of trivial nets along e.
@@ -502,13 +564,17 @@ theorem exists_generalCovarianceStructure_trivialNetTheory :
         (he : IsRelabelling L₁ L₂ e),
         Θ.equiv e he = NetEquivalence.trivial (M₁ := L₁.toAbstractIdentityComponent)
           (M₂ := L₂.toAbstractIdentityComponent) e he.isBasisSet_image := by
-  sorry
+  refine ⟨⟨fun {L₁ L₂} e he => NetEquivalence.trivial (M₁ := L₁.toAbstractIdentityComponent)
+      (M₂ := L₂.toAbstractIdentityComponent) e he.isBasisSet_image,
+    fun _ => NetEquivalence.eq_of_trivialHaagKastlerNet _ _,
+    fun _ _ _ _ => NetEquivalence.eq_of_trivialHaagKastlerNet _ _⟩,
+    fun _ _ _ _ => NetEquivalence.eq_of_trivialHaagKastlerNet _ _⟩
 
 /-- **The trivial net theory is generally covariant.**
 
 Blueprint: thrm:trivial-net-theory-generally-covariant -/
-theorem isGenerallyCovariant_trivialNetTheory : IsGenerallyCovariant trivialNetTheory := by
-  sorry
+theorem isGenerallyCovariant_trivialNetTheory : IsGenerallyCovariant trivialNetTheory :=
+  exists_generalCovarianceStructure_trivialNetTheory.elim fun Θ _ => ⟨Θ⟩
 
 namespace GeneralCovarianceStructure
 
@@ -522,8 +588,8 @@ theorem selfAction_one {B : Set L.Carrier} (hB : L.toAbstractIdentityComponent.I
     (a : (𝔘 L).algebra B) :
     (Θ.equiv (1 : Spacetime.DiffeoGroup L.toSpacetime).toDiffeo.toEquiv
         (isRelabelling_refl L)).theta hB a
-      = (𝔘 L).regionTransport (Set.image_id B).symm a := by
-  sorry
+      = (𝔘 L).regionTransport (Set.image_id B).symm a :=
+  congrArg (fun Φ => NetEquivalence.theta Φ hB a) (Θ.equiv_refl L)
 
 /-- **Relabellings of a spacetime act on its net, composition**:
 α_(ψ₁ψ₂)(B)(a) = τ(α_(ψ₁)(ψ₂(B))(α_(ψ₂)(B)(a))), with τ the region transport along
@@ -537,8 +603,9 @@ theorem selfAction_mul {ψ₁ ψ₂ : Spacetime.DiffeoGroup L.toSpacetime}
     (Θ.equiv (ψ₁ * ψ₂).toDiffeo.toEquiv (hψ₂.trans hψ₁)).theta hB a
       = (𝔘 L).regionTransport (Set.image_comp ψ₁.toDiffeo.toEquiv ψ₂.toDiffeo.toEquiv B).symm
           ((Θ.equiv ψ₁.toDiffeo.toEquiv hψ₁).theta (hψ₂.isBasisSet_image hB)
-            ((Θ.equiv ψ₂.toDiffeo.toEquiv hψ₂).theta hB a)) := by
-  sorry
+            ((Θ.equiv ψ₂.toDiffeo.toEquiv hψ₂).theta hB a)) :=
+  congrArg (fun Φ => NetEquivalence.theta Φ hB a)
+    (Θ.equiv_trans ψ₂.toDiffeo.toEquiv ψ₁.toDiffeo.toEquiv hψ₂ hψ₁)
 
 /-- **Relabellings of a spacetime act on its net, isotony**:
 α_ψ(B₂)(i(B₁, B₂)(b)) = i(ψ(B₁), ψ(B₂))(α_ψ(B₁)(b)).
@@ -551,8 +618,8 @@ theorem selfAction_commIsotony {ψ : Spacetime.DiffeoGroup L.toSpacetime}
     (b : (𝔘 L).algebra B₁) :
     (Θ.equiv ψ.toDiffeo.toEquiv hψ).theta hB₂ ((𝔘 L).commIsotony hB₁ hB₂ h b)
       = (𝔘 L).commIsotony (hψ.isBasisSet_image hB₁) (hψ.isBasisSet_image hB₂)
-          (Set.image_mono h) ((Θ.equiv ψ.toDiffeo.toEquiv hψ).theta hB₁ b) := by
-  sorry
+          (Set.image_mono h) ((Θ.equiv ψ.toDiffeo.toEquiv hψ).theta hB₁ b) :=
+  (Θ.equiv ψ.toDiffeo.toEquiv hψ).naturality hB₁ hB₂ h b
 
 open Classical in
 /--
@@ -582,7 +649,12 @@ Blueprint: lmm:general-covariance-axiom-5-one -/
 theorem axiom5Family_one (B : Set L.toAbstractIdentityComponent.Carrier)
     (a : (𝔘 L).algebra B) :
     Θ.axiom5Family L 1 B a = (𝔘 L).regionTransport (one_smul _ B).symm a := by
-  sorry
+  by_cases hB : L.toAbstractIdentityComponent.IsBasisSet B
+  · simp only [axiom5Family, hB, ↓reduceDIte, StarAlgEquiv.trans_apply]
+    have h := congrArg (fun T => NetEquivalence.theta T hB a) (Θ.equiv_refl L)
+    exact (congrArg ((𝔘 L).regionTransport _) h).trans ((𝔘 L).regionTransport_trans _ _ a)
+  · simp only [axiom5Family, hB, ↓reduceDIte]
+    exact ((𝔘 L).covEquiv_one B a).trans ((𝔘 L).regionTransport_apply _ a).symm
 
 /-- **The Axiom 5 family, composition**: α_(φ'φ)(B)(a) = τ(α_(φ')(φ • B)(α_φ(B)(a))), with τ the
 transport along `mul_smul`. This is condition (2) of Axiom 5.
@@ -594,7 +666,27 @@ theorem axiom5Family_mul (φ φ' : L.toAbstractIdentityComponent.Isom)
     Θ.axiom5Family L (φ' * φ) B a
       = (𝔘 L).regionTransport (mul_smul φ' φ B).symm
           (Θ.axiom5Family L φ' (φ • B) (Θ.axiom5Family L φ B a)) := by
-  sorry
+  by_cases hB : L.toAbstractIdentityComponent.IsBasisSet B
+  · have hφB := L.toAbstractIdentityComponent.isBasisSet_smul φ hB
+    simp only [axiom5Family, hB, hφB, ↓reduceDIte, StarAlgEquiv.trans_apply]
+    have hφ : IsRelabelling L L (L.isometryOfIsom φ).toDiffeo.toEquiv :=
+      isRelabelling_of_mem_orientedIdentityComponent L φ.property
+    have hφ' : IsRelabelling L L (L.isometryOfIsom φ').toDiffeo.toEquiv :=
+      isRelabelling_of_mem_orientedIdentityComponent L φ'.property
+    have h : (Θ.equiv (L.isometryOfIsom (φ' * φ)).toDiffeo.toEquiv
+          (isRelabelling_of_mem_orientedIdentityComponent L (φ' * φ).property)).theta hB a
+        = (𝔘 L).regionTransport (Set.image_comp _ _ B).symm
+            ((Θ.equiv _ hφ').theta (hφ.isBasisSet_image hB) ((Θ.equiv _ hφ).theta hB a)) :=
+      congrArg (fun T => NetEquivalence.theta T hB a) (Θ.equiv_trans _ _ hφ hφ')
+    have h2 := (Θ.equiv _ hφ').theta_regionTransport (L.image_isometryOfIsom_eq_smul φ B)
+      (hφ.isBasisSet_image hB) hφB ((Θ.equiv _ hφ).theta hB a)
+    exact (congrArg ((𝔘 L).regionTransport _) h).trans (((𝔘 L).regionTransport_trans _ _ _).trans
+      ((congrArg ((𝔘 L).regionTransport _) ((congrArg ((𝔘 L).regionTransport _) h2).trans
+        ((𝔘 L).regionTransport_trans _ _ _))).trans ((𝔘 L).regionTransport_trans _ _ _)).symm)
+  · have hφB : ¬ L.toAbstractIdentityComponent.IsBasisSet (φ • B) := fun h =>
+      hB ((HaagKastlerCurved.LorentzianSpacetime.isBasisSet_smul_iff _ φ B).mp h)
+    simp only [axiom5Family, hB, hφB, ↓reduceDIte]
+    rw [(𝔘 L).covEquiv_mul φ φ' B a, (𝔘 L).regionTransport_apply]
 
 /-- **The Axiom 5 family, isotony**: for basis sets B₁ ⊆ B₂,
 α_φ(B₂)(i(B₁, B₂)(b)) = i(φ • B₁, φ • B₂)(α_φ(B₁)(b)). This is condition (3) of Axiom 5.
@@ -609,7 +701,11 @@ theorem axiom5Family_commIsotony (φ : L.toAbstractIdentityComponent.Isom)
       = (𝔘 L).commIsotony (L.toAbstractIdentityComponent.isBasisSet_smul φ hB₁)
           (L.toAbstractIdentityComponent.isBasisSet_smul φ hB₂) (Set.smul_set_mono h)
           (Θ.axiom5Family L φ B₁ b) := by
-  sorry
+  have hφ : IsRelabelling L L (L.isometryOfIsom φ).toDiffeo.toEquiv :=
+    isRelabelling_of_mem_orientedIdentityComponent L φ.property
+  simp only [axiom5Family, hB₁, hB₂, ↓reduceDIte, StarAlgEquiv.trans_apply]
+  exact (congrArg ((𝔘 L).regionTransport _) ((Θ.equiv _ hφ).naturality hB₁ hB₂ h b)).trans
+    ((𝔘 L).regionTransport_commIsotony _ _ _ _ _ _ _ _ _)
 
 /-- **General covariance gives Axiom 5**: the Axiom 5 family α of Θ witnesses Axiom 5 for the
 net 𝔘_L, its local algebras and isotony embeddings, for the whole group of Axiom 5.
@@ -640,7 +736,10 @@ theorem axiom5Family_isometricCovariance :
           = (𝔘 L).isotony.map (L.toAbstractIdentityComponent.isBasisSet_smul φ hB₁)
               (L.toAbstractIdentityComponent.isBasisSet_smul φ hB₂) (Set.smul_set_mono h)
               (Θ.axiom5Family L φ B₁ a) := by
-  sorry
+  refine ⟨fun B a => ?_, fun φ φ' B a => ?_, fun φ _ _ hB₁ hB₂ h a =>
+    Θ.axiom5Family_commIsotony L φ hB₁ hB₂ h a⟩
+  · rw [Θ.axiom5Family_one L B a, HaagKastlerNet.regionTransport_apply]
+  · rw [Θ.axiom5Family_mul L φ φ' B a, HaagKastlerNet.regionTransport_apply]
 
 /-- On a basis set B the Axiom 5 family of Θ is the component Θ_(e_φ)(B), read in 𝔘_L(φ • B).
 
@@ -652,7 +751,8 @@ theorem axiom5Family_of_isBasisSet (φ : L.toAbstractIdentityComponent.Isom)
       = (𝔘 L).regionTransport (L.image_isometryOfIsom_eq_smul φ B)
           ((Θ.equiv (L.isometryOfIsom φ).toDiffeo.toEquiv
             (isRelabelling_of_mem_orientedIdentityComponent L φ.property)).theta hB a) := by
-  sorry
+  simp only [axiom5Family, hB, ↓reduceDIte]
+  rfl
 
 end GeneralCovarianceStructure
 

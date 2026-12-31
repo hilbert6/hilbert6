@@ -18,8 +18,9 @@ The first release, 1.0, is in preparation.
   Net theories have their own blueprint definition. In Lean, `IsGenerallyCovariant` is the
   existence of a `GeneralCovarianceStructure` (`Hilbert6/AQFT/HaagKastlerCurved/GeneralCovarianceLaws.lean`),
   on the diffeomorphism group `DiffeoGroup` (`Hilbert6/Spacetime/DiffeomorphismTopology.lean`) and
-  the pullback lemmas of `Hilbert6/Spacetime/PullbackFunctoriality.lean`. The reference manual's
-  curved chapter and its appendix of results not proved describe the new form.
+  the pullback lemmas of `Hilbert6/Spacetime/PullbackFunctoriality.lean`; all its declarations are
+  proved, with no `sorry`. The reference manual's curved chapter and its appendix of results not
+  proved describe the new form.
 - Axiom 4 in curved spacetime is the structure `HaagKastlerCurved.ObservableCorrespondence`
   (`Hilbert6/AQFT/HaagKastlerCurved/ObservableBridge.lean`), as in Minkowski spacetime: every
   physical observable is measured in a basis set and answered by a self-adjoint element of its local

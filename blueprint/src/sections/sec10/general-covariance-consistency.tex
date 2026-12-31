@@ -24,6 +24,7 @@
     Let $M_1, M_2$ be abstract Lorentzian spacetimes and $e : M_1 \to M_2$ a bijection that carries basis sets to basis sets. Any two equivalences of the trivial net over $M_1$ with the trivial net over $M_2$ along $e$ (\ref{def:net-equivalence-in-curved-spacetime}) are equal.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:net-equivalence-ext}
     Each component is a unital $\mathbb{C}$-algebra homomorphism $\mathbb{C} \to \mathbb{C}$, and any two of these are equal (\texttt{Algebra.ext\_id}, applied to the underlying \texttt{AlgHom}s). Conclude by \ref{lmm:net-equivalence-ext}.
 \end{proof}
@@ -36,6 +37,7 @@
     The trivial net theory (\ref{def:trivial-net-theory}) has a general covariance structure (\ref{def:general-covariance-structure}) in which every $\Theta_e$ is the identity equivalence of trivial nets along $e$. In particular it is generally covariant (\ref{def:general-covariance-in-curved-spacetime}).
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{def:trivial-net-equivalence, lmm:trivial-net-equivalence-unique, lmm:relabelling-basis-sets}
     Put $\Theta_e$ the identity equivalence of trivial nets along $e$ (\ref{def:trivial-net-equivalence}; $e$ carries basis sets to basis sets by \ref{lmm:relabelling-basis-sets}). Each law is an equation between two equivalences of trivial nets along the same bijection, which holds by \ref{lmm:trivial-net-equivalence-unique}.
 \end{proof}
@@ -53,6 +55,7 @@
     \end{enumerate}
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{def:net-equivalence-refl, def:net-equivalence-trans, def:net-equivalence-in-curved-spacetime, lmm:diffeomorphism-group-api}
     (1) is the identity law of $\Theta$, read through the components of $\mathrm{id}_{\mathfrak{U}_L}$ (\ref{def:net-equivalence-refl}). (2) is the composition law at $e_{12} = \psi_2$ and $e_{23} = \psi_1$, read through the components of the composite (\ref{def:net-equivalence-trans}); the bijection of $\psi_1 \psi_2$ is $\psi_1 \circ \psi_2$ definitionally (\ref{lmm:diffeomorphism-group-api}(3), and Mathlib's \texttt{Diffeomorph.trans} has \texttt{toEquiv} the composite), and the relabelling proofs are propositions. (3) is the naturality square of $\Theta_\psi$ (\ref{def:net-equivalence-in-curved-spacetime}).
 \end{proof}
@@ -65,6 +68,7 @@
     Let $L$ be a Lorentzian spacetime with time orientation $t$, and $\varphi$ an isometry in the group of Axiom 5, the oriented identity component (\ref{lmm:isometry-preserves-basis-sets}; Lean \texttt{Isometry.orientedIdentityComponent}). Then the underlying diffeomorphism of $\varphi$, as a bijection $L \to L$, is a relabelling from $L$ to $L$ (\ref{def:relabelling}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:relabelling-self, lmm:isometry-identity-component-in-diffeomorphism-identity-component, lmm:isometry-preserves-basis-sets, def:cross-metric-isometry}
     Apply \ref{lmm:relabelling-self} to $\psi = \mathtt{ofDiffeo}(\varphi.\mathtt{toDiffeo})$, which lies in $\mathrm{Diff}_0(M)$ by \ref{lmm:isometry-identity-component-in-diffeomorphism-identity-component} and has $\mathtt{toDiffeo}\;\psi = \varphi.\mathtt{toDiffeo}$, an isometry. Membership in the future-orientation-preserving subgroup (\ref{lmm:isometry-preserves-basis-sets}; \texttt{Isometry.mem\_futureOrientationPreserving}) says that $\varphi$ and $\varphi^{-1}$ preserve the future orientation of $t$, which is the two-sided orientation hypothesis from $(g,t)$ to $(g,t)$ by \texttt{Isometry.preservesFutureOrientation\_iff} (\ref{def:cross-metric-isometry}), the underlying diffeomorphism of $\varphi^{-1}$ being the inverse of that of $\varphi$ by definition.
 \end{proof}
@@ -77,6 +81,7 @@
     Let $M$ be an abstract Lorentzian spacetime (\ref{def:abstract-lorentzian-spacetime-interface}), $\varphi \in M.\mathrm{Isom}$ and $\mathbf{B}$ a region. Then $\varphi \cdot \mathbf{B}$ is a basis set if and only if $\mathbf{B}$ is.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:abstract-lorentzian-spacetime-interface}
     One direction is the interface axiom \texttt{isBasisSet\_smul}. For the other, apply it to $\varphi^{-1}$ and $\varphi \cdot \mathbf{B}$, and use $\varphi^{-1} \cdot (\varphi \cdot \mathbf{B}) = \mathbf{B}$ (\texttt{inv\_smul\_smul}).
 \end{proof}
@@ -89,6 +94,7 @@
     Let $\Theta$ be an equivalence of nets of $N_1$ with $N_2$ along $e$ (\ref{def:net-equivalence-in-curved-spacetime}) and $\mathbf{B} = \mathbf{B}'$ basis sets. Then $\Theta_{\mathbf{B}'} \circ \tau_{\mathbf{B},\mathbf{B}'} = \tau_{e(\mathbf{B}), e(\mathbf{B}')} \circ \Theta_{\mathbf{B}}$, with $\tau$ the region transports of $N_1$ and $N_2$ (\ref{def:net-region-transport}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:net-region-transport}
     Substitute the equality; both transports are then identities.
 \end{proof}
@@ -118,6 +124,7 @@
     In the setting of \ref{def:general-covariance-axiom-5-family} --- $\Theta$ a general covariance structure for $\mathfrak{U}$, $L$ a Lorentzian spacetime and $\alpha$ its Axiom 5 family --- for every region $\mathbf{B}$ and $a \in \mathfrak{U}_L(\mathbf{B})$, $\alpha_{\mathbf{1}}(\mathbf{B})(a) = \tau_{\mathbf{B}, \mathbf{1}\cdot\mathbf{B}}(a)$, the transport along \texttt{one\_smul}: condition (1) of Axiom 5.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{thrm:general-covariance-self-action, lmm:net-region-transport-trans}
     If $\mathbf{B}$ is a basis set, the bijection of $\mathbf{1}$ is the identity, so $\Theta_{e_{\mathbf{1}}}(\mathbf{B})(a) = \tau_{\mathbf{B},\mathrm{id}(\mathbf{B})}(a)$ by \ref{thrm:general-covariance-self-action}(1), and the two transports compose to $\tau_{\mathbf{B},\mathbf{1}\cdot\mathbf{B}}$ (\ref{lmm:net-region-transport-trans}). Otherwise this is \texttt{HaagKastlerNet.covEquiv\_one}.
 \end{proof}
@@ -130,6 +137,7 @@
     In the setting of \ref{def:general-covariance-axiom-5-family}, for $\varphi, \varphi'$ in the group of Axiom 5, every region $\mathbf{B}$ and $a \in \mathfrak{U}_L(\mathbf{B})$, $\alpha_{\varphi'\varphi}(\mathbf{B})(a) = \tau\big(\alpha_{\varphi'}(\varphi \cdot \mathbf{B})(\alpha_\varphi(\mathbf{B})(a))\big)$, with $\tau$ the transport along \texttt{mul\_smul}, $\varphi' \cdot (\varphi \cdot \mathbf{B}) = (\varphi'\varphi) \cdot \mathbf{B}$: condition (2) of Axiom 5.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{thrm:general-covariance-self-action, lmm:isom-smul-basis-set-iff, lmm:net-equivalence-region-transport, lmm:net-region-transport-trans}
     By \ref{lmm:isom-smul-basis-set-iff}, $\mathbf{B}$ and $\varphi \cdot \mathbf{B}$ are both basis sets or both not. If not, this is \texttt{HaagKastlerNet.covEquiv\_mul}. If so, move the transport inside $\alpha_{\varphi'}$ past $\Theta_{e_{\varphi'}}$ (\ref{lmm:net-equivalence-region-transport}), apply \ref{thrm:general-covariance-self-action}(2) with $\psi_1 = e_{\varphi'}$ and $\psi_2 = e_\varphi$ (the bijection of $\varphi'\varphi$ is $e_{\varphi'} \circ e_\varphi$ by definition), and collapse the remaining transports with \ref{lmm:net-region-transport-trans}.
 \end{proof}
@@ -142,6 +150,7 @@
     In the setting of \ref{def:general-covariance-axiom-5-family}, for $\varphi$ in the group of Axiom 5, basis sets $\mathbf{B}_1 \subseteq \mathbf{B}_2$ and $b \in \mathfrak{U}_L(\mathbf{B}_1)$, $\alpha_\varphi(\mathbf{B}_2)\big(i(\mathbf{B}_1, \mathbf{B}_2)(b)\big) = i(\varphi\cdot\mathbf{B}_1, \varphi\cdot\mathbf{B}_2)\big(\alpha_\varphi(\mathbf{B}_1)(b)\big)$, with $i$ the isotony embeddings of $\mathfrak{U}_L$: condition (3) of Axiom 5.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{thrm:general-covariance-self-action, lmm:net-region-transport-isotony}
     Both regions are basis sets, so both sides use $\Theta_{e_\varphi}$. Its naturality square (\ref{thrm:general-covariance-self-action}(3)) moves the isotony embedding through $\Theta_{e_\varphi}$, and region transport commutes with isotony (\ref{lmm:net-region-transport-isotony}(2)).
 \end{proof}
@@ -154,6 +163,7 @@
     Let $\Theta$ be a general covariance structure for a net theory $\mathfrak{U}$ (\ref{def:general-covariance-structure}) and $L$ a Lorentzian spacetime. The Axiom 5 family $\alpha$ of $\Theta$ (\ref{def:general-covariance-axiom-5-family}) witnesses Axiom 5 (\ref{def:isometric-covariance-in-curved-spacetime}) for the net $\mathfrak{U}_L$, its local algebras and isotony embeddings (\ref{def:haag-kastler-net-in-curved-spacetime}), for the whole group of Axiom 5; on every basis set $\mathbf{B}$, $\alpha_\varphi(\mathbf{B})$ is the component $\Theta_{e_\varphi}(\mathbf{B})$, read in $\mathfrak{U}_L(\varphi \cdot \mathbf{B})$.
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:general-covariance-axiom-5-one, lmm:general-covariance-axiom-5-mul, lmm:general-covariance-axiom-5-isotony}
     The three conditions of \ref{def:isometric-covariance-in-curved-spacetime} are \ref{lmm:general-covariance-axiom-5-one}, \ref{lmm:general-covariance-axiom-5-mul} and \ref{lmm:general-covariance-axiom-5-isotony}; the transports $(\mathtt{congrArg}\;U.\mathtt{algebra}\;\ldots).\mathtt{mp}$ along \texttt{one\_smul} and \texttt{mul\_smul} in Axiom 5 are the region transports of those lemmas (\ref{def:net-region-transport}). The agreement with $\Theta$ on basis sets is the definition of $\alpha$.
 \end{proof}
