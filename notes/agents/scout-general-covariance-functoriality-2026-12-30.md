@@ -1,6 +1,7 @@
 # Scout memo: composition laws for general covariance
 
-Status: findings; the design decisions in §5 are open. `NetTheory`, `NetEquivalence` and
+Status: findings; all eight design decisions (§5) are decided: the recommendations for decisions
+1–6 and 8 are accepted, and decision 7 is O1. `NetTheory`, `NetEquivalence` and
 `IsGenerallyCovariant` are user design decisions, so this memo only proposes.
 
 ## 1. What the repository states
@@ -111,70 +112,102 @@ Estimate: 20–35 declarations, of which 4–6 are definitions.
 
 ## 4. What is gained
 
-1. **Fidelity to Dimock and to the standard formulation.** Diffeomorphism invariance becomes an
-   action of the isometry groupoid of spacetimes on the theory, not a list of unrelated
-   isomorphisms. Leibniz equivalence is a gauge redundancy, and a gauge redundancy acts coherently.
-2. **Axiom 5 as a consequence.** Restricted to the isometries `L → L`, G2's data is an action of the
-   isometry group on `𝔘 L` by net automorphisms, with the identity and composition laws of
-   `IsometricCovariance`. Two theorems become available:
-   - **(a)** a functorially covariant theory gives each net `𝔘 L` an isometric covariance in the
-     sense of Axiom 5. It covers the oriented identity component and the further isometries the
-     morphisms allow, which Axiom 5 does not cover. Which further isometries those are depends on
-     decision 7: under option O2 or O3 they are the proper orthochronous isometries (preserving
-     both orientations), and under O1 the isometries connected to the identity through
-     diffeomorphisms. An earlier draft said "every time-orientation-preserving isometry". That
-     would include spatial reflections, and so would demand parity invariance (§1);
-   - **(b)** optionally, a compatibility law that this action is the net's own Axiom 5 action, which
-     would make that field redundant for nets coming from a covariant theory.
+1. **Coherence.** Diffeomorphism invariance becomes a coherent action on the theory, not a list of
+   unrelated isomorphisms. Leibniz equivalence is a gauge redundancy, and relabelling by `ψ₂` and
+   then by `ψ₁` must identify observables exactly as relabelling by `ψ₁ ∘ ψ₂` does; otherwise the
+   identification of observables between backgrounds depends on the route taken. Dimock and
+   Brunetti–Fredenhagen–Verch impose the same law, but the reason for adopting it is this one, not
+   agreement with them.
+2. **Axiom 5 as a consequence.** Restricted to the isometries of `L` that are connected to the
+   identity (through diffeomorphisms, decision 7), the theory's equivalences form an action on `𝔘 L`
+   by net automorphisms, with the identity and composition laws of `IsometricCovariance`.
+   - This gives the consistency theorem of decision 4(a): `Θ` is a witness of Axiom 5 for `𝔘 L`.
+     With decision 8(i) the group includes Axiom 5's oriented identity component, and possibly
+     further isometries that are connected to the identity only through non-isometric
+     diffeomorphisms.
+   - It does not include spatial reflections. An earlier draft said "every
+     time-orientation-preserving isometry", which would include them and so demand parity
+     invariance (§1).
+   - A law that `Θ` agrees with the net's own Axiom 5 action is not statable as things are, since
+     `IsometricCovariance` is an existence statement (decision 4(b)).
 
-   Neither can be stated now. `IsGenerallyCovariant` gives no equivalence for `ψ` with `ψ*L = L`
-   beyond bare existence, and no group law.
+   None of this can be stated now. `IsGenerallyCovariant` gives no equivalence for `ψ` with
+   `ψ*L = L` beyond bare existence, and no group law.
 3. **A consistency witness.** The trivial theory `L ↦ trivialHaagKastlerNet` with `Θ = id`
    satisfies the laws. No theory is currently shown to satisfy even the existing
    `IsGenerallyCovariant`.
-4. **A route towards locally covariant QFT.** Brunetti–Fredenhagen–Verch's framework (isometric
-   embeddings with causally convex images, a functor to C\*-algebras) is G2 with embeddings instead
-   of isometries. G2 is the natural first step. The full framework is much larger: it needs global
-   hyperbolicity, causal convexity and the category of spacetimes.
+4. **A step towards locally covariant QFT, but only a step.** Brunetti–Fredenhagen–Verch's framework
+   (isometric embeddings with causally convex images, a functor to C\*-algebras) needs morphisms
+   between different spacetimes, so it needs orientation as data (O2) in place of O1, together with
+   global hyperbolicity, causal convexity and the category of spacetimes. The coherence laws and
+   the net-equivalence compositions built here carry over.
 
 Nothing in the library proves a result that depends on the new laws, so the gain is in what can
 be stated and derived next (point 2), not in existing theorems.
 
 ## 5. Decisions
 
+The criterion is the right formulation on the merits, not agreement with Dimock or
+Brunetti–Fredenhagen–Verch, who are cited as related work. Decision 7 (O1, diffeomorphisms
+connected to the identity) is decided and constrains the others.
+
 1. **Formulation.**
-   - (G1) Pullbacks, with transports along equalities of pulled-back spacetimes.
-   - (G2) Isometries between spacetimes, as in Dimock, with the pullback form as a corollary.
+   - (G1) Pullbacks: `Θ_{L,ψ} : 𝔘(ψ*L) → 𝔘(L)` for `ψ` connected to the identity. The laws are
+     transported along `id*L = L` and `(ψ₁ ∘ ψ₂)*L = ψ₂*(ψ₁*L)`.
+   - (G2) Isometries `Ψ : L₁ → L₂` between arbitrary spacetimes.
 
-   *Recommended:* G2. It matches the source, avoids equalities of spacetimes and casts across `𝔘`,
-   and reuses `CrossIsometry` and `alexandrovBasis_image`.
-2. **Data or existence.** The laws relate chosen maps, so the equivalences must be data, as `Θ` is
-   inside `NetEquivalence`.
-   - (a) A structure `CovariantNetTheory` (or a structure on a `NetTheory`), with the predicate
-     `∃ structure` for statements.
-   - (b) Replace `IsGenerallyCovariant` by the stronger predicate.
+   *Decided: G1.*
+   - Under O1 the symmetries are self-diffeomorphisms of one manifold in the identity component.
+     "Connected to the identity" has no meaning for a map between two different manifolds, so G2's
+     cross-manifold morphisms are not available without giving up O1. G1 is the faithful
+     expression of O1: a background relabelled by a small diffeomorphism.
+   - The cost is G1's transports. A way to keep the casts out of the statements is to index the
+     equivalences by an equality proof, for example `Θ (h : ψ*L₂ = L₁)`. The composite then needs
+     `(ψ₁∘ψ₂)*L₃ = L₁`, which is a proof built from `pullback_trans`, not a cast in the statement.
+     The formalizer should try this first.
+   - **Limitation inherited from O1, recorded rather than fixed.** Isometric spacetimes on
+     different manifolds, or related by a large diffeomorphism, are not required to have equivalent
+     nets. Doing so without forcing parity needs orientation as data (O2); if that is ever wanted,
+     decision 7 is the one to revisit.
+2. **One notion or two.** The laws relate chosen maps, so the covariance must be data: a structure
+   carrying `Θ` and the laws.
+   - (a) Add the structure and keep the present `IsGenerallyCovariant` beside it, as a weak form.
+   - (b) Redefine `IsGenerallyCovariant 𝔘` as `Nonempty` of the structure, so the library has one
+     notion of general covariance.
 
-   *Recommended:* (a). Keep `IsGenerallyCovariant` as the weak form, and add the theorem that a
-   covariant structure implies it.
-3. **Isometries or embeddings.** G2 with isometries (Dimock), or with isometric embeddings onto
-   causally convex regions (Brunetti–Fredenhagen–Verch). *Recommended:* isometries now. Embeddings
-   need causal convexity and nets on open subsets of a spacetime, which the library does not have.
+   *Decided: (b).* The present predicate is incoherent (no laws) and must change under O1
+   anyway. Keeping it alongside would leave a weaker notion that no result needs. This is a
+   definition change, so it is the user's decision.
+3. **Diffeomorphisms or embeddings.** Isometric embeddings onto causally convex regions (local
+   covariance) are physically the stronger notion: the observables of a region would then depend
+   only on that region's geometry. But embeddings run between different spacetimes, which O1 does
+   not allow, and they need global hyperbolicity, causal convexity and nets on open subsets, none
+   of which the library has.
+
+   *Decided: diffeomorphisms of one manifold now.* Local covariance is a separate, larger
+   project, and would come with O2.
 4. **Relation to Axiom 5.**
-   - (a) Prove theorem 2(a) only.
-   - (b) Also add the compatibility law 2(b) as an optional predicate.
-   - (c) Remove `isometricCovariance` from nets and derive it.
+   - (a) Prove that the theory's `Θ`, restricted to isometries of `L` in the identity component,
+     is a witness of `IsometricCovariance` for `𝔘 L`. This is a consistency theorem.
+   - (b) A compatibility law ("`Θ` agrees with the net's own Axiom 5 action") cannot be stated as
+     things are. `IsometricCovariance` is `∃ α, …`, so the net has no chosen action to compare
+     with. Stating it would need Axiom 5 to carry `α` as data, a definition change.
+   - (c) Remove `isometricCovariance` from nets and derive it from the theory. A single net on a
+     single background must still satisfy Axiom 5 independently of any theory, so this would lose
+     content.
 
-   *Recommended:* (a) first, with (b) as a follow-up. (c) would change the curved axioms, which are
-   the blueprint's, and the user's to change.
-5. **Time orientation.** Require the isometries to preserve the time orientation, which is needed
-   for `alexandrovBasis_image`. Allowing time-reversing ones would need equivalences that reverse
-   the causal order. *Recommended:* preserve it, as the pullback form does through
-   `pullback_preservesFutureOrientationTwoSided`. Spatial orientation is decision 7.
-6. **Composition order and the source check.** Verify Dimock's exact statement (order of
-   composition, isometries or embeddings, and whether `α_κ` is also asked to respect the region
-   inclusions) against the published paper before drafting the blueprint. Also check whether he
-   requires spacetimes, and the isometries between them, to be oriented.
-7. **Parity: which diffeomorphisms general covariance ranges over.** The present
+   *Decided: (a).* (b) and (c) are not taken; (b) would need Axiom 5's action to be data.
+5. **Time orientation.** Under G1 this needs no decision. `ψ*L` carries the pulled-back time
+   orientation, so `ψ : ψ*L → L` preserves time orientations by construction, whatever `ψ` is.
+   *Decided: resolved by decision 1,* with no extra hypothesis.
+6. **The Dimock check.** This is not a gate any more, since agreement with Dimock is not a goal.
+   *Decided:* cite Dimock (1980) and Brunetti–Fredenhagen–Verch (2003) in a blueprint remark as
+   related work, noting where the formulation differs: one manifold, small diffeomorphisms, no
+   embeddings. Check the paper only for that remark.
+7. **Decided: O1, diffeomorphisms connected to the identity,** because it mirrors Axiom 5, which is
+   stated for the identity component of the isometries. The options considered follow.
+
+   **Parity: which diffeomorphisms general covariance ranges over.** The present
    `IsGenerallyCovariant` forces parity invariance (§1). This affects both the existing definition
    and G1/G2. Three ways out:
    - **(O1) Diffeomorphisms connected to the identity.** Restrict `ψ` to the identity component of
@@ -227,13 +260,33 @@ be stated and derived next (point 2), not in existing theorems.
      - *Lean:* keeps the spacetime structures, but needs a notion of orientation-preserving
        diffeomorphism, which is as much new geometry as O2's orientation field.
 
-   *Not yet recommended:* this is a modelling choice the user has to make.
-   - O1 is the minimal parity-safe fix.
-   - O2 is the faithful one, and the natural pairing with G2.
-   - O3 is a middle ground without O2's structural change.
+   *Decided: O1.* It mirrors Axiom 5 and is the minimal parity-safe fix.
+   - O2 and O3 are not taken. Their orientation geometry is not formalised.
+   - Consequences:
+     - `IsGenerallyCovariant` (and the G2 morphisms, if G2 is adopted) range over
+       identity-component diffeomorphisms (respectively isometries), defined through a smooth
+       isotopy;
+     - large orientation-preserving diffeomorphisms are not covered, and the docstring and
+       blueprint should say so;
+     - the derived symmetries of one spacetime under G2 are the isometries connected to the
+       identity through diffeomorphisms.
+   - Until the change is made, blueprint §10.8 and the manual's curved chapter should record that
+     the present formulation forces parity invariance.
 
-   Whichever is chosen, blueprint §10.8 and the manual's curved chapter should record that the
-   present formulation forces parity invariance, until it is replaced.
+8. **How "connected to the identity" is defined (implementing decision 7).**
+   - (i) The connected component of the identity in the diffeomorphism group, with the topology
+     induced by `g ↦ (g, g⁻¹) ∈ C(M, M) × C(M, M)`. This is exactly the topology
+     `IsometryTopology.lean` puts on the isometry group to define Axiom 5's `identityComponent`.
+   - (ii) Smooth isotopy: `H : ℝ × M → M` smooth, `H(0,·) = id`, `H(1,·) = ψ`, every `H(t,·)` a
+     diffeomorphism.
+
+   *Decided: (i).* It makes "mirrors Axiom 5" literal. The inclusion of the isometry group into
+   the diffeomorphism group is continuous for these topologies, so Axiom 5's group lies in the new
+   identity component at once, which theorem 4(a) needs. Under (ii) the same inclusion would need
+   an isometry in the topological identity component to be smoothly isotopic to the identity
+   (Myers–Steenrod: the isometry group is a Lie group), which the library does not have. Spatial
+   reflections lie outside either component, since the local orientation is locally constant
+   along a continuous family of diffeomorphisms.
 
 ## 6. Risks
 
@@ -249,7 +302,14 @@ be stated and derived next (point 2), not in existing theorems.
 
 ## 7. Size
 
-- G2 with decisions as recommended: about 20–35 declarations, 600–1000 lines, in one new file next
-  to `GeneralCovariance.lean`.
-- Theorem 2(a): a further 10–15 declarations.
-- G1: about 25–40 declarations, with a higher risk from the transports.
+- G1 with the decisions as recommended: about 25–40 declarations, 700–1200 lines, in one new file
+  next to `GeneralCovariance.lean`:
+  - the identity component of the diffeomorphism group (decision 8(i));
+  - pullback functoriality (`id*L = L`, `(ψ₁ ∘ ψ₂)*L = ψ₂*(ψ₁*L)`);
+  - `NetEquivalence.refl` and `trans`;
+  - the structure, and the redefined `IsGenerallyCovariant`;
+  - the trivial theory as a witness.
+- The consistency theorem 4(a): a further 10–15 declarations.
+- The risk is mostly the transports along pullback equalities; the equality-indexed form of
+  decision 1 is meant to contain it.
+- G2 would have been about 20–35 declarations, but it is not available under O1.
