@@ -1,0 +1,410 @@
+\subsection{Diffeomorphisms Connected to the Identity}\label{sbsctn:diffeomorphisms-connected-to-identity}
+
+General covariance (\ref{def:general-covariance-in-curved-spacetime}) ranges over the diffeomorphisms of $M$ that are connected to the identity: the connected component of the identity in the diffeomorphism group, for the topology the isometry group of Axiom 5 carries (\ref{def:isometric-covariance-in-curved-spacetime}). This mirrors Axiom 5, which is stated for the isometries connected to the identity.
+
+\textbf{Why the restriction is there: parity.} A Lorentzian spacetime (\ref{def:lorentzian-spacetime}) carries a metric and a time orientation, but no spatial orientation, and the pullback $\psi^*L$ (\ref{thrm:pullback-is-lorentzian-spacetime}) pulls back only the metric and the time orientation. Covariance under \emph{every} diffeomorphism would therefore force parity invariance. Let $L$ be Minkowski spacetime (\ref{def:minkowski-spacetime}) with time orientation $\partial_t$, and let $P(t, \mathbf{x}) = (t, -\mathbf{x})$ be the spatial reflection. Then $P$ preserves the metric and $dP(\partial_t) = \partial_t$, so $P^*L = L$. An equivalence of $\mathfrak{U}_{P^*L}$ with $\mathfrak{U}_L$ along $P$ would be an automorphism $\alpha$ of the net $\mathfrak{U}_L$ with $\alpha(\mathfrak{U}(\mathbf{B})) = \mathfrak{U}(P(\mathbf{B}))$, a parity symmetry. Composing it with an internal symmetry such as charge conjugation does not help, since the composite still covers $P$. Parity and CP are violated in nature (Wu et al.\ 1957; Christenson, Cronin, Fitch and Turlay 1964), so a theory with the symmetry content of the Standard Model could not be covariant under all diffeomorphisms. The reflection $P$ is not connected to the identity: the local degree is a locally constant function on $\mathrm{Diff}(M)$ for the topology of \ref{def:diffeomorphism-group-topology}, hence constant on its identity component, and $P$ has local degree $-1$ while the identity has $+1$ (a standard fact, not formalised here). So the restriction to the identity component excludes $P$.
+
+\textbf{Time reversal.} Time reversal needs no restriction of its own, because a relabelling must carry future cones onto future cones (\ref{def:relabelling}). For $T(t, \mathbf{x}) = (-t, \mathbf{x})$ the pullback $T^*L$ carries the time orientation $-\partial_t$, whose future cones are the past cones of $L$, so it is a different background from $L$; general covariance relates $\mathfrak{U}_{T^*L}$ to $\mathfrak{U}_L$, and no automorphism of $\mathfrak{U}_L$ covering $T$ follows. The same holds for $PT : x \mapsto -x$, which is connected to the identity (the group $GL^+(4, \mathbb{R})$ is connected) and is an isometry, but carries future cones to past cones, so it is not a relabelling from $L$ to itself.
+
+\begin{definition}[The Diffeomorphism Group]
+    \label{def:diffeomorphism-group}
+    \uses{def:spacetime, lmm:isometry-preserves-classification}
+    Let $M$ be a spacetime (\ref{def:spacetime}). The \emph{diffeomorphism group} $\mathrm{Diff}(M)$ (Lean \texttt{DiffeoGroup M}) is a type synonym of the type \texttt{Spacetime.Diffeo M M} of $C^\infty$ diffeomorphisms $\psi : M \to M$ of its manifold (an abbreviation of Mathlib's \texttt{Diffeomorph} at smoothness $\infty$), declared as a \texttt{def}, not an abbreviation, with conversions $\mathtt{toDiffeo} : \mathrm{Diff}(M) \to \mathtt{Diffeo}\;M\;M$ and $\mathtt{ofDiffeo}$ back, both the identity. It is a group with product $\psi_1 \psi_2 = \psi_1 \circ \psi_2$ (Mathlib's $\psi_2.\mathtt{trans}\;\psi_1$), unit the identity (\texttt{Diffeomorph.refl}) and inverse $\psi^{-1}$ (\texttt{Diffeomorph.symm}); the group laws hold pointwise, by \texttt{Diffeomorph.ext}. The convention $\psi_1 \psi_2 = \psi_1 \circ \psi_2$ is that of Mathlib's group of self-homeomorphisms (the \texttt{Group} instance on self-homeomorphisms $X \simeq_t X$ in \texttt{Mathlib.Topology.Homeomorph.Defs}) and of the isometry group (\ref{lmm:isometry-preserves-classification}).
+
+    The group and its topology (\ref{def:diffeomorphism-group-topology}) are carried by a separate type rather than by \texttt{Spacetime.Diffeo}, which stays the type of diffeomorphisms used as maps, by the pullback among others. The topology is the one Axiom 5 uses for isometries, not a canonical topology on diffeomorphisms, and instances on the abbreviation \texttt{Diffeo} would sit on Mathlib's \texttt{Diffeomorph} for every spacetime, where they could clash with a group or topology that Mathlib provides; the isometry group is likewise its own type.
+
+    The group depends only on the manifold of $M$, not on its metric. For every diffeomorphism $\psi$ of $M$, the pullback $\psi^*M$ has the manifold of $M$ (\ref{thrm:pullback-is-spacetime}), so $\mathrm{Diff}(\psi^*M) = \mathrm{Diff}(M)$; in Lean the two types, and their group structures, are definitionally equal.
+\end{definition}
+
+\begin{lemma}[Bookkeeping for the Diffeomorphism Group]
+    \label{lmm:diffeomorphism-group-api}
+    \uses{def:diffeomorphism-group}
+    Let $M$ be a spacetime and $\psi, \psi_1, \psi_2 \in \mathrm{Diff}(M)$ (\ref{def:diffeomorphism-group}), applied to points through $\mathtt{toDiffeo}$. Then
+    \begin{enumerate}
+        \item $\psi_1 = \psi_2$ if $\psi_1(x) = \psi_2(x)$ for every $x$ (\texttt{ext});
+        \item $(\psi_1\psi_2)(x) = \psi_1(\psi_2(x))$, $1(x) = x$ and $\psi^{-1}(x) = \mathtt{toDiffeo}(\psi).\mathtt{symm}(x)$ (\texttt{mul\_apply}, \texttt{one\_apply}, \texttt{inv\_apply}; equivalently \texttt{coe\_mul}, \texttt{coe\_one});
+        \item $\mathtt{toDiffeo}(\psi_1\psi_2) = \mathtt{toDiffeo}(\psi_2).\mathtt{trans}\;(\mathtt{toDiffeo}\;\psi_1)$, $\mathtt{toDiffeo}(1) = \mathtt{Diffeomorph.refl}$ and $\mathtt{toDiffeo}(\psi^{-1}) = (\mathtt{toDiffeo}\;\psi).\mathtt{symm}$; $\mathtt{toDiffeo}$ and $\mathtt{ofDiffeo}$ are mutually inverse.
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    \uses{def:diffeomorphism-group}
+    (1) is \texttt{Diffeomorph.ext} through $\mathtt{toDiffeo}$. (2) and (3) hold by definition (\texttt{rfl}), as for \texttt{Homeomorph.mul\_apply}, \texttt{Homeomorph.one\_apply} and \texttt{Homeomorph.inv\_apply}.
+\end{proof}
+
+\begin{definition}[The Topology on the Diffeomorphism Group]
+    \label{def:diffeomorphism-group-topology}
+    \uses{def:diffeomorphism-group}
+    Let $M$ be a spacetime. The group $\mathrm{Diff}(M)$ (Lean \texttt{DiffeoGroup M}, \ref{def:diffeomorphism-group}) carries the topology induced by the injection
+    \begin{align}
+        \mathrm{Diff}(M) \longrightarrow C(M,M) \times C(M,M), \qquad \psi \longmapsto (\psi, \psi^{-1}),
+    \end{align}
+    with the compact-open topology on each factor: the coarsest topology for which $\psi \mapsto \psi$ and $\psi \mapsto \psi^{-1}$ are continuous into $C(M,M)$. This is the topology of the isometry group of Axiom 5 (the formalization note of \ref{def:isometric-covariance-in-curved-spacetime}). The instance is declared on \texttt{DiffeoGroup M}, not on \texttt{Spacetime.Diffeo M M}.
+\end{definition}
+
+\begin{lemma}[Inversion of Diffeomorphisms is Continuous]
+    \label{lmm:diffeomorphism-inversion-continuous}
+    \uses{def:diffeomorphism-group-topology}
+    Let $M$ be a spacetime. Inversion $\psi \mapsto \psi^{-1}$ is continuous on $\mathrm{Diff}(M)$ with the topology of \ref{def:diffeomorphism-group-topology}.
+\end{lemma}
+\begin{proof}
+    \uses{def:diffeomorphism-group-topology, lmm:diffeomorphism-group-api}
+    Under $\psi \mapsto (\psi, \psi^{-1})$, inversion corresponds to swapping the two coordinates, since $(\psi^{-1})^{-1} = \psi$ (\ref{lmm:diffeomorphism-group-api}). The swap is continuous, so inversion is continuous into the induced topology (\texttt{continuous\_induced\_rng}). This is the argument for the isometry group (\texttt{Isometry.instTopologicalSpace} and its \texttt{ContinuousInv} instance).
+\end{proof}
+
+\begin{lemma}[The Pair of a Product]
+    \label{lmm:diffeomorphism-pair-mul}
+    \uses{def:diffeomorphism-group-topology}
+    Let $M$ be a spacetime and $\psi_1, \psi_2 \in \mathrm{Diff}(M)$. As continuous maps, the product has forward map $\psi_1 \circ \psi_2$ and inverse map $\psi_2^{-1} \circ \psi_1^{-1}$: under the injection $\psi \mapsto (\psi, \psi^{-1})$ of \ref{def:diffeomorphism-group-topology}, $\psi_1\psi_2 \mapsto (\psi_1 \circ \psi_2,\; \psi_2^{-1} \circ \psi_1^{-1})$, the compositions taken in $C(M,M)$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:diffeomorphism-group-api}
+    By \ref{lmm:diffeomorphism-group-api}(3) the product is $\mathtt{toDiffeo}(\psi_2).\mathtt{trans}\;(\mathtt{toDiffeo}\;\psi_1)$; its forward map is \texttt{Diffeomorph.coe\_trans}, pointwise (\texttt{ContinuousMap.ext}); the inverse map is the same after $(\psi_2.\mathtt{trans}\;\psi_1)^{-1} = \psi_1^{-1}.\mathtt{trans}\;\psi_2^{-1}$ (\texttt{Diffeomorph.symm\_trans'}). This is the analogue of \texttt{Isometry.toContinuousMap\_mul}.
+\end{proof}
+
+\begin{lemma}[Composition of Diffeomorphisms is Continuous]
+    \label{lmm:diffeomorphism-multiplication-continuous}
+    \uses{def:diffeomorphism-group-topology}
+    Let $M$ be a spacetime. The product $(\psi_1, \psi_2) \mapsto \psi_1 \circ \psi_2$ is continuous from $\mathrm{Diff}(M) \times \mathrm{Diff}(M)$ to $\mathrm{Diff}(M)$ with the topology of \ref{def:diffeomorphism-group-topology}.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:diffeomorphism-pair-mul, def:diffeomorphism-group-topology}
+    By \texttt{continuous\_induced\_rng} and \ref{lmm:diffeomorphism-pair-mul}, it suffices that the two coordinates $(\psi_1, \psi_2) \mapsto \psi_1 \circ \psi_2$ and $(\psi_1, \psi_2) \mapsto \psi_2^{-1} \circ \psi_1^{-1}$ are continuous into $C(M,M)$ (\texttt{Continuous.prodMk}). Each is an application of \texttt{ContinuousMap.continuous\_comp'}, valid because $M$ is locally compact, its model space being $\mathbb{R}^4$ (\texttt{ChartedSpace.locallyCompactSpace}), to the continuous coordinate maps of the induced topology, as in the \texttt{ContinuousMul} instance of the isometry group.
+\end{proof}
+
+\begin{lemma}[The Identity Component is a Subgroup]
+    \label{lmm:diffeomorphism-identity-component-subgroup}
+    \uses{def:diffeomorphism-group-topology}
+    Let $M$ be a spacetime. With the topology of \ref{def:diffeomorphism-group-topology}, $\mathrm{Diff}(M)$ is a topological group, and the connected component of the identity in $\mathrm{Diff}(M)$ contains the identity and is closed under composition and inverses.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:diffeomorphism-inversion-continuous, lmm:diffeomorphism-multiplication-continuous}
+    By \ref{lmm:diffeomorphism-inversion-continuous} and \ref{lmm:diffeomorphism-multiplication-continuous}, $\mathrm{Diff}(M)$ is a topological group (\texttt{IsTopologicalGroup}). In a topological group the connected component of $1$ is a subgroup: this is Mathlib's \texttt{Subgroup.connectedComponentOfOne}, built from \texttt{mul\_mem\_connectedComponent\_one} and \texttt{inv\_mem\_connectedComponent\_one}.
+\end{proof}
+
+\begin{definition}[Diffeomorphisms Connected to the Identity]
+    \label{def:diffeomorphism-identity-component}
+    \uses{def:diffeomorphism-group-topology, lmm:diffeomorphism-identity-component-subgroup}
+    Let $M$ be a spacetime. The \emph{identity component} $\mathrm{Diff}_0(M)$ is the connected component of the identity in $\mathrm{Diff}(M)$, with the topology of \ref{def:diffeomorphism-group-topology}, as a subgroup: $\mathtt{Subgroup.connectedComponentOfOne}\;(\mathtt{DiffeoGroup}\;M)$ (\ref{lmm:diffeomorphism-identity-component-subgroup}). A diffeomorphism $\psi$ of $M$ (a term of \texttt{Spacetime.Diffeo M M}) is \emph{connected to the identity} when $\mathtt{ofDiffeo}\;\psi \in \mathrm{Diff}_0(M)$; conversely, for $\psi \in \mathrm{Diff}_0(M)$ the map used wherever a diffeomorphism is needed (pullbacks, \texttt{pullbackCrossIsometry}) is $\mathtt{toDiffeo}\;\psi$, written $\psi$ below. Like $\mathrm{Diff}(M)$, the subgroup depends only on the manifold, so $\mathrm{Diff}_0(\psi^*M) = \mathrm{Diff}_0(M)$ for every diffeomorphism $\psi$ of $M$.
+\end{definition}
+
+\begin{lemma}[The Inclusion of Isometries is Continuous]
+    \label{lmm:isometry-inclusion-continuous}
+    \uses{def:diffeomorphism-group-topology, lmm:isometry-preserves-classification, def:isometric-covariance-in-curved-spacetime}
+    Let $M$ be a spacetime, with its isometry group $\mathrm{Isom}(M)$ (\ref{lmm:isometry-preserves-classification}) carrying the topology of Axiom 5, induced by $\varphi \mapsto (\varphi, \varphi^{-1}) \in C(M,M) \times C(M,M)$ (the formalization note of \ref{def:isometric-covariance-in-curved-spacetime}). The map $\iota : \mathrm{Isom}(M) \to \mathrm{Diff}(M)$, $\varphi \mapsto \mathtt{ofDiffeo}(\varphi.\mathtt{toDiffeo})$, sending an isometry to its underlying diffeomorphism, is a group homomorphism into \texttt{DiffeoGroup M}, and it is continuous for the topology of \ref{def:diffeomorphism-group-topology}.
+\end{lemma}
+\begin{proof}
+    \uses{def:diffeomorphism-group-topology, lmm:isometry-preserves-classification, lmm:diffeomorphism-group-api}
+    The product, unit and inverse of isometries are defined as $\varphi'.\mathtt{toDiffeo}.\mathtt{trans}$-composites, \texttt{Diffeomorph.refl} and \texttt{Diffeomorph.symm} of the underlying diffeomorphisms, which are the product, unit and inverse of $\mathrm{Diff}(M)$ (\ref{lmm:diffeomorphism-group-api}(3)), so $\iota$ is a homomorphism by definition (\texttt{MonoidHom.mk'} with \texttt{rfl}). Both topologies are induced from $C(M,M) \times C(M,M)$ by $g \mapsto (g, g^{-1})$, and the pair of an isometry is the pair of its underlying diffeomorphism. So $\iota$ is continuous by \texttt{continuous\_induced\_rng} and the continuity of the isometry group's pair map (\texttt{Isometry.continuous\_toProd}).
+\end{proof}
+
+\begin{lemma}[Axiom 5's Isometries are Connected to the Identity]
+    \label{lmm:isometry-identity-component-in-diffeomorphism-identity-component}
+    \uses{def:diffeomorphism-identity-component, lmm:isometry-inclusion-continuous, lmm:isometry-preserves-basis-sets}
+    Let $M$ be a spacetime with time orientation $t$. For every isometry $\varphi$ in the identity component of $\mathrm{Isom}(M)$, $\mathtt{ofDiffeo}(\varphi.\mathtt{toDiffeo}) \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}). In particular this holds for every isometry in the group of Axiom 5, the oriented identity component (\ref{lmm:isometry-preserves-basis-sets}; Lean \texttt{Isometry.orientedIdentityComponent}).
+\end{lemma}
+\begin{proof}
+    \uses{lmm:isometry-inclusion-continuous, lmm:isometry-preserves-basis-sets}
+    The map $\iota$ of \ref{lmm:isometry-inclusion-continuous} is continuous with $\iota(1) = 1$, so it carries the connected component of $1$ into the connected component of $1$ (\texttt{Continuous.image\_connectedComponent\_subset}). The oriented identity component is the identity component intersected with a subgroup (\ref{lmm:isometry-preserves-basis-sets}), so it lies in the identity component (\texttt{inf\_le\_left}).
+\end{proof}
+
+\subsection{Pullbacks and Orientation Preservation}\label{sbsctn:pullback-functoriality}
+
+The closure of relabellings under identities, composites and inverses (Subsection \ref{sbsctn:relabellings}) rests on two kinds of fact: the pullback of a spacetime is functorial, and the two-sided orientation hypothesis (\ref{def:preserves-future-orientation}) holds for the identity and is closed under composites and inverses. In the composite, $\psi_2$ is read as a diffeomorphism of the manifold of $\psi_1^*M$, which is the manifold of $M$ (\ref{def:diffeomorphism-group}).
+
+\begin{lemma}[Pullback of a Metric Along a Composite]
+    \label{lmm:pullback-metric-trans}
+    \uses{def:pullback-metric, thrm:pullback-is-spacetime}
+    Let $(M,g)$ be a spacetime and $\psi_1, \psi_2$ diffeomorphisms of $M$, with $\psi_2$ read as a diffeomorphism of $\psi_1^*M$ (the same manifold, \ref{thrm:pullback-is-spacetime}). Then $(\psi_1 \circ \psi_2)^*g = \psi_2^*(\psi_1^*g)$: for every $x \in M$ and $v, w \in TM|_x$,
+    \begin{align}
+        ((\psi_1 \circ \psi_2)^*g)_x(v,w) = (\psi_2^*(\psi_1^*g))_x(v,w).
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \uses{def:pullback-metric, lmm:mfderiv-diffeo-linear-equiv}
+    By the chain rule, $d(\psi_1 \circ \psi_2)_x\,v = d(\psi_1)_{\psi_2(x)}\big(d(\psi_2)_x\,v\big)$ (\texttt{mfderiv\_comp\_apply}, with differentiability from \texttt{Diffeomorph.mdifferentiable} and \texttt{Diffeomorph.coe\_trans}; the computation of the private \texttt{Isometry.mfderiv\_trans\_apply}). Unfolding \ref{def:pullback-metric} on both sides gives $g_{\psi_1(\psi_2(x))}\big(d\psi_1\,d\psi_2\,v,\; d\psi_1\,d\psi_2\,w\big)$.
+\end{proof}
+
+\begin{lemma}[Spacetimes Differing Only in the Metric]
+    \label{lmm:spacetime-eq-of-val}
+    \uses{def:spacetime}
+    Let $M$ be a spacetime (\ref{def:spacetime}) and, for $i = 1, 2$, let $v_i$ be a family of continuous bilinear forms $(v_i)_x$ on the tangent spaces $TM|_x$ satisfying the metric conditions of \ref{def:spacetime} (symmetry, non-degeneracy, Lorentzian signature, smoothness), and $M_{v_i}$ the spacetime with the manifold data of $M$ and metric $v_i$ (Lean: $\{M \;\mathtt{with}\; \mathtt{val} := v_i, \ldots\}$). Then $M_{v_1} = M_{v_2}$ if and only if $(v_1)_x(v,w) = (v_2)_x(v,w)$ for all $x$ and $v, w \in TM|_x$.
+\end{lemma}
+\begin{proof}
+    \uses{def:spacetime}
+    If the metrics agree pointwise they are equal (\texttt{funext}, \texttt{ContinuousLinearMap.ext}); the manifold data of the two structures coincide and the remaining fields are propositions, so the structures are equal by \texttt{congr} on the structure constructor. Conversely, apply \texttt{congrArg} to the metric field.
+\end{proof}
+
+\begin{lemma}[An Isometry Pulls a Spacetime Back to Itself]
+    \label{lmm:isometry-pullback-spacetime}
+    \uses{thrm:pullback-is-spacetime, lmm:isometry-preserves-classification}
+    Let $(M,g)$ be a spacetime (\ref{def:spacetime}) and $\varphi$ a $C^\infty$ diffeomorphism of $M$ that is an isometry of $g$: $g_{\varphi(x)}(d\varphi_x v, d\varphi_x w) = g_x(v,w)$ for all $x$ and $v, w \in TM|_x$ (\ref{lmm:isometry-preserves-classification}). Then $\varphi^*M = M$ as spacetimes (\ref{thrm:pullback-is-spacetime}).
+\end{lemma}
+\begin{proof}
+    \uses{def:pullback-metric, thrm:pullback-is-spacetime, lmm:spacetime-eq-of-val}
+    The pullback $\varphi^*M$ is $M$ with its metric replaced by $\varphi^*g$ (\ref{thrm:pullback-is-spacetime}), and $M$ is itself $M$ with metric $g$, so by \ref{lmm:spacetime-eq-of-val} it suffices that $(\varphi^*g)_x(v,w) = g_{\varphi(x)}(d\varphi_x v, d\varphi_x w) = g_x(v,w)$, which is \texttt{pullbackVal\_apply} and the hypothesis.
+\end{proof}
+
+\begin{lemma}[Pullback of a Spacetime Along the Identity]
+    \label{lmm:spacetime-pullback-refl}
+    \uses{thrm:pullback-is-spacetime}
+    Let $M$ be a spacetime and $\mathrm{id}$ the identity diffeomorphism of its manifold. Then $\mathrm{id}^*M = M$ as spacetimes.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:isometry-pullback-spacetime, lmm:isometry-preserves-classification}
+    The identity is an isometry, the unit of the isometry group (\ref{lmm:isometry-preserves-classification}), so this is \ref{lmm:isometry-pullback-spacetime}.
+\end{proof}
+
+\begin{lemma}[Pullback of a Spacetime Along a Composite]
+    \label{lmm:spacetime-pullback-trans}
+    \uses{thrm:pullback-is-spacetime}
+    Let $M$ be a spacetime and $\psi_1, \psi_2$ diffeomorphisms of its manifold, with $\psi_2$ read as a diffeomorphism of the manifold of $\psi_1^*M$, which is that of $M$. Then $(\psi_1 \circ \psi_2)^*M = \psi_2^*(\psi_1^*M)$ as spacetimes.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:pullback-metric-trans, thrm:pullback-is-spacetime, lmm:spacetime-eq-of-val}
+    Both sides are $M$ with its metric replaced: by $(\psi_1 \circ \psi_2)^*g$ on the left and by $\psi_2^*(\psi_1^*g)$ on the right, the manifold data of $\psi_1^*M$ being those of $M$ definitionally. So by \ref{lmm:spacetime-eq-of-val} it suffices that the two metrics agree pointwise, which is \ref{lmm:pullback-metric-trans}.
+\end{proof}
+
+\begin{lemma}[The Identity Preserves Future Cones]
+    \label{lmm:preserves-future-orientation-refl}
+    \uses{def:preserves-future-orientation}
+    Let $(M,g)$ be a spacetime with time orientations $t$ and $t'$ that have the same future-pointing vectors. Then the identity diffeomorphism of $M$ satisfies the two-sided orientation hypothesis from $(g,t')$ to $(g,t)$ (\ref{def:preserves-future-orientation}). In particular it does so from $(g,t)$ to $(g,t)$.
+\end{lemma}
+\begin{proof}
+    \uses{def:preserves-future-orientation}
+    The differential of the identity is the identity (\texttt{Diffeomorph.coe\_refl}, \texttt{mfderiv\_id}) and the inverse of the identity is the identity, so both halves of the hypothesis say that a vector future-pointing for one of $t, t'$ is future-pointing for the other. This is the cross-metric form of \texttt{Isometry.preservesFutureOrientation\_one}.
+\end{proof}
+
+\begin{lemma}[Composites Preserve the Future Orientation]
+    \label{lmm:preserves-future-orientation-comp}
+    \uses{def:preserves-future-orientation}
+    Let $M_1, M_2, M_3$ be spacetimes with time orientations $t_1, t_2, t_3$, and let $\psi : M_1 \to M_2$ and $\chi : M_2 \to M_3$ be diffeomorphisms of the underlying manifolds such that $\psi$ preserves the future orientation from $(g_1,t_1)$ to $(g_2,t_2)$ and $\chi$ from $(g_2,t_2)$ to $(g_3,t_3)$ (the one-sided condition of \ref{def:preserves-future-orientation}). Then $\chi \circ \psi$ preserves the future orientation from $(g_1,t_1)$ to $(g_3,t_3)$.
+\end{lemma}
+\begin{proof}
+    \uses{def:preserves-future-orientation, lmm:mfderiv-diffeo-linear-equiv}
+    For $v$ future-pointing at $x$, $d\psi_x v$ is future-pointing at $\psi(x)$, hence so is $d\chi_{\psi(x)}(d\psi_x v)$, which is $d(\chi \circ \psi)_x v$ by the chain rule (\texttt{mfderiv\_comp\_apply}, with differentiability from \texttt{Diffeomorph.mdifferentiable}, and \texttt{Diffeomorph.coe\_trans}). This is the cross-metric form of \texttt{Isometry.preservesFutureOrientation\_mul}.
+\end{proof}
+
+\begin{lemma}[Composites Preserve Future Cones]
+    \label{lmm:preserves-future-orientation-trans}
+    \uses{def:preserves-future-orientation}
+    Let $M_1, M_2, M_3$ be spacetimes with time orientations $t_1, t_2, t_3$, and let $\psi : M_1 \to M_2$ and $\chi : M_2 \to M_3$ be diffeomorphisms of the underlying manifolds satisfying the two-sided orientation hypothesis (\ref{def:preserves-future-orientation}) from $(g_1,t_1)$ to $(g_2,t_2)$ and from $(g_2,t_2)$ to $(g_3,t_3)$ respectively. Then $\chi \circ \psi$ satisfies it from $(g_1,t_1)$ to $(g_3,t_3)$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:preserves-future-orientation-comp}
+    The forward half is \ref{lmm:preserves-future-orientation-comp} for $\psi$ and $\chi$. The backward half is \ref{lmm:preserves-future-orientation-comp} for $\chi^{-1}$ and $\psi^{-1}$, since $(\chi \circ \psi)^{-1} = \psi^{-1} \circ \chi^{-1}$ (\texttt{Diffeomorph.symm\_trans'}).
+\end{proof}
+
+\begin{lemma}[Inverses Preserve Future Cones]
+    \label{lmm:preserves-future-orientation-symm}
+    \uses{def:preserves-future-orientation}
+    Let $\psi : M_1 \to M_2$ be a diffeomorphism of the underlying manifolds of spacetimes with time orientations $t_1, t_2$, satisfying the two-sided orientation hypothesis from $(g_1,t_1)$ to $(g_2,t_2)$ (\ref{def:preserves-future-orientation}). Then $\psi^{-1}$ satisfies it from $(g_2,t_2)$ to $(g_1,t_1)$.
+\end{lemma}
+\begin{proof}
+    \uses{def:preserves-future-orientation}
+    The two halves of the hypothesis swap, since $(\psi^{-1})^{-1} = \psi$ (\texttt{Diffeomorph.ext}).
+\end{proof}
+
+\subsection{Composing Net Equivalences}\label{sbsctn:composing-net-equivalences}
+
+The composition law of general covariance compares the composite of two equivalences of nets (\ref{def:net-equivalence-in-curved-spacetime}) with a third. The composite of $\Theta_{12}$ along $e_{12}$ and $\Theta_{23}$ along $e_{23}$ sends $\mathfrak{U}_1(\mathbf{B})$ to $\mathfrak{U}_3(e_{23}(e_{12}(\mathbf{B})))$, while an equivalence along the composite bijection lands in $\mathfrak{U}_3((e_{23} \circ e_{12})(\mathbf{B}))$. The two regions are equal (\texttt{Set.image\_comp}) but the two algebras are different types, so the composite ends with a transport between the algebras of equal regions, which on basis sets is the isotony embedding.
+
+\begin{definition}[Transport Between the Algebras of Equal Regions]
+    \label{def:net-region-transport}
+    \uses{def:haag-kastler-net-in-curved-spacetime, def:abstract-lorentzian-spacetime-interface}
+    Let $N$ be a Haag-Kastler net (\ref{def:haag-kastler-net-in-curved-spacetime}) over an abstract Lorentzian spacetime $M$ (\ref{def:abstract-lorentzian-spacetime-interface}), and let $\mathbf{B}, \mathbf{B}'$ be regions of $M$ with $\mathbf{B} = \mathbf{B}'$. The \emph{region transport} $\tau_{\mathbf{B},\mathbf{B}'} : \mathfrak{U}(\mathbf{B}) \to \mathfrak{U}(\mathbf{B}')$ is the unital $*$-isomorphism obtained by transporting the identity of $\mathfrak{U}(\mathbf{B})$ along the equality. Its underlying map is the cast $(\mathtt{congrArg}\;N.\mathtt{algebra}\;h).\mathtt{mp}$, the form in which Axiom 5 (\ref{def:isometric-covariance-in-curved-spacetime}) states its identity and composition laws, and for $h$ a reflexivity proof it is the identity.
+\end{definition}
+
+\begin{lemma}[Region Transport is Isotony]
+    \label{lmm:net-region-transport-isotony}
+    \uses{def:net-region-transport, def:isotony-in-curved-spacetime}
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, with isotony embeddings $i(\mathbf{B}_1, \mathbf{B}_2)$ (\ref{def:isotony-in-curved-spacetime}).
+    \begin{enumerate}
+        \item For basis sets $\mathbf{B} = \mathbf{B}'$, the region transport of \ref{def:net-region-transport} is the isotony embedding: $\tau_{\mathbf{B},\mathbf{B}'} = i(\mathbf{B}, \mathbf{B}')$.
+        \item For basis sets $\mathbf{B}_1 \subseteq \mathbf{B}_2$ and $\mathbf{B}_1' \subseteq \mathbf{B}_2'$ with $\mathbf{B}_1 = \mathbf{B}_1'$ and $\mathbf{B}_2 = \mathbf{B}_2'$, region transport commutes with isotony: $\tau_{\mathbf{B}_2,\mathbf{B}_2'} \circ i(\mathbf{B}_1, \mathbf{B}_2) = i(\mathbf{B}_1', \mathbf{B}_2') \circ \tau_{\mathbf{B}_1,\mathbf{B}_1'}$.
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    \uses{def:net-region-transport, def:isotony-in-curved-spacetime}
+    (1) Substitute the equality, so that $\mathbf{B}' = \mathbf{B}$. Then $\tau_{\mathbf{B},\mathbf{B}}$ is the identity, and so is $i(\mathbf{B},\mathbf{B})$ by the identity law of Axiom 2 (\texttt{HaagKastlerNet.commIsotony\_self}). This generalises \texttt{HaagKastlerNet.cast\_commIsotony}. (2) By (1) both sides are composites of two isotony embeddings, and by the composition law of Axiom 2 (\texttt{HaagKastlerNet.commIsotony\_comp}) both equal $i(\mathbf{B}_1, \mathbf{B}_2')$.
+\end{proof}
+
+\begin{definition}[The Identity Equivalence of a Net]
+    \label{def:net-equivalence-refl}
+    \uses{def:net-equivalence-in-curved-spacetime, def:net-region-transport, lmm:net-region-transport-isotony}
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$. The \emph{identity equivalence} $\mathrm{id}_N$ is the equivalence of $N$ with itself along the identity bijection of $M$ (\ref{def:net-equivalence-in-curved-spacetime}, with $e = \mathrm{id}$, Lean \texttt{Equiv.refl}) whose component at a basis set $\mathbf{B}$ is the region transport $\tau_{\mathbf{B}, \mathrm{id}(\mathbf{B})} : \mathfrak{U}(\mathbf{B}) \to \mathfrak{U}(\mathrm{id}(\mathbf{B}))$ along $\mathrm{id}(\mathbf{B}) = \mathbf{B}$ (\ref{def:net-region-transport}; \texttt{Set.image\_id}). The basis-set hypothesis holds because $\mathrm{id}(\mathbf{B}) = \mathbf{B}$, and the naturality square is \ref{lmm:net-region-transport-isotony}(2).
+\end{definition}
+
+\begin{lemma}[Naturality of the Composite Equivalence]
+    \label{lmm:net-equivalence-trans-naturality}
+    \uses{def:net-equivalence-in-curved-spacetime, def:net-region-transport}
+    Let $N_1, N_2, N_3$ be Haag-Kastler nets over abstract Lorentzian spacetimes $M_1, M_2, M_3$, and let $\Theta_{12}$ and $\Theta_{23}$ be equivalences of nets (\ref{def:net-equivalence-in-curved-spacetime}) of $N_1$ with $N_2$ along $e_{12}$ and of $N_2$ with $N_3$ along $e_{23}$. For a basis set $\mathbf{B}$ of $M_1$ put
+    \begin{align}
+        \Theta_{\mathbf{B}} = \tau_{\mathbf{B}} \circ (\Theta_{23})_{e_{12}(\mathbf{B})} \circ (\Theta_{12})_{\mathbf{B}} : \mathfrak{U}_1(\mathbf{B}) \longrightarrow \mathfrak{U}_3\big((e_{23} \circ e_{12})(\mathbf{B})\big),
+    \end{align}
+    where $\tau_{\mathbf{B}}$ is the region transport of $N_3$ (\ref{def:net-region-transport}) along $e_{23}(e_{12}(\mathbf{B})) = (e_{23} \circ e_{12})(\mathbf{B})$ (\texttt{Set.image\_comp}). Then for basis sets $\mathbf{B}_1 \subseteq \mathbf{B}_2$ of $M_1$, $\Theta_{\mathbf{B}_2} \circ i_1(\mathbf{B}_1, \mathbf{B}_2) = i_3\big((e_{23} \circ e_{12})(\mathbf{B}_1), (e_{23} \circ e_{12})(\mathbf{B}_2)\big) \circ \Theta_{\mathbf{B}_1}$.
+\end{lemma}
+\begin{proof}
+    \uses{def:net-equivalence-in-curved-spacetime, lmm:net-region-transport-isotony}
+    Move the isotony embedding of $N_1$ through $(\Theta_{12})_{\mathbf{B}_2}$ and then through $(\Theta_{23})_{e_{12}(\mathbf{B}_2)}$ by the naturality squares of the two equivalences. What remains is the square of the region transport of $N_3$ with its isotony embeddings, which is \ref{lmm:net-region-transport-isotony}(2).
+\end{proof}
+
+\begin{lemma}[Region Transports Compose]
+    \label{lmm:net-region-transport-trans}
+    \uses{def:net-region-transport}
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$ and $\mathbf{B} = \mathbf{B}' = \mathbf{B}''$ regions of $M$. Then $\tau_{\mathbf{B}',\mathbf{B}''} \circ \tau_{\mathbf{B},\mathbf{B}'} = \tau_{\mathbf{B},\mathbf{B}''}$ (\ref{def:net-region-transport}). Consequently any two composites of region transports from $\mathfrak{U}(\mathbf{B})$ to $\mathfrak{U}(\mathbf{B}'')$ agree, whatever the intermediate regions and equality proofs.
+\end{lemma}
+\begin{proof}
+    \uses{def:net-region-transport}
+    Substitute both equalities; then every transport is along a reflexivity proof and is the identity. The second sentence follows, since each composite equals $\tau_{\mathbf{B},\mathbf{B}''}$, which depends on the equality proof only through a proposition.
+\end{proof}
+
+\begin{definition}[The Composite of Net Equivalences]
+    \label{def:net-equivalence-trans}
+    \uses{def:net-equivalence-in-curved-spacetime, def:net-region-transport, lmm:net-equivalence-trans-naturality}
+    Let $N_1, N_2, N_3$ be Haag-Kastler nets (\ref{def:haag-kastler-net-in-curved-spacetime}) over abstract Lorentzian spacetimes $M_1, M_2, M_3$, let $\Theta_{12}$ be an equivalence of nets of $N_1$ with $N_2$ along $e_{12} : M_1 \to M_2$ and $\Theta_{23}$ one of $N_2$ with $N_3$ along $e_{23} : M_2 \to M_3$ (\ref{def:net-equivalence-in-curved-spacetime}). Their \emph{composite} $\Theta_{23} \circ \Theta_{12}$ (Lean \texttt{NetEquivalence.trans}, in Mathlib's order: $\Theta_{12}$ first) is the equivalence of $N_1$ with $N_3$ along $e_{23} \circ e_{12}$ (Lean \texttt{Equiv.trans}) whose component at a basis set $\mathbf{B}$ is $\tau_{\mathbf{B}} \circ (\Theta_{23})_{e_{12}(\mathbf{B})} \circ (\Theta_{12})_{\mathbf{B}}$, with $\tau_{\mathbf{B}}$ the region transport of $N_3$ along $e_{23}(e_{12}(\mathbf{B})) = (e_{23} \circ e_{12})(\mathbf{B})$ (\ref{def:net-region-transport}). The basis-set hypothesis holds because $(e_{23} \circ e_{12})(\mathbf{B}) = e_{23}(e_{12}(\mathbf{B}))$ is a basis set whenever $\mathbf{B}$ is, and the naturality square is \ref{lmm:net-equivalence-trans-naturality}.
+\end{definition}
+
+\begin{lemma}[Extensionality of Net Equivalences]
+    \label{lmm:net-equivalence-ext}
+    \uses{def:net-equivalence-in-curved-spacetime}
+    Let $\Theta$ and $\Theta'$ be equivalences of nets of $N_1$ with $N_2$ along the same bijection $e$ (\ref{def:net-equivalence-in-curved-spacetime}). If $\Theta_{\mathbf{B}}(a) = \Theta'_{\mathbf{B}}(a)$ for every basis set $\mathbf{B}$ and every $a \in \mathfrak{U}_1(\mathbf{B})$, then $\Theta = \Theta'$.
+\end{lemma}
+\begin{proof}
+    \uses{def:net-equivalence-in-curved-spacetime}
+    The components are equal by \texttt{funext} and \texttt{StarAlgEquiv.ext}, and the naturality field is a proposition, so the structures are equal by \texttt{cases} and \texttt{congr} (an \texttt{@[ext]} lemma for \texttt{NetEquivalence}).
+\end{proof}
+
+\subsection{Relabellings}\label{sbsctn:relabellings}
+
+General covariance compares nets along the bijections that relabel a background by a diffeomorphism connected to the identity. Such a relabelling carries the metric of one background to that of the other, and the future cones of one to those of the other; it need not carry one time-orientation vector field to the other. The relabellings form a groupoid: they contain the identities and are closed under composition and inverses.
+
+\begin{definition}[The Isometry of a Relabelling]
+    \label{def:relabelling-isometry}
+    \uses{def:cross-metric-isometry, thrm:pullback-is-spacetime}
+    Let $M_1$ and $M_2$ be spacetimes, $\psi$ a diffeomorphism of the manifold of $M_2$, and $h : \psi^*M_2 = M_1$ an equality of spacetimes (\ref{thrm:pullback-is-spacetime}), so that $M_1$ has the manifold of $M_2$ and the metric $\psi^*g_2$. The isometry $\Psi_{\psi,h} : M_1 \to M_2$ is $\psi$ read as an isometry from $(M_1, g_1)$ to $(M_2, g_2)$ (\ref{def:cross-metric-isometry}): the tautological isometry $\psi : \psi^*M_2 \to M_2$ (Lean \texttt{pullbackCrossIsometry}) transported along $h$.
+\end{definition}
+
+\begin{lemma}[The Isometry of a Relabelling, Pointwise]
+    \label{lmm:relabelling-isometry-apply}
+    \uses{def:relabelling-isometry}
+    Let $M_1, M_2$ be spacetimes, $\psi$ a diffeomorphism of the manifold of $M_2$ and $h : \psi^*M_2 = M_1$. For every point $x$ of $M_1$, $\Psi_{\psi,h}(x) = \psi(\bar x)$ (\ref{def:relabelling-isometry}), where $\bar x$ is $x$ transported to the carrier of $\psi^*M_2$ along $h$ (Lean: $\mathtt{cast}\;(\mathtt{congrArg}\;\mathtt{Carrier}\;h).\mathtt{symm}\;x$).
+\end{lemma}
+\begin{proof}
+    \uses{def:relabelling-isometry}
+    Substitute $h$ (with $M_1$ a variable); then both sides are $\psi(x)$ by definition (\texttt{rfl}).
+\end{proof}
+
+\begin{lemma}[The Isometry of a Self-Relabelling]
+    \label{lmm:relabelling-isometry-self}
+    \uses{def:relabelling-isometry}
+    Let $M$ be a spacetime, $\psi$ a diffeomorphism of its manifold and $h : \psi^*M = M$. Then $\Psi_{\psi,h} = \psi$ as diffeomorphisms of $M$ (\ref{def:relabelling-isometry}).
+\end{lemma}
+\begin{proof}
+    \uses{lmm:relabelling-isometry-apply}
+    By \ref{lmm:relabelling-isometry-apply}, $\Psi_{\psi,h}(x) = \psi(\bar x)$, and $\bar x$ is a transport along an equality of the carrier of $M$ with itself, so $\bar x = x$ (\texttt{cast\_eq}). Conclude by \texttt{Diffeomorph.ext}.
+\end{proof}
+
+\begin{definition}[Relabelling]
+    \label{def:relabelling}
+    \uses{def:lorentzian-spacetime, def:relabelling-isometry, def:preserves-future-orientation, def:diffeomorphism-identity-component}
+    Let $L_1$ and $L_2$ be Lorentzian spacetimes (\ref{def:lorentzian-spacetime}) with underlying spacetimes $M_1 = (M_1, g_1)$ and $M_2 = (M_2, g_2)$ and time orientations $t_1$ and $t_2$. A bijection $e : L_1 \to L_2$ of carriers is a \emph{relabelling} from $L_1$ to $L_2$ when there are an element $\psi \in \mathrm{Diff}_0(M_2)$ of the identity component (\ref{def:diffeomorphism-identity-component}) and an equality $h : (\mathtt{toDiffeo}\;\psi)^*M_2 = M_1$ of spacetimes such that, writing $\Psi_{\psi,h}$ for the isometry $\Psi_{\mathtt{toDiffeo}\,\psi,\,h}$ of \ref{def:relabelling-isometry},
+    \begin{enumerate}
+        \item $e(x) = \Psi_{\psi,h}(x)$ for every $x$, and
+        \item $\Psi_{\psi,h}$ satisfies the two-sided orientation hypothesis from $(g_1, t_1)$ to $(g_2, t_2)$ (\ref{def:preserves-future-orientation}): it carries the future cones of $L_1$ onto those of $L_2$.
+    \end{enumerate}
+    This is a proposition about $e$, an existential over $\psi$ and $h$. The time orientation $t_1$ is not required to be $\psi^*t_2$, only to have the same future cones.
+\end{definition}
+
+\begin{lemma}[Relabellings Preserve Basis Sets]
+    \label{lmm:relabelling-basis-sets}
+    \uses{def:relabelling, def:abstract-lorentzian-spacetime-interface, def:net-equivalence-in-curved-spacetime}
+    Let $e$ be a relabelling from $L_1$ to $L_2$ (\ref{def:relabelling}). Then $e$ carries basis sets of $L_1$ to basis sets of $L_2$: if $\mathbf{B}$ is a causal diamond of $L_1$, then $e(\mathbf{B})$ is a causal diamond of $L_2$. So $e$ satisfies the basis-set hypothesis of \ref{def:net-equivalence-in-curved-spacetime} for $L_1.\mathtt{toAbstractIdentityComponent}$ and $L_2.\mathtt{toAbstractIdentityComponent}$ (\ref{def:abstract-lorentzian-spacetime-interface}).
+\end{lemma}
+\begin{proof}
+    \uses{lmm:cross-metric-isometry-preserves-basis-sets}
+    Choose $\psi$ and $h$ for $e$. The cross-metric isometry $\Psi_{\psi,h}$ satisfies the two-sided orientation hypothesis from $(g_1,t_1)$ to $(g_2,t_2)$, so it carries the diamonds of $L_1$ to diamonds of $L_2$ by \ref{lmm:cross-metric-isometry-preserves-basis-sets} (\texttt{CrossIsometry.alexandrovBasis\_image}), and $e = \Psi_{\psi,h}$ pointwise.
+\end{proof}
+
+\begin{lemma}[The Pullback Bijection is a Relabelling]
+    \label{lmm:relabelling-pullback}
+    \uses{def:relabelling, thrm:pullback-is-lorentzian-spacetime}
+    Let $L$ be a Lorentzian spacetime with manifold $M$ and $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}). Then $\mathtt{toDiffeo}\;\psi$, read as a bijection from the carrier of $\psi^*L = (\mathtt{toDiffeo}\;\psi)^*L$ (\ref{thrm:pullback-is-lorentzian-spacetime}) to that of $L$, is a relabelling from $\psi^*L$ to $L$ (\ref{def:relabelling}).
+\end{lemma}
+\begin{proof}
+    \uses{lmm:relabelling-isometry-apply, lmm:pullback-preserves-future-orientation}
+    Take the witnesses $\psi$ and $h = \mathrm{rfl}$, the underlying spacetime of $\psi^*L$ being $\psi^*M$. Then $\Psi_{\psi,\mathrm{rfl}}$ is \texttt{pullbackCrossIsometry} $\psi$ (\ref{lmm:relabelling-isometry-apply}, with nothing to transport), and its two-sided orientation hypothesis from $(\psi^*g, \psi^*t)$ to $(g,t)$ is \ref{lmm:pullback-preserves-future-orientation}.
+\end{proof}
+
+\begin{lemma}[Identities are Relabellings]
+    \label{lmm:relabelling-refl}
+    \uses{def:relabelling}
+    Let $L$ be a Lorentzian spacetime. The identity bijection of its carrier is a relabelling from $L$ to $L$ (\ref{def:relabelling}).
+\end{lemma}
+\begin{proof}
+    \uses{lmm:diffeomorphism-identity-component-subgroup, lmm:diffeomorphism-group-api, lmm:spacetime-pullback-refl, lmm:relabelling-isometry-self, lmm:preserves-future-orientation-refl}
+    Take $\psi = 1 \in \mathrm{Diff}_0(M)$ (\ref{lmm:diffeomorphism-identity-component-subgroup}), whose diffeomorphism is $\mathtt{toDiffeo}\;1 = \mathtt{Diffeomorph.refl}$ (\ref{lmm:diffeomorphism-group-api}), and $h : \mathrm{id}^*M = M$ from \ref{lmm:spacetime-pullback-refl}. Then $\Psi_{\mathrm{id},h} = \mathrm{id}$ (\ref{lmm:relabelling-isometry-self}), which satisfies the orientation hypothesis by \ref{lmm:preserves-future-orientation-refl}.
+\end{proof}
+
+\begin{lemma}[Composites of Relabellings]
+    \label{lmm:relabelling-trans}
+    \uses{def:relabelling}
+    Let $L_1, L_2, L_3$ be Lorentzian spacetimes, $e_{12}$ a relabelling from $L_1$ to $L_2$ and $e_{23}$ one from $L_2$ to $L_3$ (\ref{def:relabelling}). Then $e_{23} \circ e_{12}$ is a relabelling from $L_1$ to $L_3$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:diffeomorphism-identity-component-subgroup, lmm:diffeomorphism-group-api, lmm:spacetime-pullback-trans, lmm:relabelling-isometry-apply, lmm:preserves-future-orientation-trans}
+    Choose witnesses $(\psi_{12}, h_{12})$ and $(\psi_{23}, h_{23})$. Destructure $L_1$ and $L_2$, so that their underlying spacetimes are variables, and substitute $h_{23}$ and then $h_{12}$: then $M_2 = \psi_{23}^*M_3$, $M_1 = \psi_{12}^*(\psi_{23}^*M_3)$, and both $\Psi$'s are \texttt{pullbackCrossIsometry} of their diffeomorphisms. Take $\psi = \psi_{23}\psi_{12} \in \mathrm{Diff}_0(M_3)$ (\ref{lmm:diffeomorphism-identity-component-subgroup}; $\psi_{12}$ read in $\mathrm{Diff}_0(M_3)$, the same subgroup definitionally), whose diffeomorphism is $\mathtt{toDiffeo}(\psi_{12}).\mathtt{trans}\;(\mathtt{toDiffeo}\;\psi_{23})$ (\ref{lmm:diffeomorphism-group-api}), and $h : \psi^*M_3 = M_1$ from \ref{lmm:spacetime-pullback-trans}. By \ref{lmm:relabelling-isometry-apply}, $\Psi_{\psi,h}(x) = \psi(\bar x)$ with $\bar x$ a transport along an equality of the carrier of $M_3$ with itself, so $\bar x = x$ (\texttt{cast\_eq}) and $\Psi_{\psi,h} = \psi_{23} \circ \psi_{12}$ (\texttt{Diffeomorph.ext}), which is $e_{23} \circ e_{12}$ and satisfies the orientation hypothesis by \ref{lmm:preserves-future-orientation-trans}.
+\end{proof}
+
+\begin{lemma}[Inverses of Relabellings]
+    \label{lmm:relabelling-symm}
+    \uses{def:relabelling}
+    Let $e$ be a relabelling from $L_1$ to $L_2$ (\ref{def:relabelling}). Then $e^{-1}$ is a relabelling from $L_2$ to $L_1$.
+\end{lemma}
+\begin{proof}
+    \uses{lmm:diffeomorphism-identity-component-subgroup, lmm:diffeomorphism-group-api, lmm:spacetime-pullback-trans, lmm:spacetime-pullback-refl, lmm:relabelling-isometry-apply, lmm:preserves-future-orientation-symm}
+    Choose a witness $(\psi, h)$, destructure $L_1$ and substitute $h$, so that $M_1 = \psi^*M_2$ and $e = \psi$. Take $\psi^{-1} \in \mathrm{Diff}_0(M_1) = \mathrm{Diff}_0(M_2)$ (\ref{lmm:diffeomorphism-identity-component-subgroup}), whose diffeomorphism is $(\mathtt{toDiffeo}\;\psi).\mathtt{symm}$ (\ref{lmm:diffeomorphism-group-api}), and $h' : (\psi^{-1})^*(\psi^*M_2) = M_2$, from $(\psi^{-1})^*(\psi^*M_2) = (\psi \circ \psi^{-1})^*M_2 = \mathrm{id}^*M_2 = M_2$ (\ref{lmm:spacetime-pullback-trans}, \texttt{Diffeomorph.symm\_trans\_self}, \ref{lmm:spacetime-pullback-refl}). By \ref{lmm:relabelling-isometry-apply} and \texttt{cast\_eq}, as in \ref{lmm:relabelling-trans}, $\Psi_{\psi^{-1},h'} = \psi^{-1} = e^{-1}$, and its orientation hypothesis is \ref{lmm:preserves-future-orientation-symm}.
+\end{proof}
+
+\begin{lemma}[Isometries Preserving the Future Cones are Self-Relabellings]
+    \label{lmm:relabelling-self}
+    \uses{def:relabelling, lmm:isometry-preserves-classification}
+    Let $L$ be a Lorentzian spacetime with metric $g$ and time orientation $t$, and $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) such that $\mathtt{toDiffeo}\;\psi$ is an isometry of $g$ (\ref{lmm:isometry-preserves-classification}) and satisfies the two-sided orientation hypothesis from $(g,t)$ to $(g,t)$ (\ref{def:preserves-future-orientation}). Then the bijection $\mathtt{toDiffeo}\;\psi : L \to L$ is a relabelling from $L$ to $L$ (\ref{def:relabelling}).
+\end{lemma}
+\begin{proof}
+    \uses{lmm:relabelling-isometry-self, lmm:isometry-pullback-spacetime}
+    Take the witnesses $\psi$ and $h : \psi^*M = M$ from \ref{lmm:isometry-pullback-spacetime}; then $\Psi_{\psi,h} = \psi$ (\ref{lmm:relabelling-isometry-self}), so both conditions of \ref{def:relabelling} are the hypotheses.
+\end{proof}
+
+\subsection{General Covariance Structures}\label{sbsctn:general-covariance-structures}
+
+\begin{definition}[General Covariance Structure]
+    \label{def:general-covariance-structure}
+    \uses{def:net-theory-in-curved-spacetime, def:relabelling, lmm:relabelling-basis-sets, lmm:relabelling-refl, lmm:relabelling-trans, def:net-equivalence-in-curved-spacetime, def:net-equivalence-refl, def:net-equivalence-trans}
+    Let $\mathfrak{U} : L \mapsto \mathfrak{U}_L$ be a net theory (\ref{def:net-theory-in-curved-spacetime}). A \emph{general covariance structure} $\Theta$ for $\mathfrak{U}$ consists of
+    \begin{enumerate}
+        \item for all Lorentzian spacetimes $L_1, L_2$ and every relabelling $e$ from $L_1$ to $L_2$ (\ref{def:relabelling}), a chosen equivalence of nets $\Theta_e$ of $\mathfrak{U}_{L_1}$ with $\mathfrak{U}_{L_2}$ along $e$ (\ref{def:net-equivalence-in-curved-spacetime}), whose basis-set hypothesis is \ref{lmm:relabelling-basis-sets};
+    \end{enumerate}
+    subject to two laws:
+    \begin{enumerate}
+        \setcounter{enumi}{1}
+        \item \emph{identity:} for every $L$, $\Theta_{\mathrm{id}} = \mathrm{id}_{\mathfrak{U}_L}$, the identity equivalence (\ref{def:net-equivalence-refl}), where $\mathrm{id}$ is a relabelling by \ref{lmm:relabelling-refl};
+        \item \emph{composition:} for all relabellings $e_{12}$ from $L_1$ to $L_2$ and $e_{23}$ from $L_2$ to $L_3$, $\Theta_{e_{23} \circ e_{12}} = \Theta_{e_{23}} \circ \Theta_{e_{12}}$, the composite of \ref{def:net-equivalence-trans}, where $e_{23} \circ e_{12}$ is a relabelling by \ref{lmm:relabelling-trans}.
+    \end{enumerate}
+    Both laws are equations between equivalences of the same two nets along the same bijection, that is, equalities of the families of components.
+\end{definition}
+
+\textbf{The pullback form.} For a Lorentzian spacetime $L$ and $\psi \in \mathrm{Diff}_0(M)$ (read as the diffeomorphism $\mathtt{toDiffeo}\;\psi$), write $\Theta_{L,\psi} : \mathfrak{U}_{\psi^*L} \to \mathfrak{U}_L$ for $\Theta_\psi$, with $\psi$ the relabelling of \ref{lmm:relabelling-pullback}. The composition law at $L_3 = L$, $L_2 = \psi_1^*L$, $L_1 = \psi_2^*(\psi_1^*L)$, $e_{23} = \psi_1$ and $e_{12} = \psi_2$ reads
+\begin{align}
+    \Theta_{\psi_1 \circ \psi_2} = \Theta_{L,\psi_1} \circ \Theta_{\psi_1^*L,\psi_2},
+\end{align}
+where the left side is $\Theta$ along $\psi_1 \circ \psi_2$ from $\psi_2^*(\psi_1^*L)$ to $L$. The underlying spacetime of $\psi_2^*(\psi_1^*L)$ is that of $(\psi_1 \circ \psi_2)^*L$ (\ref{lmm:spacetime-pullback-trans}), and the time orientations of the two have the same future cones, both being carried onto those of $L$ by $\psi_1 \circ \psi_2$, so the identity is a relabelling between them and the left side is $\Theta_{L,\psi_1 \circ \psi_2}$ composed with $\Theta_{\mathrm{id}}$.
+
+\textbf{Why the equivalences are indexed by relabellings.} The spacetimes $(\psi_1 \circ \psi_2)^*M$ and $\psi_2^*(\psi_1^*M)$ are equal but not definitionally equal, so nets over Lorentzian spacetimes built on them have their algebras in different types, and a law indexed by $(L, \psi)$ alone would have to transport a net along an equality of spacetimes. Indexing by the pair $L_1, L_2$ and a bijection that carries the proposition ``$e$ is a relabelling'' makes both sides of each law equivalences between the same nets along the same bijection. The equalities of spacetimes enter only through proofs of that proposition (\ref{lmm:relabelling-refl}, \ref{lmm:relabelling-trans}), never through a transport of nets; the only transports left are those between the algebras of equal regions (\ref{def:net-region-transport}).
+
+\textbf{Why the laws.} Leibniz equivalence makes the relabelling of a background a gauge redundancy. Relabelling by $\psi_2$ and then by $\psi_1$ must therefore identify observables exactly as relabelling by $\psi_1 \circ \psi_2$ does, and relabelling by the identity must identify each observable with itself; otherwise the identification of observables between two backgrounds would depend on the route taken. The laws make the equivalences a coherent action of the relabellings on the theory rather than a family of unrelated isomorphisms.
+
+\textbf{Time orientations with the same future cones are treated alike.} If $t$ and $t'$ are time orientations of a spacetime $(M,g)$ with the same future cones, the identity of $M$ is a relabelling from $(M,g,t')$ to $(M,g,t)$ (\ref{lmm:preserves-future-orientation-refl}, \ref{lmm:spacetime-pullback-refl}), so a general covariance structure gives an equivalence of $\mathfrak{U}_{(M,g,t')}$ with $\mathfrak{U}_{(M,g,t)}$ along the identity: the theory depends on the time-orientation field only through its future cones. This is what lets the structure act on a single net by every isometry of Axiom 5. Such an isometry $\varphi$ preserves the metric and the future cones but in general moves the vector field $t$; for a boost $\Lambda$ of Minkowski spacetime with $t = \partial_t$, $\Lambda^*\partial_t = \Lambda^{-1}\partial_t \neq \partial_t$. It is nevertheless a relabelling from $L$ to itself (\ref{lmm:axiom-5-isometry-relabelling}).
+
+\textbf{Restriction:} general covariance relates nets only along diffeomorphisms of one manifold connected to the identity. Isometric spacetimes on different manifolds, or related by a diffeomorphism that is not connected to the identity, are not required to have equivalent nets. This includes the large diffeomorphisms that preserve both orientation and time orientation, for example the elements of the mapping class group $SL(3, \mathbb{Z})$ of the torus acting on $\mathbb{R} \times T^3$; whether these are gauge in quantum gravity is an open question. The intended general form asks for an equivalence along every isometry between spacetimes that preserves a spatial orientation and the time orientation, and is waiting on orientation as data in \ref{def:lorentzian-spacetime}, without which it would force parity invariance (Subsection \ref{sbsctn:diffeomorphisms-connected-to-identity}).
+
+\textbf{Related work.} J.~Dimock, ``Algebras of local observables on a manifold'', \emph{Commun.\ Math.\ Phys.}\ 77 (1980) 219--228, is an early treatment of nets of local algebras on curved spacetime manifolds and of their covariance, and is cited here as related work. R.~Brunetti, K.~Fredenhagen and R.~Verch, ``The generally covariant locality principle --- a new paradigm for local quantum field theory'', \emph{Commun.\ Math.\ Phys.}\ 237 (2003) 31--68, formulate locally covariant quantum field theory as a functor from a category of globally hyperbolic spacetimes, whose morphisms are the isometric embeddings that preserve orientation and time orientation and have causally convex image, to a category of C*-algebras with injective unital $*$-homomorphisms. The formulation here differs from theirs in four respects: it relates backgrounds on one manifold; it uses only diffeomorphisms connected to the identity; it has no embeddings, so the observables of a region are not required to depend only on the geometry of that region; and the spacetimes carry no orientation as data.
