@@ -7,25 +7,26 @@ import Hilbert6.AQFT.HaagKastlerCurved.IdentityComponent
 import Hilbert6.Spacetime.CrossMetricIsometry
 
 /-!
-# General covariance: nets on pullback-related metrics
+# Equivalences of nets and net theories
 
-This file formalises Section 10.8 of the AQFT-in-Lean blueprint
-(`sections/sec10/general-covariance-in-curved-spacetime`): the notion of an
-*equivalence of Haag-Kastler nets* along a basis-set-preserving bijection of
-carriers, and the postulate of *general covariance* for a net theory.
+This file formalises the definitions of Section 10.8 of the AQFT-in-Lean blueprint
+(`sections/sec10/general-covariance-in-curved-spacetime`) on which general covariance rests: the
+notion of an *equivalence of Haag-Kastler nets* along a basis-set-preserving bijection of
+carriers, the notion of a *net theory*, and the relabelling bijection of a pullback. General
+covariance itself, with relabellings and general covariance structures, is in
+`Hilbert6/AQFT/HaagKastlerCurved/GeneralCovarianceLaws.lean`.
 
 ## Main definitions
 
+* `Hilbert6.Spacetime.LorentzianSpacetime.pullbackCarrierEquiv`: a diffeomorphism ψ of M, read
+  as a bijection from the points of ψ\*L to those of L.
 * `Hilbert6.AQFT.HaagKastlerCurved.NetEquivalence`
   (`def:net-equivalence-in-curved-spacetime`): a chosen family of unital
   `*`-isomorphisms `Θ_B : 𝔘₁(B) ≃⋆ₐ[ℂ] 𝔘₂(e(B))`, natural with respect to the
   Axiom 2 isotony embeddings of the two nets.
 * `Hilbert6.AQFT.HaagKastlerCurved.NetTheory`
-  (`def:general-covariance-in-curved-spacetime`, first half): a section of the
+  (`def:net-theory-in-curved-spacetime`): a section of the
   family of Haag-Kastler nets over geometric Lorentzian spacetimes.
-* `Hilbert6.AQFT.HaagKastlerCurved.IsGenerallyCovariant`
-  (`def:general-covariance-in-curved-spacetime`): the postulate that a net
-  theory assigns equivalent nets to diffeomorphism-related backgrounds.
 
 ## Modelling notes
 
@@ -38,7 +39,8 @@ carriers, and the postulate of *general covariance* for a net theory.
 * **Only the basis-set condition on `e` is needed.** `NetEquivalence` mentions
   neither metrics nor isometries: all that is required of `e` is the hypothesis
   `he`, that it carries basis sets to basis sets. The geometric input is
-  supplied at the point of use by
+  supplied at the point of use, by `IsRelabelling.isBasisSet_image` for the
+  relabellings of general covariance and, for the pullback bijection, by
   `Spacetime.LorentzianSpacetime.toAbstractIdentityComponent_pullback_isBasisSet`, which is
   `Spacetime.pullback_alexandrovBasis_image`
   (`lmm:cross-metric-isometry-preserves-basis-sets` applied to `ψ` read as a
@@ -47,11 +49,10 @@ carriers, and the postulate of *general covariance* for a net theory.
   refers to chosen maps on all four sides, so `Θ` is a structure field rather
   than an existence statement; the vertical arrows are the Axiom 2 family
   `HaagKastlerNet.commIsotony` of the two nets, which is already chosen data.
-* **General covariance is a property of the section, not a sixth axiom.**
+* **A net theory is a section, and general covariance is a property of it.**
   Axioms 1-5 constrain a single net over a fixed spacetime, whereas general
-  covariance relates two nets over two spacetimes. Unlike Axiom 5, no
-  restriction to diffeomorphisms connected to the identity is imposed: the
-  equivalence compares two nets rather than making a group act on one.
+  covariance relates the nets of a theory over different spacetimes, so it is a
+  property of the section `L ↦ 𝔘_L` rather than a sixth axiom.
 -/
 
 namespace Hilbert6
@@ -77,14 +78,16 @@ than by a type equality, and this is that datum. The type is stated with `.Carri
 `toAbstractIdentityComponent_Carrier` is a `simp` lemma, so only the former leaves
 `pullbackCarrierEquiv_apply` in simp-normal form.
 
-Blueprint: def:general-covariance-in-curved-spacetime
+Blueprint: lmm:relabelling-pullback
 -/
 noncomputable def pullbackCarrierEquiv (L : LorentzianSpacetime)
     (ψ : Diffeo L.toSpacetime L.toSpacetime) :
     (L.pullback ψ).Carrier ≃ L.Carrier :=
   (L.toSpacetime.pullbackDiffeo ψ).toEquiv
 
-/-- The relabelling bijection of `pullbackCarrierEquiv` is `ψ` itself. -/
+/-- The relabelling bijection of `pullbackCarrierEquiv` is `ψ` itself.
+
+Blueprint: lmm:relabelling-pullback -/
 @[simp] theorem pullbackCarrierEquiv_apply (L : LorentzianSpacetime)
     (ψ : Diffeo L.toSpacetime L.toSpacetime) :
     ⇑(L.pullbackCarrierEquiv ψ) = ψ := rfl
@@ -101,6 +104,8 @@ This is `Spacetime.pullback_alexandrovBasis_image`
 cross-metric isometry from `ψ^*(M,g)` to `(M,g)`, whose two-sided orientation
 hypothesis is `lmm:pullback-preserves-future-orientation`), read through the
 bridge `toAbstractIdentityComponent`.
+
+Blueprint: lmm:relabelling-pullback
 -/
 theorem toAbstractIdentityComponent_pullback_isBasisSet (L : LorentzianSpacetime)
     (ψ : Diffeo L.toSpacetime L.toSpacetime) :
@@ -175,38 +180,10 @@ function.
 Implementation note: the spacetimes have their points in `Type`, and the nets of a net theory
 share one universe for their local algebras, the universe parameter of `NetTheory`.
 
-Blueprint: def:general-covariance-in-curved-spacetime
+Blueprint: def:net-theory-in-curved-spacetime
 -/
 abbrev NetTheory :=
   ∀ L : Spacetime.LorentzianSpacetime, HaagKastlerNet L.toAbstractIdentityComponent
-
-/--
-General covariance: a net theory assigns equivalent nets to diffeomorphism-related backgrounds.
-
-The gauge group of general relativity is the diffeomorphism group of M, acting on all fields, the
-metric included. For a Lorentzian spacetime L with manifold M, metric g and time orientation t, and
-a smooth diffeomorphism ψ of M, the pullback ψ\*L, with metric ψ\*g and time orientation ψ\*t,
-differs from L only by a relabelling of the points. A net theory 𝔘 is generally covariant when the
-nets 𝔘_(ψ\*L) and 𝔘_L are equivalent (`NetEquivalence`) for every such L and ψ, along ψ read as a
-bijection from the points of ψ\*L to those of L (`pullbackCarrierEquiv`). That ψ carries the
-diamonds of ψ\*L to those of L is `toAbstractIdentityComponent_pullback_isBasisSet`.
-
-This is a postulate, not a consequence of the axioms of a net, which each constrain a single net
-over a single spacetime. It encodes Leibniz equivalence, the resolution of the hole argument: the
-choice of representative within a diffeomorphism class is gauge and can have no observable
-consequences.
-It is a property of the theory L ↦ 𝔘_L, not an extra field of `HaagKastlerNet`, and it says
-nothing about backgrounds that are not related by a diffeomorphism. Unlike Axiom 5, it is not
-restricted to diffeomorphisms connected to the identity, since it compares two nets rather than
-making a group act on one.
-
-Blueprint: def:general-covariance-in-curved-spacetime
--/
-def IsGenerallyCovariant (𝔘 : NetTheory) : Prop :=
-  ∀ (L : Spacetime.LorentzianSpacetime)
-    (ψ : Spacetime.Diffeo L.toSpacetime L.toSpacetime),
-    Nonempty (NetEquivalence (L.pullbackCarrierEquiv ψ)
-      (L.toAbstractIdentityComponent_pullback_isBasisSet ψ) (𝔘 (L.pullback ψ)) (𝔘 L))
 
 end HaagKastlerCurved
 

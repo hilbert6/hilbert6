@@ -2,19 +2,25 @@
 
 \begin{definition}[The Trivial Net Theory]
     \label{def:trivial-net-theory}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.trivialNetTheory}
     \uses{def:net-theory-in-curved-spacetime, thrm:haag-kastler-net-in-curved-spacetime-nonempty}
+    \leanok
     The \emph{trivial net theory} is the net theory (\ref{def:net-theory-in-curved-spacetime}) that assigns to every Lorentzian spacetime $L$ the trivial net over $L.\mathtt{toAbstractIdentityComponent}$: the algebra $\mathbb{C}$ for every region and the identity of $\mathbb{C}$ for every isotony embedding and every isometry (Lean \texttt{trivialHaagKastlerNet}, \ref{thrm:haag-kastler-net-in-curved-spacetime-nonempty}).
 \end{definition}
 
 \begin{definition}[The Identity Equivalence of Trivial Nets]
     \label{def:trivial-net-equivalence}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.NetEquivalence.trivial}
     \uses{def:net-equivalence-in-curved-spacetime, thrm:haag-kastler-net-in-curved-spacetime-nonempty}
+    \leanok
     Let $M_1, M_2$ be abstract Lorentzian spacetimes and $e : M_1 \to M_2$ a bijection that carries basis sets to basis sets. The \emph{identity equivalence of trivial nets along $e$} is the equivalence of the trivial net over $M_1$ with the trivial net over $M_2$ along $e$ (\ref{def:net-equivalence-in-curved-spacetime}) whose every component is the identity of $\mathbb{C}$. Its naturality square commutes because the isotony embeddings of trivial nets are identities (\texttt{rfl}).
 \end{definition}
 
 \begin{lemma}[Equivalences of Trivial Nets are Unique]
     \label{lmm:trivial-net-equivalence-unique}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.NetEquivalence.eq_of_trivialHaagKastlerNet}
     \uses{def:net-equivalence-in-curved-spacetime, thrm:haag-kastler-net-in-curved-spacetime-nonempty}
+    \leanok
     Let $M_1, M_2$ be abstract Lorentzian spacetimes and $e : M_1 \to M_2$ a bijection that carries basis sets to basis sets. Any two equivalences of the trivial net over $M_1$ with the trivial net over $M_2$ along $e$ (\ref{def:net-equivalence-in-curved-spacetime}) are equal.
 \end{lemma}
 \begin{proof}
@@ -24,7 +30,9 @@
 
 \begin{theorem}[The Trivial Net Theory is Generally Covariant]
     \label{thrm:trivial-net-theory-generally-covariant}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.exists_generalCovarianceStructure_trivialNetTheory, Hilbert6.AQFT.HaagKastlerCurved.isGenerallyCovariant_trivialNetTheory}
     \uses{def:general-covariance-in-curved-spacetime, def:general-covariance-structure, def:trivial-net-theory}
+    \leanok
     The trivial net theory (\ref{def:trivial-net-theory}) has a general covariance structure (\ref{def:general-covariance-structure}) in which every $\Theta_e$ is the identity equivalence of trivial nets along $e$. In particular it is generally covariant (\ref{def:general-covariance-in-curved-spacetime}).
 \end{theorem}
 \begin{proof}
@@ -34,7 +42,9 @@
 
 \begin{theorem}[Relabellings of a Spacetime Act on its Net]
     \label{thrm:general-covariance-self-action}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.selfAction_one, Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.selfAction_mul, Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.selfAction_commIsotony}
     \uses{def:general-covariance-structure, lmm:relabelling-refl, lmm:relabelling-trans, def:net-region-transport, def:diffeomorphism-group}
+    \leanok
     Let $\Theta$ be a general covariance structure for a net theory $\mathfrak{U}$ (\ref{def:general-covariance-structure}) and $L$ a Lorentzian spacetime with manifold $M$. For $\psi \in \mathrm{Diff}(M)$ (\ref{def:diffeomorphism-group}) whose bijection $\mathtt{toDiffeo}\;\psi$ is a relabelling from $L$ to $L$ (\ref{def:relabelling}) write $\alpha_\psi = \Theta_\psi$, with components $\alpha_\psi(\mathbf{B}) : \mathfrak{U}_L(\mathbf{B}) \to \mathfrak{U}_L(\psi(\mathbf{B}))$ for basis sets $\mathbf{B}$. The identity is such a $\psi$ (\ref{lmm:relabelling-refl}), and so is $\psi_1 \psi_2 = \psi_1 \circ \psi_2$ whenever $\psi_1$ and $\psi_2$ are (\ref{lmm:relabelling-trans}). For all such $\psi, \psi_1, \psi_2$, all basis sets $\mathbf{B}$ and $\mathbf{B}_1 \subseteq \mathbf{B}_2$ and all $a \in \mathfrak{U}_L(\mathbf{B})$, $b \in \mathfrak{U}_L(\mathbf{B}_1)$, with $\tau$ the region transports of $\mathfrak{U}_L$ (\ref{def:net-region-transport}) and $i$ its isotony embeddings,
     \begin{enumerate}
         \item $\alpha_{\mathrm{id}}(\mathbf{B})(a) = \tau_{\mathbf{B}, \mathrm{id}(\mathbf{B})}(a)$;
@@ -49,7 +59,9 @@
 
 \begin{lemma}[Isometries of Axiom 5 are Relabellings]
     \label{lmm:axiom-5-isometry-relabelling}
+    \lean{Hilbert6.Spacetime.LorentzianSpacetime.isRelabelling_of_mem_orientedIdentityComponent}
     \uses{def:relabelling, lmm:isometry-preserves-basis-sets}
+    \leanok
     Let $L$ be a Lorentzian spacetime with time orientation $t$, and $\varphi$ an isometry in the group of Axiom 5, the oriented identity component (\ref{lmm:isometry-preserves-basis-sets}; Lean \texttt{Isometry.orientedIdentityComponent}). Then the underlying diffeomorphism of $\varphi$, as a bijection $L \to L$, is a relabelling from $L$ to $L$ (\ref{def:relabelling}).
 \end{lemma}
 \begin{proof}
@@ -59,7 +71,9 @@
 
 \begin{lemma}[Axiom 5's Isometries Preserve Exactly the Basis Sets]
     \label{lmm:isom-smul-basis-set-iff}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.LorentzianSpacetime.isBasisSet_smul_iff}
     \uses{def:abstract-lorentzian-spacetime-interface}
+    \leanok
     Let $M$ be an abstract Lorentzian spacetime (\ref{def:abstract-lorentzian-spacetime-interface}), $\varphi \in M.\mathrm{Isom}$ and $\mathbf{B}$ a region. Then $\varphi \cdot \mathbf{B}$ is a basis set if and only if $\mathbf{B}$ is.
 \end{lemma}
 \begin{proof}
@@ -69,7 +83,9 @@
 
 \begin{lemma}[Net Equivalences Commute with Region Transport]
     \label{lmm:net-equivalence-region-transport}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.NetEquivalence.theta_regionTransport}
     \uses{def:net-equivalence-in-curved-spacetime, def:net-region-transport}
+    \leanok
     Let $\Theta$ be an equivalence of nets of $N_1$ with $N_2$ along $e$ (\ref{def:net-equivalence-in-curved-spacetime}) and $\mathbf{B} = \mathbf{B}'$ basis sets. Then $\Theta_{\mathbf{B}'} \circ \tau_{\mathbf{B},\mathbf{B}'} = \tau_{e(\mathbf{B}), e(\mathbf{B}')} \circ \Theta_{\mathbf{B}}$, with $\tau$ the region transports of $N_1$ and $N_2$ (\ref{def:net-region-transport}).
 \end{lemma}
 \begin{proof}
@@ -79,7 +95,9 @@
 
 \begin{definition}[The Axiom 5 Family of a Covariance Structure]
     \label{def:general-covariance-axiom-5-family}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.axiom5Family, Hilbert6.Spacetime.LorentzianSpacetime.isometryOfIsom, Hilbert6.Spacetime.LorentzianSpacetime.image_isometryOfIsom_eq_smul}
     \uses{def:general-covariance-structure, lmm:axiom-5-isometry-relabelling, def:net-region-transport, def:isometric-covariance-in-curved-spacetime}
+    \leanok
     Let $\Theta$ be a general covariance structure for a net theory $\mathfrak{U}$ (\ref{def:general-covariance-structure}) and $L$ a Lorentzian spacetime. For $\varphi$ in the group of Axiom 5 write $e_\varphi$ for its underlying bijection, a relabelling from $L$ to $L$ (\ref{lmm:axiom-5-isometry-relabelling}). For every region $\mathbf{B}$ put
     \begin{align}
         \alpha_\varphi(\mathbf{B}) =
@@ -94,7 +112,9 @@
 
 \begin{lemma}[The Axiom 5 Family: Identity]
     \label{lmm:general-covariance-axiom-5-one}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.axiom5Family_one}
     \uses{def:general-covariance-axiom-5-family}
+    \leanok
     In the setting of \ref{def:general-covariance-axiom-5-family} --- $\Theta$ a general covariance structure for $\mathfrak{U}$, $L$ a Lorentzian spacetime and $\alpha$ its Axiom 5 family --- for every region $\mathbf{B}$ and $a \in \mathfrak{U}_L(\mathbf{B})$, $\alpha_{\mathbf{1}}(\mathbf{B})(a) = \tau_{\mathbf{B}, \mathbf{1}\cdot\mathbf{B}}(a)$, the transport along \texttt{one\_smul}: condition (1) of Axiom 5.
 \end{lemma}
 \begin{proof}
@@ -104,7 +124,9 @@
 
 \begin{lemma}[The Axiom 5 Family: Composition]
     \label{lmm:general-covariance-axiom-5-mul}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.axiom5Family_mul}
     \uses{def:general-covariance-axiom-5-family}
+    \leanok
     In the setting of \ref{def:general-covariance-axiom-5-family}, for $\varphi, \varphi'$ in the group of Axiom 5, every region $\mathbf{B}$ and $a \in \mathfrak{U}_L(\mathbf{B})$, $\alpha_{\varphi'\varphi}(\mathbf{B})(a) = \tau\big(\alpha_{\varphi'}(\varphi \cdot \mathbf{B})(\alpha_\varphi(\mathbf{B})(a))\big)$, with $\tau$ the transport along \texttt{mul\_smul}, $\varphi' \cdot (\varphi \cdot \mathbf{B}) = (\varphi'\varphi) \cdot \mathbf{B}$: condition (2) of Axiom 5.
 \end{lemma}
 \begin{proof}
@@ -114,7 +136,9 @@
 
 \begin{lemma}[The Axiom 5 Family: Isotony]
     \label{lmm:general-covariance-axiom-5-isotony}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.axiom5Family_commIsotony}
     \uses{def:general-covariance-axiom-5-family}
+    \leanok
     In the setting of \ref{def:general-covariance-axiom-5-family}, for $\varphi$ in the group of Axiom 5, basis sets $\mathbf{B}_1 \subseteq \mathbf{B}_2$ and $b \in \mathfrak{U}_L(\mathbf{B}_1)$, $\alpha_\varphi(\mathbf{B}_2)\big(i(\mathbf{B}_1, \mathbf{B}_2)(b)\big) = i(\varphi\cdot\mathbf{B}_1, \varphi\cdot\mathbf{B}_2)\big(\alpha_\varphi(\mathbf{B}_1)(b)\big)$, with $i$ the isotony embeddings of $\mathfrak{U}_L$: condition (3) of Axiom 5.
 \end{lemma}
 \begin{proof}
@@ -124,7 +148,9 @@
 
 \begin{theorem}[General Covariance Gives Axiom 5]
     \label{thrm:general-covariance-isometric-covariance}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.axiom5Family_isometricCovariance, Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.axiom5Family_of_isBasisSet}
     \uses{def:general-covariance-structure, def:isometric-covariance-in-curved-spacetime, def:haag-kastler-net-in-curved-spacetime, def:general-covariance-axiom-5-family}
+    \leanok
     Let $\Theta$ be a general covariance structure for a net theory $\mathfrak{U}$ (\ref{def:general-covariance-structure}) and $L$ a Lorentzian spacetime. The Axiom 5 family $\alpha$ of $\Theta$ (\ref{def:general-covariance-axiom-5-family}) witnesses Axiom 5 (\ref{def:isometric-covariance-in-curved-spacetime}) for the net $\mathfrak{U}_L$, its local algebras and isotony embeddings (\ref{def:haag-kastler-net-in-curved-spacetime}), for the whole group of Axiom 5; on every basis set $\mathbf{B}$, $\alpha_\varphi(\mathbf{B})$ is the component $\Theta_{e_\varphi}(\mathbf{B})$, read in $\mathfrak{U}_L(\varphi \cdot \mathbf{B})$.
 \end{theorem}
 \begin{proof}

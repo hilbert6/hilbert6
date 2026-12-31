@@ -13,6 +13,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.StabilizerAction
 import Hilbert6.AQFT.HaagKastlerCurved.StabilizerKMS
 import Hilbert6.AQFT.HaagKastlerCurved.Purity
 import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovariance
+import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceLaws
 -- Imported only for the link to the Minkowski equivalence of Axiom 3.
 import Hilbert6.AQFT.HaagKastler.LocalCommutativity
 
@@ -73,8 +74,10 @@ geometric spacetime to it by `toAbstractIdentityComponent`. Six declarations car
   the formalism to the world and is not a field.
 
 General covariance is not a sixth axiom. A _net theory_ (`NetTheory`) assigns a net to every
-geometric Lorentzian spacetime, and it is _generally covariant_ (`IsGenerallyCovariant`) when the
-nets over a spacetime and over its pullback by a diffeomorphism are equivalent (`NetEquivalence`).
+geometric Lorentzian spacetime, and it is _generally covariant_ (`IsGenerallyCovariant`) when it
+admits a covariance structure (`GeneralCovarianceStructure`): a chosen equivalence of nets
+(`NetEquivalence`) along every relabelling, a diffeomorphism connected to the identity that
+carries the metric and the future cones, with identity and composition laws.
 
 From the axioms the library proves:
 
@@ -91,12 +94,15 @@ From the axioms the library proves:
   representation on the GNS space of an invariant state, strongly continuous when the matrix
   coefficients are continuous, and that the unitaries carry $`R(\mathbf{B}_1)` onto
   $`R(g\mathbf{B}_1)` for $`g \in \mathrm{Stab}(\mathbf{B})`;
-* the characterisations of pure states on each $`\mathfrak{U}(\mathbf{B})`.
+* the characterisations of pure states on each $`\mathfrak{U}(\mathbf{B})`;
+* that the trivial net theory is generally covariant, and that a covariance structure gives each
+  net a witness of Axiom 5.
 
 It also defines covariant families of local states, and KMS and ground states for a Killing flow
 fixing a region. The declarations are in the namespace `Hilbert6.AQFT.HaagKastlerCurved`,
-written without it below, except for the bridge and the pullback relabelling, which are in
-`Hilbert6.Spacetime.LorentzianSpacetime`.
+written without it below, except for the bridge, the pullback relabelling and the relabellings,
+which are in `Hilbert6.Spacetime.LorentzianSpacetime`, and the diffeomorphism group, which is in
+`Hilbert6.Spacetime`.
 
 # Design
 %%%
@@ -248,11 +254,33 @@ choices here (blueprint [def:net-equivalence-in-curved-spacetime][bp-neq] and
   Quantifying over every bijection that preserves the causal structure would be too strong: the
   dilations of Minkowski space preserve diamonds but are not isometries, and would demand scale
   covariance, which a massive theory does not have.
+* The relabellings are the diffeomorphisms connected to the identity, in the topology that
+  Axiom 5 uses for isometries. Covariance under every diffeomorphism would force parity
+  invariance: the spacetimes carry a time orientation but no spatial orientation, so for
+  Minkowski space and a spatial reflection $`P` the pullback $`P^*L` is $`L` itself, and the
+  equivalence would be an automorphism of the net covering $`P`, which parity and CP violation
+  rule out. A spatial reflection is not connected to the identity, since the local degree is
+  constant on the identity component. Time reversal is excluded too, because a relabelling must
+  carry future cones to future cones. The group and topology live on a type of their own,
+  `DiffeoGroup`, rather than on Mathlib's diffeomorphisms, because the topology is the one chosen
+  for Axiom 5 and not a canonical one.
+* A relabelling carries the future cones, not the time-orientation field itself. A boost of
+  Minkowski space preserves the metric and the cones but moves $`\partial_t`, and it should
+  relabel a spacetime as itself, so that a covariance structure acts on each net by the isometries
+  of Axiom 5.
+* The equivalences are data, and they compose: the equivalence along the identity is the
+  identity, and the equivalence along a composite of relabellings is the composite of the
+  equivalences. Without these laws, relabelling by $`\psi_2` and then by $`\psi_1` could identify
+  the observables of two backgrounds differently from relabelling by $`\psi_1 \circ \psi_2`.
 
 General covariance is a postulate, not a consequence of the axioms of a net, which constrain one
-net on one spacetime. Unlike Axiom 5, it is not restricted to diffeomorphisms connected to the identity:
-it compares two nets, and makes no group act on one. Nor is it the locally covariant
-framework of Brunetti, Fredenhagen and Verch
+net on one spacetime. It is restricted to diffeomorphisms of one manifold that are connected to
+the identity: isometric spacetimes on different manifolds, or related by a diffeomorphism that is
+not connected to the identity, are not required to have equivalent nets, which would need an
+orientation as part of the spacetime data. Dimock
+([Commun. Math. Phys. 77 (1980) 219–228](https://doi.org/10.1007/BF01269921)) is an early
+treatment of nets on curved spacetimes and their covariance. Nor is general covariance here the
+locally covariant framework of Brunetti, Fredenhagen and Verch
 ([Commun. Math. Phys. 237 (2003) 31–68](https://doi.org/10.1007/s00220-003-0815-7); compared in
 [tutorial chapter 1](../tutorial/AQFT-in-brief/#hilbert6-tutorial--AQFT-in-brief--What-this-project-sharpens)),
 a functor on a category of globally hyperbolic spacetimes and their embeddings: here only
@@ -587,24 +615,35 @@ An equivalence of two nets along a bijection of their spacetimes:
 
 {docstring Hilbert6.AQFT.HaagKastlerCurved.NetEquivalence}
 
-A theory, as a net on every geometric spacetime, and the relabelling map along which general
-covariance compares the nets over $`\psi^*L` and over $`L`:
+A theory, as a net on every geometric spacetime:
 
 {docstring Hilbert6.AQFT.HaagKastlerCurved.NetTheory}
 
-{docstring Hilbert6.Spacetime.LorentzianSpacetime.pullbackCarrierEquiv}
+The diffeomorphisms connected to the identity, and the relabellings along which general
+covariance compares nets; the basic relabelling is $`\psi` from $`\psi^*L` to $`L`
+(`isRelabelling_pullback`, along `pullbackCarrierEquiv`):
 
-The postulate:
+{docstring Hilbert6.Spacetime.DiffeoGroup.identityComponent}
+
+{docstring Hilbert6.Spacetime.LorentzianSpacetime.IsRelabelling}
+
+The covariance structure and the postulate:
+
+{docstring Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure}
 
 {docstring Hilbert6.AQFT.HaagKastlerCurved.IsGenerallyCovariant}
 
-The library states the postulate and proves the geometry it rests on: that the pullback of a
-Lorentzian spacetime is one, and that $`\psi` carries the diamonds of $`\psi^*L` to those of $`L`
-({apiDocs Hilbert6.Spacetime.LorentzianSpacetime.toAbstractIdentityComponent_pullback_isBasisSet}[`toAbstractIdentityComponent_pullback_isBasisSet`];
-the {ref "spacetime-main"}[Spacetime chapter] describes pullbacks and cross-metric isometries). It
-proves no net theory generally covariant. Mathematically the trivial theory, with
-$`\mathfrak{U}_L` the trivial net on every $`L` and every $`\Theta_{\mathbf{B}}` the identity of
-$`\mathbb{C}`, is; the library has no lemma for it.
+The trivial theory, with $`\mathfrak{U}_L` the trivial net on every $`L` and every
+$`\Theta_{\mathbf{B}}` the identity of $`\mathbb{C}`, is generally covariant
+({apiDocs Hilbert6.AQFT.HaagKastlerCurved.isGenerallyCovariant_trivialNetTheory}[`isGenerallyCovariant_trivialNetTheory`]),
+so the postulate is consistent. A covariance structure acts on each net $`\mathfrak{U}_L` by the
+isometries of Axiom 5: every isometry in the oriented identity component is a relabelling of $`L`
+as itself, and the equivalences along these, extended by the net's own action off the basis sets,
+satisfy the three conditions of Axiom 5
+({apiDocs Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.axiom5Family_isometricCovariance}[`axiom5Family_isometricCovariance`]).
+Axiom 5 remains a field of the net, since a net on a single background must satisfy it without any
+theory around it. The geometry these results rest on, pullbacks and cross-metric isometries, is
+described in the {ref "spacetime-main"}[Spacetime chapter].
 
 # Where to look
 %%%
@@ -653,10 +692,17 @@ Consequences:
 
 General covariance:
 
-* `GeneralCovariance.lean`: net equivalences, net theories and the postulate,
-  {apiDocs Hilbert6.AQFT.HaagKastlerCurved.IsGenerallyCovariant}[`IsGenerallyCovariant`]. The
-  geometry it uses, pullback metrics and cross-metric isometries, is in
-  `Hilbert6/Spacetime/Pullback.lean` and `Hilbert6/Spacetime/CrossMetricIsometry.lean`.
+* `GeneralCovariance.lean`: net equivalences, net theories and the pullback relabelling,
+  {apiDocs Hilbert6.AQFT.HaagKastlerCurved.NetEquivalence}[`NetEquivalence`].
+* `GeneralCovarianceLaws.lean`: composites of net equivalences, relabellings, covariance
+  structures and the postulate, the trivial theory, and the action on each net by the isometries
+  of Axiom 5,
+  {apiDocs Hilbert6.AQFT.HaagKastlerCurved.IsGenerallyCovariant}[`IsGenerallyCovariant`].
+
+The geometry they use is in `Hilbert6/Spacetime/`: pullback metrics and cross-metric isometries in
+`Pullback.lean` and `CrossMetricIsometry.lean`, the pullback of a composite and future-cone
+preservation in `PullbackFunctoriality.lean`, and the diffeomorphism group, its topology and its
+identity component in `DiffeomorphismTopology.lean`.
 
 The general definitions these files use, the KMS condition `AQFT.IsKMSState` and positive energy
 `AQFT.IsPositiveEnergy`, are in `Hilbert6/AQFT/KMS.lean` and
