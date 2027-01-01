@@ -2,7 +2,7 @@
 
 K.~J.~Davis, \emph{Observables in gravity}, Section II.11 (``There is no Haag--Kastler net of spacetime regions in quantum gravity''), argues that if diffeomorphisms are gauge, a net indexed by regions of a fixed manifold has no nontrivial gauge-invariant elements localised in a region. Its Supplement S1 states this as Proposition S1 for a kinematical net on a Cauchy surface. This section proves the corresponding statement from the curved-spacetime axioms of Section \ref{sctn:haag-kastler-axioms-in-curved-spacetime} and the general covariance of Section \ref{sctn:general-covariance-in-curved-spacetime}: in a representation in which the local von Neumann algebra of a diamond $\mathbf{O}$ is a factor, a gauge-invariant observable localised in $\mathbf{O}$ is represented by a scalar operator.
 
-The algebraic proof is three lines. A diffeomorphism $\psi$ connected to the identity moves $\mathbf{O}$ into a diamond $\mathbf{D}'$ completely spacelike to it; gauge invariance puts the observable into the algebra of $\mathbf{D}'$; local commutativity then makes it commute with the algebra of $\mathbf{O}$, so it is central, and a factor has only scalars in its centre. The substance lies in the hypotheses and in the construction of $\psi$, which is part of the proof, not a hypothesis (Subsection \ref{sbsctn:no-local-invariant-observables-construction}).
+The algebraic proof is three lines. A diffeomorphism $\psi$ connected to the identity moves $\mathbf{O}$ into a diamond $\mathbf{D}'$ completely spacelike to it; gauge invariance puts the observable into the algebra of $\mathbf{D}'$; local commutativity then makes it commute with the algebra of $\mathbf{O}$, so it is central, and a factor has only scalars in its centre. The substance lies in the hypotheses and in the construction of $\psi$, which is part of the proof, not a hypothesis (Subsection \ref{sbsctn:no-local-invariant-observables-construction}). The smallness hypothesis is that the closure of $\mathbf{O}$ is compact and can be carried into a smooth coordinate cell by a diffeomorphism connected to the identity (\ref{def:isotopically-small}); the proof contracts it inside the cell towards a point and carries that point into $\mathbf{D}'$, wherever $\mathbf{D}'$ lies in the spacetime.
 
 \textbf{The setting is background-covariant.} Each net $\mathfrak{U}_L$ lives over a fixed background $L$, whose metric is not an operator. Diffeomorphisms act as gauge only through the general covariance structure $\Theta$ (\ref{def:general-covariance-structure}), which identifies the observables over a background $\psi^*L$ with those over $L$. The theorem is therefore a statement about a generally covariant net theory on classical backgrounds. It is not the statement about the algebra of quantum gravity, in which the metric is itself dynamical and states may superpose very different geometries; no Haag--Kastler axiom system in this blueprint reaches that algebra.
 
@@ -139,27 +139,28 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \subsection{The Theorem}\label{sbsctn:no-local-invariant-observables-theorem}
 
-\begin{definition}[The Coordinate-Ball Condition]
-    \label{def:coordinate-ball-condition}
+\begin{definition}[Smooth Coordinate Cell]
+    \label{def:smooth-coordinate-cell}
     \uses{def:spacetime}
-    Let $M$ be a spacetime (\ref{def:spacetime}) with model with corners $I$ on $\mathbb{R}^4 = \mathtt{EuclideanSpace}\;\mathbb{R}\;(\mathtt{Fin}\;4)$ (Lean \texttt{SpacetimeModel}), and let $S$ be a set of points of $M$, with closure $\overline{S}$ in the manifold topology. For $x_0 \in M$ write $\varphi_{x_0} = \mathtt{extChartAt}\;I\;x_0$ for the extended chart of the atlas at $x_0$, a partial homeomorphism from $M$ to $\mathbb{R}^4$ with open source; its target is open because $M$ has no boundary (\texttt{isOpen\_extChartAt\_target}).
-    \begin{enumerate}
-        \item For $x_0 \in M$, $z \in \mathbb{R}^4$ and $r \in \mathbb{R}$, the set $S$ \emph{lies in the coordinate ball $(x_0, z, r)$} when $r > 0$, $\overline{S} \subseteq \mathrm{source}(\varphi_{x_0})$, the image $\varphi_{x_0}(\overline{S})$ is compact, and
-        \begin{align}
-            \varphi_{x_0}(\overline{S}) \subseteq \mathrm{ball}(z, r) \subseteq \mathrm{target}(\varphi_{x_0}),
-        \end{align}
-        the ball taken in the Euclidean norm of $\mathbb{R}^4$.
-        \item The set $S$ satisfies the \emph{coordinate-ball condition} when it lies in the coordinate ball $(x_0, z, r)$ for some $x_0$, $z$ and $r$.
-    \end{enumerate}
-    This is a smallness condition: every point of $M$ has a neighbourhood basis of sets satisfying it, namely the preimages of small open balls around its chart image. It is sufficient, not necessary, for the construction of the moving diffeomorphism (see Subsection \ref{sbsctn:no-local-invariant-observables-remarks}).
+    Let $M$ be a spacetime (\ref{def:spacetime}) with model with corners $I$ on $\mathbb{R}^4 = \mathtt{EuclideanSpace}\;\mathbb{R}\;(\mathtt{Fin}\;4)$ (Lean \texttt{SpacetimeModel}). A \emph{smooth coordinate cell} $(z, r, \phi)$ of $M$ consists of a point $z \in \mathbb{R}^4$, a radius $r > 0$, and a $C^\infty$ partial diffeomorphism $\phi$ from $\mathbb{R}^4$ to $M$ whose source is the Euclidean ball $\mathrm{ball}(z, r)$: a Mathlib \texttt{PartialDiffeomorph} $\mathcal{I}(\mathbb{R},\mathbb{R}^4) \to I$ from $\mathbb{R}^4$ to $M$ of smoothness $\infty$, that is, a partial equivalence with open source and open target that is $C^\infty$ on its source and whose inverse is $C^\infty$ on its target, for the smooth structure of $M$. Its \emph{cell} is the target $V = \phi(\mathrm{ball}(z, r))$, an open subset of $M$. The map $\phi$ and its inverse are continuous on the source and the target (\texttt{PartialDiffeomorph.toOpenPartialHomeomorph}).
+
+    The notion does not refer to the atlas: $\phi$ need not be the inverse of a chart \texttt{extChartAt}, only smooth with smooth inverse. Every chart of the atlas, restricted to a ball in its target, gives a smooth coordinate cell (\ref{lmm:chart-ball-cell}). Mathlib documents \texttt{PartialDiffeomorph} as an auxiliary structure; the same data may equally be given as an \texttt{OpenPartialHomeomorph} with source $\mathrm{ball}(z, r)$ together with the two \texttt{ContMDiffOn} conditions.
 \end{definition}
 
-\begin{theorem}[No Gauge-Invariant Observables Localised in a Small Diamond]
+\begin{definition}[Isotopically Small Set]
+    \label{def:isotopically-small}
+    \uses{def:smooth-coordinate-cell, def:diffeomorphism-identity-component}
+    Let $M$ be a spacetime and $K$ a set of points of $M$. For $\psi_0 \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) and a smooth coordinate cell $(z, r, \phi)$ of $M$ (\ref{def:smooth-coordinate-cell}), $K$ is \emph{isotopically small via $\psi_0$ and $(z, r, \phi)$} when $K$ is compact and $\psi_0(K) \subseteq \mathrm{target}(\phi)$. The set $K$ is \emph{isotopically small} when it is so via some $\psi_0$ and some smooth coordinate cell.
+
+    Compactness is asked of $K$, not of its image in the ball: $\phi^{-1}(\psi_0(K))$ is then automatically a compact subset of the open ball $\mathrm{ball}(z, r)$ (\ref{lmm:isotopically-small-compact-image}), which is what the contraction uses. Every compact subset of a smooth coordinate cell is isotopically small, with $\psi_0 = 1$; in particular every point of $M$ has a neighbourhood basis of compact isotopically small sets, the images of small closed balls under a chart. The condition is sufficient for the construction of the moving diffeomorphism; Subsection \ref{sbsctn:no-local-invariant-observables-remarks} explains when it is also necessary.
+\end{definition}
+
+\begin{theorem}[No Gauge-Invariant Observables Localised in an Isotopically Small Diamond]
     \label{thrm:no-local-gauge-invariant-observables}
-    \uses{def:gauge-invariant-localised-observable, def:coordinate-ball-condition, def:local-von-neumann-in-curved-spacetime, def:factor, def:completely-spacelike, def:general-covariance-structure}
+    \uses{def:gauge-invariant-localised-observable, def:isotopically-small, def:local-von-neumann-in-curved-spacetime, def:factor, def:completely-spacelike, def:general-covariance-structure}
     Let $\mathfrak{U}$ be a net theory (\ref{def:net-theory-in-curved-spacetime}) with a general covariance structure $\Theta$ (\ref{def:general-covariance-structure}), and $L$ a Lorentzian spacetime (\ref{def:lorentzian-spacetime}) with underlying manifold $M$. Let
     \begin{itemize}
-        \item $\mathbf{O}$ be a diamond of $L$ satisfying the coordinate-ball condition (\ref{def:coordinate-ball-condition});
+        \item $\mathbf{O}$ be a diamond of $L$ whose closure $\overline{\mathbf{O}}$ in the manifold topology is isotopically small (\ref{def:isotopically-small}): compact, and carried into a smooth coordinate cell by a diffeomorphism connected to the identity;
         \item $\mathbf{D}'$ a diamond of $L$ completely spacelike to $\mathbf{O}$ (\ref{def:completely-spacelike}) whose interior in the manifold topology is nonempty;
         \item $\mathbf{B}$ a diamond of $L$ with $\mathbf{O} \cup \mathbf{D}' \subseteq \mathbf{B}$;
         \item $\pi$ a $*$-representation of $\mathfrak{U}_L(\mathbf{B})$ on a Hilbert space $H$ in which the local von Neumann algebra $R(\mathbf{O}) = \pi(\mathfrak{U}_L(\mathbf{O}))''$ (\ref{def:local-von-neumann-in-curved-spacetime}) is a factor (\ref{def:factor});
@@ -170,13 +171,13 @@ Gauge invariance compares the same observable in two backgrounds related by a re
         \pi\big(i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})\big) = \lambda \cdot 1 \qquad \text{for some } \lambda \in \mathbb{C}.
     \end{align}
 
-    \textbf{Restriction:} the smallness hypothesis on $\mathbf{O}$ is the coordinate-ball condition, which is sufficient but not necessary; the intended form asks only that $\mathbf{O}$ be a sufficiently small diamond, and it, together with the existence of the completely spacelike partner $\mathbf{D}'$ and the common diamond $\mathbf{B}$, is waiting on the local-causal-structure foundation (exponential map, normal and causally convex neighbourhoods).
+    \textbf{Restriction:} the smallness hypothesis is that $\overline{\mathbf{O}}$ is isotopically small, which is sufficient but not necessary in general; it is necessary for the method whenever $\overline{\mathbf{O}}$ is compact and the closure of $\mathbf{D}'$ lies in a smooth coordinate cell. The intended general form asks only that $\overline{\mathbf{O}}$ be carried into some completely spacelike partner by an element of $\mathrm{Diff}_0(M)$; that cannot be taken as a hypothesis without assuming the moving diffeomorphism, and deriving it from topological conditions is waiting on isotopy theory for regions with corners in dimension four.
 
-    \textbf{Restriction:} the partner $\mathbf{D}'$ is required to have nonempty interior in the manifold topology; the intended form asks only that $\mathbf{D}'$ be nonempty, which suffices once chronological futures are known to be open in the manifold topology, and is waiting on the same foundation (\ref{lmm:alexandrov-basis-open} gives openness in the Alexandrov topology only).
+    \textbf{Restriction:} the completely spacelike partner $\mathbf{D}'$, the common diamond $\mathbf{B}$ and the nonempty interior of $\mathbf{D}'$ are hypotheses. The intended form derives them for every sufficiently small diamond, together with the isotopic smallness of $\overline{\mathbf{O}}$, and asks only that $\mathbf{D}'$ be nonempty; this is waiting on the local-causal-structure foundation (exponential map, normal and causally convex neighbourhoods, openness of chronological futures in the manifold topology; \ref{lmm:alexandrov-basis-open} gives openness in the Alexandrov topology only).
 \end{theorem}
 \begin{proof}
     \uses{lmm:move-into-open-set, def:gauge-invariant-localised-observable, lmm:relabelling-pullback, thrm:localised-observable-scalar-of-relabelling}
-    The interior $W$ of $\mathbf{D}'$ is a nonempty open set of $M$, so \ref{lmm:move-into-open-set} gives $\psi \in \mathrm{Diff}_0(M)$ with $\psi(\mathbf{O}) \subseteq W \subseteq \mathbf{D}'$. Gauge invariance at $\psi$ gives an observable $a^\psi$ localised in $\mathbf{O}$ in the background $\psi^*L$ corresponding to $a$ under $\Theta_\psi$, where $\psi$ is the relabelling $e$ from $\psi^*L$ to $L$ of \ref{lmm:relabelling-pullback}, pointwise $\psi$ (\texttt{pullbackCarrierEquiv\_apply}), so $e(\mathbf{O}) = \psi(\mathbf{O}) \subseteq \mathbf{D}'$. Apply \ref{thrm:localised-observable-scalar-of-relabelling} with $L_1 = \psi^*L$, $S_1 = \mathbf{O}$ and $a^1 = a^\psi$.
+    The interior $W$ of $\mathbf{D}'$ is a nonempty open set of $M$, so \ref{lmm:move-into-open-set} gives $\psi \in \mathrm{Diff}_0(M)$ with $\psi(\mathbf{O}) \subseteq \psi(\overline{\mathbf{O}}) \subseteq W \subseteq \mathbf{D}'$ (\texttt{subset\_closure}). Gauge invariance at $\psi$ gives an observable $a^\psi$ localised in $\mathbf{O}$ in the background $\psi^*L$ corresponding to $a$ under $\Theta_\psi$, where $\psi$ is the relabelling $e$ from $\psi^*L$ to $L$ of \ref{lmm:relabelling-pullback}, pointwise $\psi$ (\texttt{pullbackCarrierEquiv\_apply}), so $e(\mathbf{O}) = \psi(\mathbf{O}) \subseteq \mathbf{D}'$. Apply \ref{thrm:localised-observable-scalar-of-relabelling} with $L_1 = \psi^*L$, $S_1 = \mathbf{O}$ and $a^1 = a^\psi$.
 \end{proof}
 
 \begin{corollary}[Isometries Moving a Diamond into a Spacelike Partner]
