@@ -8,6 +8,15 @@ file is where its history lives.
 
 The first release, 1.0, is in preparation.
 
+- The blueprint has a Chapter 10 section "No Gauge-Invariant Local Observables", after
+  general covariance, following Section II.11 of K. J. Davis, *Observables in gravity*. In a
+  generally covariant net theory, an observable localised in a small diamond, in the sense of
+  being measurable in every diamond containing it, and invariant under the covariance structure,
+  is represented by a scalar operator wherever the diamond's local von Neumann algebra is a factor,
+  given a completely spacelike partner diamond. The diffeomorphism moving the diamond into its
+  partner is constructed in the proof: small perturbations of the identity, contractions in a
+  chart, and transitivity of the diffeomorphisms connected to the identity on a connected
+  spacetime. The section is not yet formalised.
 - The blueprint states general covariance in curved spacetime with composition laws: a general
   covariance structure chooses a net equivalence for every relabelling (a diffeomorphism connected
   to the identity that carries the metric and the future cones), with identity and composition
