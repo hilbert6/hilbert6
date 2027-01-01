@@ -46,6 +46,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.LocalCommutativity
 import Hilbert6.AQFT.HaagKastlerCurved.LocalVonNeumann
 import Hilbert6.AQFT.HaagKastlerCurved.Net
 import Hilbert6.AQFT.HaagKastlerCurved.NetRepresentation
+import Hilbert6.AQFT.HaagKastlerCurved.NoLocalInvariantObservables
 import Hilbert6.AQFT.HaagKastlerCurved.ObservableBridge
 import Hilbert6.AQFT.HaagKastlerCurved.Purity
 import Hilbert6.AQFT.HaagKastlerCurved.Spacetime
@@ -122,6 +123,7 @@ import Hilbert6.Spacetime.Causality
 import Hilbert6.Spacetime.CrossMetricIsometry
 import Hilbert6.Spacetime.Curves
 import Hilbert6.Spacetime.Diffeo
+import Hilbert6.Spacetime.DiffeoHomogeneity
 import Hilbert6.Spacetime.DiffeoPath
 import Hilbert6.Spacetime.DiffeomorphismTopology
 import Hilbert6.Spacetime.Isometry

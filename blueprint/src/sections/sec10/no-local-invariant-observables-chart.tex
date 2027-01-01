@@ -1,23 +1,27 @@
 \subsubsection{From a Coordinate Cell to the Spacetime}
 
-In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I$ on $\mathbb{R}^4$, and $(z, r, \phi)$ is a smooth coordinate cell of $M$ (\ref{def:smooth-coordinate-cell}): $\phi$ is a $C^\infty$ partial diffeomorphism from $\mathbb{R}^4$ to $M$ with source $\mathrm{ball}(z, r)$ and open target $V$. A diffeomorphism of $\mathbb{R}^4$ that is the identity outside a compact subset of the ball is transported to $M$ through $\phi$. Each statement below repeats this setup. Nothing here uses the atlas, except \ref{lmm:chart-ball-cell}, which produces cells from atlas charts.
+In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I$ on $\mathbb{R}^4$, and $(z, r, \phi)$ is a smooth coordinate cell of $M$ (\ref{def:smooth-coordinate-cell}): $\phi$ is a $C^\infty$ partial diffeomorphism from $\mathbb{R}^4$ to $M$ with source $\mathrm{ball}(z, r)$ and open target $V$. A diffeomorphism of $\mathbb{R}^4$ that is the identity outside a subset $K$ of the ball is transported to $M$ through $\phi$. Each statement below repeats this setup, and asks for $K$ to be compact only where it is used: for the image $\phi(K)$ to be closed in $M$, which the global smoothness and continuity statements need. Nothing here uses the atlas, except \ref{lmm:chart-ball-cell}, which produces cells from atlas charts.
 
 \begin{definition}[Chart Transport]
     \label{def:chart-transport}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.transport}
     \uses{def:smooth-coordinate-cell}
+    \leanok
     Let $M$ be a spacetime and $(z, r, \phi)$ a smooth coordinate cell of $M$ (\ref{def:smooth-coordinate-cell}) with target $V$. For a map $f : \mathbb{R}^4 \to \mathbb{R}^4$ the \emph{chart transport} $f^\phi : M \to M$ is
     \begin{align}
         f^\phi(x) = \begin{cases} \phi\big(f(\phi^{-1}(x))\big) & \text{if } x \in V, \\ x & \text{otherwise.} \end{cases}
     \end{align}
 \end{definition}
 
-\begin{lemma}[Chart Transport of a Compactly Supported Bijection]
+\begin{lemma}[Chart Transport of a Bijection Supported in the Cell]
     \label{lmm:chart-transport-basic}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.transport_basic, Hilbert6.Spacetime.SmoothCoordinateCell.isCompact_image_of_subset_ball}
     \uses{def:chart-transport}
-    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$ and target $V$, and $f$ a bijection of $\mathbb{R}^4$ that is the identity outside a compact set $K \subseteq B$. Then
+    \leanok
+    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$ and target $V$, and $f$ a bijection of $\mathbb{R}^4$ that is the identity outside a set $K \subseteq B$. Then
     \begin{enumerate}
         \item $f(K) \subseteq K$, so $f(B) \subseteq B$;
-        \item $\phi(K)$ is a compact, closed subset of $V$;
+        \item if $K$ is compact, $\phi(K)$ is a compact, closed subset of $V$ (this item does not involve $f$);
         \item $f^\phi(x) = x$ for $x \notin \phi(K)$;
         \item for $x \in V$, $f^\phi(x) \in V$ and $\phi^{-1}(f^\phi(x)) = f(\phi^{-1}(x))$.
     \end{enumerate}
@@ -29,8 +33,10 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Chart Transport is Functorial]
     \label{lmm:chart-transport-comp}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.transport_id, Hilbert6.Spacetime.SmoothCoordinateCell.transport_comp}
     \uses{lmm:chart-transport-basic}
-    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$, and $f, f'$ bijections of $\mathbb{R}^4$ that are the identity outside compact sets $K, K' \subseteq B$. Then $\mathrm{id}^\phi = \mathrm{id}$, and $(f \circ f')^\phi = f^\phi \circ f'^\phi$; the composite $f \circ f'$ is the identity outside the compact set $K \cup K' \subseteq B$.
+    \leanok
+    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$, $f$ a bijection of $\mathbb{R}^4$, and $f'$ a bijection of $\mathbb{R}^4$ that is the identity outside a set $K' \subseteq B$. Then $\mathrm{id}^\phi = \mathrm{id}$, and $(f \circ f')^\phi = f^\phi \circ f'^\phi$. No condition on $f$ is needed, since $f'$ maps $B$ into itself.
 \end{lemma}
 \begin{proof}
     \uses{lmm:chart-transport-basic}
@@ -39,8 +45,10 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Chart Transport of Inverses and Iterates]
     \label{lmm:chart-transport-inverse-pow}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.transport_symm_iterate}
     \uses{lmm:chart-transport-comp, lmm:chart-transport-basic}
-    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$, and $f$ a bijection of $\mathbb{R}^4$ that is the identity outside a compact set $K \subseteq B$. Then $f^{-1}$ is the identity outside $K$, $(f^{-1})^\phi$ is a two-sided inverse of $f^\phi$, and $(f^{[n]})^\phi = (f^\phi)^{[n]}$ for every $n \in \mathbb{N}$.
+    \leanok
+    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$, and $f$ a bijection of $\mathbb{R}^4$ that is the identity outside a set $K \subseteq B$. Then $f^{-1}$ is the identity outside $K$, $(f^{-1})^\phi$ is a two-sided inverse of $f^\phi$, and $(f^{[n]})^\phi = (f^\phi)^{[n]}$ for every $n \in \mathbb{N}$.
 \end{lemma}
 \begin{proof}
     \uses{lmm:chart-transport-comp}
@@ -49,8 +57,10 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Chart Transport is Smooth on the Cell]
     \label{lmm:chart-transport-smooth-source}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.contMDiffOn_transport}
     \uses{lmm:chart-transport-basic}
-    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$ and target $V$, and $f$ a $C^\infty$ diffeomorphism of $\mathbb{R}^4$ (a Mathlib \texttt{Diffeomorph} $\mathcal{I}(\mathbb{R},\mathbb{R}^4) \to \mathcal{I}(\mathbb{R},\mathbb{R}^4)$ of smoothness $\infty$) that is the identity outside a compact set $K \subseteq B$. Then $f^\phi$ is $C^\infty$ on $V$.
+    \leanok
+    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$ and target $V$, and $f$ a $C^\infty$ diffeomorphism of $\mathbb{R}^4$ (a Mathlib \texttt{Diffeomorph} $\mathcal{I}(\mathbb{R},\mathbb{R}^4) \to \mathcal{I}(\mathbb{R},\mathbb{R}^4)$ of smoothness $\infty$) that is the identity outside a set $K \subseteq B$. Then $f^\phi$ is $C^\infty$ on $V$.
 \end{lemma}
 \begin{proof}
     \uses{lmm:chart-transport-basic, def:smooth-coordinate-cell}
@@ -59,7 +69,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Chart Transport of a Diffeomorphism is Smooth]
     \label{lmm:chart-transport-smooth}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.contMDiff_transport}
     \uses{lmm:chart-transport-smooth-source, lmm:chart-transport-basic}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$ and target $V$, and $f$ a $C^\infty$ diffeomorphism of $\mathbb{R}^4$ (a Mathlib \texttt{Diffeomorph}) that is the identity outside a compact set $K \subseteq B$. Then $f^\phi : M \to M$ is $C^\infty$.
 \end{lemma}
 \begin{proof}
@@ -69,13 +81,17 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{definition}[The Chart-Transported Diffeomorphism]
     \label{def:chart-transport-diffeomorphism}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.transportDiffeo, Hilbert6.Spacetime.SmoothCoordinateCell.transportDiffeo_apply, Hilbert6.Spacetime.SmoothCoordinateCell.transportDiffeo_symm_apply}
     \uses{lmm:chart-transport-inverse-pow, lmm:chart-transport-smooth, def:diffeomorphism-group}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$, and $f$ a $C^\infty$ diffeomorphism of $\mathbb{R}^4$ (a Mathlib \texttt{Diffeomorph}) that is the identity outside a compact set $K \subseteq B$. The \emph{chart-transported diffeomorphism} is $f^\phi$ as a $C^\infty$ diffeomorphism of $M$ (Lean \texttt{Spacetime.Diffeo M M}), with inverse $(f^{-1})^\phi$: the two are mutually inverse by \ref{lmm:chart-transport-inverse-pow} and smooth by \ref{lmm:chart-transport-smooth}, applied to $f$ and to $f^{-1}$, which is the identity outside $K$. Its element of $\mathrm{Diff}(M)$ (\ref{def:diffeomorphism-group}) is $\mathtt{ofDiffeo}\;f^\phi$.
 \end{definition}
 
 \begin{lemma}[Atlas Charts Give Coordinate Cells]
     \label{lmm:chart-ball-cell}
+    \lean{Hilbert6.Spacetime.exists_smoothCoordinateCell_extChartAt}
     \uses{def:smooth-coordinate-cell}
+    \leanok
     Let $M$ be a spacetime with model with corners $I$, $x_0 \in M$, $\varphi = \mathtt{extChartAt}\;I\;x_0$, and $z \in \mathbb{R}^4$, $r > 0$ with $\mathrm{ball}(z, r) \subseteq \mathrm{target}(\varphi)$. Then the restriction of $\varphi^{-1}$ to $\mathrm{ball}(z, r)$ (\texttt{PartialEquiv.restr} of $\varphi.\mathtt{symm}$) is a smooth coordinate cell $(z, r, \phi)$ (\ref{def:smooth-coordinate-cell}) with $\phi = \varphi^{-1}$ on the ball and target $\{x \in \mathrm{source}(\varphi) \mid \varphi(x) \in \mathrm{ball}(z, r)\}$.
 \end{lemma}
 \begin{proof}
@@ -85,7 +101,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Powers in the Diffeomorphism Group]
     \label{lmm:diffeomorphism-group-pow-apply}
+    \lean{Hilbert6.Spacetime.DiffeoGroup.pow_apply}
     \uses{lmm:diffeomorphism-group-api}
+    \leanok
     Let $M$ be a spacetime, $\psi \in \mathrm{Diff}(M)$ (\ref{def:diffeomorphism-group}) and $n \in \mathbb{N}$. Then $(\psi^n)(x) = \psi^{[n]}(x)$ for every $x \in M$, the left side evaluated through $\mathtt{toDiffeo}$.
 \end{lemma}
 \begin{proof}
@@ -97,7 +115,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[A Jointly Continuous Family is a Continuous Path]
     \label{lmm:isotopy-continuous}
+    \lean{Hilbert6.Spacetime.DiffeoGroup.continuous_of_continuous_uncurry}
     \uses{def:diffeomorphism-group-topology}
+    \leanok
     Let $M$ be a spacetime and $\Phi : [0,1] \to \mathrm{Diff}(M)$ a map such that $(t, x) \mapsto \Phi(t)(x)$ and $(t, x) \mapsto \Phi(t)^{-1}(x)$ are continuous on $[0,1] \times M$. Then $\Phi$ is continuous for the topology of \ref{def:diffeomorphism-group-topology}.
 \end{lemma}
 \begin{proof}
@@ -107,7 +127,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[A Path from the Identity Stays in the Identity Component]
     \label{lmm:isotopy-identity-component}
+    \lean{Hilbert6.Spacetime.DiffeoGroup.mem_identityComponent_of_continuous}
     \uses{def:diffeomorphism-identity-component}
+    \leanok
     Let $M$ be a spacetime and $\Phi : [0,1] \to \mathrm{Diff}(M)$ continuous with $\Phi(0) = 1$. Then $\Phi(t) \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) for every $t \in [0,1]$.
 \end{lemma}
 \begin{proof}
@@ -117,8 +139,10 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Chart Transport of an Isotopy is Continuous on the Cell]
     \label{lmm:chart-transport-isotopy-continuous-source}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.continuousOn_transport_isotopy}
     \uses{lmm:chart-transport-basic}
-    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$ and target $V$, $K \subseteq B$ compact, and $(f_t)_{t \in [0,1]}$ bijections of $\mathbb{R}^4$, each the identity outside $K$, with $(t, w) \mapsto f_t(w)$ continuous on $[0,1] \times \mathbb{R}^4$. Then $(t, x) \mapsto f_t^\phi(x)$ is continuous on $[0,1] \times V$.
+    \leanok
+    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$ and target $V$, $K \subseteq B$, and $(f_t)_{t \in [0,1]}$ bijections of $\mathbb{R}^4$, each the identity outside $K$, with $(t, w) \mapsto f_t(w)$ continuous on $[0,1] \times \mathbb{R}^4$. Then $(t, x) \mapsto f_t^\phi(x)$ is continuous on $[0,1] \times V$.
 \end{lemma}
 \begin{proof}
     \uses{lmm:chart-transport-basic, def:smooth-coordinate-cell}
@@ -127,7 +151,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Chart Transport of an Isotopy is Jointly Continuous]
     \label{lmm:chart-transport-isotopy-continuous}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.continuous_transport_isotopy}
     \uses{lmm:chart-transport-isotopy-continuous-source, lmm:chart-transport-basic}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$ and target $V$, $K \subseteq B$ compact, and $(f_t)_{t \in [0,1]}$ bijections of $\mathbb{R}^4$, each the identity outside $K$, with $(t, w) \mapsto f_t(w)$ continuous on $[0,1] \times \mathbb{R}^4$. Then $(t, x) \mapsto f_t^\phi(x)$ is continuous on $[0,1] \times M$.
 \end{lemma}
 \begin{proof}
@@ -137,7 +163,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{definition}[The Transported Straight-Line Isotopy]
     \label{def:chart-transport-straight-line-isotopy}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.straightLineIsotopy}
     \uses{lmm:small-perturbation-scale, def:small-perturbation-diffeomorphism, lmm:small-perturbation-support, def:chart-transport-diffeomorphism}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$, and $g$ a small perturbation of $\mathbb{R}^4$ (\ref{def:small-perturbation}) with $\mathrm{tsupport}\;g \subseteq B$. For $t \in [0,1]$ let $F_t$ be the diffeomorphism of the small perturbation $tg$ (\ref{lmm:small-perturbation-scale}, \ref{def:small-perturbation-diffeomorphism}), the identity outside the compact set $\mathrm{tsupport}\;g \subseteq B$ (\ref{lmm:small-perturbation-support}). The \emph{transported straight-line isotopy} is
     \begin{align}
         \Phi_g : [0,1] \to \mathrm{Diff}(M), \qquad \Phi_g(t) = \mathtt{ofDiffeo}\;F_t^\phi,
@@ -147,7 +175,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Endpoints and Inverses of the Transported Isotopy]
     \label{lmm:chart-transport-straight-line-isotopy-apply}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.straightLineIsotopy_apply}
     \uses{def:chart-transport-straight-line-isotopy, lmm:chart-transport-comp}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B$, $g$ a small perturbation of $\mathbb{R}^4$ with $\mathrm{tsupport}\;g \subseteq B$, $F_t$ the diffeomorphism of $tg$, and $\Phi_g$ the transported straight-line isotopy (\ref{def:chart-transport-straight-line-isotopy}). Then $\Phi_g(0) = 1$, $\Phi_g(1) = \mathtt{ofDiffeo}\;F_g^\phi$, and $\Phi_g(t)^{-1}(x) = (F_t^{-1})^\phi(x)$ for all $t$ and $x$.
 \end{lemma}
 \begin{proof}
@@ -157,7 +187,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[The Transported Isotopy is Jointly Continuous]
     \label{lmm:chart-transport-straight-line-isotopy-continuous}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.continuous_straightLineIsotopy_uncurry}
     \uses{def:chart-transport-straight-line-isotopy, lmm:small-perturbation-isotopy-continuous, lmm:chart-transport-isotopy-continuous}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B$, $g$ a small perturbation of $\mathbb{R}^4$ with $\mathrm{tsupport}\;g \subseteq B$, and $\Phi_g$ the transported straight-line isotopy (\ref{def:chart-transport-straight-line-isotopy}). Then $(t, x) \mapsto \Phi_g(t)(x)$ and $(t, x) \mapsto \Phi_g(t)^{-1}(x)$ are continuous on $[0,1] \times M$.
 \end{lemma}
 \begin{proof}
@@ -167,7 +199,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Transported Small Perturbations are Connected to the Identity]
     \label{lmm:chart-transport-identity-component}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.ofDiffeo_transportDiffeo_mem_identityComponent}
     \uses{def:chart-transport-diffeomorphism, def:diffeomorphism-identity-component}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B$, and $g$ a small perturbation of $\mathbb{R}^4$ (\ref{def:small-perturbation}) with $\mathrm{tsupport}\;g \subseteq B$. Then $\mathtt{ofDiffeo}\;F_g^\phi \in \mathrm{Diff}_0(M)$, with $F_g^\phi$ the chart-transported diffeomorphism (\ref{def:chart-transport-diffeomorphism}).
 \end{lemma}
 \begin{proof}
@@ -179,17 +213,21 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Small Translations in a Cell]
     \label{lmm:homogeneity-translate}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.exists_translate}
     \uses{lmm:bump-derivative-bound, lmm:bump-translation, lmm:chart-transport-identity-component, def:diffeomorphism-identity-component}
+    \leanok
     Let $M$ be a spacetime and $(z, r, \phi)$ a smooth coordinate cell of $M$ (\ref{def:smooth-coordinate-cell}). There is $\delta > 0$ such that for every $v \in \mathbb{R}^4$ with $\|v\| < \delta$ some $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) has $\psi(\phi(z)) = \phi(z + v)$.
 \end{lemma}
 \begin{proof}
     \uses{lmm:bump-derivative-bound, lmm:bump-translation, lmm:chart-transport-identity-component, def:chart-transport}
-    Let $\beta$ be the bump function at $z$ with radii $r/4 < r/2$, $C \ge 0$ a bound for $\|D\beta\|$ (\ref{lmm:bump-derivative-bound}), and $\delta = 1/(C + 1)$. For $\|v\| < \delta$, $C\|v\| < 1$, so $g_v$ of \ref{lmm:bump-translation} is a small perturbation supported in $\mathrm{closedBall}(z, r/2) \subseteq \mathrm{ball}(z, r)$ with $F_{g_v}(z) = z + v$. Then $\psi = \mathtt{ofDiffeo}\;F_{g_v}^\phi \in \mathrm{Diff}_0(M)$ (\ref{lmm:chart-transport-identity-component}), and $\psi(\phi(z)) = \phi(F_{g_v}(z))$ since $\phi(z)$ is in the target and $\phi^{-1}(\phi(z)) = z$ (\texttt{PartialEquiv.map\_source}, \texttt{PartialEquiv.left\_inv}).
+    Let $\beta$ be a bump function at $z$ with outer radius $r/2$ (for instance with radii $r/4 < r/2$), $C \ge 0$ a bound for $\|D\beta\|$ (\ref{lmm:bump-derivative-bound}), and $\delta = 1/(C + 1)$. For $\|v\| < \delta$, $C\|v\| < 1$, so $g_v$ of \ref{lmm:bump-translation} is a small perturbation supported in $\mathrm{closedBall}(z, r/2) \subseteq \mathrm{ball}(z, r)$ with $F_{g_v}(z) = z + v$. Then $\psi = \mathtt{ofDiffeo}\;F_{g_v}^\phi \in \mathrm{Diff}_0(M)$ (\ref{lmm:chart-transport-identity-component}), and $\psi(\phi(z)) = \phi(F_{g_v}(z))$ since $\phi(z)$ is in the target and $\phi^{-1}(\phi(z)) = z$ (\texttt{PartialEquiv.map\_source}, \texttt{PartialEquiv.left\_inv}).
 \end{proof}
 
 \begin{lemma}[Nearby Points are Related]
     \label{lmm:homogeneity-local}
+    \lean{Hilbert6.Spacetime.exists_mem_nhds_forall_exists_mem_identityComponent}
     \uses{lmm:homogeneity-translate, lmm:chart-ball-cell, def:diffeomorphism-identity-component}
+    \leanok
     Let $M$ be a spacetime and $x \in M$. There is a neighbourhood $W_x$ of $x$ in $M$ such that for every $y \in W_x$ some $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) has $\psi(x) = y$.
 \end{lemma}
 \begin{proof}
@@ -199,7 +237,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{theorem}[Homogeneity of a Spacetime under $\mathrm{Diff}_0$]
     \label{thrm:homogeneity}
+    \lean{Hilbert6.Spacetime.exists_mem_identityComponent_apply_eq}
     \uses{lmm:homogeneity-local, def:spacetime, def:diffeomorphism-identity-component}
+    \leanok
     Let $M$ be a spacetime (\ref{def:spacetime}). For all $x, y \in M$ there is $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) with $\psi(x) = y$.
 \end{theorem}
 \begin{proof}
@@ -211,7 +251,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[The Image of an Isotopically Small Set in its Ball]
     \label{lmm:isotopically-small-compact-image}
+    \lean{Hilbert6.Spacetime.IsIsotopicallySmallVia.isCompact_image_symm}
     \uses{def:isotopically-small}
+    \leanok
     Let $M$ be a spacetime and $K$ a set of points of $M$ that is isotopically small via $\psi_0$ and the smooth coordinate cell $(z, r, \phi)$ (\ref{def:isotopically-small}). Then $T = \phi^{-1}(\psi_0(K))$ is a compact subset of $\mathrm{ball}(z, r)$ with $\phi(T) = \psi_0(K)$.
 \end{lemma}
 \begin{proof}
@@ -221,6 +263,8 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Radii in a Cell]
     \label{lmm:coordinate-cell-radii}
+    \lean{Hilbert6.exists_radii_of_isCompact_subset_ball}
+    \leanok
     Let $z \in \mathbb{R}^4$, $r > 0$ and $T$ a compact subset of $\mathrm{ball}(z, r)$. There are $0 < \rho < R < r$ with $T \subseteq \mathrm{closedBall}(z, \rho)$.
 \end{lemma}
 \begin{proof}
@@ -229,7 +273,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Neighbourhoods of the Centre of a Cell]
     \label{lmm:coordinate-cell-centre-nhds}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.exists_image_ball_subset}
     \uses{def:smooth-coordinate-cell}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ and $c = \phi(z)$. For every neighbourhood $W$ of $c$ in $M$ there is $\varepsilon \in (0, r]$ with $\phi(\mathrm{ball}(z, \varepsilon)) \subseteq W$.
 \end{lemma}
 \begin{proof}
@@ -239,7 +285,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Shrinking in Coordinates]
     \label{lmm:coordinate-cell-euclidean-shrink}
+    \lean{Hilbert6.exists_isSmallPerturbation_iterate_image_subset_ball}
     \uses{lmm:coordinate-cell-radii, lmm:bump-derivative-bound, lmm:bump-contraction, lmm:bump-contraction-iterate}
+    \leanok
     Let $z \in \mathbb{R}^4$, $r > 0$, $T$ a compact subset of $\mathrm{ball}(z, r)$, and $\varepsilon > 0$. There are a small perturbation $g$ of $\mathbb{R}^4$ (\ref{def:small-perturbation}) with $\mathrm{tsupport}\;g \subseteq \mathrm{ball}(z, r)$ and $n \in \mathbb{N}$ with $F_g^{[n]}(T) \subseteq \mathrm{ball}(z, \varepsilon)$.
 \end{lemma}
 \begin{proof}
@@ -249,7 +297,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Shrinking in the Spacetime]
     \label{lmm:coordinate-cell-shrink}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.exists_shrink}
     \uses{lmm:coordinate-cell-euclidean-shrink, lmm:chart-transport-identity-component, lmm:diffeomorphism-group-pow-apply}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with target $V$, $T$ a compact subset of $\mathrm{ball}(z, r)$, and $\varepsilon > 0$. There is $\psi \in \mathrm{Diff}_0(M)$ such that for every $x \in \phi(T)$, $\psi(x) \in V$ and $\phi^{-1}(\psi(x)) \in \mathrm{ball}(z, \varepsilon)$.
 \end{lemma}
 \begin{proof}
@@ -259,7 +309,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Contracting inside a Cell]
     \label{lmm:coordinate-cell-contraction}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.exists_image_subset_of_mem_nhds}
     \uses{lmm:coordinate-cell-centre-nhds, lmm:coordinate-cell-shrink}
+    \leanok
     Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ (\ref{def:smooth-coordinate-cell}), $T$ a compact subset of $\mathrm{ball}(z, r)$, and $c = \phi(z)$. For every neighbourhood $W$ of $c$ in $M$ there is $\psi \in \mathrm{Diff}_0(M)$ with $\psi(\phi(T)) \subseteq W$.
 \end{lemma}
 \begin{proof}
@@ -269,7 +321,9 @@ In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I
 
 \begin{lemma}[Moving an Isotopically Small Set into an Open Set]
     \label{lmm:move-into-open-set}
+    \lean{Hilbert6.Spacetime.IsIsotopicallySmall.exists_mem_identityComponent_image_subset}
     \uses{def:isotopically-small, def:diffeomorphism-identity-component}
+    \leanok
     Let $M$ be a spacetime, $K$ an isotopically small set of points of $M$ (\ref{def:isotopically-small}), and $W$ a nonempty open set of $M$. Then there is $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) with $\psi(K) \subseteq W$.
 \end{lemma}
 \begin{proof}

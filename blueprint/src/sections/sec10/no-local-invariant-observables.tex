@@ -12,7 +12,9 @@ In a background $h$, an observable is localised in a set $S$ of points when it c
 
 \begin{definition}[Observable Localised in a Set]
     \label{def:localised-observable}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.IsLocalised, Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable}
     \uses{def:haag-kastler-net-in-curved-spacetime, def:abstract-lorentzian-spacetime-interface, def:isotony-in-curved-spacetime}
+    \leanok
     Let $N$ be a Haag-Kastler net (\ref{def:haag-kastler-net-in-curved-spacetime}) over an abstract Lorentzian spacetime $M$ (\ref{def:abstract-lorentzian-spacetime-interface}), with local algebras $N(\mathbf{D})$ and isotony embeddings $i_{\mathbf{D}_1\mathbf{D}_2} : N(\mathbf{D}_1) \to N(\mathbf{D}_2)$ for basis sets $\mathbf{D}_1 \subseteq \mathbf{D}_2$ (\ref{def:isotony-in-curved-spacetime}), and let $S$ be a set of points of $M$. An \emph{observable localised in $S$} is a family $a = (a_{\mathbf{D}})$, indexed by the basis sets $\mathbf{D}$ of $M$ with $S \subseteq \mathbf{D}$, with $a_{\mathbf{D}} \in N(\mathbf{D})$, such that
     \begin{align}
         i_{\mathbf{D}_1\mathbf{D}_2}(a_{\mathbf{D}_1}) = a_{\mathbf{D}_2} \qquad \text{for all basis sets } \mathbf{D}_1 \subseteq \mathbf{D}_2 \text{ with } S \subseteq \mathbf{D}_1.
@@ -26,7 +28,9 @@ In a background $h$, an observable is localised in a set $S$ of points when it c
 
 \begin{lemma}[Representatives Agree in a Common Diamond]
     \label{lmm:localised-observable-common-diamond}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.isLocalised_iff_commIsotony_eq}
     \uses{def:localised-observable}
+    \leanok
     Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $S$ a set of points of $M$, and $a = (a_{\mathbf{D}})$ a family indexed by the basis sets containing $S$, with $a_{\mathbf{D}} \in N(\mathbf{D})$. Then $a$ is an observable localised in $S$ (\ref{def:localised-observable}) if and only if, for all basis sets $\mathbf{D}_1, \mathbf{D}_2$ containing $S$ and every basis set $\mathbf{D}_3$ with $\mathbf{D}_1 \cup \mathbf{D}_2 \subseteq \mathbf{D}_3$,
     \begin{align}
         i_{\mathbf{D}_1\mathbf{D}_3}(a_{\mathbf{D}_1}) = i_{\mathbf{D}_2\mathbf{D}_3}(a_{\mathbf{D}_2}).
@@ -39,7 +43,9 @@ In a background $h$, an observable is localised in a set $S$ of points when it c
 
 \begin{lemma}[Observables Localised in a Diamond]
     \label{lmm:localised-observable-in-diamond}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.ofDiamond, Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.ofDiamond_rep_self, Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.rep_eq_commIsotony}
     \uses{def:localised-observable}
+    \leanok
     Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$ and $\mathbf{O}$ a basis set of $M$.
     \begin{enumerate}
         \item For every $x \in N(\mathbf{O})$ the family $a_{\mathbf{D}} = i_{\mathbf{O}\mathbf{D}}(x)$, for the basis sets $\mathbf{D} \supseteq \mathbf{O}$, is an observable localised in $\mathbf{O}$ (\ref{def:localised-observable}) with $a_{\mathbf{O}} = x$.
@@ -56,7 +62,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{definition}[Correspondence of Localised Observables under a Covariance Structure]
     \label{def:localised-observable-correspondence}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.Corresponds}
     \uses{def:localised-observable, def:general-covariance-structure, def:relabelling, lmm:relabelling-basis-sets, def:net-equivalence-in-curved-spacetime, def:net-theory-in-curved-spacetime}
+    \leanok
     Let $\mathfrak{U}$ be a net theory (\ref{def:net-theory-in-curved-spacetime}) and $\Theta$ a general covariance structure for it (\ref{def:general-covariance-structure}). Let $L_1, L_2$ be Lorentzian spacetimes, $e$ a relabelling from $L_1$ to $L_2$ (\ref{def:relabelling}), and $\Theta_e$ the chosen equivalence of nets along $e$ (\ref{def:net-equivalence-in-curved-spacetime}), with components $\Theta_e(\mathbf{E}) : \mathfrak{U}_{L_1}(\mathbf{E}) \to \mathfrak{U}_{L_2}(e(\mathbf{E}))$ for the diamonds $\mathbf{E}$ of $L_1$ ($e(\mathbf{E})$ is a diamond of $L_2$ by \ref{lmm:relabelling-basis-sets}). Let $S_1$ be a set of points of $L_1$ and $S_2$ one of $L_2$, let $a^1$ be an observable localised in $S_1$ in the background $L_1$ and $a^2$ one localised in $S_2$ in the background $L_2$ (\ref{def:localised-observable}), and write $i$ for the isotony embeddings of $\mathfrak{U}_{L_2}$. Then $a^1$ and $a^2$ \emph{correspond under $\Theta_e$} when
     \begin{align}
         i_{e(\mathbf{E})\mathbf{B}}\big(\Theta_e(\mathbf{E})(a^1_{\mathbf{E}})\big) = i_{\mathbf{D}\mathbf{B}}(a^2_{\mathbf{D}}) \quad \text{in } \mathfrak{U}_{L_2}(\mathbf{B})
@@ -68,7 +76,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{definition}[Gauge-Invariant Localised Observable]
     \label{def:gauge-invariant-localised-observable}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant}
     \uses{def:localised-observable-correspondence, def:diffeomorphism-identity-component, lmm:relabelling-pullback, thrm:pullback-is-lorentzian-spacetime}
+    \leanok
     Let $\mathfrak{U}$ be a net theory, $\Theta$ a general covariance structure for it (\ref{def:general-covariance-structure}), $L$ a Lorentzian spacetime with underlying manifold $M$, $S$ a set of points of $L$, and $a$ an observable localised in $S$ in the background $L$ (\ref{def:localised-observable}). For $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) the pullback $\psi^*L$ (\ref{thrm:pullback-is-lorentzian-spacetime}) has the same points as $L$, the pullback changing only the metric and the time orientation, so $S$ is also a set of points of $\psi^*L$; and $\psi$ is a relabelling from $\psi^*L$ to $L$ (\ref{lmm:relabelling-pullback}), with equivalence $\Theta_\psi$. The observable $a$ is \emph{gauge invariant} for $\Theta$ when for every $\psi \in \mathrm{Diff}_0(M)$ there is an observable $a^\psi$ localised in $S$ in the background $\psi^*L$ such that $a^\psi$ and $a$ correspond under $\Theta_\psi$ (\ref{def:localised-observable-correspondence}).
 
     \emph{Reading.} In the background $\psi^*L$ the labels $S$ name the points that the relabelling $\psi$ carries to $\psi(S)$ in $L$. If relabellings are gauge (the hole argument, Section \ref{sctn:general-covariance-in-curved-spacetime}), the observable ``localised in $S$'' must be the same whichever of the backgrounds $\psi^*L$ is used to describe the physical situation. Carried to $L$ by $\Theta_\psi$, its description over $\psi^*L$ is measured near $\psi(S)$, so gauge invariance says that $a$ is also measurable near $\psi(S)$, for every $\psi$ connected to the identity. The definition asks for one such description $a^\psi$ in each relabelled background; the theorem below uses a single $\psi$, constructed in its proof.
@@ -78,7 +88,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{lemma}[An Element Shared with a Spacelike Partner is Central]
     \label{lmm:commuting-partner-central}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.mem_localVonNeumann_inter_centralizer_of_commIsotony_eq}
     \uses{def:haag-kastler-net-in-curved-spacetime, def:local-von-neumann-in-curved-spacetime, def:abstract-lorentzian-spacetime-interface}
+    \leanok
     Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, and let $\mathbf{B}, \mathbf{O}, \mathbf{D}'$ be basis sets with $\mathbf{O}, \mathbf{D}' \subseteq \mathbf{B}$ and $\mathbf{O}$, $\mathbf{D}'$ completely spacelike. Let $\pi$ be a $*$-representation of $N(\mathbf{B})$ on a Hilbert space $H$, and $R(\mathbf{O}) = \pi(N(\mathbf{O}))''$ and $R(\mathbf{D}') = \pi(N(\mathbf{D}'))''$ the local von Neumann algebras (\ref{def:local-von-neumann-in-curved-spacetime}; Lean \texttt{localVonNeumann}). If $x \in N(\mathbf{O})$ and $y \in N(\mathbf{D}')$ satisfy $i_{\mathbf{O}\mathbf{B}}(x) = i_{\mathbf{D}'\mathbf{B}}(y)$, then
     \begin{align}
         \pi\big(i_{\mathbf{O}\mathbf{B}}(x)\big) \in R(\mathbf{O}) \cap R(\mathbf{O})'.
@@ -91,7 +103,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{lemma}[In a Factor it is a Scalar]
     \label{lmm:commuting-partner-scalar}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.exists_eq_smul_one_of_commIsotony_eq}
     \uses{lmm:commuting-partner-central, def:factor}
+    \leanok
     In the situation of \ref{lmm:commuting-partner-central}, stated in full: let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $\mathbf{B}, \mathbf{O}, \mathbf{D}'$ basis sets with $\mathbf{O}, \mathbf{D}' \subseteq \mathbf{B}$ and $\mathbf{O}$, $\mathbf{D}'$ completely spacelike, $\pi$ a $*$-representation of $N(\mathbf{B})$ on a Hilbert space $H$, and $x \in N(\mathbf{O})$, $y \in N(\mathbf{D}')$ with $i_{\mathbf{O}\mathbf{B}}(x) = i_{\mathbf{D}'\mathbf{B}}(y)$. If the local von Neumann algebra $R(\mathbf{O})$ is a factor (\ref{def:factor}; Lean \texttt{IsFactor}), then $\pi(i_{\mathbf{O}\mathbf{B}}(x)) = \lambda \cdot 1$ for some $\lambda \in \mathbb{C}$.
 \end{lemma}
 \begin{proof}
@@ -103,7 +117,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{lemma}[The Preimage of a Diamond under a Relabelling]
     \label{lmm:relabelling-preimage-diamond}
+    \lean{Hilbert6.Spacetime.LorentzianSpacetime.IsRelabelling.isBasisSet_preimage}
     \uses{def:relabelling, lmm:relabelling-basis-sets, lmm:relabelling-symm}
+    \leanok
     Let $L_1, L_2$ be Lorentzian spacetimes, $e$ a relabelling from $L_1$ to $L_2$ (\ref{def:relabelling}), $\mathbf{D}'$ a diamond of $L_2$, and $S_1$ a set of points of $L_1$ with $e(S_1) \subseteq \mathbf{D}'$. Then $\mathbf{E} := e^{-1}(\mathbf{D}')$ is a diamond of $L_1$, $S_1 \subseteq \mathbf{E}$, and $e(\mathbf{E}) \subseteq \mathbf{D}'$.
 \end{lemma}
 \begin{proof}
@@ -113,7 +129,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{lemma}[A Corresponding Observable Lies in the Partner's Algebra]
     \label{lmm:correspondence-image-in-partner}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.Corresponds.exists_commIsotony_eq}
     \uses{def:localised-observable-correspondence, lmm:relabelling-preimage-diamond}
+    \leanok
     Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$ (\ref{def:general-covariance-structure}), $L_1$ and $L$ Lorentzian spacetimes, and $e$ a relabelling from $L_1$ to $L$ (\ref{def:relabelling}). Let $S_1$ be a set of points of $L_1$, and $\mathbf{O}$, $\mathbf{D}'$, $\mathbf{B}$ diamonds of $L$ with $\mathbf{O} \cup \mathbf{D}' \subseteq \mathbf{B}$ and $e(S_1) \subseteq \mathbf{D}'$. Let $a^1$ be an observable localised in $S_1$ in the background $L_1$ and $a$ one localised in $\mathbf{O}$ in the background $L$ (\ref{def:localised-observable}), corresponding under $\Theta_e$ (\ref{def:localised-observable-correspondence}). Then there is $y \in \mathfrak{U}_L(\mathbf{D}')$ with
     \begin{align}
         i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}}) = i_{\mathbf{D}'\mathbf{B}}(y) \quad \text{in } \mathfrak{U}_L(\mathbf{B}).
@@ -126,7 +144,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{theorem}[A Relabelling into a Spacelike Partner Forces a Scalar]
     \label{thrm:localised-observable-scalar-of-relabelling}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.Corresponds.exists_eq_smul_one}
     \uses{def:localised-observable-correspondence, def:local-von-neumann-in-curved-spacetime, def:factor, def:completely-spacelike}
+    \leanok
     Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$ (\ref{def:general-covariance-structure}), $L_1$ and $L$ Lorentzian spacetimes, and $e$ a relabelling from $L_1$ to $L$ (\ref{def:relabelling}). Let $\mathbf{O}$ be a diamond of $L$, $\mathbf{D}'$ a diamond of $L$ completely spacelike to $\mathbf{O}$ (\ref{def:completely-spacelike}), and $\mathbf{B}$ a diamond of $L$ with $\mathbf{O} \cup \mathbf{D}' \subseteq \mathbf{B}$. Let $S_1$ be a set of points of $L_1$ with $e(S_1) \subseteq \mathbf{D}'$. Let $\pi$ be a $*$-representation of $\mathfrak{U}_L(\mathbf{B})$ on a Hilbert space $H$ in which the local von Neumann algebra $R(\mathbf{O}) = \pi(\mathfrak{U}_L(\mathbf{O}))''$ (\ref{def:local-von-neumann-in-curved-spacetime}) is a factor (\ref{def:factor}). Let $a^1$ be an observable localised in $S_1$ in the background $L_1$ and $a$ one localised in $\mathbf{O}$ in the background $L$ (\ref{def:localised-observable}), corresponding under $\Theta_e$ (\ref{def:localised-observable-correspondence}). Then
     \begin{align}
         \pi\big(i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})\big) = \lambda \cdot 1 \qquad \text{for some } \lambda \in \mathbb{C}.
@@ -141,7 +161,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{definition}[Smooth Coordinate Cell]
     \label{def:smooth-coordinate-cell}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell}
     \uses{def:spacetime}
+    \leanok
     Let $M$ be a spacetime (\ref{def:spacetime}) with model with corners $I$ on $\mathbb{R}^4 = \mathtt{EuclideanSpace}\;\mathbb{R}\;(\mathtt{Fin}\;4)$ (Lean \texttt{SpacetimeModel}). A \emph{smooth coordinate cell} $(z, r, \phi)$ of $M$ consists of a point $z \in \mathbb{R}^4$, a radius $r > 0$, and a $C^\infty$ partial diffeomorphism $\phi$ from $\mathbb{R}^4$ to $M$ whose source is the Euclidean ball $\mathrm{ball}(z, r)$: a Mathlib \texttt{PartialDiffeomorph} $\mathcal{I}(\mathbb{R},\mathbb{R}^4) \to I$ from $\mathbb{R}^4$ to $M$ of smoothness $\infty$, that is, a partial equivalence with open source and open target that is $C^\infty$ on its source and whose inverse is $C^\infty$ on its target, for the smooth structure of $M$. Its \emph{cell} is the target $V = \phi(\mathrm{ball}(z, r))$, an open subset of $M$. The map $\phi$ and its inverse are continuous on the source and the target (\texttt{PartialDiffeomorph.toOpenPartialHomeomorph}).
 
     The notion does not refer to the atlas: $\phi$ need not be the inverse of a chart \texttt{extChartAt}, only smooth with smooth inverse. Every chart of the atlas, restricted to a ball in its target, gives a smooth coordinate cell (\ref{lmm:chart-ball-cell}). Mathlib documents \texttt{PartialDiffeomorph} as an auxiliary structure; the same data may equally be given as an \texttt{OpenPartialHomeomorph} with source $\mathrm{ball}(z, r)$ together with the two \texttt{ContMDiffOn} conditions.
@@ -149,7 +171,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{definition}[Isotopically Small Set]
     \label{def:isotopically-small}
+    \lean{Hilbert6.Spacetime.IsIsotopicallySmallVia, Hilbert6.Spacetime.IsIsotopicallySmall}
     \uses{def:smooth-coordinate-cell, def:diffeomorphism-identity-component}
+    \leanok
     Let $M$ be a spacetime and $K$ a set of points of $M$. For $\psi_0 \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) and a smooth coordinate cell $(z, r, \phi)$ of $M$ (\ref{def:smooth-coordinate-cell}), $K$ is \emph{isotopically small via $\psi_0$ and $(z, r, \phi)$} when $K$ is compact and $\psi_0(K) \subseteq \mathrm{target}(\phi)$. The set $K$ is \emph{isotopically small} when it is so via some $\psi_0$ and some smooth coordinate cell.
 
     Compactness is asked of $K$, not of its image in the ball: $\phi^{-1}(\psi_0(K))$ is then automatically a compact subset of the open ball $\mathrm{ball}(z, r)$ (\ref{lmm:isotopically-small-compact-image}), which is what the contraction uses. Every compact subset of a smooth coordinate cell is isotopically small, with $\psi_0 = 1$; in particular every point of $M$ has a neighbourhood basis of compact isotopically small sets, the images of small closed balls under a chart. The condition is sufficient for the construction of the moving diffeomorphism; Subsection \ref{sbsctn:no-local-invariant-observables-remarks} explains when it is also necessary.
@@ -157,7 +181,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{theorem}[No Gauge-Invariant Observables Localised in an Isotopically Small Diamond]
     \label{thrm:no-local-gauge-invariant-observables}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant.exists_eq_smul_one}
     \uses{def:gauge-invariant-localised-observable, def:isotopically-small, def:local-von-neumann-in-curved-spacetime, def:factor, def:completely-spacelike, def:general-covariance-structure}
+    \leanok
     Let $\mathfrak{U}$ be a net theory (\ref{def:net-theory-in-curved-spacetime}) with a general covariance structure $\Theta$ (\ref{def:general-covariance-structure}), and $L$ a Lorentzian spacetime (\ref{def:lorentzian-spacetime}) with underlying manifold $M$. Let
     \begin{itemize}
         \item $\mathbf{O}$ be a diamond of $L$ whose closure $\overline{\mathbf{O}}$ in the manifold topology is isotopically small (\ref{def:isotopically-small}): compact, and carried into a smooth coordinate cell by a diffeomorphism connected to the identity;
@@ -182,7 +208,9 @@ Gauge invariance compares the same observable in two backgrounds related by a re
 
 \begin{corollary}[Isometries Moving a Diamond into a Spacelike Partner]
     \label{crllr:no-local-invariant-observables-isometry}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.Corresponds.exists_eq_smul_one_of_isometry}
     \uses{thrm:localised-observable-scalar-of-relabelling, lmm:axiom-5-isometry-relabelling, lmm:isometry-preserves-basis-sets}
+    \leanok
     Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$ (\ref{def:general-covariance-structure}) and $L$ a Lorentzian spacetime. Let $\mathbf{O}$ be a diamond of $L$, $\mathbf{D}'$ a diamond of $L$ completely spacelike to $\mathbf{O}$ (\ref{def:completely-spacelike}), $\mathbf{B}$ a diamond of $L$ with $\mathbf{O} \cup \mathbf{D}' \subseteq \mathbf{B}$, and $\pi$ a $*$-representation of $\mathfrak{U}_L(\mathbf{B})$ on a Hilbert space $H$ in which $R(\mathbf{O})$ is a factor (\ref{def:factor}). Let $\phi$ be an isometry of $L$ in the group of Axiom 5, the oriented identity component (\ref{lmm:isometry-preserves-basis-sets}; Lean \texttt{Isometry.orientedIdentityComponent}), with $\phi(\mathbf{O}) \subseteq \mathbf{D}'$, and $e_\phi$ its underlying bijection, a relabelling from $L$ to $L$ (\ref{lmm:axiom-5-isometry-relabelling}). Let $a$ be an observable localised in $\mathbf{O}$ in the background $L$ (\ref{def:localised-observable}) that corresponds to itself under $\Theta_{e_\phi}$ (\ref{def:localised-observable-correspondence}). Then $\pi(i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})) = \lambda \cdot 1$ for some $\lambda \in \mathbb{C}$.
 
     No smallness condition on $\mathbf{O}$ and no interior condition on $\mathbf{D}'$ are needed: the isometry takes the place of the constructed diffeomorphism. The hypothesis on $a$ is gauge invariance at the single self-relabelling $e_\phi$, the same labels $\mathbf{O}$ being used on both sides; on diamonds $\Theta_{e_\phi}$ is the Axiom 5 map $\alpha_\phi$ of \ref{thrm:general-covariance-isometric-covariance}, so the hypothesis is the form, for containing-diamond localisation, of the invariance $\alpha_\varphi(a) = a$ of Proposition S1. This covers large, topologically nontrivial diamonds in backgrounds with suitable symmetries (Subsection \ref{sbsctn:no-local-invariant-observables-remarks}).
@@ -196,7 +224,9 @@ The scalar does not depend on the diamond in which the observable is read, and i
 
 \begin{corollary}[The Same Scalar in Every Intermediate Diamond]
     \label{crllr:localised-observable-scalar-every-diamond}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.map_commIsotony_rep_eq_smul_one}
     \uses{def:localised-observable, def:local-von-neumann-in-curved-spacetime}
+    \leanok
     Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $\mathbf{O} \subseteq \mathbf{D} \subseteq \mathbf{B}$ basis sets, $\pi$ a $*$-representation of $N(\mathbf{B})$ on a Hilbert space $H$, and $a$ an observable localised in $\mathbf{O}$ (\ref{def:localised-observable}) with $\pi(i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})) = \lambda \cdot 1$. Then $\pi(i_{\mathbf{D}\mathbf{B}}(a_{\mathbf{D}})) = \lambda \cdot 1$. In particular this holds, with the $\lambda$ of \ref{thrm:no-local-gauge-invariant-observables} or \ref{crllr:no-local-invariant-observables-isometry}, for every diamond between $\mathbf{O}$ and $\mathbf{B}$.
 \end{corollary}
 \begin{proof}
@@ -206,7 +236,9 @@ The scalar does not depend on the diamond in which the observable is read, and i
 
 \begin{corollary}[In a Faithful Representation the Observable is a Scalar]
     \label{crllr:localised-observable-scalar-faithful}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.rep_self_eq_smul_one_of_injective}
     \uses{def:localised-observable, def:isotony-in-curved-spacetime}
+    \leanok
     Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $\mathbf{O} \subseteq \mathbf{B}$ basis sets, $\pi$ an injective $*$-representation of $N(\mathbf{B})$ on a Hilbert space $H$, and $a$ an observable localised in $\mathbf{O}$ (\ref{def:localised-observable}) with $\pi(i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})) = \lambda \cdot 1$. Then $a_{\mathbf{O}} = \lambda \cdot 1$ in $N(\mathbf{O})$.
 \end{corollary}
 \begin{proof}
