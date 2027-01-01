@@ -97,7 +97,7 @@ it is only the set that a measurement diamond must contain.
 - **The spacelike partner:** a diamond D′ completely spacelike to O, and a diamond B containing
   O ∪ D′. There is no chart condition on D′.
 - **Smallness of O:** the closure of O is compact and lies in a coordinate ball.
-- **Trivial centre** of 𝔘_L(O).
+- **Factor:** in a representation, the local von Neumann algebra R(O) is a factor (`IsFactor`).
 
 **Why these hypotheses are not the result in disguise.**
 - The spacelike-partner hypothesis is a property of the background alone, about neither ψ nor
@@ -217,8 +217,11 @@ itself does not do. The foundation is a separate, reusable project, and route (A
 
    The notion is new, is used in several statements, and the proof needs the isotony
    compatibility. The definition needs guard approval for its file.
-8. **Decided: trivial centre written out** as a hypothesis on 𝔘_L(O), with no new predicate. The
-   factor version, in a representation with the existing `IsFactor`, is optional.
+8. **Decided: the factor version,** in a representation, with the existing `IsFactor`, as the
+   better-known condition. In a representation π of the containing algebra 𝔘_L(B), if the local
+   von Neumann algebra R(O) = π(𝔘_L(O))'' is a factor, the observable is represented by a scalar
+   operator. The proof is the same: its image lies in R(O) and, through R(D′), in R(O)′, so in the
+   centre R(O) ∩ R(O)′, which is the scalars. The C\*-level trivial-centre form is not stated.
 9. **Decided: the coordinate-ball condition:** the image of the closure of O under one chart is
    compact and lies in a Euclidean ball contained in the chart's target.
 10. **Decided: scope.** `.claude/CLAUDE.md` restricts formalisation to chapters 10 and 11, so the
