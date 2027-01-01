@@ -17,7 +17,9 @@ The first release, 1.0, is in preparation.
   can be carried into a smooth coordinate cell by a diffeomorphism connected to the identity. The
   diffeomorphism moving the diamond into its partner is constructed in the proof: small
   perturbations of the identity, contractions in a coordinate cell, and transitivity of the
-  diffeomorphisms connected to the identity on a connected spacetime. The section is not yet formalised.
+  diffeomorphisms connected to the identity on a connected spacetime. The section is formalised
+  and proved in `Hilbert6.AQFT.HaagKastlerCurved.NoLocalInvariantObservables`, with the
+  diffeomorphism construction in `Hilbert6.Spacetime.DiffeoHomogeneity`.
 - The blueprint states general covariance in curved spacetime with composition laws: a general
   covariance structure chooses a net equivalence for every relabelling (a diffeomorphism connected
   to the identity that carries the metric and the future cones), with identity and composition

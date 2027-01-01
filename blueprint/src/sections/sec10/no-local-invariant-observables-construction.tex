@@ -19,6 +19,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$ (\ref{def:small-perturbation}), and $\mathrm{id} = \mathtt{ContinuousLinearEquiv.refl}\;\mathbb{R}\;E$. Then $g$ is $K$-Lipschitz, $F_g$ approximates $\mathrm{id}$ on all of $E$ with constant $K$ (\texttt{ApproximatesLinearOn}\;$F_g$\;$\mathrm{id}$\;\texttt{univ}\;$K$), and $E$ is a subsingleton or $K < \|\mathrm{id}^{-1}\|_+^{-1}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:small-perturbation}
     The derivative bound makes $g$ $K$-Lipschitz (\texttt{lipschitzWith\_of\_nnNorm\_fderiv\_le}, $g$ being differentiable as a $C^\infty$ map). Since $F_g - \mathrm{id} = g$, this is the approximation (\texttt{LipschitzOnWith.approximatesLinearOn}). If $E$ is not a subsingleton, $\|\mathrm{id}^{-1}\| = \|\mathrm{id}\| = 1$ (\texttt{ContinuousLinearMap.norm\_id}), and $K < 1$.
 \end{proof}
@@ -39,6 +40,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$. Then $\|F_g(x) - F_g(y)\| \ge (1 - K)\,\|x - y\|$ for all $x, y \in E$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:small-perturbation-approximates}
     $F_g(x) - F_g(y) = (x - y) + (g(x) - g(y))$, so $\|F_g(x) - F_g(y)\| \ge \|x - y\| - \|g(x) - g(y)\| \ge \|x - y\| - K\|x - y\|$ (\texttt{norm\_sub\_norm\_le}, and $g$ is $K$-Lipschitz by \ref{lmm:small-perturbation-approximates}).
 \end{proof}
@@ -51,6 +53,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$. For every $a \in E$, $F_g$ has derivative $1 + Dg(a)$ at $a$, and $1 + Dg(a)$ is a continuous linear equivalence of $E$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:small-perturbation}
     The derivative is \texttt{hasFDerivAt\_id} plus that of $g$ (\texttt{HasFDerivAt.add}). In the complete normed ring $E \to_L[\mathbb{R}] E$, $1 + Dg(a) = 1 - t$ with $\|t\| = \|Dg(a)\| \le K < 1$, so it is a unit (\texttt{Units.oneSub}), and units of $E \to_L[\mathbb{R}] E$ are continuous linear equivalences (\texttt{ContinuousLinearEquiv.unitsEquiv}).
 \end{proof}
@@ -71,6 +74,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Let $g$ be a small perturbation of a finite-dimensional real normed space $E$, with diffeomorphism $F_g$ (\ref{def:small-perturbation-diffeomorphism}). For $z \notin \mathrm{tsupport}\;g$, $F_g(z) = z$ and $F_g^{-1}(z) = z$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:small-perturbation-diffeomorphism}
     $g(z) = 0$ (\texttt{image\_eq\_zero\_of\_notMem\_tsupport}), so $F_g(z) = z$, and applying $F_g^{-1}$ gives $F_g^{-1}(z) = z$.
 \end{proof}
@@ -83,6 +87,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$, and $t \in [0,1]$. Then $tg$ is a small perturbation with constant $tK$, $\mathrm{tsupport}(tg) \subseteq \mathrm{tsupport}\;g$, and $F_{0 \cdot g} = \mathrm{id}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:small-perturbation}
     $D(tg)(z) = t\,Dg(z)$ (\texttt{fderiv\_const\_smul}), of norm at most $tK \le K < 1$; smoothness and compact support pass to $tg$ (\texttt{ContDiff.const\_smul}, \texttt{HasCompactSupport.smul\_left}), with $\mathrm{tsupport}(tg) \subseteq \mathrm{tsupport}\;g$ (\texttt{tsupport\_smul\_subset\_right}); and $F_{0 \cdot g}(z) = z + 0$.
 \end{proof}
@@ -99,6 +104,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Such a $G$ exists, $g$ being continuous with compact support (\texttt{Continuous.bounded\_above\_of\_compact\_support}).
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:small-perturbation-lower-bound, lmm:small-perturbation-scale}
     Put $x = F_t^{-1}(z)$ and $y = F_s^{-1}(w)$. The lower bound for $tg$, whose constant $tK$ is at most $K$ (\ref{lmm:small-perturbation-lower-bound}), gives $(1 - K)\|x - y\| \le \|F_t(x) - F_t(y)\|$, and $F_t(y) = F_s(y) + (t - s)\,g(y) = w + (t - s)\,g(y)$, so $\|F_t(x) - F_t(y)\| \le \|z - w\| + |t - s|\,G$.
 \end{proof}
@@ -111,6 +117,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Let $g$ be a small perturbation of a finite-dimensional real normed space $E$, and $F_t$ the diffeomorphism of $tg$ for $t \in [0,1]$. Then $(t, z) \mapsto F_t(z)$ and $(t, z) \mapsto F_t^{-1}(z)$ are continuous on $[0,1] \times E$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:small-perturbation-isotopy-estimate}
     The first map is $(t, z) \mapsto z + t\,g(z)$ (\texttt{Continuous.add}, \texttt{Continuous.smul}). The second is Lipschitz on $[0,1] \times E$ by \ref{lmm:small-perturbation-isotopy-estimate}, hence continuous (\texttt{LipschitzWith.continuous}).
 \end{proof}
@@ -124,6 +131,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Let $E$ be a finite-dimensional real normed space, $c \in E$, and $\beta$ a smooth bump function at $c$ (\texttt{ContDiffBump}) with outer radius $R$, so that $\mathrm{tsupport}\;\beta = \mathrm{closedBall}(c, R)$. Then there is $C \ge 0$ with $\|D\beta(z)\| \le C$ for every $z \in E$, and $D\beta(z) = 0$ whenever $\|z - c\| > R$.
 \end{lemma}
 \begin{proof}
+    \leanok
     $D\beta$ is continuous (\texttt{ContDiffBump.contDiff}, \texttt{ContDiff.continuous\_fderiv}) with compact support (\texttt{ContDiffBump.hasCompactSupport}, \texttt{HasCompactSupport.fderiv}), so it is bounded (\texttt{Continuous.bounded\_above\_of\_compact\_support}; replace the bound by its maximum with $0$). Its support lies in $\mathrm{tsupport}\;\beta = \mathrm{closedBall}(c, R)$ (\texttt{support\_fderiv\_subset}, \texttt{ContDiffBump.tsupport\_eq}).
 \end{proof}
 
@@ -135,6 +143,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Let $E$ be a finite-dimensional real normed space, $z_0 \in E$, $\beta$ a smooth bump function at $z_0$ (\texttt{ContDiffBump}) with outer radius $R$ (so $\beta(z_0) = 1$ and $\mathrm{tsupport}\;\beta = \mathrm{closedBall}(z_0, R)$), and $C \ge 0$ with $\|D\beta(z)\| \le C$ for every $z$ (\ref{lmm:bump-derivative-bound}). For every $v \in E$ with $C\|v\| < 1$, the map $g_v(z) = \beta(z)\,v$ is a small perturbation with constant $C\|v\|$ (\ref{def:small-perturbation}), $\mathrm{tsupport}\;g_v \subseteq \mathrm{closedBall}(z_0, R)$, and $F_{g_v}(z_0) = z_0 + v$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:small-perturbation}
     $Dg_v(z) = D\beta(z).\mathtt{smulRight}\;v$ (\texttt{fderiv\_smul\_const}), of norm $\|D\beta(z)\|\,\|v\| \le C\|v\|$ (\texttt{ContinuousLinearMap.norm\_smulRight\_apply}). The support claim is \texttt{tsupport\_smul\_subset\_left} with \texttt{ContDiffBump.tsupport\_eq}, compactness is \texttt{HasCompactSupport.smul\_right}, and $\beta(z_0) = 1$ is \texttt{ContDiffBump.one\_of\_mem\_closedBall}, $z_0$ lying in the closed ball of the inner radius (\texttt{ContDiffBump.rIn\_pos}).
 \end{proof}
@@ -151,6 +160,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     and $\|Dg(z)\| \le 1/2$ for every $z \in E$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:bump-derivative-bound}
     Smoothness is \texttt{ContDiff.smul} and the formula the product rule \texttt{fderiv\_smul}. For the bound, $0 \le \beta \le 1$ (\texttt{ContDiffBump.nonneg}, \texttt{ContDiffBump.le\_one}) and $\|D\beta(z)\|\,\|z - c\| \le CR$, since $D\beta(z) = 0$ when $\|z - c\| > R$ (\ref{lmm:bump-derivative-bound}); so $\|Dg(z)\| \le s(1 + CR) = 1/2$.
 \end{proof}
@@ -166,6 +176,7 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:bump-contraction-derivative}
     $0 < s \le 1/2$ since $CR \ge 0$. Smoothness and the derivative bound are \ref{lmm:bump-contraction-derivative}; the support claim and compactness are \texttt{tsupport\_smul\_subset\_left} with \texttt{ContDiffBump.tsupport\_eq} and \texttt{HasCompactSupport.smul\_right}. For $\|z - c\| \le \rho$, $\beta(z) = 1$ (\texttt{ContDiffBump.one\_of\_mem\_closedBall}), so $F_g(z) = z - s(z - c)$.
 \end{proof}
@@ -177,5 +188,6 @@ This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (
     Let $E$ be a real normed space, $c \in E$, $\rho \in \mathbb{R}$, $s \in (0,1)$, and $F : E \to E$ a map with $F(z) = c + (1 - s)(z - c)$ for every $z \in \mathrm{closedBall}(c, \rho)$. Then $F^{[n]}(z) = c + (1 - s)^n (z - c)$ for every $z \in \mathrm{closedBall}(c, \rho)$ and $n \in \mathbb{N}$. Consequently, for every set $T \subseteq \mathrm{closedBall}(c, \rho)$ and $\varepsilon > 0$ there is $n$ with $F^{[n]}(T) \subseteq \mathrm{ball}(c, \varepsilon)$.
 \end{lemma}
 \begin{proof}
+    \leanok
     Since $0 < 1 - s < 1$, $F$ maps $\mathrm{closedBall}(c,\rho)$ into itself, and the formula follows by induction on $n$ (\texttt{Function.iterate\_succ\_apply'}). Choose $n$ with $(1-s)^n \rho < \varepsilon$ (\texttt{tendsto\_pow\_atTop\_nhds\_zero\_of\_lt\_one}); then $\|F^{[n]}(z) - c\| = (1 - s)^n \|z - c\| \le (1-s)^n \rho < \varepsilon$ for $z \in T$.
 \end{proof}

@@ -103,7 +103,10 @@ theorem isLocalised_iff_commIsotony_eq (S : Set M.Carrier)
       ∀ ⦃D₁ D₂ D₃ : Set M.Carrier⦄ (h₁ : M.IsBasisSet D₁) (h₂ : M.IsBasisSet D₂)
         (h₃ : M.IsBasisSet D₃) (hS₁ : S ⊆ D₁) (hS₂ : S ⊆ D₂) (h₁₃ : D₁ ⊆ D₃) (h₂₃ : D₂ ⊆ D₃),
         N.commIsotony h₁ h₃ h₁₃ (a h₁ hS₁) = N.commIsotony h₂ h₃ h₂₃ (a h₂ hS₂) := by
-  sorry
+  refine ⟨fun h _ _ _ h₁ h₂ h₃ hS₁ hS₂ h₁₃ h₂₃ => by rw [h h₁ h₃ h₁₃ hS₁, h h₂ h₃ h₂₃ hS₂],
+    fun h _ _ h₁ h₂ h₁₂ hS => ?_⟩
+  rw [h h₁ h₂ h₂ hS (hS.trans h₁₂) h₁₂ subset_rfl, commIsotony_self]
+  rfl
 
 namespace LocalisedObservable
 
@@ -123,8 +126,8 @@ representative a_O = x in O.
 
 Blueprint: lmm:localised-observable-in-diamond -/
 theorem ofDiamond_rep_self {O : Set M.Carrier} (hO : M.IsBasisSet O) (x : N.algebra O) :
-    (ofDiamond hO x).rep hO subset_rfl = x := by
-  sorry
+    (ofDiamond hO x).rep hO subset_rfl = x :=
+  DFunLike.congr_fun (N.commIsotony_self hO) x
 
 /-- **Observables localised in a diamond, part (2)**: every observable a localised in a basis set
 O is determined by its representative in O: a_D = i(O, D)(a_O) for every basis set D ⊇ O.
@@ -132,8 +135,8 @@ O is determined by its representative in O: a_D = i(O, D)(a_O) for every basis s
 Blueprint: lmm:localised-observable-in-diamond -/
 theorem rep_eq_commIsotony {O : Set M.Carrier} (a : N.LocalisedObservable O)
     (hO : M.IsBasisSet O) {D : Set M.Carrier} (hD : M.IsBasisSet D) (hOD : O ⊆ D) :
-    a.rep hD hOD = N.commIsotony hO hD hOD (a.rep hO subset_rfl) := by
-  sorry
+    a.rep hD hOD = N.commIsotony hO hD hOD (a.rep hO subset_rfl) :=
+  (a.isLocalised hO hD hOD subset_rfl).symm
 
 end LocalisedObservable
 
@@ -157,7 +160,12 @@ theorem mem_localVonNeumann_inter_centralizer_of_commIsotony_eq
     (hxy : N.commIsotony hO hB hOB x = N.commIsotony hD' hB hD'B y) :
     π (N.commIsotony hO hB hOB x) ∈
       N.localVonNeumann π hO hB hOB ∩ Set.centralizer (N.localVonNeumann π hO hB hOB) := by
-  sorry
+  refine ⟨Set.subset_centralizer_centralizer ⟨x, rfl⟩, Set.mem_centralizer_iff.mpr fun z hz => ?_⟩
+  have hy : π (N.commIsotony hD' hB hD'B y) ∈ N.localVonNeumann π hD' hB hD'B :=
+    Set.subset_centralizer_centralizer ⟨y, rfl⟩
+  rw [hxy]
+  exact (Set.mem_centralizer_iff.mp
+    (N.localVonNeumann_subset_centralizer hB π hO hD' hs hOB hD'B hz) _ hy).symm
 
 /-- **In a factor it is a scalar**: for basis sets O, D' ⊆ B with O and D' completely spacelike, a
 *-representation π of N(B) in which R(O) = π(N(O))'' is a factor, and x ∈ N(O), y ∈ N(D') with
@@ -172,7 +180,9 @@ theorem exists_eq_smul_one_of_commIsotony_eq
     {x : N.algebra O} {y : N.algebra D'}
     (hxy : N.commIsotony hO hB hOB x = N.commIsotony hD' hB hD'B y) :
     ∃ c : ℂ, π (N.commIsotony hO hB hOB x) = c • (1 : H →L[ℂ] H) := by
-  sorry
+  have h := N.mem_localVonNeumann_inter_centralizer_of_commIsotony_eq hB hO hD' hOB hD'B hs π hxy
+  rw [hfac] at h
+  exact h
 
 namespace LocalisedObservable
 
@@ -188,7 +198,8 @@ theorem map_commIsotony_rep_eq_smul_one {O D B : Set M.Carrier} (a : N.Localised
     (hDB : D ⊆ B) (π : N.algebra B →⋆ₐ[ℂ] (H →L[ℂ] H)) {c : ℂ}
     (hc : π (N.commIsotony hO hB (hOD.trans hDB) (a.rep hO subset_rfl)) = c • 1) :
     π (N.commIsotony hD hB hDB (a.rep hD hOD)) = c • 1 := by
-  sorry
+  rw [a.rep_eq_commIsotony hO hD hOD, ← StarAlgHom.comp_apply (N.commIsotony hD hB hDB),
+    N.commIsotony_comp, hc]
 
 /-- **In a faithful representation the observable is a scalar**: for basis sets O ⊆ B, an
 injective *-representation π of N(B), and an observable a localised in O with
@@ -200,7 +211,8 @@ theorem rep_self_eq_smul_one_of_injective {O B : Set M.Carrier} (a : N.Localised
     (π : N.algebra B →⋆ₐ[ℂ] (H →L[ℂ] H)) (hπ : Function.Injective π) {c : ℂ}
     (hc : π (N.commIsotony hO hB hOB (a.rep hO subset_rfl)) = c • 1) :
     a.rep hO subset_rfl = c • 1 := by
-  sorry
+  refine N.commIsotony_injective hO hB hOB (hπ ?_)
+  rw [hc, map_smul, map_one, map_smul, map_one]
 
 end LocalisedObservable
 
@@ -231,7 +243,8 @@ theorem IsRelabelling.isBasisSet_preimage {L₁ L₂ : LorentzianSpacetime}
     (hS₁ : ⇑e '' S₁ ⊆ D') :
     L₁.toAbstractIdentityComponent.IsBasisSet (⇑e ⁻¹' D') ∧ S₁ ⊆ ⇑e ⁻¹' D' ∧
       ⇑e '' (⇑e ⁻¹' D') ⊆ D' := by
-  sorry
+  refine ⟨?_, Set.image_subset_iff.mp hS₁, Set.image_preimage_subset _ _⟩
+  exact e.image_symm_eq_preimage D' ▸ he.symm.isBasisSet_image hD'
 
 end LorentzianSpacetime
 
@@ -331,7 +344,11 @@ theorem exists_commIsotony_eq {L₁ L : Spacetime.LorentzianSpacetime}
     {a : (𝔘 L).LocalisedObservable O} (hcorr : Θ.Corresponds he a₁ a) :
     ∃ y : (𝔘 L).algebra D',
       (𝔘 L).commIsotony hO hB hOB (a.rep hO subset_rfl) = (𝔘 L).commIsotony hD' hB hD'B y := by
-  sorry
+  obtain ⟨hE, hS₁E, heE⟩ := he.isBasisSet_preimage hD' hS₁
+  refine ⟨(𝔘 L).commIsotony (he.isBasisSet_image hE) hD' heE
+    ((Θ.equiv e he).theta hE (a₁.rep hE hS₁E)), ?_⟩
+  rw [← hcorr hE hS₁E hO subset_rfl hB (heE.trans hD'B) hOB]
+  exact (DFunLike.congr_fun ((𝔘 L).commIsotony_comp _ hD' hB heE hD'B) _).symm
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
@@ -357,7 +374,8 @@ theorem exists_eq_smul_one {L₁ L : Spacetime.LorentzianSpacetime}
     {a₁ : (𝔘 L₁).LocalisedObservable S₁} {a : (𝔘 L).LocalisedObservable O}
     (hcorr : Θ.Corresponds he a₁ a) :
     ∃ c : ℂ, π ((𝔘 L).commIsotony hO hB hOB (a.rep hO subset_rfl)) = c • (1 : H →L[ℂ] H) := by
-  sorry
+  obtain ⟨y, hy⟩ := hcorr.exists_commIsotony_eq hO hD' hB hOB hD'B hS₁
+  exact (𝔘 L).exists_eq_smul_one_of_commIsotony_eq hB hO hD' hOB hD'B hs π hfac hy
 
 /-- **Isometries moving a diamond into a spacelike partner**: for a diamond O of L, a diamond D'
 of L completely spacelike to O, a diamond B of L with O ∪ D' ⊆ B, a *-representation π of 𝔘_L(B)
@@ -382,8 +400,8 @@ theorem exists_eq_smul_one_of_isometry {L : Spacetime.LorentzianSpacetime}
     (hφ : φ ∈ Spacetime.Isometry.orientedIdentityComponent L.toSpacetime L.timeOrientation)
     (hφO : ⇑φ.toDiffeo '' O ⊆ D') {a : (𝔘 L).LocalisedObservable O}
     (hcorr : Θ.Corresponds (isRelabelling_of_mem_orientedIdentityComponent L hφ) a a) :
-    ∃ c : ℂ, π ((𝔘 L).commIsotony hO hB hOB (a.rep hO subset_rfl)) = c • (1 : H →L[ℂ] H) := by
-  sorry
+    ∃ c : ℂ, π ((𝔘 L).commIsotony hO hB hOB (a.rep hO subset_rfl)) = c • (1 : H →L[ℂ] H) :=
+  hcorr.exists_eq_smul_one hO hD' hB hs hOB hD'B hφO π hfac
 
 end Corresponds
 
@@ -429,7 +447,11 @@ theorem IsGaugeInvariant.exists_eq_smul_one {L : Spacetime.LorentzianSpacetime}
     (hfac : IsFactor ((𝔘 L).localVonNeumann π hO hB hOB))
     {a : (𝔘 L).LocalisedObservable O} (ha : Θ.IsGaugeInvariant a) :
     ∃ c : ℂ, π ((𝔘 L).commIsotony hO hB hOB (a.rep hO subset_rfl)) = c • (1 : H →L[ℂ] H) := by
-  sorry
+  obtain ⟨ψ, hψ, hψO⟩ :=
+    hsmall.exists_mem_identityComponent_image_subset isOpen_interior hint
+  obtain ⟨aψ, hcorr⟩ := ha ψ hψ
+  refine hcorr.exists_eq_smul_one hO hD' hB hs hOB hD'B ?_ π hfac
+  exact (Set.image_mono subset_closure).trans (hψO.trans interior_subset)
 
 end GeneralCovarianceStructure
 

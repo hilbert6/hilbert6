@@ -37,6 +37,7 @@ In a background $h$, an observable is localised in a set $S$ of points when it c
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:localised-observable, def:isotony-in-curved-spacetime}
     If $a$ is localised in $S$, both sides equal $a_{\mathbf{D}_3}$ by the nested condition, since $\mathbf{D}_3$ contains $S$. Conversely, for basis sets $\mathbf{D}_1 \subseteq \mathbf{D}_2$ with $S \subseteq \mathbf{D}_1$, take the common diamond $\mathbf{D}_3 = \mathbf{D}_2$: this gives $i_{\mathbf{D}_1\mathbf{D}_2}(a_{\mathbf{D}_1}) = i_{\mathbf{D}_2\mathbf{D}_2}(a_{\mathbf{D}_2}) = a_{\mathbf{D}_2}$ by the identity law of Axiom 2 (\ref{def:isotony-in-curved-spacetime}(b), \texttt{HaagKastlerNet.commIsotony\_self}).
 \end{proof}
@@ -54,6 +55,7 @@ In a background $h$, an observable is localised in a set $S$ of points when it c
     So the observables localised in a diamond are the elements of its algebra, and an observable localised in $\mathbf{O}$ is determined by its representative $a_{\mathbf{O}}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:localised-observable, def:isotony-in-curved-spacetime}
     (1) The nested condition is $i_{\mathbf{D}_1\mathbf{D}_2}(i_{\mathbf{O}\mathbf{D}_1}(x)) = i_{\mathbf{O}\mathbf{D}_2}(x)$, the composition law (c) of Axiom 2 (\texttt{HaagKastlerNet.commIsotony\_comp}), and $a_{\mathbf{O}} = i_{\mathbf{O}\mathbf{O}}(x) = x$ is the identity law (b). (2) This is the nested condition for the pair $\mathbf{O} \subseteq \mathbf{D}$.
 \end{proof}
@@ -97,6 +99,7 @@ Gauge invariance compares the same observable in two backgrounds related by a re
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{def:local-von-neumann-in-curved-spacetime, thrm:von-neumann-microcausality-in-curved-spacetime}
     The operator $T = \pi(i_{\mathbf{O}\mathbf{B}}(x))$ is a local observable operator of $\mathbf{O}$, hence in its bicommutant $R(\mathbf{O})$ (\texttt{Set.subset\_centralizer\_centralizer}). It also equals $\pi(i_{\mathbf{D}'\mathbf{B}}(y)) \in R(\mathbf{D}')$. Microcausality (\ref{thrm:von-neumann-microcausality-in-curved-spacetime}) gives $R(\mathbf{O}) \subseteq R(\mathbf{D}')'$, that is, every element of $R(\mathbf{O})$ commutes with every element of $R(\mathbf{D}')$ (\texttt{Set.mem\_centralizer\_iff}); so $R(\mathbf{D}') \subseteq R(\mathbf{O})'$ and $T \in R(\mathbf{O})'$.
 \end{proof}
@@ -109,6 +112,7 @@ Gauge invariance compares the same observable in two backgrounds related by a re
     In the situation of \ref{lmm:commuting-partner-central}, stated in full: let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $\mathbf{B}, \mathbf{O}, \mathbf{D}'$ basis sets with $\mathbf{O}, \mathbf{D}' \subseteq \mathbf{B}$ and $\mathbf{O}$, $\mathbf{D}'$ completely spacelike, $\pi$ a $*$-representation of $N(\mathbf{B})$ on a Hilbert space $H$, and $x \in N(\mathbf{O})$, $y \in N(\mathbf{D}')$ with $i_{\mathbf{O}\mathbf{B}}(x) = i_{\mathbf{D}'\mathbf{B}}(y)$. If the local von Neumann algebra $R(\mathbf{O})$ is a factor (\ref{def:factor}; Lean \texttt{IsFactor}), then $\pi(i_{\mathbf{O}\mathbf{B}}(x)) = \lambda \cdot 1$ for some $\lambda \in \mathbb{C}$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:commuting-partner-central, def:factor}
     By \ref{lmm:commuting-partner-central} the operator lies in $R(\mathbf{O}) \cap R(\mathbf{O})'$, which a factor equates with the scalar operators $\mathbb{C} \cdot 1$ (\ref{def:factor}; \texttt{IsFactor} unfolds to this equality, and \texttt{scalarOperators} to $\{T \mid \exists c, T = c \cdot 1\}$).
 \end{proof}
@@ -123,6 +127,7 @@ Gauge invariance compares the same observable in two backgrounds related by a re
     Let $L_1, L_2$ be Lorentzian spacetimes, $e$ a relabelling from $L_1$ to $L_2$ (\ref{def:relabelling}), $\mathbf{D}'$ a diamond of $L_2$, and $S_1$ a set of points of $L_1$ with $e(S_1) \subseteq \mathbf{D}'$. Then $\mathbf{E} := e^{-1}(\mathbf{D}')$ is a diamond of $L_1$, $S_1 \subseteq \mathbf{E}$, and $e(\mathbf{E}) \subseteq \mathbf{D}'$.
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:relabelling-symm, lmm:relabelling-basis-sets}
     The inverse $e^{-1}$ is a relabelling from $L_2$ to $L_1$ (\ref{lmm:relabelling-symm}), so it carries the diamond $\mathbf{D}'$ to the diamond $e^{-1}(\mathbf{D}')$ of $L_1$ (\ref{lmm:relabelling-basis-sets}; the image under $e^{-1}$ is the preimage under $e$, \texttt{Equiv.image\_symm\_eq\_preimage}). Then $e(e^{-1}(\mathbf{D}')) \subseteq \mathbf{D}'$ (\texttt{Set.image\_preimage\_subset}), and $S_1 \subseteq e^{-1}(\mathbf{D}')$ is $e(S_1) \subseteq \mathbf{D}'$ (\texttt{Set.image\_subset\_iff}). For the pullback relabelling $\psi : \psi^*L \to L$ of \ref{lmm:relabelling-pullback}, the forward direction of the correspondence of diamonds is \texttt{toAbstractIdentityComponent\_pullback\_isBasisSet}, and this lemma supplies the backward one.
 \end{proof}
@@ -138,6 +143,7 @@ Gauge invariance compares the same observable in two backgrounds related by a re
     \end{align}
 \end{lemma}
 \begin{proof}
+    \leanok
     \uses{lmm:relabelling-preimage-diamond, def:localised-observable-correspondence, def:isotony-in-curved-spacetime}
     By \ref{lmm:relabelling-preimage-diamond}, $\mathbf{E} = e^{-1}(\mathbf{D}')$ is a diamond of $L_1$ containing $S_1$ with $e(\mathbf{E}) \subseteq \mathbf{D}' \subseteq \mathbf{B}$. The correspondence at $(\mathbf{E}, \mathbf{O}, \mathbf{B})$ gives $i_{e(\mathbf{E})\mathbf{B}}(\Theta_e(\mathbf{E})(a^1_{\mathbf{E}})) = i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})$. Put $y = i_{e(\mathbf{E})\mathbf{D}'}(\Theta_e(\mathbf{E})(a^1_{\mathbf{E}}))$; then $i_{\mathbf{D}'\mathbf{B}}(y) = i_{e(\mathbf{E})\mathbf{B}}(\Theta_e(\mathbf{E})(a^1_{\mathbf{E}}))$ by the composition law of Axiom 2 (\texttt{HaagKastlerNet.commIsotony\_comp}).
 \end{proof}
@@ -153,6 +159,7 @@ Gauge invariance compares the same observable in two backgrounds related by a re
     \end{align}
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:correspondence-image-in-partner, lmm:commuting-partner-scalar}
     By \ref{lmm:correspondence-image-in-partner} there is $y \in \mathfrak{U}_L(\mathbf{D}')$ with $i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}}) = i_{\mathbf{D}'\mathbf{B}}(y)$. Apply \ref{lmm:commuting-partner-scalar} to the net $\mathfrak{U}_L$ over $L.\mathtt{toAbstractIdentityComponent}$, with $x = a_{\mathbf{O}}$.
 \end{proof}
@@ -202,6 +209,7 @@ Gauge invariance compares the same observable in two backgrounds related by a re
     \textbf{Restriction:} the completely spacelike partner $\mathbf{D}'$, the common diamond $\mathbf{B}$ and the nonempty interior of $\mathbf{D}'$ are hypotheses. The intended form derives them for every sufficiently small diamond, together with the isotopic smallness of $\overline{\mathbf{O}}$, and asks only that $\mathbf{D}'$ be nonempty; this is waiting on the local-causal-structure foundation (exponential map, normal and causally convex neighbourhoods, openness of chronological futures in the manifold topology; \ref{lmm:alexandrov-basis-open} gives openness in the Alexandrov topology only).
 \end{theorem}
 \begin{proof}
+    \leanok
     \uses{lmm:move-into-open-set, def:gauge-invariant-localised-observable, lmm:relabelling-pullback, thrm:localised-observable-scalar-of-relabelling}
     The interior $W$ of $\mathbf{D}'$ is a nonempty open set of $M$, so \ref{lmm:move-into-open-set} gives $\psi \in \mathrm{Diff}_0(M)$ with $\psi(\mathbf{O}) \subseteq \psi(\overline{\mathbf{O}}) \subseteq W \subseteq \mathbf{D}'$ (\texttt{subset\_closure}). Gauge invariance at $\psi$ gives an observable $a^\psi$ localised in $\mathbf{O}$ in the background $\psi^*L$ corresponding to $a$ under $\Theta_\psi$, where $\psi$ is the relabelling $e$ from $\psi^*L$ to $L$ of \ref{lmm:relabelling-pullback}, pointwise $\psi$ (\texttt{pullbackCarrierEquiv\_apply}), so $e(\mathbf{O}) = \psi(\mathbf{O}) \subseteq \mathbf{D}'$. Apply \ref{thrm:localised-observable-scalar-of-relabelling} with $L_1 = \psi^*L$, $S_1 = \mathbf{O}$ and $a^1 = a^\psi$.
 \end{proof}
@@ -216,6 +224,7 @@ Gauge invariance compares the same observable in two backgrounds related by a re
     No smallness condition on $\mathbf{O}$ and no interior condition on $\mathbf{D}'$ are needed: the isometry takes the place of the constructed diffeomorphism. The hypothesis on $a$ is gauge invariance at the single self-relabelling $e_\phi$, the same labels $\mathbf{O}$ being used on both sides; on diamonds $\Theta_{e_\phi}$ is the Axiom 5 map $\alpha_\phi$ of \ref{thrm:general-covariance-isometric-covariance}, so the hypothesis is the form, for containing-diamond localisation, of the invariance $\alpha_\varphi(a) = a$ of Proposition S1. This covers large, topologically nontrivial diamonds in backgrounds with suitable symmetries (Subsection \ref{sbsctn:no-local-invariant-observables-remarks}).
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{thrm:localised-observable-scalar-of-relabelling, lmm:axiom-5-isometry-relabelling}
     Apply \ref{thrm:localised-observable-scalar-of-relabelling} with $L_1 = L$, $e = e_\phi$, $S_1 = \mathbf{O}$ and $a^1 = a$; the relabelling property is \ref{lmm:axiom-5-isometry-relabelling}, and $e_\phi(\mathbf{O}) = \phi(\mathbf{O}) \subseteq \mathbf{D}'$.
 \end{proof}
@@ -230,6 +239,7 @@ The scalar does not depend on the diamond in which the observable is read, and i
     Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $\mathbf{O} \subseteq \mathbf{D} \subseteq \mathbf{B}$ basis sets, $\pi$ a $*$-representation of $N(\mathbf{B})$ on a Hilbert space $H$, and $a$ an observable localised in $\mathbf{O}$ (\ref{def:localised-observable}) with $\pi(i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})) = \lambda \cdot 1$. Then $\pi(i_{\mathbf{D}\mathbf{B}}(a_{\mathbf{D}})) = \lambda \cdot 1$. In particular this holds, with the $\lambda$ of \ref{thrm:no-local-gauge-invariant-observables} or \ref{crllr:no-local-invariant-observables-isometry}, for every diamond between $\mathbf{O}$ and $\mathbf{B}$.
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{lmm:localised-observable-in-diamond, def:isotony-in-curved-spacetime}
     By \ref{lmm:localised-observable-in-diamond}(2), $a_{\mathbf{D}} = i_{\mathbf{O}\mathbf{D}}(a_{\mathbf{O}})$, and $i_{\mathbf{D}\mathbf{B}} \circ i_{\mathbf{O}\mathbf{D}} = i_{\mathbf{O}\mathbf{B}}$ by the composition law of Axiom 2 (\texttt{HaagKastlerNet.commIsotony\_comp}).
 \end{proof}
@@ -242,6 +252,7 @@ The scalar does not depend on the diamond in which the observable is read, and i
     Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $\mathbf{O} \subseteq \mathbf{B}$ basis sets, $\pi$ an injective $*$-representation of $N(\mathbf{B})$ on a Hilbert space $H$, and $a$ an observable localised in $\mathbf{O}$ (\ref{def:localised-observable}) with $\pi(i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})) = \lambda \cdot 1$. Then $a_{\mathbf{O}} = \lambda \cdot 1$ in $N(\mathbf{O})$.
 \end{corollary}
 \begin{proof}
+    \leanok
     \uses{def:isotony-in-curved-spacetime}
     The maps $\pi$ and $i_{\mathbf{O}\mathbf{B}}$ are unital algebra homomorphisms, so $\pi(i_{\mathbf{O}\mathbf{B}}(\lambda \cdot 1)) = \lambda \cdot 1$ (\texttt{map\_smul}, \texttt{map\_one}); both are injective, $i_{\mathbf{O}\mathbf{B}}$ by Axiom 2(a) (\texttt{HaagKastlerNet.commIsotony\_injective}), so $a_{\mathbf{O}} = \lambda \cdot 1$.
 \end{proof}
