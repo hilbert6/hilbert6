@@ -20,6 +20,12 @@ The first release, 1.0, is in preparation.
   diffeomorphisms connected to the identity on a connected spacetime. The section is formalised
   and proved in `Hilbert6.AQFT.HaagKastlerCurved.NoLocalInvariantObservables`, with the
   diffeomorphism construction in `Hilbert6.Spacetime.DiffeoHomogeneity`.
+- The manual's curved chapter describes the no-gauge-invariant-local-observables theorem, its
+  design choices and its restrictions, the appendix of results not proved lists the
+  local-causal-structure and isotopy-theory steps it leaves open, and the landing page's curved
+  tab has a card for it. The new section is Section 10.9 of the blueprint, so the sections from
+  Reeh–Schlieder to exact Bisognano–Wichmann in curved spacetime are Sections 10.10 to 10.16, and
+  the manual and the landing page cite them so.
 - The blueprint states general covariance in curved spacetime with composition laws: a general
   covariance structure chooses a net equivalence for every relabelling (a diffeomorphism connected
   to the identity that carries the metric and the future cones), with identity and composition

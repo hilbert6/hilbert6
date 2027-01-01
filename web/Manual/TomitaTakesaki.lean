@@ -22,7 +22,7 @@ This chapter describes how the library constructs the modular operator and the m
 conjugation of a von Neumann algebra with a cyclic and separating vector, and how it proves
 Tomita's theorem, Takesaki's KMS theorem and its converse, Takesaki's uniqueness theorem. It
 corresponds to
-[Section 10.10](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:tomita-takesaki)
+[Section 10.11](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:tomita-takesaki)
 of the blueprint. The section is pure operator algebra and involves no net. It builds on the
 {ref "unbounded"}[chapter on unbounded operators], which supplies closures, adjoints, the spectral
 measure and the functional calculus of a self-adjoint operator, and on the
@@ -72,7 +72,7 @@ Bisognano–Wichmann theorem in this form; for Haag–Kastler nets, where it is 
 {ref "borchers-wedges"}[next chapter] proves Borchers' theorem, its corollary for the wedge
 modular group, and the Bisognano–Wichmann theorem up to an internal symmetry under modular
 covariance, and the {ref "passivity-bw"}[chapter on passivity] proves the exact theorem for a
-passive vacuum. What the library proves is everything of Section 10.10, with no `sorry`: the construction of $`S`, $`\Delta` and
+passive vacuum. What the library proves is everything of Section 10.11, with no `sorry`: the construction of $`S`, $`\Delta` and
 $`J`, their basic properties, Takesaki's lemma, the description $`S^* = \overline{F_0}` of the
 adjoint of the Tomita operator, the modular objects of the commutant, a strip formula for bounded
 holomorphic functions, the uniqueness of Fourier transforms, Tomita's theorem,
@@ -737,5 +737,5 @@ holomorphic functions on a strip in `Hilbert6/Analysis/GaussianStrip.lean`,
 {apiDocs Hilbert6.fourierStieltjes_strip}[`fourierStieltjes_strip`].
 
 The blueprint section is
-[Section 10.10](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:tomita-takesaki),
+[Section 10.11](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:tomita-takesaki),
 and each entry there links to the Lean declarations that formalise it.

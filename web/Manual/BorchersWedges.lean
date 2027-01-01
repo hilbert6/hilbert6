@@ -20,7 +20,7 @@ file := "Borchers-theorem-and-the-wedge-modular-group"
 This chapter describes how the library states and proves Borchers' theorem, its corollary for the
 modular group of a wedge algebra, and the Bisognano–Wichmann theorem up to an internal symmetry.
 It corresponds to
-[Section 10.11](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:borchers-wedges)
+[Section 10.12](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:borchers-wedges)
 of the blueprint. It joins the two preceding chapters: the {ref "tomita-takesaki"}[Tomita–Takesaki
 chapter] supplies the modular unitary group $`\Delta^{it}` and the modular conjugation $`J` of a
 von Neumann algebra with a cyclic and separating vector, and the {ref "reeh-schlieder"}[Reeh–Schlieder
@@ -77,7 +77,7 @@ proves exact Bisognano–Wichmann, $`Z \equiv \mathbf{1}`, without modular covar
 In nets with a global gauge group, $`Z(t)` may lie in that group, so BW-a excludes no theory with
 internal symmetries.
 
-Every statement of Section 10.11 is proved in Lean, with no `sorry`. Borchers' theorem is in the
+Every statement of Section 10.12 is proved in Lean, with no `sorry`. Borchers' theorem is in the
 namespace `Hilbert6.Modular`, the wedges, region algebras and covariant vacuum representations
 in `Hilbert6.AQFT.HaagKastler`, and the strip lemma and the causal-cone lemmas in
 `Hilbert6`.
@@ -483,5 +483,5 @@ documentation of a representative declaration.
   {apiDocs Hilbert6.AQFT.HaagKastler.HaagKastlerNet.IsCovariantVacuumRep.bisognanoWichmann_internal}[`bisognanoWichmann_internal`].
 
 The blueprint section is
-[Section 10.11](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:borchers-wedges),
+[Section 10.12](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:borchers-wedges),
 and each entry there links to the Lean declarations that formalise it.

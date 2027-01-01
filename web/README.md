@@ -64,11 +64,11 @@ examples on the page are elaborated against the library itself.
 - `Manual/HaagKastler.lean`: "The Haag–Kastler axioms in Minkowski spacetime" (blueprint
   Section 10.6).
 - `Manual/Curved.lean`: "The axioms in curved spacetime and general covariance" (blueprint
-  Sections 10.7–10.8).
-- `Manual/ReehSchlieder.lean`: "The Reeh–Schlieder theorem" (blueprint Section 10.9).
-- `Manual/TomitaTakesaki.lean`: "Tomita–Takesaki theory" (blueprint Section 10.10).
+  Sections 10.7–10.9).
+- `Manual/ReehSchlieder.lean`: "The Reeh–Schlieder theorem" (blueprint Section 10.10).
+- `Manual/TomitaTakesaki.lean`: "Tomita–Takesaki theory" (blueprint Section 10.11).
 - `Manual/BorchersWedges.lean`: "Borchers' theorem and the wedge modular group" (blueprint
-  Section 10.11).
+  Section 10.12).
 - `Manual/QuantumMechanics.lean`: "The quantum mechanics axioms" (blueprint Chapter 11).
 - `Manual/Conventions.lean`: "Conventions and design decisions", the library's conventions and
   design decisions, each stated once with links to where it matters.

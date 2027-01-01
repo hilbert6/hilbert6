@@ -14,6 +14,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.StabilizerKMS
 import Hilbert6.AQFT.HaagKastlerCurved.Purity
 import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovariance
 import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceLaws
+import Hilbert6.AQFT.HaagKastlerCurved.NoLocalInvariantObservables
 -- Imported only for the link to the Minkowski equivalence of Axiom 3.
 import Hilbert6.AQFT.HaagKastler.LocalCommutativity
 
@@ -35,11 +36,13 @@ file := "The-axioms-in-curved-spacetime-and-general-covariance"
 %%%
 
 This chapter describes how the library states the Haag–Kastler axioms on a curved spacetime, what
-it proves from them, and how it formulates general covariance, which relates the nets of one theory
-over different spacetimes. It corresponds to
-[Section 10.7](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:haag-kastler-axioms-in-curved-spacetime)
-and
+it proves from them, how it formulates general covariance, which relates the nets of one theory
+over different spacetimes, and why a generally covariant theory has no nontrivial gauge-invariant
+observables localised in a small diamond. It corresponds to
+[Section 10.7](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:haag-kastler-axioms-in-curved-spacetime),
 [Section 10.8](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:general-covariance-in-curved-spacetime)
+and
+[Section 10.9](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:no-local-invariant-observables)
 of the blueprint. The physics is introduced in
 [chapter 1 of the tutorial](../tutorial/AQFT-in-brief/#hilbert6-tutorial--AQFT-in-brief--What-this-project-sharpens).
 The axioms mirror the Minkowski ones closely, so this chapter assumes the
@@ -96,13 +99,18 @@ From the axioms the library proves:
   $`R(g\mathbf{B}_1)` for $`g \in \mathrm{Stab}(\mathbf{B})`;
 * the characterisations of pure states on each $`\mathfrak{U}(\mathbf{B})`;
 * that the trivial net theory is generally covariant, and that a covariance structure gives each
-  net a witness of Axiom 5.
+  net a witness of Axiom 5;
+* that in a generally covariant theory an observable localised in a diamond $`\mathbf{O}` and
+  invariant under the covariance structure is a scalar, $`\lambda\mathbf{1}`, in every
+  representation in which $`R(\mathbf{O})` is a factor, when $`\mathbf{O}` is isotopically small
+  and has a completely spacelike partner diamond. The diffeomorphism that moves $`\mathbf{O}` into
+  the partner is constructed in the proof.
 
 It also defines covariant families of local states, and KMS and ground states for a Killing flow
 fixing a region. The declarations are in the namespace `Hilbert6.AQFT.HaagKastlerCurved`,
 written without it below, except for the bridge, the pullback relabelling and the relabellings,
-which are in `Hilbert6.Spacetime.LorentzianSpacetime`, and the diffeomorphism group, which is in
-`Hilbert6.Spacetime`.
+which are in `Hilbert6.Spacetime.LorentzianSpacetime`, and the diffeomorphism group, its
+construction of moving diffeomorphisms and isotopic smallness, which are in `Hilbert6.Spacetime`.
 
 # Design
 %%%
@@ -285,6 +293,62 @@ locally covariant framework of Brunetti, Fredenhagen and Verch
 [tutorial chapter 1](../tutorial/AQFT-in-brief/#hilbert6-tutorial--AQFT-in-brief--What-this-project-sharpens)),
 a functor on a category of globally hyperbolic spacetimes and their embeddings: here only
 diffeomorphisms of a whole spacetime are compared.
+
+## No gauge-invariant observables in a small diamond
+%%%
+tag := "curved-no-local-observables-design"
+%%%
+
+General covariance constrains which observables can be local. If an observable of the background
+$`L` is localised in a diamond $`\mathbf{O}` and is gauge invariant, then relabelling by a
+diffeomorphism $`\psi` connected to the identity shows that it is also measurable near
+$`\psi(\mathbf{O})`. When $`\psi` carries $`\mathbf{O}` into a diamond $`\mathbf{D}'` that is
+completely spacelike to $`\mathbf{O}`, local commutativity makes the observable commute with the
+whole algebra of $`\mathbf{O}`, so it is a scalar wherever that algebra generates a factor. This is
+the content of Proposition S1 of K. J. Davis, _Observables in gravity_, Section II.11, carried over
+from a Cauchy surface to the diamonds of a curved spacetime (blueprint
+[Section 10.9](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:no-local-invariant-observables)).
+Four choices shape the formal statement.
+
+* _Localisation through containing diamonds._ Diamonds remain the only regions of measurement, and
+  $`\psi(\mathbf{O})` is in general not a diamond. An observable localised in a set $`S` of
+  points is therefore a family of representatives $`a_{\mathbf{D}} \in \mathfrak{U}(\mathbf{D})`,
+  one for every diamond $`\mathbf{D} \supseteq S`, compatible under the isotony maps
+  (`LocalisedObservable`). For a diamond $`\mathbf{O}` the family is fixed by its representative
+  in $`\mathbf{O}`, so this is the usual notion there; it extends it to sets that only lie inside
+  diamonds.
+* _Gauge invariance through the covariance structure._ For every $`\psi` in the identity component
+  of the diffeomorphism group, the observable has a description over the pullback background
+  $`\psi^*L` that corresponds to it under the chosen equivalence $`\Theta_\psi`
+  (`IsGaugeInvariant`). The diffeomorphisms act between backgrounds, not by automorphisms of one
+  net, since a diffeomorphism that is not an isometry does not map $`L` to itself.
+* _The moving diffeomorphism is constructed, not assumed._ Assuming a $`\psi` with
+  $`\psi(\mathbf{O}) \subseteq \mathbf{D}'` would come close to assuming the result. The library
+  builds it. Small perturbations of the identity are diffeomorphisms, and bump functions give
+  translations and contractions supported in a coordinate ball. Transported through a chart, these
+  are diffeomorphisms connected to the identity, by straight-line isotopies. On a connected
+  spacetime the identity component then acts transitively on points. The hypothesis on
+  $`\mathbf{O}` is that its closure is _isotopically small_ (`IsIsotopicallySmall`): compact, and
+  carried by some diffeomorphism connected to the identity into a smooth coordinate cell, which
+  need not be a chart of the atlas. The closure can then be contracted inside the cell and moved
+  into the interior of $`\mathbf{D}'`.
+* _The factor form of trivial centres._ The conclusion holds in every representation $`\pi` of a
+  common diamond algebra $`\mathfrak{U}(\mathbf{B})` in which
+  $`R(\mathbf{O}) = \pi(\mathfrak{U}(\mathbf{O}))''` is a factor (`IsFactor`). In a faithful
+  representation the observable is a scalar in $`\mathfrak{U}(\mathbf{O})` itself.
+
+Some smallness condition is needed for the theorem itself, not only for this proof. In a spatially
+closed universe a large diamond can contain a whole spatial slice, and an integral of a scalar
+density over the slice is a gauge-invariant observable that is not a scalar. No diffeomorphism
+connected to the identity moves such a slice into a coordinate cell, so a compact set containing a
+closed slice is never isotopically small. Isotopic smallness is sufficient, not necessary: the
+general condition is that the closure of $`\mathbf{O}` can be moved into some completely spacelike
+partner, and taking that as the hypothesis would be assuming the diffeomorphism. The partner
+$`\mathbf{D}'`, the common diamond $`\mathbf{B}` and the nonempty interior of $`\mathbf{D}'` in the
+manifold topology are hypotheses. Deriving them for every small enough diamond needs the local
+causal structure of a Lorentzian manifold (normal and causally convex neighbourhoods, and
+chronological futures that are open in the manifold topology), which the library does not have.
+Both restrictions are recorded on the theorem.
 
 [bp-cov]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:isometric-covariance-in-curved-spacetime
 [bp-iso]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:isotony-in-curved-spacetime
@@ -645,6 +709,69 @@ Axiom 5 remains a field of the net, since a net on a single background must sati
 theory around it. The geometry these results rest on, pullbacks and cross-metric isometries, is
 described in the {ref "spacetime-main"}[Spacetime chapter].
 
+## No gauge-invariant local observables
+%%%
+tag := "curved-no-local-observables"
+%%%
+
+Blueprint: [def:localised-observable][bp-lob], [def:localised-observable-correspondence][bp-lobc],
+[def:gauge-invariant-localised-observable][bp-gio], [def:isotopically-small][bp-iss],
+[thrm:homogeneity][bp-hom], [thrm:no-local-gauge-invariant-observables][bp-nlgio].
+
+An observable localised in a set of points, through the diamonds that contain it:
+
+{docstring Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable}
+
+Correspondence under a relabelling, and gauge invariance:
+
+{docstring Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.Corresponds}
+
+{docstring Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant}
+
+The smallness condition on the closure of the diamond:
+
+{docstring Hilbert6.Spacetime.IsIsotopicallySmall}
+
+On a connected spacetime the diffeomorphisms connected to the identity act transitively on points
+({apiDocs Hilbert6.Spacetime.exists_mem_identityComponent_apply_eq}[`exists_mem_identityComponent_apply_eq`]),
+and an isotopically small set can be moved into any nonempty open set by one of them
+({apiDocs Hilbert6.Spacetime.IsIsotopicallySmall.exists_mem_identityComponent_image_subset}[`IsIsotopicallySmall.exists_mem_identityComponent_image_subset`]).
+The theorem, with closure and interior taken in the manifold topology:
+
+```lean (name := checkNoLocal)
+open Hilbert6 AQFT HaagKastlerCurved
+  GeneralCovarianceStructure in
+#check IsGaugeInvariant.exists_eq_smul_one
+```
+
+```leanOutput checkNoLocal
+Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant.exists_eq_smul_one.{u_1, u_2}
+  {𝔘 : NetTheory} (Θ : GeneralCovarianceStructure 𝔘) {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {L : Spacetime.LorentzianSpacetime} {O D' B : Set L.toAbstractIdentityComponent.Carrier}
+  (hO : L.toAbstractIdentityComponent.IsBasisSet O) (hsmall : L.toSpacetime.IsIsotopicallySmall (closure O))
+  (hD' : L.toAbstractIdentityComponent.IsBasisSet D') (hs : L.toAbstractIdentityComponent.IsCompletelySpacelike O D')
+  (hint : (interior D').Nonempty) (hB : L.toAbstractIdentityComponent.IsBasisSet B) (hOB : O ⊆ B) (hD'B : D' ⊆ B)
+  (π : (𝔘 L).algebra B →⋆ₐ[ℂ] H →L[ℂ] H) (hfac : IsFactor ((𝔘 L).localVonNeumann π hO hB hOB))
+  {a : (𝔘 L).LocalisedObservable O} (ha : Θ.IsGaugeInvariant a) :
+  ∃ c, π (((𝔘 L).commIsotony hO hB hOB) (a.rep hO ⋯)) = c • 1
+```
+
+The algebraic step is
+{apiDocs Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.Corresponds.exists_eq_smul_one}[`Corresponds.exists_eq_smul_one`]:
+for any relabelling that carries the observable into the partner, and for an isometry of Axiom 5
+that carries $`\mathbf{O}` into $`\mathbf{D}'`, no smallness or interior condition is needed
+({apiDocs Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.Corresponds.exists_eq_smul_one_of_isometry}[`exists_eq_smul_one_of_isometry`]).
+The same scalar appears in every diamond between $`\mathbf{O}` and $`\mathbf{B}`, and in a faithful
+representation the representative in $`\mathbf{O}` is itself a scalar
+({apiDocs Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.rep_self_eq_smul_one_of_injective}[`rep_self_eq_smul_one_of_injective`]).
+
+[bp-lob]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:localised-observable
+[bp-lobc]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:localised-observable-correspondence
+[bp-gio]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:gauge-invariant-localised-observable
+[bp-iss]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:isotopically-small
+[bp-hom]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#thrm:homogeneity
+[bp-nlgio]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#thrm:no-local-gauge-invariant-observables
+
 # Where to look
 %%%
 tag := "curved-files"
@@ -698,17 +825,22 @@ General covariance:
   structures and the postulate, the trivial theory, and the action on each net by the isometries
   of Axiom 5,
   {apiDocs Hilbert6.AQFT.HaagKastlerCurved.IsGenerallyCovariant}[`IsGenerallyCovariant`].
+* `NoLocalInvariantObservables.lean`: localised observables, correspondence and gauge invariance,
+  and the theorem that a gauge-invariant observable in an isotopically small diamond is a scalar,
+  {apiDocs Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant.exists_eq_smul_one}[`IsGaugeInvariant.exists_eq_smul_one`].
 
 The geometry they use is in `Hilbert6/Spacetime/`: pullback metrics and cross-metric isometries in
 `Pullback.lean` and `CrossMetricIsometry.lean`, the pullback of a composite and future-cone
-preservation in `PullbackFunctoriality.lean`, and the diffeomorphism group, its topology and its
-identity component in `DiffeomorphismTopology.lean`.
+preservation in `PullbackFunctoriality.lean`, the diffeomorphism group, its topology and its
+identity component in `DiffeomorphismTopology.lean`, and small perturbations, transport through
+coordinate cells, homogeneity and isotopic smallness in `DiffeoHomogeneity.lean`.
 
 The general definitions these files use, the KMS condition `AQFT.IsKMSState` and positive energy
 `AQFT.IsPositiveEnergy`, are in `Hilbert6/AQFT/KMS.lean` and
 `Hilbert6/AQFT/PositiveEnergy.lean`; the GNS results are described in the
 {ref "gns"}[GNS chapter]. The blueprint sections are
-[Section 10.7](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:haag-kastler-axioms-in-curved-spacetime)
+[Section 10.7](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:haag-kastler-axioms-in-curved-spacetime),
+[Section 10.8](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:general-covariance-in-curved-spacetime)
 and
-[Section 10.8](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:general-covariance-in-curved-spacetime),
+[Section 10.9](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:no-local-invariant-observables),
 and each entry there links to the Lean declarations that formalise it.

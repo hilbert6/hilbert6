@@ -143,6 +143,17 @@ tag := "not-proved-curved"
   does not have. The locally covariant framework, with isometric embeddings of globally hyperbolic
   spacetimes, is not formalised either
   ([curved chapter](The-axioms-in-curved-spacetime-and-general-covariance/#hilbert6-reference-manual--The-axioms-in-curved-spacetime-and-general-covariance--Design--General-covariance-relates-nets-over-different-spacetimes)).
+* _No gauge-invariant observables in every sufficiently small diamond._ The library proves that a
+  gauge-invariant observable localised in a diamond $`\mathbf{O}` is a scalar when the closure of
+  $`\mathbf{O}` is isotopically small and $`\mathbf{O}` has a completely spacelike partner diamond
+  $`\mathbf{D}'` with nonempty interior in the manifold topology, inside a common diamond. It does
+  not derive the partner, the common diamond, the interior or the isotopic smallness for every
+  small enough diamond, which needs the local causal structure of a Lorentzian manifold: normal and
+  causally convex neighbourhoods, and chronological futures that are open in the manifold topology.
+  Nor does it prove the theorem under the weakest condition the method allows, that the closure of
+  $`\mathbf{O}` can be moved into a spacelike partner, which needs isotopy theory for regions with
+  corners in dimension four
+  ({ref "curved-no-local-observables-design"}[curved chapter]).
 
 # Quantum mechanics
 %%%

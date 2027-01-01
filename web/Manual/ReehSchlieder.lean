@@ -24,7 +24,7 @@ file := "The-Reeh-Schlieder-theorem"
 
 This chapter describes how the library states and proves the Reeh–Schlieder theorem for a
 Haag–Kastler net in Minkowski spacetime. It corresponds to
-[Section 10.9](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:reeh-schlieder)
+[Section 10.10](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:reeh-schlieder)
 of the blueprint. It builds on the {ref "haag-kastler"}[Minkowski chapter], which supplies the net,
 its quasilocal algebra $`\mathfrak{U}`, the covariance action $`L \mapsto \beta_L` and the local von
 Neumann algebras, and on the {ref "stone"}[chapter on Stone's theorem], which supplies positive
@@ -95,7 +95,7 @@ for the implementation and spectrum data of a vacuum state. The separating form,
 `reeh_schlieder_separating`, concludes that $`\Omega` is separating for the local von Neumann
 algebra of every diamond completely spacelike to a nonempty diamond.
 
-Every statement of Section 10.9 is proved in Lean, with no `sorry`. The theorem and its
+Every statement of Section 10.10 is proved in Lean, with no `sorry`. The theorem and its
 corollaries are in the namespace `Hilbert6.AQFT.HaagKastler`, the holomorphic extension under
 positive energy is in `Hilbert6.AQFT`, and the complex-analysis lemma on vanishing on an edge is
 in `Hilbert6`.
@@ -550,5 +550,5 @@ step for a single vector is in `Hilbert6/Operators/DensityTheorem.lean`,
 {apiDocs Hilbert6.apply_mem_closure_of_mem_bicommutant}[`apply_mem_closure_of_mem_bicommutant`].
 
 The blueprint section is
-[Section 10.9](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:reeh-schlieder),
+[Section 10.10](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:reeh-schlieder),
 and each entry there links to the Lean declarations that formalise it.
