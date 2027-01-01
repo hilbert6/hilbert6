@@ -202,9 +202,37 @@ itself does not do. The foundation is a separate, reusable project, and route (A
 2. **Decided: localisation through containing diamonds.**
 3. **Decided: ψ is constructed in the proof,** by the homogeneity lemma and a radial contraction
    in a chart, connected to the identity through explicit isotopies.
-4. **Decided: hypotheses.** A completely spacelike partner diamond D′ with a common diamond (no
-   chart condition on D′), the closure of O compact in a coordinate ball (sufficient, not
-   necessary), and trivial centre. The true isotopy constraint appears in prose only.
+4. **Decided: hypotheses.** The headline assumes:
+   - a completely spacelike partner diamond D′, with nonempty interior in the manifold topology,
+     and a common diamond (no chart condition on D′);
+   - that O̅ is *isotopically small*: compact, and carried into a smooth coordinate cell by a
+     diffeomorphism connected to the identity (decision 9);
+   - that the local von Neumann algebra R(O) is a factor (decision 8).
+
+   The isotopic-smallness condition is sufficient, not necessary in general. It is necessary for
+   the method whenever O̅ is compact and the closure of the partner lies in a cell, the generic
+   case, since small diamonds are cells. It is strictly stronger only when the partners carry
+   topology that O̅ needs (the ℝ × S¹ × ℝ² example); there the isometry corollary applies in
+   symmetric backgrounds.
+
+   The general necessary condition, "O̅ is carried into some spacelike partner by a diffeomorphism
+   connected to the identity", is neither assumed (that would assume ψ) nor derived (that needs
+   isotopy theory in dimension 4). It appears in prose only.
+
+   **Why some condition is necessary for the theorem itself, not only for the method.** Davis
+   §II.11 (p. 69, "Relation to Torre's theorem") notes that invariant functionals spread over all
+   of Σ, such as integrals of scalar densities, survive Proposition S1.
+   - In a closed universe a large diamond can contain an entire compact spatial slice. If the
+     theory contains a non-scalar gauge-invariant observable of that kind localised in such a
+     diamond, the theorem must exclude it.
+   - Isotopic smallness excludes it. In ℝ × Σ with Σ closed, a compact set containing a slice
+     {t} × Σ is never isotopically small: a diffeomorphism connected to the identity is homotopic
+     to the identity, a map into a cell is null-homotopic, and the slice inclusion is a homotopy
+     equivalence while Σ is not contractible (H₃(Σ; ℤ/2) ≅ ℤ/2 for every closed connected
+     3-manifold, orientable or not). This includes Σ = S³: S³ embeds in ℝ⁴, but not through a
+     diffeomorphism connected to the identity.
+   - In a general background, the exclusion applies whenever the slice inclusion is not
+     null-homotopic.
 5. **Decided: isometry corollary** for symmetric backgrounds, covering large diamonds when an
    isometry connected to the identity maps O into a spacelike partner.
 6. **Decided: local causal structure is the later foundation** that brings the result to parity
@@ -222,8 +250,16 @@ itself does not do. The foundation is a separate, reusable project, and route (A
    von Neumann algebra R(O) = π(𝔘_L(O))'' is a factor, the observable is represented by a scalar
    operator. The proof is the same: its image lies in R(O) and, through R(D′), in R(O)′, so in the
    centre R(O) ∩ R(O)′, which is the scalars. The C\*-level trivial-centre form is not stated.
-9. **Decided: the coordinate-ball condition:** the image of the closure of O under one chart is
-   compact and lies in a Euclidean ball contained in the chart's target.
+9. **Decided: isotopic smallness, atlas-independent.** This replaces an earlier coordinate-ball
+   condition, which tied the closure of O to a Euclidean ball in one of the atlas's own charts.
+   - A *smooth coordinate cell* is a smooth partial diffeomorphism (Mathlib's `PartialDiffeomorph`,
+     smoothness ∞) from a Euclidean ball of ℝ⁴ onto an open subset of the spacetime. It refers to
+     the smooth structure, not to the atlas's charts.
+   - K is *isotopically small* if K is compact and some diffeomorphism connected to the identity
+     carries K into a smooth coordinate cell.
+   - The construction of ψ is ψ = χ ∘ (radial contraction inside the cell) ∘ ψ₀, with χ from the
+     homogeneity theorem. Homogeneity uses atlas charts internally, through the lemma that an
+     atlas chart restricted to a ball is a cell.
 10. **Decided: scope.** `.claude/CLAUDE.md` restricts formalisation to chapters 10 and 11, so the
     material becomes a new chapter 10 section after general covariance, "No gauge-invariant local
     observables". It would cite §II.11, state the limits (containing-diamond localisation, the
