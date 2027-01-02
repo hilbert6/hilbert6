@@ -309,6 +309,12 @@ All eleven decisions are decided as recommended (2027-01-02).
    - (c) The closure of S is compact in W.
 
    *Decided: (a).* (as recommended) It is the weakest, and it is what homogeneity inside W needs.
+
+   *Refined (2027-01-02, blueprint review):* the diamond B is dropped. W need only be open and
+   preconnected with S ⊊ W. B was used only for the clause b_B = a_B, which becomes the
+   hypothesis-free "a_D = b_D for every diamond D ⊇ W"; this clause is what makes the theorem
+   non-vacuous when W lies in a diamond. Preconnected suffices for `IsPreconnected.induction₂'`,
+   and S ⊊ W makes W nonempty.
 7. **How much gauge invariance §5 assumes.**
    - (a) Full `IsGaugeInvariant`.
    - (b) A new predicate: invariance under ψ supported in compact subsets of W, with (a) ⇒ (b).
