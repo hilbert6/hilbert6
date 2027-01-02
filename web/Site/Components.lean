@@ -352,7 +352,7 @@ def featureCards : Array FeatureCard := #[
   { systems := #[.curved]
     row := .headline
     title := "No gauge-invariant local observables"
-    desc := "A diffeomorphism-invariant observable localised in a small diamond is a multiple of the identity."
+    desc := "A diffeomorphism-invariant observable has no location, and in a small diamond it is a multiple of the identity."
     sections := #["§10.9"]
     url := manualChapterUrl "The-axioms-in-curved-spacetime-and-general-covariance" ++
       "#curved-no-local-observables-design"

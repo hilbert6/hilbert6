@@ -1,0 +1,491 @@
+\subsection{Where a Gauge-Invariant Observable Can Be Localised}\label{sbsctn:no-local-invariant-observables-location}
+
+Gauge invariance says that an observable localised in a set $S$ is also measurable near $\psi(S)$, for every $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:gauge-invariant-localised-observable}). This subsection records what that gives without a smallness hypothesis on the region. It has two parts.
+
+The first is a dichotomy (\ref{thrm:gauge-invariant-central-or-unmovable}). A gauge-invariant observable localised in a diamond $\mathbf{O}$ is central in every representation of the algebra of a diamond $\mathbf{B} \supseteq \mathbf{O}$, and so a scalar when $R(\mathbf{O})$ is a factor, unless no diffeomorphism connected to the identity carries $\mathbf{O}$ into a completely spacelike partner inside $\mathbf{B}$. Two criteria locate the branches: an isotopically small diamond with a partner is movable (\ref{lmm:spacelike-movable-of-isotopically-small}), and a diamond $\mathbf{O}$ with empty spacelike complement $\mathbf{O}^\perp$, every point being causally related to a point of $\mathbf{O}$, is not (\ref{crllr:causally-total-not-spacelike-movable}).
+
+The second part uses no local commutativity (Axiom 3) and no factor. An observable that is gauge invariant under the diffeomorphisms supported in a connected open set $W$ has no location inside $W$: every point of $M$ is avoided by some region inside $W$ in which the observable can be measured (\ref{thrm:gauge-invariant-no-location}). Consequently a smallest such region is empty, and an invariant observable with a smallest localisation region inside $W$ is a scalar (\ref{crllr:smallest-measurement-region-scalar}).
+
+The sentence ``an invariant observable is either a scalar or localised only in the whole spacetime'' is false in general: a conserved charge in a closed universe is a non-scalar gauge-invariant observable measurable in a diamond that contains a Cauchy slice. Subsection \ref{sbsctn:no-local-invariant-observables-remarks} gives this counterexample and the closed universes in which it applies. The dichotomy is the form of the sentence that survives: the global branch consists of the regions too large to be moved off themselves, not of the whole spacetime.
+
+\subsubsection{The Dichotomy}
+
+\begin{definition}[Spacelike-Movable within a Diamond]
+    \label{def:spacelike-movable}
+    \lean{Hilbert6.Spacetime.LorentzianSpacetime.IsSpacelikeMovableWithin}
+    \uses{def:lorentzian-spacetime, def:diffeomorphism-identity-component, def:completely-spacelike, def:abstract-lorentzian-spacetime-interface}
+    \leanok
+    Let $L$ be a Lorentzian spacetime (\ref{def:lorentzian-spacetime}) with underlying manifold $M$, and let $\mathbf{O}$ and $\mathbf{B}$ be sets of points of $L$. The set $\mathbf{O}$ is \emph{spacelike-movable within $\mathbf{B}$} when there are $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) and a diamond $\mathbf{D}'$ of $L$ (a basis set of $L.\mathtt{toAbstractIdentityComponent}$, \ref{def:abstract-lorentzian-spacetime-interface}) such that
+    \begin{enumerate}
+        \item $\mathbf{D}' \subseteq \mathbf{B}$;
+        \item $\mathbf{O}$ and $\mathbf{D}'$ are completely spacelike for $L$ (\ref{def:completely-spacelike});
+        \item $\psi(\mathbf{O}) \subseteq \mathbf{D}'$.
+    \end{enumerate}
+    The dichotomy below uses it for diamonds $\mathbf{O} \subseteq \mathbf{B}$; the two criteria locating its branches hold for arbitrary sets. It is a property of the background alone and mentions no observable. The diamond $\mathbf{B}$ is fixed rather than existential, because the dichotomy below is a statement about a representation of $\mathfrak{U}_L(\mathbf{B})$.
+\end{definition}
+
+\begin{theorem}[A Gauge-Invariant Observable is Central or its Diamond is Unmovable]
+    \label{thrm:gauge-invariant-central-or-unmovable}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant.mem_localVonNeumann_inter_centralizer}
+    \uses{def:spacelike-movable, def:localised-observable, def:gauge-invariant-localised-observable, def:local-von-neumann-in-curved-spacetime, def:general-covariance-structure, def:net-theory-in-curved-spacetime}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory (\ref{def:net-theory-in-curved-spacetime}) with a general covariance structure $\Theta$ (\ref{def:general-covariance-structure}), and $L$ a Lorentzian spacetime with underlying manifold $M$. Let
+    \begin{itemize}
+        \item $\mathbf{O} \subseteq \mathbf{B}$ be diamonds of $L$;
+        \item $\pi$ be a $*$-representation of $\mathfrak{U}_L(\mathbf{B})$ on a Hilbert space $H$, with local von Neumann algebra $R(\mathbf{O}) = \pi(\mathfrak{U}_L(\mathbf{O}))''$ (\ref{def:local-von-neumann-in-curved-spacetime});
+        \item $a$ be an observable localised in $\mathbf{O}$ in the background $L$ (\ref{def:localised-observable}) that is gauge invariant for $\Theta$ (\ref{def:gauge-invariant-localised-observable}).
+    \end{itemize}
+    If $\mathbf{O}$ is spacelike-movable within $\mathbf{B}$ (\ref{def:spacelike-movable}), then
+    \begin{align}
+        \pi\big(i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})\big) \in R(\mathbf{O}) \cap R(\mathbf{O})'.
+    \end{align}
+    Read as a dichotomy: either the operator of $a$ lies in the centre of $R(\mathbf{O})$, or $\mathbf{O}$ is not spacelike-movable within $\mathbf{B}$. No factor is assumed; the scalar form is \ref{crllr:gauge-invariant-scalar-or-unmovable}.
+\end{theorem}
+\begin{proof}
+    \leanok
+    \uses{lmm:relabelling-pullback, lmm:correspondence-image-in-partner, lmm:commuting-partner-central, def:gauge-invariant-localised-observable}
+    Take $\psi \in \mathrm{Diff}_0(M)$ and $\mathbf{D}' \subseteq \mathbf{B}$ from \ref{def:spacelike-movable}. Gauge invariance at $\psi$ gives an observable $a^\psi$ localised in $\mathbf{O}$ in the background $\psi^*L$ that corresponds to $a$ under $\Theta_\psi$, where $\psi$ is the relabelling $e$ from $\psi^*L$ to $L$ of \ref{lmm:relabelling-pullback}, pointwise $\psi$ (\texttt{pullbackCarrierEquiv\_apply}); so $e(\mathbf{O}) = \psi(\mathbf{O}) \subseteq \mathbf{D}'$. Since $\mathbf{O} \cup \mathbf{D}' \subseteq \mathbf{B}$, \ref{lmm:correspondence-image-in-partner} with $L_1 = \psi^*L$, $S_1 = \mathbf{O}$ and $a^1 = a^\psi$ gives $y \in \mathfrak{U}_L(\mathbf{D}')$ with $i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}}) = i_{\mathbf{D}'\mathbf{B}}(y)$. Apply \ref{lmm:commuting-partner-central} to the net $\mathfrak{U}_L$ with $x = a_{\mathbf{O}}$.
+\end{proof}
+
+\begin{corollary}[In a Factor: Scalar or Unmovable]
+    \label{crllr:gauge-invariant-scalar-or-unmovable}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant.exists_eq_smul_one_of_isSpacelikeMovableWithin}
+    \uses{thrm:gauge-invariant-central-or-unmovable, def:factor}
+    \leanok
+    In the situation of \ref{thrm:gauge-invariant-central-or-unmovable}, stated in full: let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$, $L$ a Lorentzian spacetime with underlying manifold $M$, $\mathbf{O} \subseteq \mathbf{B}$ diamonds of $L$, $\pi$ a $*$-representation of $\mathfrak{U}_L(\mathbf{B})$ on a Hilbert space $H$, and $a$ an observable localised in $\mathbf{O}$ in the background $L$ that is gauge invariant for $\Theta$. If $R(\mathbf{O})$ is a factor (\ref{def:factor}) and $\mathbf{O}$ is spacelike-movable within $\mathbf{B}$ (\ref{def:spacelike-movable}), then $\pi(i_{\mathbf{O}\mathbf{B}}(a_{\mathbf{O}})) = \lambda \cdot 1$ for some $\lambda \in \mathbb{C}$. So either the operator is a scalar or $\mathbf{O}$ is not spacelike-movable within $\mathbf{B}$.
+\end{corollary}
+\begin{proof}
+    \leanok
+    \uses{thrm:gauge-invariant-central-or-unmovable, def:factor}
+    By \ref{thrm:gauge-invariant-central-or-unmovable} the operator lies in $R(\mathbf{O}) \cap R(\mathbf{O})'$, which a factor equates with the scalar operators $\mathbb{C} \cdot 1$ (\ref{def:factor}).
+\end{proof}
+
+\begin{lemma}[Isotopically Small Diamonds with a Partner are Movable]
+    \label{lmm:spacelike-movable-of-isotopically-small}
+    \lean{Hilbert6.Spacetime.LorentzianSpacetime.isSpacelikeMovableWithin_of_isIsotopicallySmall}
+    \uses{def:spacelike-movable, def:isotopically-small, def:completely-spacelike}
+    \leanok
+    Let $L$ be a Lorentzian spacetime with underlying manifold $M$, $\mathbf{O}$ and $\mathbf{B}$ sets of points of $L$, and $\mathbf{D}'$ a diamond of $L$ such that
+    \begin{itemize}
+        \item the closure $\overline{\mathbf{O}}$ of $\mathbf{O}$ in the manifold topology is isotopically small (\ref{def:isotopically-small});
+        \item $\mathbf{D}' \subseteq \mathbf{B}$, and $\mathbf{O}$ and $\mathbf{D}'$ are completely spacelike (\ref{def:completely-spacelike});
+        \item the interior of $\mathbf{D}'$ in the manifold topology is nonempty.
+    \end{itemize}
+    Then $\mathbf{O}$ is spacelike-movable within $\mathbf{B}$ (\ref{def:spacelike-movable}).
+
+    \textbf{Restriction:} the nonempty manifold interior of $\mathbf{D}'$ is a hypothesis. The intended form asks only that $\mathbf{D}'$ be nonempty, and is waiting on the local-causal-structure foundation (openness of chronological futures in the manifold topology; \ref{lmm:alexandrov-basis-open} gives openness in the Alexandrov topology only). The smallness hypothesis is the one of \ref{thrm:no-local-gauge-invariant-observables}, with the Restriction recorded there.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:move-into-open-set}
+    The interior $U$ of $\mathbf{D}'$ is a nonempty open set of $M$, so \ref{lmm:move-into-open-set} gives $\psi \in \mathrm{Diff}_0(M)$ with $\psi(\overline{\mathbf{O}}) \subseteq U$. Then $\psi(\mathbf{O}) \subseteq \psi(\overline{\mathbf{O}}) \subseteq U \subseteq \mathbf{D}'$ (\texttt{subset\_closure}, \texttt{Set.image\_mono}, \texttt{interior\_subset}), and $\psi$, $\mathbf{D}'$ witness \ref{def:spacelike-movable}.
+\end{proof}
+
+\begin{lemma}[Nothing is Spacelike to a Set with Empty Spacelike Complement]
+    \label{lmm:causally-total-completely-spacelike-empty}
+    \lean{Hilbert6.Spacetime.LorentzianSpacetime.eq_empty_of_isCompletelySpacelike_of_spacelikeComplement_eq_empty}
+    \uses{def:spacelike-complement, def:completely-spacelike, def:lorentzian-spacetime}
+    \leanok
+    Let $L$ be a Lorentzian spacetime and $\mathbf{O}$ a set of points of $L$ with $\mathbf{O}^\perp = \emptyset$ (\ref{def:spacelike-complement}), that is, every point of $L$ is causally related to a point of $\mathbf{O}$ (informally, $\mathbf{O}$ is \emph{causally total}). Then every set $T$ of points of $L$ such that $\mathbf{O}$ and $T$ are completely spacelike (\ref{def:completely-spacelike}) is empty.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:spacelike-complement-order, lmm:completely-spacelike-symm}
+    By symmetry of complete spacelike separation (\ref{lmm:completely-spacelike-symm}, \texttt{isCompletelySpacelike\_comm}), $T$ and $\mathbf{O}$ are completely spacelike, so $T \subseteq \mathbf{O}^\perp = \emptyset$ (\ref{lmm:spacelike-complement-order}, \texttt{subset\_spacelikeComplement\_iff}; \texttt{Set.subset\_empty\_iff}).
+\end{proof}
+
+\begin{corollary}[Sets with Empty Spacelike Complement are Unmovable]
+    \label{crllr:causally-total-not-spacelike-movable}
+    \lean{Hilbert6.Spacetime.LorentzianSpacetime.not_isSpacelikeMovableWithin_of_spacelikeComplement_eq_empty}
+    \uses{lmm:causally-total-completely-spacelike-empty, def:spacelike-movable, def:spacelike-complement}
+    \leanok
+    Let $L$ be a Lorentzian spacetime and $\mathbf{O}$ a set of points of $L$ with $\mathbf{O}^\perp = \emptyset$ (\ref{def:spacelike-complement}), that is, every point of $L$ is causally related to a point of $\mathbf{O}$. Then for every set $\mathbf{B}$ of points of $L$, $\mathbf{O}$ is not spacelike-movable within $\mathbf{B}$ (\ref{def:spacelike-movable}). In particular, for a diamond $\mathbf{O} \subseteq \mathbf{B}$ with $\mathbf{O}^\perp = \emptyset$, \ref{thrm:gauge-invariant-central-or-unmovable} gives no information.
+\end{corollary}
+\begin{proof}
+    \leanok
+    \uses{lmm:causally-total-completely-spacelike-empty, def:spacetime, def:spacelike-complement}
+    The set $\mathbf{O}$ is nonempty: the manifold of a spacetime is connected (the field \texttt{connected} of \ref{def:spacetime}), hence has a point $y$ (\texttt{ConnectedSpace.toNonempty}), and the spacelike complement of $\emptyset$ is the whole spacetime (\ref{def:spacelike-complement}), which is not $\mathbf{O}^\perp = \emptyset$. Suppose $\psi$ and $\mathbf{D}'$ witness movability. By \ref{lmm:causally-total-completely-spacelike-empty}, $\mathbf{D}' = \emptyset$, so $\psi(\mathbf{O}) \subseteq \emptyset$ and $\mathbf{O} = \emptyset$ (\texttt{Set.subset\_empty\_iff}, \texttt{Set.image\_eq\_empty}), a contradiction.
+\end{proof}
+
+\subsubsection{Diffeomorphisms Supported in an Open Set}
+
+In this part $M$ is a spacetime (\ref{def:spacetime}) with model with corners $I$ on $\mathbb{R}^4$, and topological notions on $M$ (open, compact, connected, neighbourhood) refer to its manifold topology.
+
+\begin{definition}[Diffeomorphism Supported in a Set]
+    \label{def:diffeomorphism-supported-in}
+    \lean{Hilbert6.Spacetime.DiffeoGroup.IsSupportedIn}
+    \uses{def:diffeomorphism-group}
+    \leanok
+    Let $M$ be a spacetime and $W$ a set of points of $M$. An element $\psi \in \mathrm{Diff}(M)$ (\ref{def:diffeomorphism-group}) is \emph{supported in $W$} when there is a set $K \subseteq W$, compact in the manifold topology of $M$, with $\psi(y) = y$ for every $y \in M \setminus K$.
+
+    The definition records a compact set outside which $\psi$ is the identity, not the closed support of $\psi$: products then need only $K_1 \cup K_2$. Being supported in $W$ does not imply $\psi \in \mathrm{Diff}_0(M)$, and the statements below ask for both. The diffeomorphisms supported in compact subsets of $M$ form the restricted gauge group of diffeomorphisms trivial near infinity.
+\end{definition}
+
+\begin{lemma}[Supported Diffeomorphisms Form a Subgroup]
+    \label{lmm:diffeomorphism-supported-in-subgroup}
+    \lean{Hilbert6.Spacetime.DiffeoGroup.isSupportedIn_one, Hilbert6.Spacetime.DiffeoGroup.IsSupportedIn.mul, Hilbert6.Spacetime.DiffeoGroup.IsSupportedIn.inv}
+    \uses{def:diffeomorphism-supported-in, lmm:diffeomorphism-group-api}
+    \leanok
+    Let $M$ be a spacetime and $W$ a set of points of $M$. The identity $1 \in \mathrm{Diff}(M)$ is supported in $W$ (\ref{def:diffeomorphism-supported-in}), and if $\psi_1, \psi_2 \in \mathrm{Diff}(M)$ are supported in $W$, so are $\psi_1\psi_2$ and $\psi_1^{-1}$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:diffeomorphism-supported-in, lmm:diffeomorphism-group-api}
+    For $1$ take $K = \emptyset$ (\texttt{isCompact\_empty}); $1(y) = y$ (\ref{lmm:diffeomorphism-group-api}). For $\psi_1\psi_2$, with $K_1, K_2$ for $\psi_1, \psi_2$, take $K_1 \cup K_2 \subseteq W$, compact by \texttt{IsCompact.union}: for $y \notin K_1 \cup K_2$, $(\psi_1\psi_2)(y) = \psi_1(\psi_2(y)) = \psi_1(y) = y$. For $\psi_1^{-1}$ take $K_1$: $\psi_1(y) = y$ gives $\psi_1^{-1}(y) = \psi_1^{-1}(\psi_1(y)) = y$ (\texttt{Diffeomorph.symm\_apply\_apply}).
+\end{proof}
+
+\begin{lemma}[A Supported Diffeomorphism Preserves its Set]
+    \label{lmm:diffeomorphism-supported-in-maps}
+    \lean{Hilbert6.Spacetime.DiffeoGroup.IsSupportedIn.apply_eq_of_notMem, Hilbert6.Spacetime.DiffeoGroup.IsSupportedIn.image_eq, Hilbert6.Spacetime.DiffeoGroup.IsSupportedIn.image_subset}
+    \uses{def:diffeomorphism-supported-in}
+    \leanok
+    Let $M$ be a spacetime, $W$ a set of points of $M$, and $\psi \in \mathrm{Diff}(M)$ supported in $W$ (\ref{def:diffeomorphism-supported-in}). Then $\psi(y) = y$ for every $y \notin W$, and $\psi(W) = W$. In particular $\psi(S) \subseteq W$ for every $S \subseteq W$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:diffeomorphism-supported-in, lmm:diffeomorphism-supported-in-subgroup}
+    The first claim holds since $K \subseteq W$. If $y \in W$ and $\psi(y) \notin W$, then $\psi(\psi(y)) = \psi(y)$, and injectivity gives $\psi(y) = y \in W$, a contradiction; so $\psi(W) \subseteq W$. The same applies to $\psi^{-1}$, supported in $W$ by \ref{lmm:diffeomorphism-supported-in-subgroup}, so $\psi^{-1}(W) \subseteq W$, that is, $W \subseteq \psi(W)$. The last claim is \texttt{Set.image\_mono}.
+\end{proof}
+
+\begin{lemma}[Uniformly Small Bump Translations]
+    \label{lmm:bump-translation-uniform}
+    \lean{Hilbert6.exists_isSmallPerturbation_translate}
+    \uses{def:small-perturbation}
+    \leanok
+    Let $E$ be a finite-dimensional real normed space, $z \in E$ and $r > 0$. There is $\delta > 0$ such that for every $v \in E$ with $\|v\| < \delta$ there is a small perturbation $g$ of $E$ (\ref{def:small-perturbation}) with $\mathrm{tsupport}\;g \subseteq \mathrm{closedBall}(z, r/2)$ and $F_g(z) = z + v$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:bump-derivative-bound, lmm:bump-translation}
+    Let $\beta$ be the smooth bump function at $z$ with radii $r/4 < r/2$ (\texttt{ContDiffBump}), $C \ge 0$ a bound for $\|D\beta\|$ (\ref{lmm:bump-derivative-bound}), and $\delta = 1/(C + 1)$. For $\|v\| < \delta$, $C\|v\| < C/(C+1) < 1$, so \ref{lmm:bump-translation} makes $g_v(w) = \beta(w)\,v$ a small perturbation with $\mathrm{tsupport}\;g_v \subseteq \mathrm{closedBall}(z, r/2)$ and $F_{g_v}(z) = z + v$.
+\end{proof}
+
+\begin{lemma}[The Support of a Transported Small Perturbation]
+    \label{lmm:chart-transport-small-perturbation-support}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.transportDiffeo_isSupportedIn}
+    \uses{def:chart-transport-diffeomorphism, def:small-perturbation, def:diffeomorphism-supported-in}
+    \leanok
+    Let $M$ be a spacetime, $(z, r, \phi)$ a smooth coordinate cell of $M$ with source $B = \mathrm{ball}(z, r)$ and target $V$, $K \subseteq B$ a compact set, and $g$ a small perturbation of $\mathbb{R}^4$ (\ref{def:small-perturbation}) with $\mathrm{tsupport}\;g \subseteq K$. Then $\phi(K)$ is a compact subset of $V$, and the chart-transported diffeomorphism $F_g^\phi$ (\ref{def:chart-transport-diffeomorphism}) satisfies $F_g^\phi(y) = y$ for every $y \in M \setminus \phi(K)$. In particular $\mathtt{ofDiffeo}\;F_g^\phi$ is supported in every set $W \supseteq V$ (\ref{def:diffeomorphism-supported-in}).
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:small-perturbation-support, lmm:chart-transport-basic}
+    $F_g$ is a bijection of $\mathbb{R}^4$ that is the identity outside $\mathrm{tsupport}\;g$ (\ref{lmm:small-perturbation-support}), hence outside $K$. By \ref{lmm:chart-transport-basic}(2), $\phi(K)$ is a compact subset of $V$, and by \ref{lmm:chart-transport-basic}(3), $F_g^\phi(y) = y$ for $y \notin \phi(K)$. For $W \supseteq V$ the compact set $\phi(K) \subseteq W$ witnesses \ref{def:diffeomorphism-supported-in}.
+\end{proof}
+
+\begin{lemma}[Small Translations in a Cell, with their Support]
+    \label{lmm:homogeneity-translate-support}
+    \lean{Hilbert6.Spacetime.SmoothCoordinateCell.exists_translate_isSupportedIn}
+    \uses{def:smooth-coordinate-cell, def:diffeomorphism-identity-component, def:diffeomorphism-supported-in}
+    \leanok
+    Let $M$ be a spacetime and $(z, r, \phi)$ a smooth coordinate cell of $M$ (\ref{def:smooth-coordinate-cell}) with target $V$. Then $K_\phi = \phi(\mathrm{closedBall}(z, r/2))$ is a compact subset of $V$, and there is $\delta > 0$ such that for every $v \in \mathbb{R}^4$ with $\|v\| < \delta$ some $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) satisfies
+    \begin{align}
+        \psi(\phi(z)) = \phi(z + v) \qquad \text{and} \qquad \psi(y) = y \text{ for every } y \in M \setminus K_\phi.
+    \end{align}
+    In particular $\psi$ is supported in every set $W \supseteq V$ (\ref{def:diffeomorphism-supported-in}).
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:bump-translation-uniform, lmm:chart-transport-small-perturbation-support, lmm:chart-transport-identity-component, def:chart-transport}
+    The set $K = \mathrm{closedBall}(z, r/2)$ is compact (\texttt{isCompact\_closedBall}, $\mathbb{R}^4$ being proper) and contained in $\mathrm{ball}(z, r)$ (\texttt{Metric.closedBall\_subset\_ball}, $r/2 < r$). Take $\delta$ from \ref{lmm:bump-translation-uniform} and, for $\|v\| < \delta$, the small perturbation $g$ with $\mathrm{tsupport}\;g \subseteq K$ and $F_g(z) = z + v$. Put $\psi = \mathtt{ofDiffeo}\;F_g^\phi$, in $\mathrm{Diff}_0(M)$ by \ref{lmm:chart-transport-identity-component}. Since $z$ is in the source, $\phi(z)$ is in the target with $\phi^{-1}(\phi(z)) = z$ (\texttt{PartialEquiv.map\_source}, \texttt{PartialEquiv.left\_inv}), so $\psi(\phi(z)) = \phi(F_g(z)) = \phi(z + v)$ (\ref{def:chart-transport}). The remaining claims are \ref{lmm:chart-transport-small-perturbation-support} with this $K$.
+\end{proof}
+
+\begin{lemma}[A Coordinate Cell inside a Neighbourhood]
+    \label{lmm:coordinate-cell-in-open-set}
+    \lean{Hilbert6.Spacetime.exists_smoothCoordinateCell_target_subset}
+    \uses{def:smooth-coordinate-cell, lmm:chart-ball-cell}
+    \leanok
+    Let $M$ be a spacetime, $x$ a point of $M$ and $W$ a neighbourhood of $x$ in $M$. There is a smooth coordinate cell $(z, r, \phi)$ of $M$ (\ref{def:smooth-coordinate-cell}) with $\phi(z) = x$ whose target is contained in $W$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:chart-ball-cell}
+    Let $\varphi = \mathtt{extChartAt}\;I\;x$ and $z = \varphi(x)$, so $\varphi^{-1}(z) = x$ (\texttt{extChartAt\_to\_inv}). The target of $\varphi$ is a neighbourhood of $z$ (\texttt{extChartAt\_target\_mem\_nhds}), and so is $\{w \mid \varphi^{-1}(w) \in W\}$, by continuity of $\varphi^{-1}$ at $z$ (\texttt{continuousAt\_extChartAt\_symm}, \texttt{ContinuousAt.preimage\_mem\_nhds}). Their intersection (\texttt{Filter.inter\_mem}) contains a ball $\mathrm{ball}(z, r)$ with $r > 0$ (\texttt{Metric.mem\_nhds\_iff}). \ref{lmm:chart-ball-cell} gives the cell $(z, r, \phi)$ with $\phi = \varphi^{-1}$ on the ball, so $\phi(z) = x$, and target $\{y \in \mathrm{source}(\varphi) \mid \varphi(y) \in \mathrm{ball}(z, r)\}$. A point $y$ of the target is $\varphi^{-1}(\varphi(y))$ (\texttt{PartialEquiv.left\_inv}) with $\varphi(y) \in \mathrm{ball}(z, r)$, hence in $W$.
+\end{proof}
+
+\begin{lemma}[Nearby Points are Related within a Neighbourhood]
+    \label{lmm:homogeneity-local-within}
+    \lean{Hilbert6.Spacetime.exists_mem_nhds_forall_exists_isSupportedIn}
+    \uses{lmm:coordinate-cell-in-open-set, lmm:homogeneity-translate-support, def:diffeomorphism-supported-in, def:diffeomorphism-identity-component}
+    \leanok
+    Let $M$ be a spacetime, $x$ a point of $M$ and $W$ a neighbourhood of $x$ in $M$. There is a neighbourhood $W_x$ of $x$ in $M$ such that for every $y \in W_x$ some $\psi \in \mathrm{Diff}_0(M)$ supported in $W$ (\ref{def:diffeomorphism-supported-in}) has $\psi(x) = y$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:coordinate-cell-in-open-set, lmm:homogeneity-translate-support}
+    \ref{lmm:coordinate-cell-in-open-set} gives a cell $(z, r, \phi)$ with $\phi(z) = x$ and target $V \subseteq W$. Take $\delta$ from \ref{lmm:homogeneity-translate-support}, $\delta' = \min(\delta, r)$, and $W_x = \{y \in V \mid \phi^{-1}(y) \in \mathrm{ball}(z, \delta')\}$, open since $\phi^{-1}$ is continuous on the open target (\texttt{ContinuousOn.isOpen\_inter\_preimage}) and containing $x$ (\texttt{PartialEquiv.left\_inv}). For $y \in W_x$ put $v = \phi^{-1}(y) - z$; then $\|v\| < \delta$ and $y = \phi(z + v)$ (\texttt{PartialEquiv.right\_inv}), and \ref{lmm:homogeneity-translate-support} gives $\psi \in \mathrm{Diff}_0(M)$ with $\psi(x) = y$, supported in $W \supseteq V$.
+\end{proof}
+
+\begin{theorem}[Homogeneity within a Connected Open Set]
+    \label{thrm:homogeneity-within}
+    \lean{Hilbert6.Spacetime.exists_isSupportedIn_apply_eq}
+    \uses{lmm:homogeneity-local-within, def:diffeomorphism-supported-in, def:diffeomorphism-identity-component}
+    \leanok
+    Let $M$ be a spacetime and $W$ an open, preconnected set of $M$ (for instance an open connected set). For all $x, z \in W$ there is $\psi \in \mathrm{Diff}_0(M)$ (\ref{def:diffeomorphism-identity-component}) supported in $W$ (\ref{def:diffeomorphism-supported-in}) with $\psi(z) = x$.
+\end{theorem}
+\begin{proof}
+    \leanok
+    \uses{lmm:homogeneity-local-within, lmm:diffeomorphism-supported-in-subgroup, lmm:diffeomorphism-identity-component-subgroup, lmm:diffeomorphism-group-api}
+    Let $P(z, x)$ say that some $\psi \in \mathrm{Diff}_0(M)$ supported in $W$ has $\psi(z) = x$. It is transitive, both conditions on $\psi$ being closed under products (\ref{lmm:diffeomorphism-identity-component-subgroup}, \ref{lmm:diffeomorphism-supported-in-subgroup}) and $(\psi_1\psi_2)(z) = \psi_1(\psi_2(z))$ (\ref{lmm:diffeomorphism-group-api}). For $x \in W$, the set $W$ is a neighbourhood of $x$ since it is open (\texttt{IsOpen.mem\_nhds}), so by \ref{lmm:homogeneity-local-within}, for $y$ in the neighbourhood $W_x$, hence for $y$ near $x$ within $W$ (\texttt{mem\_nhdsWithin\_of\_mem\_nhds}), both $P(x, y)$ and $P(y, x)$ hold, the latter through $\psi^{-1}$, which satisfies both conditions. Mathlib's \texttt{IsPreconnected.induction\textsubscript{2}'} gives $P(z, x)$ for all $x, z \in W$.
+\end{proof}
+
+\subsubsection{Agreement, Restriction and Transport of Localised Observables}
+
+\begin{definition}[Agreement of Localised Observables]
+    \label{def:localised-observable-agreement}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.Agrees}
+    \uses{def:localised-observable}
+    \leanok
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $S$ and $T$ sets of points of $M$, $a$ an observable localised in $S$ and $b$ one localised in $T$ (\ref{def:localised-observable}). Then $a$ and $b$ \emph{agree} when
+    \begin{align}
+        i_{\mathbf{D}_1\mathbf{D}_3}(a_{\mathbf{D}_1}) = i_{\mathbf{D}_2\mathbf{D}_3}(b_{\mathbf{D}_2})
+    \end{align}
+    for all basis sets $\mathbf{D}_1 \supseteq S$, $\mathbf{D}_2 \supseteq T$ and $\mathbf{D}_3 \supseteq \mathbf{D}_1 \cup \mathbf{D}_2$. For a net theory $\mathfrak{U}$ and a Lorentzian spacetime $L$, observables in the background $L$ agree when they do for the net $\mathfrak{U}_L$.
+
+    This is the condition of \ref{def:localised-observable-correspondence} for two observables of one net, with no equivalence applied. It is not transitive in general: if $T$ lies in no basis set, an observable localised in $T$ is an empty family and agrees with every observable. ``The same observable'' is therefore expressed by agreement itself, never by an equivalence class, and the arguments below never compose two agreements.
+\end{definition}
+
+\begin{definition}[Measurability of a Localised Observable in a Set]
+    \label{def:localised-observable-measurable-in}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.IsMeasurableIn}
+    \uses{def:localised-observable-agreement}
+    \leanok
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $S$ and $T$ sets of points of $M$, and $a$ an observable localised in $S$. Then $a$ is \emph{measurable in $T$} when some observable localised in $T$ agrees with $a$ (\ref{def:localised-observable-agreement}). For a net theory $\mathfrak{U}$ and a Lorentzian spacetime $L$, an observable in the background $L$ is measurable in $T$ when it is so for the net $\mathfrak{U}_L$.
+
+    The condition is vacuous when no basis set contains $T$: the empty family is then localised in $T$ and agrees with every observable, so every observable is measurable in such a $T$. The statements below that use it therefore restrict $T$, for example to subsets of a set $W$ lying in a diamond, where non-vacuity matters.
+\end{definition}
+
+\begin{lemma}[Agreement is Reflexive and Symmetric]
+    \label{lmm:localised-observable-agreement-refl-symm}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.Agrees.refl, Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.Agrees.symm}
+    \uses{def:localised-observable-agreement}
+    \leanok
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $S$ and $T$ sets of points of $M$, $a$ an observable localised in $S$ and $b$ one localised in $T$. Then $a$ agrees with itself, and if $a$ and $b$ agree (\ref{def:localised-observable-agreement}), so do $b$ and $a$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:localised-observable-common-diamond}
+    Reflexivity is the forward direction of \ref{lmm:localised-observable-common-diamond}. Symmetry exchanges the roles of $\mathbf{D}_1$ and $\mathbf{D}_2$ (\texttt{Set.union\_comm}) and reverses the equation.
+\end{proof}
+
+\begin{lemma}[Agreeing Observables have Equal Representatives]
+    \label{lmm:localised-observable-agreement-rep-eq}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.Agrees.rep_eq}
+    \uses{def:localised-observable-agreement}
+    \leanok
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $S$ and $T$ sets of points of $M$, $a$ an observable localised in $S$ and $b$ one localised in $T$ that agree (\ref{def:localised-observable-agreement}), and $\mathbf{D}$ a basis set with $S \cup T \subseteq \mathbf{D}$. Then $a_{\mathbf{D}} = b_{\mathbf{D}}$ in $N(\mathbf{D})$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:localised-observable-agreement, def:isotony-in-curved-spacetime}
+    Agreement at $\mathbf{D}_1 = \mathbf{D}_2 = \mathbf{D}_3 = \mathbf{D}$ gives $i_{\mathbf{D}\mathbf{D}}(a_{\mathbf{D}}) = i_{\mathbf{D}\mathbf{D}}(b_{\mathbf{D}})$, and $i_{\mathbf{D}\mathbf{D}}$ is the identity by the identity law of Axiom 2 (\texttt{HaagKastlerNet.commIsotony\_self}).
+\end{proof}
+
+\begin{definition}[Restriction of a Localised Observable to a Larger Set]
+    \label{def:localised-observable-restriction}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.restrict}
+    \uses{def:localised-observable}
+    \leanok
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $S \subseteq T$ sets of points of $M$, and $a$ an observable localised in $S$ (\ref{def:localised-observable}). The \emph{restriction} $a|_T$ is the observable localised in $T$ with $(a|_T)_{\mathbf{D}} = a_{\mathbf{D}}$ for every basis set $\mathbf{D} \supseteq T$, which contains $S$. Its compatibility condition is that of $a$, for the pairs $\mathbf{D}_1 \subseteq \mathbf{D}_2$ with $T \subseteq \mathbf{D}_1$.
+\end{definition}
+
+\begin{lemma}[Restriction Preserves Agreement]
+    \label{lmm:localised-observable-restriction-agrees}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.Agrees.restrict, Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.restrict_agrees}
+    \uses{def:localised-observable-restriction, def:localised-observable-agreement}
+    \leanok
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$, $S \subseteq T$ and $S'$ sets of points of $M$, $c$ an observable localised in $S$ and $a$ one localised in $S'$.
+    \begin{enumerate}
+        \item If $c$ and $a$ agree (\ref{def:localised-observable-agreement}), then $c|_T$ (\ref{def:localised-observable-restriction}) and $a$ agree.
+        \item $c|_T$ and $c$ agree.
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:localised-observable-agreement-refl-symm}
+    (1) For basis sets $\mathbf{D}_1 \supseteq T$, $\mathbf{D}_2 \supseteq S'$ and $\mathbf{D}_3 \supseteq \mathbf{D}_1 \cup \mathbf{D}_2$, $(c|_T)_{\mathbf{D}_1} = c_{\mathbf{D}_1}$ and $\mathbf{D}_1 \supseteq S$, so the required equation is an instance of the agreement of $c$ and $a$. (2) is (1) with $a = c$, which agrees with itself (\ref{lmm:localised-observable-agreement-refl-symm}).
+\end{proof}
+
+Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$, $e$ a relabelling from $L_1$ to $L$ (\ref{def:relabelling}), $S_1$ a set of points of $L_1$, and $a^1$ an observable localised in $S_1$ in the background $L_1$. For a diamond $\mathbf{D}$ of $L$ with $e(S_1) \subseteq \mathbf{D}$, the set $\mathbf{E}_{\mathbf{D}} = e^{-1}(\mathbf{D})$ is a diamond of $L_1$ containing $S_1$ with $e(\mathbf{E}_{\mathbf{D}}) \subseteq \mathbf{D}$ (\ref{lmm:relabelling-preimage-diamond}), and $e(\mathbf{E}_{\mathbf{D}})$ is a diamond of $L$ (\ref{lmm:relabelling-basis-sets}). Carrying $a^1$ to $L$ through $\Theta_e$ therefore gives an observable localised in $e(S_1)$.
+
+\begin{lemma}[The Transported Family is Compatible]
+    \label{lmm:localised-observable-transport-compatible}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.transportRep, Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.isLocalised_transportRep}
+    \uses{def:localised-observable, def:general-covariance-structure, def:relabelling, lmm:relabelling-preimage-diamond, lmm:relabelling-basis-sets}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$ (\ref{def:general-covariance-structure}), $L_1$ and $L$ Lorentzian spacetimes, $e$ a relabelling from $L_1$ to $L$ (\ref{def:relabelling}), $S_1$ a set of points of $L_1$, and $a^1$ an observable localised in $S_1$ in the background $L_1$ (\ref{def:localised-observable}). For every diamond $\mathbf{D}$ of $L$ with $e(S_1) \subseteq \mathbf{D}$ put $\mathbf{E}_{\mathbf{D}} = e^{-1}(\mathbf{D})$ and
+    \begin{align}
+        b_{\mathbf{D}} = i_{e(\mathbf{E}_{\mathbf{D}})\mathbf{D}}\big(\Theta_e(\mathbf{E}_{\mathbf{D}})(a^1_{\mathbf{E}_{\mathbf{D}}})\big) \in \mathfrak{U}_L(\mathbf{D}),
+    \end{align}
+    with $i$ the isotony embeddings of $\mathfrak{U}_L$. Then $i_{\mathbf{D}_1\mathbf{D}_2}(b_{\mathbf{D}_1}) = b_{\mathbf{D}_2}$ for all diamonds $\mathbf{D}_1 \subseteq \mathbf{D}_2$ of $L$ with $e(S_1) \subseteq \mathbf{D}_1$, so $b$ is an observable localised in $e(S_1)$ in the background $L$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:net-equivalence-in-curved-spacetime, def:isotony-in-curved-spacetime, lmm:relabelling-preimage-diamond}
+    Write $\mathbf{E}_j = \mathbf{E}_{\mathbf{D}_j}$; then $\mathbf{E}_1 \subseteq \mathbf{E}_2$ (\texttt{Set.preimage\_mono}), so $a^1_{\mathbf{E}_2} = i_{\mathbf{E}_1\mathbf{E}_2}(a^1_{\mathbf{E}_1})$, and $e(\mathbf{E}_1) \subseteq e(\mathbf{E}_2)$. The naturality square of $\Theta_e$ (\ref{def:net-equivalence-in-curved-spacetime}) gives $\Theta_e(\mathbf{E}_2)(a^1_{\mathbf{E}_2}) = i_{e(\mathbf{E}_1)e(\mathbf{E}_2)}\big(\Theta_e(\mathbf{E}_1)(a^1_{\mathbf{E}_1})\big)$. By the composition law of Axiom 2 (\texttt{HaagKastlerNet.commIsotony\_comp}), both $i_{\mathbf{D}_1\mathbf{D}_2}(b_{\mathbf{D}_1})$ and $b_{\mathbf{D}_2}$ equal $i_{e(\mathbf{E}_1)\mathbf{D}_2}\big(\Theta_e(\mathbf{E}_1)(a^1_{\mathbf{E}_1})\big)$.
+\end{proof}
+
+\begin{definition}[Transport of a Localised Observable along a Relabelling]
+    \label{def:localised-observable-transport}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.transport}
+    \uses{lmm:localised-observable-transport-compatible, lmm:relabelling-pullback, def:diffeomorphism-identity-component}
+    \leanok
+    In the situation of \ref{lmm:localised-observable-transport-compatible}, the \emph{transport} of $a^1$ along $e$ is the observable $e_*a^1$ localised in $e(S_1)$ in the background $L$ whose representative in a diamond $\mathbf{D} \supseteq e(S_1)$ of $L$ is $b_{\mathbf{D}} = i_{e(\mathbf{E}_{\mathbf{D}})\mathbf{D}}(\Theta_e(\mathbf{E}_{\mathbf{D}})(a^1_{\mathbf{E}_{\mathbf{D}}}))$, with $\mathbf{E}_{\mathbf{D}} = e^{-1}(\mathbf{D})$. For $\psi \in \mathrm{Diff}_0(M)$ and the relabelling $\psi$ from $\psi^*L$ to $L$ (\ref{lmm:relabelling-pullback}), an observable $a^\psi$ localised in $S$ in the background $\psi^*L$ has transport $\psi_*a^\psi$, localised in $\psi(S)$ in the background $L$.
+
+    No diamond containing $e(S_1)$ is required: if there is none, $e_*a^1$ is the empty family.
+\end{definition}
+
+\begin{lemma}[A Transported Correspondent Agrees with the Observable]
+    \label{lmm:localised-observable-transport-agrees}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.Corresponds.transport_agrees}
+    \uses{def:localised-observable-transport, def:localised-observable-correspondence, def:localised-observable-agreement}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$, $L_1$ and $L$ Lorentzian spacetimes, $e$ a relabelling from $L_1$ to $L$, $S_1$ a set of points of $L_1$ and $S$ one of $L$. Let $a^1$ be an observable localised in $S_1$ in the background $L_1$ and $a$ one localised in $S$ in the background $L$, corresponding under $\Theta_e$ (\ref{def:localised-observable-correspondence}). Then the transport $e_*a^1$ (\ref{def:localised-observable-transport}), localised in $e(S_1)$, and $a$ agree (\ref{def:localised-observable-agreement}).
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:localised-observable-correspondence, def:isotony-in-curved-spacetime, lmm:relabelling-preimage-diamond}
+    Let $\mathbf{D}_1 \supseteq e(S_1)$, $\mathbf{D}_2 \supseteq S$ and $\mathbf{D}_3 \supseteq \mathbf{D}_1 \cup \mathbf{D}_2$ be diamonds of $L$, and $\mathbf{E} = e^{-1}(\mathbf{D}_1)$, a diamond of $L_1$ containing $S_1$ with $e(\mathbf{E}) \subseteq \mathbf{D}_1 \subseteq \mathbf{D}_3$ (\ref{lmm:relabelling-preimage-diamond}). By the composition law of Axiom 2 (\texttt{HaagKastlerNet.commIsotony\_comp}), $i_{\mathbf{D}_1\mathbf{D}_3}((e_*a^1)_{\mathbf{D}_1}) = i_{e(\mathbf{E})\mathbf{D}_3}(\Theta_e(\mathbf{E})(a^1_{\mathbf{E}}))$, which is $i_{\mathbf{D}_2\mathbf{D}_3}(a_{\mathbf{D}_2})$ by the correspondence at $(\mathbf{E}, \mathbf{D}_2, \mathbf{D}_3)$.
+\end{proof}
+
+\subsubsection{No Location}
+
+\begin{definition}[Gauge Invariance within a Set]
+    \label{def:gauge-invariant-within}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin}
+    \uses{def:gauge-invariant-localised-observable, def:diffeomorphism-supported-in, def:localised-observable-correspondence, lmm:relabelling-pullback}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory, $\Theta$ a general covariance structure for it, $L$ a Lorentzian spacetime with underlying manifold $M$, $W$ a set of points of $M$, $S$ a set of points of $L$, and $a$ an observable localised in $S$ in the background $L$. The observable $a$ is \emph{gauge invariant within $W$} for $\Theta$ when for every $\psi \in \mathrm{Diff}_0(M)$ supported in $W$ (\ref{def:diffeomorphism-supported-in}) there is an observable $a^\psi$ localised in $S$ in the background $\psi^*L$ such that $a^\psi$ and $a$ correspond under $\Theta_\psi$, with $\psi$ the relabelling from $\psi^*L$ to $L$ of \ref{lmm:relabelling-pullback} (\ref{def:localised-observable-correspondence}).
+
+    This is gauge invariance (\ref{def:gauge-invariant-localised-observable}) restricted to the diffeomorphisms connected to the identity that are trivial outside a compact subset of $W$. It is the weakest form the no-location theorem uses, and the form that survives restricting the gauge group to diffeomorphisms trivial near infinity.
+\end{definition}
+
+\begin{lemma}[Gauge Invariance Implies Gauge Invariance within Every Set]
+    \label{lmm:gauge-invariant-within-of-gauge-invariant}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant.isGaugeInvariantWithin}
+    \uses{def:gauge-invariant-within, def:gauge-invariant-localised-observable}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$, $L$ a Lorentzian spacetime with underlying manifold $M$, $S$ a set of points of $L$, and $a$ an observable localised in $S$ in the background $L$ that is gauge invariant for $\Theta$ (\ref{def:gauge-invariant-localised-observable}). Then $a$ is gauge invariant within $W$ (\ref{def:gauge-invariant-within}) for every set $W$ of points of $M$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:gauge-invariant-within, def:gauge-invariant-localised-observable}
+    Gauge invariance supplies $a^\psi$ for every $\psi \in \mathrm{Diff}_0(M)$, in particular for those supported in $W$.
+\end{proof}
+
+\begin{lemma}[Transport along a Supported Diffeomorphism]
+    \label{lmm:gauge-invariant-within-transport}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin.isMeasurableIn_image}
+    \uses{def:gauge-invariant-within, def:diffeomorphism-supported-in, def:localised-observable-measurable-in, def:localised-observable}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$, $L$ a Lorentzian spacetime with underlying manifold $M$, $W$ a set of points of $M$, $S$ a set of points of $L$, and $a$ an observable localised in $S$ in the background $L$ (\ref{def:localised-observable}) that is gauge invariant within $W$ for $\Theta$ (\ref{def:gauge-invariant-within}). For every $\psi \in \mathrm{Diff}_0(M)$ supported in $W$ (\ref{def:diffeomorphism-supported-in}), $a$ is measurable in $\psi(S)$ (\ref{def:localised-observable-measurable-in}): some observable localised in $\psi(S)$ in the background $L$ agrees with $a$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:gauge-invariant-within, lmm:relabelling-pullback, lmm:localised-observable-transport-agrees, lmm:localised-observable-restriction-agrees, def:localised-observable-restriction, def:localised-observable-measurable-in}
+    Gauge invariance within $W$ gives $a^\psi$ localised in $S$ in the background $\psi^*L$ corresponding to $a$ under $\Theta_\psi$, for the relabelling $e$ from $\psi^*L$ to $L$ of \ref{lmm:relabelling-pullback}. By \ref{lmm:localised-observable-transport-agrees}, $e_*a^\psi$, localised in $e(S)$, and $a$ agree. The bijection $e$ (\texttt{pullbackCarrierEquiv}) is pointwise $\psi$ (\texttt{pullbackCarrierEquiv\_apply}), so $e(S) = \psi(S)$ as sets (\texttt{Set.image\_congr}). Take $b = (e_*a^\psi)|_{\psi(S)}$, the restriction along $e(S) \subseteq \psi(S)$ (\ref{def:localised-observable-restriction}); it agrees with $a$ by \ref{lmm:localised-observable-restriction-agrees}(1), so $a$ is measurable in $\psi(S)$.
+\end{proof}
+
+\begin{lemma}[Avoiding a Point by a Supported Diffeomorphism]
+    \label{lmm:supported-diffeomorphism-avoid-point}
+    \lean{Hilbert6.Spacetime.exists_isSupportedIn_notMem_image}
+    \uses{def:diffeomorphism-supported-in, def:diffeomorphism-identity-component}
+    \leanok
+    Let $M$ be a spacetime, $W$ an open, preconnected set of $M$, and $S \subsetneq W$. For every point $x$ of $M$ there is $\psi \in \mathrm{Diff}_0(M)$ supported in $W$ (\ref{def:diffeomorphism-supported-in}) with $\psi(S) \subseteq W$ and $x \notin \psi(S)$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{thrm:homogeneity-within, lmm:diffeomorphism-supported-in-subgroup, lmm:diffeomorphism-supported-in-maps, lmm:diffeomorphism-group-api, lmm:diffeomorphism-identity-component-subgroup}
+    In both cases below $\psi(S) \subseteq W$ by \ref{lmm:diffeomorphism-supported-in-maps}. If $x \notin S$, take $\psi = 1$: it lies in $\mathrm{Diff}_0(M)$ (\texttt{Subgroup.one\_mem}), is supported in $W$ (\ref{lmm:diffeomorphism-supported-in-subgroup}), and $1(S) = S$ (\ref{lmm:diffeomorphism-group-api}, \texttt{Set.image\_id'}), so $x \notin \psi(S)$. If $x \in S$, pick $z \in W \setminus S$ (\texttt{Set.exists\_of\_ssubset}); \ref{thrm:homogeneity-within} gives $\psi \in \mathrm{Diff}_0(M)$ supported in $W$ with $\psi(z) = x$, and $x \notin \psi(S)$ since $\psi$ is injective and $z \notin S$.
+\end{proof}
+
+\begin{theorem}[A Gauge-Invariant Observable has No Location]
+    \label{thrm:gauge-invariant-no-location}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin.exists_notMem_image_agrees}
+    \uses{def:gauge-invariant-within, def:diffeomorphism-supported-in, def:localised-observable-agreement, def:localised-observable}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$, and $L$ a Lorentzian spacetime with underlying manifold $M$. Let $W$ be a set of points of $M$ that is open and preconnected in the manifold topology, $S \subsetneq W$, and $a$ an observable localised in $S$ in the background $L$ (\ref{def:localised-observable}) that is gauge invariant within $W$ for $\Theta$ (\ref{def:gauge-invariant-within}). Then for every point $x$ of $M$ there are $\psi \in \mathrm{Diff}_0(M)$ and an observable $b$ localised in $\psi(S)$ in the background $L$ such that
+    \begin{enumerate}
+        \item $\psi$ is supported in $W$ (\ref{def:diffeomorphism-supported-in}), and $\psi(S) \subseteq W$;
+        \item $x \notin \psi(S)$;
+        \item $a$ and $b$ agree (\ref{def:localised-observable-agreement}); in particular $a_{\mathbf{D}} = b_{\mathbf{D}}$ in $\mathfrak{U}_L(\mathbf{D})$ for every diamond $\mathbf{D} \supseteq W$ of $L$.
+    \end{enumerate}
+    When $W$ lies in a diamond $\mathbf{D}$, the last clause shows that the conclusion is not vacuous: $a$ and $b$ both have representatives in $\mathbf{D}$, and they are equal. Neither local commutativity (Axiom 3) nor a factor is used. The set $W$ is a hypothesis, open and preconnected in the manifold topology; diamonds are proved open only in the Alexandrov topology (\ref{lmm:alexandrov-basis-open}). Since $S \subsetneq W$, $W$ is nonempty, so preconnected and connected coincide here.
+\end{theorem}
+\begin{proof}
+    \leanok
+    \uses{lmm:supported-diffeomorphism-avoid-point, lmm:gauge-invariant-within-transport, lmm:localised-observable-agreement-refl-symm, lmm:localised-observable-agreement-rep-eq}
+    \ref{lmm:supported-diffeomorphism-avoid-point} gives $\psi$ with (1) and (2), and \ref{lmm:gauge-invariant-within-transport} gives $b$ localised in $\psi(S)$ that agrees with $a$, so $a$ and $b$ agree by symmetry (\ref{lmm:localised-observable-agreement-refl-symm}). For a diamond $\mathbf{D} \supseteq W$, $S \cup \psi(S) \subseteq W \subseteq \mathbf{D}$, so $a_{\mathbf{D}} = b_{\mathbf{D}}$ by \ref{lmm:localised-observable-agreement-rep-eq}.
+\end{proof}
+
+\begin{corollary}[No Point Lies in Every Measurement Region]
+    \label{crllr:no-point-in-every-measurement-region}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin.exists_notMem_isMeasurableIn}
+    \uses{thrm:gauge-invariant-no-location, def:gauge-invariant-within, def:localised-observable-measurable-in}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$, $L$ a Lorentzian spacetime with underlying manifold $M$, $W$ a set of points of $M$ that is open and preconnected in the manifold topology, $S \subsetneq W$, and $a$ an observable localised in $S$ in the background $L$ that is gauge invariant within $W$ for $\Theta$ (\ref{def:gauge-invariant-within}). Then for every point $x$ of $M$ there is a set $T \subseteq W$ with $x \notin T$ in which $a$ is measurable (\ref{def:localised-observable-measurable-in}). Equivalently, the intersection of all sets $T \subseteq W$ in which $a$ is measurable is empty.
+\end{corollary}
+\begin{proof}
+    \leanok
+    \uses{thrm:gauge-invariant-no-location, lmm:localised-observable-agreement-refl-symm}
+    Take $T = \psi(S)$ and $b$ from \ref{thrm:gauge-invariant-no-location}; $b$ agrees with $a$ by symmetry (\ref{lmm:localised-observable-agreement-refl-symm}).
+\end{proof}
+
+\begin{corollary}[A Smallest Measurement Region is Empty]
+    \label{crllr:smallest-measurement-region-empty}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin.eq_empty_of_forall_subset}
+    \uses{crllr:no-point-in-every-measurement-region, def:gauge-invariant-within, def:localised-observable-measurable-in}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$, $L$ a Lorentzian spacetime with underlying manifold $M$, $W$ a set of points of $M$ that is open and preconnected in the manifold topology, $S \subsetneq W$, and $a$ an observable localised in $S$ in the background $L$ that is gauge invariant within $W$ for $\Theta$ (\ref{def:gauge-invariant-within}). Let $T_0$ be a set of points of $L$ such that $T_0 \subseteq T$ for every set $T \subseteq W$ in which $a$ is measurable (\ref{def:localised-observable-measurable-in}). Then $T_0 = \emptyset$. In particular a smallest set $T_0 \subseteq W$ in which $a$ is measurable is empty.
+\end{corollary}
+\begin{proof}
+    \leanok
+    \uses{crllr:no-point-in-every-measurement-region}
+    If $x \in T_0$, \ref{crllr:no-point-in-every-measurement-region} gives $T \subseteq W$ with $x \notin T$ in which $a$ is measurable, so $T_0 \not\subseteq T$, a contradiction (\texttt{Set.eq\_empty\_iff\_forall\_notMem}).
+\end{proof}
+
+\begin{lemma}[Agreement with an Observable Localised in the Empty Set]
+    \label{lmm:agrees-with-empty-localised-scalar}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.IsMeasurableIn.exists_rep_eq_smul_one}
+    \uses{def:localised-observable, def:localised-observable-measurable-in, def:local-algebras-in-curved-spacetime}
+    \leanok
+    Let $N$ be a Haag-Kastler net over an abstract Lorentzian spacetime $M$ for which $\emptyset$ is a basis set, $S$ a set of points of $M$, and $a$ an observable localised in $S$ (\ref{def:localised-observable}) that is measurable in $\emptyset$ (\ref{def:localised-observable-measurable-in}). Then there is $c \in \mathbb{C}$ with $a_{\mathbf{D}} = c \cdot 1$ in $N(\mathbf{D})$ for every basis set $\mathbf{D} \supseteq S$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:local-algebras-in-curved-spacetime, lmm:localised-observable-agreement-rep-eq, lmm:localised-observable-in-diamond}
+    Let $b$ be an observable localised in $\emptyset$ that agrees with $a$, and $c$ be the image of $b_\emptyset$ under the unital $*$-isomorphism $N(\emptyset) \to \mathbb{C}$ of Axiom 1 (\ref{def:local-algebras-in-curved-spacetime}; Lean \texttt{emptyEquivComplex}); it maps $c \cdot 1$ to $c$ as well (\texttt{map\_smul}, \texttt{map\_one}), so $b_\emptyset = c \cdot 1$ by injectivity. For a basis set $\mathbf{D} \supseteq S = S \cup \emptyset$, \ref{lmm:localised-observable-agreement-rep-eq} gives $b_{\mathbf{D}} = a_{\mathbf{D}}$, and $b_{\mathbf{D}} = i_{\emptyset\mathbf{D}}(b_\emptyset)$ by \ref{lmm:localised-observable-in-diamond}(2), $\emptyset$ being a basis set. Finally $i_{\emptyset\mathbf{D}}(c \cdot 1) = c \cdot 1$, the isotony embedding being a unital algebra homomorphism.
+\end{proof}
+
+\begin{lemma}[The Empty Set is a Diamond at a Chronology-Respecting Point]
+    \label{lmm:empty-diamond-of-chronology-at-point}
+    \lean{Hilbert6.Spacetime.LorentzianSpacetime.isBasisSet_empty_of_notMem_chronologicalFuture}
+    \uses{def:chronological-future-and-chronological-past, def:lorentzian-spacetime, def:alexandrov-topology, thrm:causal-order-refinements}
+    \leanok
+    Let $L$ be a Lorentzian spacetime and $p$ a point of $L$ with $p \notin I^+(p)$, that is, not $p \ll p$, for the time orientation of $L$ (\ref{def:chronological-future-and-chronological-past}). Then $I^+(p) \cap I^-(p) = \emptyset$, so $\emptyset$ is a diamond of $L$ (\ref{def:alexandrov-topology}). Under the causality condition every point qualifies (\ref{thrm:causal-order-refinements}).
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{thrm:precedence-transitive, thrm:causal-diamond-vs-chronological}
+    A point $y \in I^+(p) \cap I^-(p)$ has $p \ll y$ and $y \ll p$, so $p \ll p$ by transitivity (\ref{thrm:precedence-transitive}, \texttt{chronologicallyPrecedes\_trans}), a contradiction. The diamonds of $L$ are the sets $I^+(p) \cap I^-(q)$ (\ref{thrm:causal-diamond-vs-chronological}), here with $q = p$.
+\end{proof}
+
+\begin{corollary}[An Invariant Observable with a Smallest Region is a Scalar]
+    \label{crllr:smallest-measurement-region-scalar}
+    \lean{Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin.exists_rep_eq_smul_one}
+    \uses{crllr:smallest-measurement-region-empty, lmm:agrees-with-empty-localised-scalar, lmm:empty-diamond-of-chronology-at-point, def:gauge-invariant-within, def:localised-observable-measurable-in}
+    \leanok
+    Let $\mathfrak{U}$ be a net theory with a general covariance structure $\Theta$, $L$ a Lorentzian spacetime with underlying manifold $M$ containing a point $p$ with $p \notin I^+(p)$, $W$ a set of points of $M$ that is open and preconnected in the manifold topology, $S \subsetneq W$, and $a$ an observable localised in $S$ in the background $L$ that is gauge invariant within $W$ for $\Theta$ (\ref{def:gauge-invariant-within}). Let $T_0$ be a set of points of $L$ such that
+    \begin{itemize}
+        \item $a$ is measurable in $T_0$ (\ref{def:localised-observable-measurable-in});
+        \item $T_0 \subseteq T$ for every set $T \subseteq W$ in which $a$ is measurable.
+    \end{itemize}
+    Then there is $c \in \mathbb{C}$ with $a_{\mathbf{D}} = c \cdot 1$ in $\mathfrak{U}_L(\mathbf{D})$ for every diamond $\mathbf{D} \supseteq S$ of $L$.
+
+    \textbf{Restriction:} the point $p$ with $p \notin I^+(p)$ is a hypothesis. It follows from the Hausdorff property of the Alexandrov topology that every Lorentzian spacetime carries (\texttt{alexandrov\_t2}): a closed timelike trip through $p$ passes through some $q \neq p$ with $p \ll q \ll p$, and then every diamond containing $p$ contains $q$. Removing the hypothesis is waiting on splitting a timelike trip at an interior point.
+\end{corollary}
+\begin{proof}
+    \leanok
+    \uses{crllr:smallest-measurement-region-empty, lmm:agrees-with-empty-localised-scalar, lmm:empty-diamond-of-chronology-at-point}
+    By \ref{crllr:smallest-measurement-region-empty}, $T_0 = \emptyset$, so $a$ is measurable in $\emptyset$. By \ref{lmm:empty-diamond-of-chronology-at-point}, $\emptyset$ is a diamond of $L$. Apply \ref{lmm:agrees-with-empty-localised-scalar} to the net $\mathfrak{U}_L$.
+\end{proof}

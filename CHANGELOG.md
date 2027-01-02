@@ -8,6 +8,27 @@ file is where its history lives.
 
 The first release, 1.0, is in preparation.
 
+- Section 10.9 of the blueprint has a subsection "Where a Gauge-Invariant Observable Can Be
+  Localised". A gauge-invariant observable localised in a diamond is central in its local von
+  Neumann algebra, or the diamond cannot be moved by a diffeomorphism connected to the identity
+  into a completely spacelike partner; small diamonds can be moved, and diamonds to which every
+  point is causally related cannot. Without local commutativity, a gauge-invariant observable has
+  no location: every point is avoided by some region in which it can be measured, and a smallest
+  such region is empty, which makes the observable a scalar. The remarks show, with a conserved
+  charge, that "scalar or localised only in the whole spacetime" is false, give the
+  conformal-lifetime criterion for a diamond to contain a Cauchy slice, and record closed
+  radiation-filled FRW and de Sitter spacetime as open cases. The subsection is formalised and
+  proved in `Hilbert6.AQFT.HaagKastlerCurved.InvariantObservableLocation`, with homogeneity
+  within a connected open set in `Hilbert6.Spacetime.DiffeoHomogeneity`.
+- The manual's curved chapter describes where a gauge-invariant observable can be localised: the
+  dichotomy between central observables and unmovable diamonds, the conserved-charge
+  counterexample, the conformal-lifetime criterion and the locality-free no-location theorem. Its
+  account of why some smallness condition is needed names the conserved charge instead of an
+  integral of a scalar density. The appendix of results not proved lists which diamonds are
+  movable, the open closed-universe cases, and the chronology hypothesis of the scalar corollary.
+  The landing page's card for Section 10.9 says that a diffeomorphism-invariant observable has no
+  location, and in a small diamond is a multiple of the identity.
+
 - The blueprint has a Chapter 10 section "No Gauge-Invariant Local Observables", after
   general covariance, following Section II.11 of K. J. Davis, *Observables in gravity*. In a
   generally covariant net theory, an observable localised in a diamond, in the sense of being

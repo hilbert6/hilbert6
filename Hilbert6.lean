@@ -38,6 +38,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovariance
 import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceLaws
 import Hilbert6.AQFT.HaagKastlerCurved.GeometricCovariance
 import Hilbert6.AQFT.HaagKastlerCurved.IdentityComponent
+import Hilbert6.AQFT.HaagKastlerCurved.InvariantObservableLocation
 import Hilbert6.AQFT.HaagKastlerCurved.IsometricCovariance
 import Hilbert6.AQFT.HaagKastlerCurved.Isotony
 import Hilbert6.AQFT.HaagKastlerCurved.LocalAlgebra

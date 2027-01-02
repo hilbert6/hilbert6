@@ -31,6 +31,8 @@ there are no gauge-invariant local observables.
   isotopy `t ↦ F_{t g}^φ`.
 * `Hilbert6.Spacetime.IsIsotopicallySmall`: a compact set carried into a smooth coordinate cell
   by a diffeomorphism connected to the identity.
+* `Hilbert6.Spacetime.DiffeoGroup.IsSupportedIn`: a diffeomorphism that is the identity outside a
+  compact subset of a set W.
 
 ## Main results
 
@@ -38,6 +40,8 @@ there are no gauge-invariant local observables.
   acts transitively on a spacetime.
 * `Hilbert6.Spacetime.IsIsotopicallySmall.exists_mem_identityComponent_image_subset`
   (`lmm:move-into-open-set`).
+* `Hilbert6.Spacetime.exists_isSupportedIn_apply_eq` (`thrm:homogeneity-within`): the elements
+  of `Diff₀(M)` supported in an open, preconnected set W act transitively on W.
 -/
 
 open Set Metric Filter
@@ -1027,6 +1031,259 @@ theorem IsIsotopicallySmall.exists_mem_identityComponent_image_subset {K : Set M
   rintro _ ⟨x, hx, rfl⟩
   rw [DiffeoGroup.mul_apply, DiffeoGroup.mul_apply]
   exact h ⟨ψ₀.toDiffeo x, by rw [hTeq]; exact mem_image_of_mem _ hx, rfl⟩
+
+end Spacetime
+
+/-! ### Uniformly small bump translations -/
+
+section BumpTranslation
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- **Uniformly small bump translations**: for z ∈ E and r > 0 there is δ > 0 such that for every
+v ∈ E with ‖v‖ < δ some small perturbation g of E has tsupport g ⊆ closedBall z (r / 2) and
+F_g(z) = z + g z = z + v.
+
+Blueprint: lmm:bump-translation-uniform -/
+theorem exists_isSmallPerturbation_translate (z : E) {r : ℝ} (hr : 0 < r) :
+    ∃ δ > 0, ∀ v : E, ‖v‖ < δ → ∃ (C : ℝ≥0) (g : E → E),
+      IsSmallPerturbation C g ∧ tsupport g ⊆ closedBall z (r / 2) ∧ z + g z = z + v := by
+  let β : ContDiffBump z := ⟨r / 4, r / 2, by positivity, by linarith⟩
+  obtain ⟨C, hC, -⟩ := exists_nnnorm_fderiv_bump_le β
+  refine ⟨1 / (C + 1), by positivity, fun v hv => ?_⟩
+  have hv' : C * ‖v‖₊ < 1 := by
+    rw [← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnNorm, NNReal.coe_one]
+    rw [lt_div_iff₀ (by positivity)] at hv
+    nlinarith [norm_nonneg v]
+  exact ⟨_, _, isSmallPerturbation_bump_smul β hC hv'⟩
+
+end BumpTranslation
+
+namespace Spacetime
+
+variable {M : Spacetime}
+
+/-! ### Diffeomorphisms supported in a set -/
+
+namespace DiffeoGroup
+
+/-- An element ψ ∈ Diff(M) is supported in a set W of points of M when there is a set K ⊆ W,
+compact in the manifold topology of M, with ψ(y) = y for every y ∉ K.
+
+The definition records a compact set outside which ψ is the identity, not the closed support of
+ψ, so that a product needs only K₁ ∪ K₂ (`IsSupportedIn.mul`). Being supported in W does not imply
+ψ ∈ Diff₀(M); the statements that need both ask for both. The diffeomorphisms supported in
+compact subsets of M form the restricted gauge group of diffeomorphisms trivial near infinity.
+
+Blueprint: def:diffeomorphism-supported-in -/
+def IsSupportedIn (ψ : DiffeoGroup M) (W : Set M.Carrier) : Prop :=
+  ∃ K ⊆ W, IsCompact K ∧ ∀ y ∉ K, ψ.toDiffeo y = y
+
+/-- **The identity is supported in every set**: 1 ∈ Diff(M) is supported in W.
+
+Blueprint: lmm:diffeomorphism-supported-in-subgroup -/
+theorem isSupportedIn_one (W : Set M.Carrier) : (1 : DiffeoGroup M).IsSupportedIn W :=
+  ⟨∅, Set.empty_subset W, isCompact_empty, fun y _ => one_apply y⟩
+
+namespace IsSupportedIn
+
+variable {W : Set M.Carrier}
+
+/-- **Products of supported diffeomorphisms**: if ψ₁ and ψ₂ are supported in W, so is ψ₁ ψ₂.
+
+Blueprint: lmm:diffeomorphism-supported-in-subgroup -/
+theorem mul {ψ₁ ψ₂ : DiffeoGroup M} (h₁ : ψ₁.IsSupportedIn W) (h₂ : ψ₂.IsSupportedIn W) :
+    (ψ₁ * ψ₂).IsSupportedIn W := by
+  obtain ⟨K₁, hK₁W, hK₁, hψ₁⟩ := h₁
+  obtain ⟨K₂, hK₂W, hK₂, hψ₂⟩ := h₂
+  refine ⟨K₁ ∪ K₂, Set.union_subset hK₁W hK₂W, hK₁.union hK₂, fun y hy => ?_⟩
+  rw [Set.mem_union, not_or] at hy
+  rw [mul_apply, hψ₂ y hy.2, hψ₁ y hy.1]
+
+/-- **Inverses of supported diffeomorphisms**: if ψ is supported in W, so is ψ⁻¹.
+
+Blueprint: lmm:diffeomorphism-supported-in-subgroup -/
+theorem inv {ψ : DiffeoGroup M} (h : ψ.IsSupportedIn W) : ψ⁻¹.IsSupportedIn W := by
+  obtain ⟨K, hKW, hK, hψ⟩ := h
+  refine ⟨K, hKW, hK, fun y hy => ?_⟩
+  calc ψ⁻¹.toDiffeo y = ψ.toDiffeo.symm (ψ.toDiffeo y) := by rw [hψ y hy, inv_apply]
+    _ = y := ψ.toDiffeo.symm_apply_apply y
+
+/-- **A supported diffeomorphism fixes the points outside its set**: if ψ is supported in W,
+then ψ(y) = y for every y ∉ W.
+
+Blueprint: lmm:diffeomorphism-supported-in-maps -/
+theorem apply_eq_of_notMem {ψ : DiffeoGroup M} (h : ψ.IsSupportedIn W) {y : M.Carrier}
+    (hy : y ∉ W) : ψ.toDiffeo y = y := by
+  obtain ⟨K, hKW, -, hψ⟩ := h
+  exact hψ y fun hyK => hy (hKW hyK)
+
+/-- **A supported diffeomorphism preserves its set**: if ψ is supported in W, then ψ(W) = W.
+
+Blueprint: lmm:diffeomorphism-supported-in-maps -/
+theorem image_eq {ψ : DiffeoGroup M} (h : ψ.IsSupportedIn W) : ψ.toDiffeo '' W = W := by
+  have maps : ∀ φ : DiffeoGroup M, φ.IsSupportedIn W → ∀ x ∈ W, φ.toDiffeo x ∈ W :=
+    fun φ hφ x hx => by_contra fun hc =>
+      hc ((φ.toDiffeo.injective (hφ.apply_eq_of_notMem hc)).symm ▸ hx)
+  refine Set.Subset.antisymm (Set.image_subset_iff.2 fun x hx => maps ψ h x hx) fun y hy => ?_
+  exact ⟨ψ⁻¹.toDiffeo y, maps ψ⁻¹ h.inv y hy, ψ.toDiffeo.apply_symm_apply y⟩
+
+/-- **A supported diffeomorphism keeps subsets of its set inside it**: if ψ is supported in W,
+then ψ(S) ⊆ W for every S ⊆ W.
+
+Blueprint: lmm:diffeomorphism-supported-in-maps -/
+theorem image_subset {ψ : DiffeoGroup M} (h : ψ.IsSupportedIn W) {S : Set M.Carrier}
+    (hS : S ⊆ W) : ψ.toDiffeo '' S ⊆ W :=
+  (Set.image_mono hS).trans h.image_eq.subset
+
+end IsSupportedIn
+
+end DiffeoGroup
+
+/-! ### Supported translations in a coordinate cell -/
+
+namespace SmoothCoordinateCell
+
+/-- **The support of a transported small perturbation**: for a smooth coordinate cell (z, r, φ)
+with target V, a compact set K ⊆ ball z r, and a small perturbation g of ℝ⁴ with
+tsupport g ⊆ K, the set φ(K) is a compact subset of V, the chart-transported diffeomorphism F_g^φ
+satisfies F_g^φ(y) = y for every y ∉ φ(K), and `ofDiffeo` F_g^φ is supported in every set
+W ⊇ V.
+
+Blueprint: lmm:chart-transport-small-perturbation-support -/
+theorem transportDiffeo_isSupportedIn (σ : SmoothCoordinateCell M)
+    {g : SpacetimeModel → SpacetimeModel} {C : ℝ≥0} (hg : IsSmallPerturbation C g)
+    {K : Set SpacetimeModel} (hK : IsCompact K) (hKB : K ⊆ ball σ.centre σ.radius)
+    (hgK : tsupport g ⊆ K) :
+    (IsCompact (σ.φ '' K) ∧ σ.φ '' K ⊆ σ.φ.target) ∧
+      (∀ y ∉ σ.φ '' K, σ.transportDiffeo hg.toDiffeomorph hg.hasCompactSupport.isCompact
+          (hgK.trans hKB) (fun _ hw => (hg.toDiffeomorph_apply_of_notMem_tsupport hw).1) y = y) ∧
+      ∀ W : Set M.Carrier, σ.φ.target ⊆ W →
+        (DiffeoGroup.ofDiffeo (σ.transportDiffeo hg.toDiffeomorph hg.hasCompactSupport.isCompact
+          (hgK.trans hKB)
+          (fun _ hw => (hg.toDiffeomorph_apply_of_notMem_tsupport hw).1))).IsSupportedIn W := by
+  obtain ⟨hc, -, hKV⟩ := σ.isCompact_image_of_subset_ball hK hKB
+  have hfix : ∀ y ∉ σ.φ '' K, σ.transportDiffeo hg.toDiffeomorph hg.hasCompactSupport.isCompact
+      (hgK.trans hKB) (fun _ hw => (hg.toDiffeomorph_apply_of_notMem_tsupport hw).1) y = y :=
+    (σ.transport_basic hg.toDiffeomorph.toEquiv hKB
+      fun _ hw => (hg.toDiffeomorph_apply_of_notMem_tsupport fun h => hw (hgK h)).1).2.1
+  exact ⟨⟨hc, hKV⟩, hfix, fun W hW => ⟨_, hKV.trans hW, hc, hfix⟩⟩
+
+/-- **Small translations in a cell, with their support**: for a smooth coordinate cell (z, r, φ)
+with target V, the set K_φ = φ(closedBall z (r / 2)) is a compact subset of V, and there is
+δ > 0 such that for every v ∈ ℝ⁴ with ‖v‖ < δ some ψ ∈ Diff₀(M) has ψ(φ(z)) = φ(z + v) and
+ψ(y) = y for every y ∉ K_φ, and is supported in every set W ⊇ V.
+
+Blueprint: lmm:homogeneity-translate-support -/
+theorem exists_translate_isSupportedIn (σ : SmoothCoordinateCell M) :
+    (IsCompact (σ.φ '' closedBall σ.centre (σ.radius / 2)) ∧
+        σ.φ '' closedBall σ.centre (σ.radius / 2) ⊆ σ.φ.target) ∧
+      ∃ δ > 0, ∀ v : SpacetimeModel, ‖v‖ < δ →
+        ∃ ψ ∈ DiffeoGroup.identityComponent M,
+          ψ.toDiffeo (σ.φ σ.centre) = σ.φ (σ.centre + v) ∧
+          (∀ y ∉ σ.φ '' closedBall σ.centre (σ.radius / 2), ψ.toDiffeo y = y) ∧
+          ∀ W : Set M.Carrier, σ.φ.target ⊆ W → ψ.IsSupportedIn W := by
+  have hr := σ.radius_pos
+  have hKB : closedBall σ.centre (σ.radius / 2) ⊆ ball σ.centre σ.radius :=
+    closedBall_subset_ball (by linarith)
+  obtain ⟨hc, -, hKV⟩ := σ.isCompact_image_of_subset_ball (isCompact_closedBall _ _) hKB
+  obtain ⟨δ, hδ, hT⟩ := exists_isSmallPerturbation_translate σ.centre hr
+  refine ⟨⟨hc, hKV⟩, δ, hδ, fun v hv => ?_⟩
+  obtain ⟨C, g, hg, hgK, heq⟩ := hT v hv
+  obtain ⟨-, hfix, hsupp⟩ :=
+    σ.transportDiffeo_isSupportedIn hg (isCompact_closedBall _ _) hKB hgK
+  refine ⟨_, σ.ofDiffeo_transportDiffeo_mem_identityComponent hg (hgK.trans hKB), ?_, hfix,
+    hsupp⟩
+  have hz : σ.centre ∈ σ.φ.source := σ.source_eq ▸ mem_ball_self hr
+  change σ.transport hg.toDiffeomorph (σ.φ σ.centre) = _
+  have h1 : σ.φ.symm.toPartialEquiv (σ.φ.toPartialEquiv σ.centre) = σ.centre := σ.φ.left_inv hz
+  simp only [SmoothCoordinateCell.transport, σ.φ.map_source hz, ↓reduceIte]
+  rw [h1, IsSmallPerturbation.toDiffeomorph_apply, heq]
+
+end SmoothCoordinateCell
+
+/-! ### Homogeneity within a connected open set -/
+
+/-- **A coordinate cell inside a neighbourhood**: for a point x of M and a neighbourhood W of x in
+M there is a smooth coordinate cell (z, r, φ) of M with φ(z) = x whose target is contained in W.
+
+Blueprint: lmm:coordinate-cell-in-open-set -/
+theorem exists_smoothCoordinateCell_target_subset {x : M.Carrier} {W : Set M.Carrier}
+    (hW : W ∈ 𝓝 x) :
+    ∃ σ : SmoothCoordinateCell M, σ.φ σ.centre = x ∧ σ.φ.target ⊆ W := by
+  have := M.boundaryless
+  set e := extChartAt M.model x
+  have h1 : e.symm ⁻¹' W ∈ 𝓝 (e x) :=
+    (continuousAt_extChartAt_symm x).preimage_mem_nhds (by rwa [extChartAt_to_inv])
+  obtain ⟨r, hr, hball⟩ :=
+    Metric.mem_nhds_iff.1 (inter_mem (extChartAt_target_mem_nhds (I := M.model) x) h1)
+  obtain ⟨σ, hz, hrad, hφ, htgt⟩ :=
+    exists_smoothCoordinateCell_extChartAt x (e x) hr (hball.trans inter_subset_left)
+  refine ⟨σ, ?_, ?_⟩
+  · rw [hφ _ (hz ▸ hrad ▸ mem_ball_self σ.radius_pos), hz]
+    exact extChartAt_to_inv x
+  · rw [htgt]
+    rintro y ⟨hys, hyb⟩
+    have hy := (hball hyb).2
+    rwa [mem_preimage, e.left_inv hys] at hy
+
+/-- **Nearby points are related within a neighbourhood**: for a point x of M and a neighbourhood W
+of x in M there is a neighbourhood W_x of x such that for every y ∈ W_x some ψ ∈ Diff₀(M)
+supported in W has ψ(x) = y.
+
+Blueprint: lmm:homogeneity-local-within -/
+theorem exists_mem_nhds_forall_exists_isSupportedIn {x : M.Carrier} {W : Set M.Carrier}
+    (hW : W ∈ 𝓝 x) :
+    ∃ Wx ∈ 𝓝 x, ∀ y ∈ Wx,
+      ∃ ψ ∈ DiffeoGroup.identityComponent M, ψ.IsSupportedIn W ∧ ψ.toDiffeo x = y := by
+  obtain ⟨σ, hc, hσW⟩ := exists_smoothCoordinateCell_target_subset hW
+  obtain ⟨-, δ, hδ, hψ⟩ := σ.exists_translate_isSupportedIn
+  have hz : σ.centre ∈ σ.φ.source := σ.source_eq ▸ mem_ball_self σ.radius_pos
+  have hxt : x ∈ σ.φ.target := hc ▸ σ.φ.map_source hz
+  have hsx : σ.φ.symm x = σ.centre := hc ▸ σ.φ.toPartialEquiv.left_inv hz
+  refine ⟨σ.φ.target ∩ σ.φ.symm ⁻¹' ball σ.centre δ,
+    inter_mem (σ.φ.open_target.mem_nhds hxt)
+      (σ.φ.toOpenPartialHomeomorph.continuousAt_symm hxt (hsx ▸ ball_mem_nhds _ hδ)), ?_⟩
+  rintro y ⟨hyt, hyb⟩
+  obtain ⟨ψ, hψ₀, hψy, -, hψW⟩ := hψ (σ.φ.symm y - σ.centre) (mem_ball_iff_norm.1 hyb)
+  refine ⟨ψ, hψ₀, hψW W hσW, ?_⟩
+  rw [← hc, hψy, add_sub_cancel]
+  exact σ.φ.toPartialEquiv.right_inv hyt
+
+/-- **Homogeneity within a connected open set**: for an open, preconnected set W of M and all
+x, z ∈ W, some ψ ∈ Diff₀(M) supported in W has ψ(z) = x.
+
+Blueprint: thrm:homogeneity-within -/
+theorem exists_isSupportedIn_apply_eq {W : Set M.Carrier} (hW : IsOpen W)
+    (hWc : IsPreconnected W) {x z : M.Carrier} (hx : x ∈ W) (hz : z ∈ W) :
+    ∃ ψ ∈ DiffeoGroup.identityComponent M, ψ.IsSupportedIn W ∧ ψ.toDiffeo z = x := by
+  refine hWc.induction₂'
+    (fun a b => ∃ ψ ∈ DiffeoGroup.identityComponent M, ψ.IsSupportedIn W ∧ ψ.toDiffeo a = b)
+    (fun a ha => ?_) (fun a b c _ _ _ ⟨ψ, hψ, hψW, hab⟩ ⟨χ, hχ, hχW, hbc⟩ =>
+      ⟨χ * ψ, mul_mem hχ hψ, hχW.mul hψW, by rw [DiffeoGroup.mul_apply, hab, hbc]⟩) hz hx
+  obtain ⟨Wa, hWa, h⟩ := exists_mem_nhds_forall_exists_isSupportedIn (hW.mem_nhds ha)
+  filter_upwards [mem_nhdsWithin_of_mem_nhds hWa] with b hb
+  obtain ⟨ψ, hψ, hψW, hab⟩ := h b hb
+  exact ⟨⟨ψ, hψ, hψW, hab⟩, ψ⁻¹, inv_mem hψ, hψW.inv, by
+    rw [DiffeoGroup.inv_apply, ← hab, Diffeomorph.symm_apply_apply]⟩
+
+/-- **Avoiding a point by a supported diffeomorphism**: for an open, preconnected set W of M and
+S ⊊ W, every point x of M has some ψ ∈ Diff₀(M) supported in W with ψ(S) ⊆ W and x ∉ ψ(S).
+
+Blueprint: lmm:supported-diffeomorphism-avoid-point -/
+theorem exists_isSupportedIn_notMem_image {W S : Set M.Carrier} (hW : IsOpen W)
+    (hWc : IsPreconnected W) (hSW : S ⊂ W) (x : M.Carrier) :
+    ∃ ψ ∈ DiffeoGroup.identityComponent M,
+      ψ.IsSupportedIn W ∧ ψ.toDiffeo '' S ⊆ W ∧ x ∉ ψ.toDiffeo '' S := by
+  by_cases hxS : x ∈ S
+  · obtain ⟨z, hzW, hzS⟩ := Set.exists_of_ssubset hSW
+    obtain ⟨ψ, hψ, hψW, hzx⟩ := exists_isSupportedIn_apply_eq hW hWc (hSW.subset hxS) hzW
+    refine ⟨ψ, hψ, hψW, hψW.image_subset hSW.subset, ?_⟩
+    rintro ⟨s, hs, hsx⟩
+    exact hzS (ψ.toDiffeo.injective (hsx.trans hzx.symm) ▸ hs)
+  · have h1 : (1 : DiffeoGroup M).toDiffeo '' S = S := by
+      rw [DiffeoGroup.toDiffeo_one, Diffeomorph.coe_refl, image_id]
+    exact ⟨1, one_mem _, DiffeoGroup.isSupportedIn_one W, h1.symm ▸ hSW.subset, h1.symm ▸ hxS⟩
 
 end Spacetime
 
