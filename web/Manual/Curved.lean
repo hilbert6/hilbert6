@@ -15,6 +15,7 @@ import Hilbert6.AQFT.HaagKastlerCurved.Purity
 import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovariance
 import Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceLaws
 import Hilbert6.AQFT.HaagKastlerCurved.NoLocalInvariantObservables
+import Hilbert6.AQFT.HaagKastlerCurved.InvariantObservableLocation
 -- Imported only for the link to the Minkowski equivalence of Axiom 3.
 import Hilbert6.AQFT.HaagKastler.LocalCommutativity
 
@@ -104,7 +105,11 @@ From the axioms the library proves:
   invariant under the covariance structure is a scalar, $`\lambda\mathbf{1}`, in every
   representation in which $`R(\mathbf{O})` is a factor, when $`\mathbf{O}` is isotopically small
   and has a completely spacelike partner diamond. The diffeomorphism that moves $`\mathbf{O}` into
-  the partner is constructed in the proof.
+  the partner is constructed in the proof;
+* that such an observable is central in $`R(\mathbf{O})` unless no diffeomorphism connected to the
+  identity moves $`\mathbf{O}` into a completely spacelike partner, and that, without local
+  commutativity, a gauge-invariant observable has no location: every point of spacetime is avoided
+  by some region in which it can be measured.
 
 It also defines covariant families of local states, and KMS and ground states for a Killing flow
 fixing a region. The declarations are in the namespace `Hilbert6.AQFT.HaagKastlerCurved`,
@@ -338,8 +343,9 @@ Four choices shape the formal statement.
   representation the observable is a scalar in $`\mathfrak{U}(\mathbf{O})` itself.
 
 Some smallness condition is needed for the theorem itself, not only for this proof. In a spatially
-closed universe a large diamond can contain a whole spatial slice, and an integral of a scalar
-density over the slice is a gauge-invariant observable that is not a scalar. No diffeomorphism
+closed universe with a long enough conformal lifetime a large diamond can contain a whole Cauchy
+slice, and the charge of a conserved current on the slice is a gauge-invariant observable that is
+not a scalar ({ref "curved-invariant-location-design"}[below]). No diffeomorphism
 connected to the identity moves such a slice into a coordinate cell, so a compact set containing a
 closed slice is never isotopically small. Isotopic smallness is sufficient, not necessary: the
 general condition is that the closure of $`\mathbf{O}` can be moved into some completely spacelike
@@ -349,6 +355,50 @@ manifold topology are hypotheses. Deriving them for every small enough diamond n
 causal structure of a Lorentzian manifold (normal and causally convex neighbourhoods, and
 chronological futures that are open in the manifold topology), which the library does not have.
 Both restrictions are recorded on the theorem.
+
+## Where an invariant observable can be localised
+%%%
+tag := "curved-invariant-location-design"
+%%%
+
+A tempting summary of the theorem is that an invariant observable is either a scalar or localised
+only in the whole spacetime. That is false. Take a spatially closed universe with a conserved
+current $`J` and a diamond $`\mathbf{B}` that contains a Cauchy slice $`\Sigma`. The charge
+$`Q = \int_\Sigma J^0` is measurable in $`\mathbf{B}`, it is gauge invariant (moving the slice
+changes $`Q` by a boundary term, and a closed slice has none), and it is not a scalar. It has no
+smallest localisation region: it is measurable near every Cauchy slice. The faithful statement is a
+dichotomy (blueprint
+[Section 10.9](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sbsctn:no-local-invariant-observables-location)):
+a gauge-invariant observable localised in a diamond $`\mathbf{O}` is central in $`R(\mathbf{O})`,
+or $`\mathbf{O}` is not _spacelike-movable_: no diffeomorphism connected to the identity carries it
+into a completely spacelike partner inside a common diamond.
+
+* _Small diamonds are movable_, by the construction of the previous subsection.
+* _Diamonds with empty spacelike complement are not_: if every point is causally related to a point
+  of $`\mathbf{O}`, nothing is completely spacelike to it. Every diamond containing a Cauchy slice
+  is of this kind, which is where the charge $`Q` lives.
+* _In between_, which diamonds are movable is open; it is the same gap as the two restrictions
+  above.
+
+Whether a diamond can contain a Cauchy slice depends on the conformal lifetime. For a conformally
+static closed universe $`\Omega^2(-d\eta^2 + h)` with compact space $`(S, h)`, it can exactly when
+the range of $`\eta` exceeds $`m_{\min} = \min_{a,b} \max_y\, [d(a,y) + d(y,b)]`, which is $`\pi`
+for the round three-sphere. The Einstein static universe, a static flat torus and the dust-filled
+closed Friedmann universe (conformal lifetime $`2\pi`, with a tilted slice) qualify. The
+radiation-filled closed Friedmann universe and de Sitter spacetime (conformal lifetime $`\pi`) do
+not; there no conserved charge is an observable of a diamond, and whether every gauge-invariant
+observable of a diamond is then a scalar is open.
+
+Without local commutativity, gauge invariance alone still says something. Call an observable
+_measurable in_ a set $`T` when some observable localised in $`T` agrees with it in every common
+containing diamond (`IsMeasurableIn`). If $`S \subsetneq W` with $`W` open and connected, and the
+observable is invariant under the diffeomorphisms supported in compact subsets of $`W`, then every
+point of spacetime is avoided by some region inside $`W` in which it is measurable. So a smallest
+such region is empty, and when the empty set is a diamond, which holds as soon as some point lies
+on no closed timelike curve, the observable is a scalar. Only diffeomorphisms of compact support
+are used, so the statement survives restricting the gauge group to them. Agreement is not
+transitive in general, and every observable is measurable, vacuously, in a set that lies in no
+diamond; this is why the statements keep the regions inside $`W`.
 
 [bp-cov]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:isometric-covariance-in-curved-spacetime
 [bp-iso]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:isotony-in-curved-spacetime
@@ -772,6 +822,89 @@ representation the representative in $`\mathbf{O}` is itself a scalar
 [bp-hom]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#thrm:homogeneity
 [bp-nlgio]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#thrm:no-local-gauge-invariant-observables
 
+## Where an invariant observable can be localised
+%%%
+tag := "curved-invariant-location"
+%%%
+
+Blueprint: [def:spacelike-movable][bp-smv], [thrm:gauge-invariant-central-or-unmovable][bp-cou],
+[def:localised-observable-measurable-in][bp-mi], [def:gauge-invariant-within][bp-giw],
+[thrm:homogeneity-within][bp-homw], [thrm:gauge-invariant-no-location][bp-nol].
+
+Movability into a spacelike partner, and the dichotomy:
+
+{docstring Hilbert6.Spacetime.LorentzianSpacetime.IsSpacelikeMovableWithin}
+
+```lean (name := checkCentral)
+open Hilbert6 AQFT HaagKastlerCurved
+  GeneralCovarianceStructure.IsGaugeInvariant in
+#check mem_localVonNeumann_inter_centralizer
+```
+
+```leanOutput checkCentral
+Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant.mem_localVonNeumann_inter_centralizer.{u_1,
+    u_2}
+  {𝔘 : NetTheory} (Θ : GeneralCovarianceStructure 𝔘) {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {L : Spacetime.LorentzianSpacetime} {O B : Set L.toAbstractIdentityComponent.Carrier}
+  (hO : L.toAbstractIdentityComponent.IsBasisSet O) (hB : L.toAbstractIdentityComponent.IsBasisSet B) (hOB : O ⊆ B)
+  (π : (𝔘 L).algebra B →⋆ₐ[ℂ] H →L[ℂ] H) {a : (𝔘 L).LocalisedObservable O} (ha : Θ.IsGaugeInvariant a)
+  (hmov : L.IsSpacelikeMovableWithin O B) :
+  π (((𝔘 L).commIsotony hO hB hOB) (a.rep hO ⋯)) ∈
+    (𝔘 L).localVonNeumann π hO hB hOB ∩ ((𝔘 L).localVonNeumann π hO hB hOB).centralizer
+```
+
+Small diamonds are movable
+({apiDocs Hilbert6.Spacetime.LorentzianSpacetime.isSpacelikeMovableWithin_of_isIsotopicallySmall}[`isSpacelikeMovableWithin_of_isIsotopicallySmall`]),
+and a set with empty spacelike complement is not
+({apiDocs Hilbert6.Spacetime.LorentzianSpacetime.not_isSpacelikeMovableWithin_of_spacelikeComplement_eq_empty}[`not_isSpacelikeMovableWithin_of_spacelikeComplement_eq_empty`]).
+
+The locality-free part rests on agreement of localised observables, on measurability in a set, and
+on gauge invariance under the diffeomorphisms supported in a set:
+
+{docstring Hilbert6.AQFT.HaagKastlerCurved.HaagKastlerNet.LocalisedObservable.IsMeasurableIn}
+
+{docstring Hilbert6.Spacetime.DiffeoGroup.IsSupportedIn}
+
+{docstring Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin}
+
+On a connected open set the diffeomorphisms supported in it act transitively
+({apiDocs Hilbert6.Spacetime.exists_isSupportedIn_apply_eq}[`exists_isSupportedIn_apply_eq`]).
+The theorem:
+
+```lean (name := checkNoLocation)
+open Hilbert6 AQFT HaagKastlerCurved
+  GeneralCovarianceStructure in
+#check IsGaugeInvariantWithin.exists_notMem_image_agrees
+```
+
+```leanOutput checkNoLocation
+Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin.exists_notMem_image_agrees.{u_1}
+  {𝔘 : NetTheory} {Θ : GeneralCovarianceStructure 𝔘} {L : Spacetime.LorentzianSpacetime} {W : Set L.Carrier}
+  (hW : IsOpen W) (hWc : IsPreconnected W) {S : Set L.toAbstractIdentityComponent.Carrier} (hSW : S ⊂ W)
+  {a : (𝔘 L).LocalisedObservable S} (ha : Θ.IsGaugeInvariantWithin W a) (x : L.Carrier) :
+  ∃ ψ ∈ Spacetime.DiffeoGroup.identityComponent L.toSpacetime,
+    ψ.IsSupportedIn W ∧
+      ∃ (hψS : ⇑ψ.toDiffeo '' S ⊆ W),
+        x ∉ ⇑ψ.toDiffeo '' S ∧
+          ∃ b,
+            a.Agrees b ∧
+              ∀ ⦃D : Set L.toAbstractIdentityComponent.Carrier⦄ (hD : L.toAbstractIdentityComponent.IsBasisSet D)
+                (hWD : W ⊆ D), a.rep hD ⋯ = b.rep hD ⋯
+```
+
+A smallest region inside $`W` in which the observable is measurable is empty
+({apiDocs Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin.eq_empty_of_forall_subset}[`eq_empty_of_forall_subset`]),
+and then the observable is a scalar
+({apiDocs Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin.exists_rep_eq_smul_one}[`exists_rep_eq_smul_one`]),
+given a point on no closed timelike curve.
+
+[bp-smv]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:spacelike-movable
+[bp-cou]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#thrm:gauge-invariant-central-or-unmovable
+[bp-mi]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:localised-observable-measurable-in
+[bp-giw]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#def:gauge-invariant-within
+[bp-homw]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#thrm:homogeneity-within
+[bp-nol]: https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#thrm:gauge-invariant-no-location
+
 # Where to look
 %%%
 tag := "curved-files"
@@ -828,12 +961,17 @@ General covariance:
 * `NoLocalInvariantObservables.lean`: localised observables, correspondence and gauge invariance,
   and the theorem that a gauge-invariant observable in an isotopically small diamond is a scalar,
   {apiDocs Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariant.exists_eq_smul_one}[`IsGaugeInvariant.exists_eq_smul_one`].
+* `InvariantObservableLocation.lean`: spacelike movability and the dichotomy, agreement,
+  transport and measurability of localised observables, gauge invariance within a set, and the
+  theorem that a gauge-invariant observable has no location,
+  {apiDocs Hilbert6.AQFT.HaagKastlerCurved.GeneralCovarianceStructure.IsGaugeInvariantWithin.exists_notMem_image_agrees}[`IsGaugeInvariantWithin.exists_notMem_image_agrees`].
 
 The geometry they use is in `Hilbert6/Spacetime/`: pullback metrics and cross-metric isometries in
 `Pullback.lean` and `CrossMetricIsometry.lean`, the pullback of a composite and future-cone
 preservation in `PullbackFunctoriality.lean`, the diffeomorphism group, its topology and its
 identity component in `DiffeomorphismTopology.lean`, and small perturbations, transport through
-coordinate cells, homogeneity and isotopic smallness in `DiffeoHomogeneity.lean`.
+coordinate cells, homogeneity (on the whole spacetime and within a connected open set, by
+diffeomorphisms supported in it) and isotopic smallness in `DiffeoHomogeneity.lean`.
 
 The general definitions these files use, the KMS condition `AQFT.IsKMSState` and positive energy
 `AQFT.IsPositiveEnergy`, are in `Hilbert6/AQFT/KMS.lean` and

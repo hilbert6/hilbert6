@@ -154,6 +154,26 @@ tag := "not-proved-curved"
   $`\mathbf{O}` can be moved into a spacelike partner, which needs isotopy theory for regions with
   corners in dimension four
   ({ref "curved-no-local-observables-design"}[curved chapter]).
+* _Which diamonds can be moved into a spacelike partner._ The library proves that a gauge-invariant
+  observable localised in a diamond $`\mathbf{O}` is central in $`R(\mathbf{O})` when $`\mathbf{O}`
+  can be moved by a diffeomorphism connected to the identity into a completely spacelike partner,
+  that isotopically small diamonds with a partner can, and that diamonds with empty spacelike
+  complement cannot. Which other diamonds can be moved is not settled. The counterexample to
+  "scalar or localised only in the whole spacetime", a conserved charge in a diamond containing a
+  Cauchy slice, is not formalised, since the library constructs no net with a conserved charge; nor
+  is the conformal-lifetime criterion for a diamond to contain a Cauchy slice, which needs Cauchy
+  surfaces. In closed universes whose conformal lifetime is too short for that, such as the
+  radiation-filled closed Friedmann universe and de Sitter spacetime, whether every gauge-invariant
+  observable of a diamond is a scalar is open
+  ({ref "curved-invariant-location-design"}[curved chapter]).
+* _Chronology at a point from the Hausdorff Alexandrov topology._ The corollary that an invariant
+  observable with a smallest localisation region is a scalar assumes a point $`p` on no closed
+  timelike curve, so that the empty set is a diamond. This follows from the Hausdorff property of
+  the Alexandrov topology, a structure field of every spacetime: a closed timelike trip through
+  $`p` passes through a point $`q \ne p` with $`p \ll q \ll p`, and every diamond containing $`p`
+  then contains $`q`. The derivation needs a timelike trip to be split at an interior point, which
+  the library does not provide
+  ({ref "curved-invariant-location"}[curved chapter]).
 
 # Quantum mechanics
 %%%
