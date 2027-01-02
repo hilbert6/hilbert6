@@ -23,11 +23,11 @@ This chapter describes how the library proves the theorem of Pusz and Woronowicz
 and, from it, the exact Bisognano–Wichmann theorem for a vacuum that is passive for the boosts of
 a wedge, in Minkowski spacetime and, up to the temperature, in curved spacetime, together with its
 consequence, wedge duality. It corresponds to
-[Section 10.12](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:passive-states),
-[Section 10.13](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-passivity),
-[Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:wedge-duality)
+[Section 10.13](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:passive-states),
+[Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-passivity),
+[Section 10.15](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:wedge-duality)
 and
-[Section 10.15](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-curved)
+[Section 10.16](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-curved)
 of the blueprint. It builds on the {ref "tomita-takesaki"}[Tomita–Takesaki chapter], which supplies
 the modular objects, Takesaki's KMS theorem and its converse, Takesaki's
 {ref "tomita-takesaki-uniqueness"}[uniqueness theorem], on the
@@ -90,7 +90,7 @@ $`\kappa` the surface gravity, defined through the differential of the flow at a
 under an interface hypothesis that records the outcome of the scaling-limit argument at that
 point.
 
-Every statement of Sections 10.12 to 10.15 is proved in Lean, with no `sorry`. The theorems of
+Every statement of Sections 10.13 to 10.16 is proved in Lean, with no `sorry`. The theorems of
 Pusz and Woronowicz and of Takesaki on invariant subalgebras are in the namespace
 `Hilbert6.Modular`, the Minkowski wedge theorems in `Hilbert6.AQFT.HaagKastler`, and the curved
 theorem in `Hilbert6.AQFT.HaagKastlerCurved`.
@@ -223,7 +223,7 @@ vacuum representation, KMS at $`2\pi` for the boost flow gives $`\Delta_{W_R}^{i
 tag := "passivity-bw-wedge-duality"
 %%%
 
-Blueprint: [Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:wedge-duality).
+Blueprint: [Section 10.15](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:wedge-duality).
 
 Locality gives one inclusion for free: the left wedge $`W_L` is the causal complement of $`W_R`,
 so $`R(W_L) \subseteq R(W_R)'`. Wedge duality is the statement that nothing else commutes with
@@ -486,9 +486,9 @@ Takesaki's uniqueness theorem, on which both rest, is in
 chapter]).
 
 The blueprint sections are
-[Section 10.12](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:passive-states),
-[Section 10.13](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-passivity),
-[Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:wedge-duality)
+[Section 10.13](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:passive-states),
+[Section 10.14](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-passivity),
+[Section 10.15](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:wedge-duality)
 and
-[Section 10.15](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-curved),
+[Section 10.16](https://hilbert6.org/blueprint/chptr-haag-kastler-axioms-blueprint.html#sctn:exact-bw-curved),
 and each entry there links to the Lean declarations that formalise it.

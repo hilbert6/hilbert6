@@ -1,0 +1,193 @@
+\subsection{Constructing the Diffeomorphism}\label{sbsctn:no-local-invariant-observables-construction}
+
+This subsection proves \ref{lmm:move-into-open-set}: an isotopically small set (\ref{def:isotopically-small}) can be carried into any nonempty open set by a diffeomorphism connected to the identity. It takes three steps. The given $\psi_0$ carries the set into a smooth coordinate cell; a contraction inside the cell shrinks it towards the centre of the cell (\ref{lmm:coordinate-cell-contraction}); and a homogeneity argument carries the centre anywhere in the spacetime (\ref{thrm:homogeneity}). Both are built from one kind of map of $\mathbb{R}^4$, a smooth compactly supported perturbation $z \mapsto z + g(z)$ of the identity with $\|Dg\| < 1$, which Mathlib's quantitative inverse function theorem (\texttt{ApproximatesLinearOn}) makes a homeomorphism and its inverse function theorem a diffeomorphism. Mathlib provides neither the perturbations below, nor their transport from a coordinate cell to a manifold, nor the homogeneity of a connected manifold under the diffeomorphisms connected to the identity; these are proved here. In the statements, $E$ is a finite-dimensional real normed space; the case used is $E = \mathbb{R}^4 = \mathtt{EuclideanSpace}\;\mathbb{R}\;(\mathtt{Fin}\;4)$, the model space \texttt{SpacetimeModel} of a spacetime.
+
+\subsubsection{Small Perturbations of the Identity}
+
+\begin{definition}[Small Perturbation of the Identity]
+    \label{def:small-perturbation}
+    \lean{Hilbert6.IsSmallPerturbation}
+    \leanok
+    Let $E$ be a finite-dimensional real normed space. A map $g : E \to E$ is a \emph{small perturbation with constant $K$}, for a real $0 \le K < 1$, when $g$ is $C^\infty$, has compact support (its closed support $\mathrm{tsupport}\;g$ is compact, \texttt{HasCompactSupport}), and $\|Dg(z)\| \le K$ for every $z \in E$, the norm being the operator norm of the derivative $Dg(z) = \mathtt{fderiv}\;\mathbb{R}\;g\;z$. Its \emph{associated map} is $F_g = \mathrm{id} + g$, $F_g(z) = z + g(z)$.
+\end{definition}
+
+\begin{lemma}[A Small Perturbation Approximates the Identity]
+    \label{lmm:small-perturbation-approximates}
+    \lean{Hilbert6.IsSmallPerturbation.approximates}
+    \uses{def:small-perturbation}
+    \leanok
+    Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$ (\ref{def:small-perturbation}), and $\mathrm{id} = \mathtt{ContinuousLinearEquiv.refl}\;\mathbb{R}\;E$. Then $g$ is $K$-Lipschitz, $F_g$ approximates $\mathrm{id}$ on all of $E$ with constant $K$ (\texttt{ApproximatesLinearOn}\;$F_g$\;$\mathrm{id}$\;\texttt{univ}\;$K$), and $E$ is a subsingleton or $K < \|\mathrm{id}^{-1}\|_+^{-1}$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:small-perturbation}
+    The derivative bound makes $g$ $K$-Lipschitz (\texttt{lipschitzWith\_of\_nnNorm\_fderiv\_le}, $g$ being differentiable as a $C^\infty$ map). Since $F_g - \mathrm{id} = g$, this is the approximation (\texttt{LipschitzOnWith.approximatesLinearOn}). If $E$ is not a subsingleton, $\|\mathrm{id}^{-1}\| = \|\mathrm{id}\| = 1$ (\texttt{ContinuousLinearMap.norm\_id}), and $K < 1$.
+\end{proof}
+
+\begin{definition}[The Homeomorphism of a Small Perturbation]
+    \label{def:small-perturbation-homeomorph}
+    \lean{Hilbert6.IsSmallPerturbation.toHomeomorph}
+    \uses{lmm:small-perturbation-approximates}
+    \leanok
+    Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$. The homeomorphism $F_g : E \simeq_t E$ is \texttt{ApproximatesLinearOn.toHomeomorph} applied to the approximation and the disjunction of \ref{lmm:small-perturbation-approximates}; its underlying map is $F_g$.
+\end{definition}
+
+\begin{lemma}[The Lower Bound of a Small Perturbation]
+    \label{lmm:small-perturbation-lower-bound}
+    \lean{Hilbert6.IsSmallPerturbation.lower_bound}
+    \uses{def:small-perturbation, lmm:small-perturbation-approximates}
+    \leanok
+    Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$. Then $\|F_g(x) - F_g(y)\| \ge (1 - K)\,\|x - y\|$ for all $x, y \in E$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:small-perturbation-approximates}
+    $F_g(x) - F_g(y) = (x - y) + (g(x) - g(y))$, so $\|F_g(x) - F_g(y)\| \ge \|x - y\| - \|g(x) - g(y)\| \ge \|x - y\| - K\|x - y\|$ (\texttt{norm\_sub\_norm\_le}, and $g$ is $K$-Lipschitz by \ref{lmm:small-perturbation-approximates}).
+\end{proof}
+
+\begin{lemma}[The Derivative of a Small Perturbation is Invertible]
+    \label{lmm:small-perturbation-derivative}
+    \lean{Hilbert6.IsSmallPerturbation.hasFDerivAt_isInvertible}
+    \uses{def:small-perturbation}
+    \leanok
+    Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$. For every $a \in E$, $F_g$ has derivative $1 + Dg(a)$ at $a$, and $1 + Dg(a)$ is a continuous linear equivalence of $E$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:small-perturbation}
+    The derivative is \texttt{hasFDerivAt\_id} plus that of $g$ (\texttt{HasFDerivAt.add}). In the complete normed ring $E \to_L[\mathbb{R}] E$, $1 + Dg(a) = 1 - t$ with $\|t\| = \|Dg(a)\| \le K < 1$, so it is a unit (\texttt{Units.oneSub}), and units of $E \to_L[\mathbb{R}] E$ are continuous linear equivalences (\texttt{ContinuousLinearEquiv.unitsEquiv}).
+\end{proof}
+
+\begin{definition}[The Diffeomorphism of a Small Perturbation]
+    \label{def:small-perturbation-diffeomorphism}
+    \lean{Hilbert6.IsSmallPerturbation.toDiffeomorph, Hilbert6.IsSmallPerturbation.toDiffeomorph_apply}
+    \uses{def:small-perturbation-homeomorph, lmm:small-perturbation-derivative}
+    \leanok
+    Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$. The \emph{diffeomorphism of $g$} is $F_g$ as a $C^\infty$ diffeomorphism of $E$, that is, a Mathlib \texttt{Diffeomorph} $\mathcal{I}(\mathbb{R},E) \to \mathcal{I}(\mathbb{R},E)$ from $E$ to $E$ of smoothness $\infty$. Its underlying equivalence is that of the homeomorphism of \ref{def:small-perturbation-homeomorph}; the forward map $\mathrm{id} + g$ is $C^\infty$, and the inverse is $C^\infty$ by \texttt{Homeomorph.contDiff\_symm} (the easy half of the inverse function theorem), the derivative being everywhere a continuous linear equivalence (\ref{lmm:small-perturbation-derivative}); smoothness as maps of manifolds is \texttt{contMDiff\_iff\_contDiff}.
+\end{definition}
+
+\begin{lemma}[A Small Perturbation is the Identity off its Support]
+    \label{lmm:small-perturbation-support}
+    \lean{Hilbert6.IsSmallPerturbation.toDiffeomorph_apply_of_notMem_tsupport}
+    \uses{def:small-perturbation-diffeomorphism}
+    \leanok
+    Let $g$ be a small perturbation of a finite-dimensional real normed space $E$, with diffeomorphism $F_g$ (\ref{def:small-perturbation-diffeomorphism}). For $z \notin \mathrm{tsupport}\;g$, $F_g(z) = z$ and $F_g^{-1}(z) = z$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:small-perturbation-diffeomorphism}
+    $g(z) = 0$ (\texttt{image\_eq\_zero\_of\_notMem\_tsupport}), so $F_g(z) = z$, and applying $F_g^{-1}$ gives $F_g^{-1}(z) = z$.
+\end{proof}
+
+\begin{lemma}[Scaling a Small Perturbation]
+    \label{lmm:small-perturbation-scale}
+    \lean{Hilbert6.IsSmallPerturbation.smul}
+    \uses{def:small-perturbation}
+    \leanok
+    Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$, and $t \in [0,1]$. Then $tg$ is a small perturbation with constant $tK$, $\mathrm{tsupport}(tg) \subseteq \mathrm{tsupport}\;g$, and $F_{0 \cdot g} = \mathrm{id}$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:small-perturbation}
+    $D(tg)(z) = t\,Dg(z)$ (\texttt{fderiv\_const\_smul}), of norm at most $tK \le K < 1$; smoothness and compact support pass to $tg$ (\texttt{ContDiff.const\_smul}, \texttt{HasCompactSupport.smul\_left}), with $\mathrm{tsupport}(tg) \subseteq \mathrm{tsupport}\;g$ (\texttt{tsupport\_smul\_subset\_right}); and $F_{0 \cdot g}(z) = z + 0$.
+\end{proof}
+
+\begin{lemma}[The Inverse Estimate along the Straight-Line Isotopy]
+    \label{lmm:small-perturbation-isotopy-estimate}
+    \lean{Hilbert6.IsSmallPerturbation.norm_symm_sub_symm_le}
+    \uses{lmm:small-perturbation-scale, lmm:small-perturbation-lower-bound, def:small-perturbation-diffeomorphism}
+    \leanok
+    Let $g$ be a small perturbation of a finite-dimensional real normed space $E$ with constant $K$, and for $t \in [0,1]$ let $F_t$ be the diffeomorphism of the small perturbation $tg$ (\ref{lmm:small-perturbation-scale}, \ref{def:small-perturbation-diffeomorphism}). Let $G$ be a bound for $\|g\|$: $\|g(z)\| \le G$ for all $z$. Then for $s, t \in [0,1]$ and $z, w \in E$,
+    \begin{align}
+        \|F_t^{-1}(z) - F_s^{-1}(w)\| \le \frac{\|z - w\| + |t - s|\,G}{1 - K}.
+    \end{align}
+    Such a $G$ exists, $g$ being continuous with compact support (\texttt{Continuous.bounded\_above\_of\_compact\_support}).
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:small-perturbation-lower-bound, lmm:small-perturbation-scale}
+    Put $x = F_t^{-1}(z)$ and $y = F_s^{-1}(w)$. The lower bound for $tg$, whose constant $tK$ is at most $K$ (\ref{lmm:small-perturbation-lower-bound}), gives $(1 - K)\|x - y\| \le \|F_t(x) - F_t(y)\|$, and $F_t(y) = F_s(y) + (t - s)\,g(y) = w + (t - s)\,g(y)$, so $\|F_t(x) - F_t(y)\| \le \|z - w\| + |t - s|\,G$.
+\end{proof}
+
+\begin{lemma}[The Straight-Line Isotopy is Jointly Continuous]
+    \label{lmm:small-perturbation-isotopy-continuous}
+    \lean{Hilbert6.IsSmallPerturbation.continuous_isotopy}
+    \uses{lmm:small-perturbation-isotopy-estimate}
+    \leanok
+    Let $g$ be a small perturbation of a finite-dimensional real normed space $E$, and $F_t$ the diffeomorphism of $tg$ for $t \in [0,1]$. Then $(t, z) \mapsto F_t(z)$ and $(t, z) \mapsto F_t^{-1}(z)$ are continuous on $[0,1] \times E$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:small-perturbation-isotopy-estimate}
+    The first map is $(t, z) \mapsto z + t\,g(z)$ (\texttt{Continuous.add}, \texttt{Continuous.smul}). The second is Lipschitz on $[0,1] \times E$ by \ref{lmm:small-perturbation-isotopy-estimate}, hence continuous (\texttt{LipschitzWith.continuous}).
+\end{proof}
+
+\subsubsection{Bump Perturbations}
+
+\begin{lemma}[The Derivative of a Bump Function]
+    \label{lmm:bump-derivative-bound}
+    \lean{Hilbert6.exists_nnnorm_fderiv_bump_le}
+    \leanok
+    Let $E$ be a finite-dimensional real normed space, $c \in E$, and $\beta$ a smooth bump function at $c$ (\texttt{ContDiffBump}) with outer radius $R$, so that $\mathrm{tsupport}\;\beta = \mathrm{closedBall}(c, R)$. Then there is $C \ge 0$ with $\|D\beta(z)\| \le C$ for every $z \in E$, and $D\beta(z) = 0$ whenever $\|z - c\| > R$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    $D\beta$ is continuous (\texttt{ContDiffBump.contDiff}, \texttt{ContDiff.continuous\_fderiv}) with compact support (\texttt{ContDiffBump.hasCompactSupport}, \texttt{HasCompactSupport.fderiv}), so it is bounded (\texttt{Continuous.bounded\_above\_of\_compact\_support}; replace the bound by its maximum with $0$). Its support lies in $\mathrm{tsupport}\;\beta = \mathrm{closedBall}(c, R)$ (\texttt{support\_fderiv\_subset}, \texttt{ContDiffBump.tsupport\_eq}).
+\end{proof}
+
+\begin{lemma}[A Bump Translation]
+    \label{lmm:bump-translation}
+    \lean{Hilbert6.isSmallPerturbation_bump_smul}
+    \uses{def:small-perturbation, lmm:bump-derivative-bound}
+    \leanok
+    Let $E$ be a finite-dimensional real normed space, $z_0 \in E$, $\beta$ a smooth bump function at $z_0$ (\texttt{ContDiffBump}) with outer radius $R$ (so $\beta(z_0) = 1$ and $\mathrm{tsupport}\;\beta = \mathrm{closedBall}(z_0, R)$), and $C \ge 0$ with $\|D\beta(z)\| \le C$ for every $z$ (\ref{lmm:bump-derivative-bound}). For every $v \in E$ with $C\|v\| < 1$, the map $g_v(z) = \beta(z)\,v$ is a small perturbation with constant $C\|v\|$ (\ref{def:small-perturbation}), $\mathrm{tsupport}\;g_v \subseteq \mathrm{closedBall}(z_0, R)$, and $F_{g_v}(z_0) = z_0 + v$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{def:small-perturbation}
+    $Dg_v(z) = D\beta(z).\mathtt{smulRight}\;v$ (\texttt{fderiv\_smul\_const}), of norm $\|D\beta(z)\|\,\|v\| \le C\|v\|$ (\texttt{ContinuousLinearMap.norm\_smulRight\_apply}). The support claim is \texttt{tsupport\_smul\_subset\_left} with \texttt{ContDiffBump.tsupport\_eq}, compactness is \texttt{HasCompactSupport.smul\_right}, and $\beta(z_0) = 1$ is \texttt{ContDiffBump.one\_of\_mem\_closedBall}, $z_0$ lying in the closed ball of the inner radius (\texttt{ContDiffBump.rIn\_pos}).
+\end{proof}
+
+\begin{lemma}[The Derivative of a Bump Contraction]
+    \label{lmm:bump-contraction-derivative}
+    \lean{Hilbert6.bumpContraction_fderiv, Hilbert6.bumpContractionFactor, Hilbert6.bumpContraction}
+    \uses{lmm:bump-derivative-bound}
+    \leanok
+    Let $E$ be a finite-dimensional real normed space, $c \in E$, $0 < \rho < R$, $\beta$ the smooth bump function at $c$ with inner radius $\rho$ and outer radius $R$, and $C \ge 0$ with $\|D\beta(z)\| \le C$ for every $z$ (\ref{lmm:bump-derivative-bound}). Put $s = 1/(2(1 + CR))$ and $g(z) = -s\,\beta(z)\,(z - c)$. Then $g$ is $C^\infty$,
+    \begin{align}
+        Dg(z) = -s\big(\beta(z)\,\mathrm{id} + D\beta(z).\mathtt{smulRight}(z - c)\big),
+    \end{align}
+    and $\|Dg(z)\| \le 1/2$ for every $z \in E$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:bump-derivative-bound}
+    Smoothness is \texttt{ContDiff.smul} and the formula the product rule \texttt{fderiv\_smul}. For the bound, $0 \le \beta \le 1$ (\texttt{ContDiffBump.nonneg}, \texttt{ContDiffBump.le\_one}) and $\|D\beta(z)\|\,\|z - c\| \le CR$, since $D\beta(z) = 0$ when $\|z - c\| > R$ (\ref{lmm:bump-derivative-bound}); so $\|Dg(z)\| \le s(1 + CR) = 1/2$.
+\end{proof}
+
+\begin{lemma}[A Bump Contraction]
+    \label{lmm:bump-contraction}
+    \lean{Hilbert6.isSmallPerturbation_bumpContraction}
+    \uses{def:small-perturbation, lmm:bump-contraction-derivative}
+    \leanok
+    Let $E$, $c$, $0 < \rho < R$, $\beta$, $C \ge 0$, $s = 1/(2(1 + CR))$ and $g(z) = -s\,\beta(z)\,(z - c)$ be as in the statement of \ref{lmm:bump-contraction-derivative}: $\beta$ the smooth bump function at $c$ with radii $\rho < R$, and $\|D\beta\| \le C$ everywhere. Then $s \in (0,1)$, $g$ is a small perturbation with constant $1/2$ (\ref{def:small-perturbation}), $\mathrm{tsupport}\;g \subseteq \mathrm{closedBall}(c, R)$, and
+    \begin{align}
+        F_g(z) = c + (1 - s)(z - c) \qquad \text{for } \|z - c\| \le \rho.
+    \end{align}
+\end{lemma}
+\begin{proof}
+    \leanok
+    \uses{lmm:bump-contraction-derivative}
+    $0 < s \le 1/2$ since $CR \ge 0$. Smoothness and the derivative bound are \ref{lmm:bump-contraction-derivative}; the support claim and compactness are \texttt{tsupport\_smul\_subset\_left} with \texttt{ContDiffBump.tsupport\_eq} and \texttt{HasCompactSupport.smul\_right}. For $\|z - c\| \le \rho$, $\beta(z) = 1$ (\texttt{ContDiffBump.one\_of\_mem\_closedBall}), so $F_g(z) = z - s(z - c)$.
+\end{proof}
+
+\begin{lemma}[Iterating a Contraction]
+    \label{lmm:bump-contraction-iterate}
+    \lean{Hilbert6.iterate_contraction}
+    \leanok
+    Let $E$ be a real normed space, $c \in E$, $\rho \in \mathbb{R}$, $s \in (0,1)$, and $F : E \to E$ a map with $F(z) = c + (1 - s)(z - c)$ for every $z \in \mathrm{closedBall}(c, \rho)$. Then $F^{[n]}(z) = c + (1 - s)^n (z - c)$ for every $z \in \mathrm{closedBall}(c, \rho)$ and $n \in \mathbb{N}$. Consequently, for every set $T \subseteq \mathrm{closedBall}(c, \rho)$ and $\varepsilon > 0$ there is $n$ with $F^{[n]}(T) \subseteq \mathrm{ball}(c, \varepsilon)$.
+\end{lemma}
+\begin{proof}
+    \leanok
+    Since $0 < 1 - s < 1$, $F$ maps $\mathrm{closedBall}(c,\rho)$ into itself, and the formula follows by induction on $n$ (\texttt{Function.iterate\_succ\_apply'}). Choose $n$ with $(1-s)^n \rho < \varepsilon$ (\texttt{tendsto\_pow\_atTop\_nhds\_zero\_of\_lt\_one}); then $\|F^{[n]}(z) - c\| = (1 - s)^n \|z - c\| \le (1-s)^n \rho < \varepsilon$ for $z \in T$.
+\end{proof}

@@ -699,13 +699,13 @@ browsed.
   self-adjoint operator,
   {apiDocs Hilbert6.Spectral.Unbounded.functionalCalculus}[`functionalCalculus`].
 
-The same directory holds four files for Section 10.10, `Composition.lean`, `Polar.lean`,
+The same directory holds four files for Section 10.11, `Composition.lean`, `Polar.lean`,
 `Commuting.lean` and `Eigenvector.lean`: the composition law of the functional calculus, von
 Neumann's theorem on $`T^*T`, the absolute value and the polar decomposition of a closed operator,
 operators commuting with a unitary, and bounded functions of a self-adjoint operator on its
 eigenvectors. They are described in the {ref "tomita-takesaki-files"}[Tomita–Takesaki chapter].
 A fifth, `UnitaryConjugation.lean`, on unitary conjugation of unbounded operators and their
-functional calculus, serves Section 10.11 and is described in the
+functional calculus, serves Section 10.12 and is described in the
 {ref "borchers-wedges-files"}[chapter on Borchers' theorem].
 
 The bounded theory these files build on is in the top-level files of `Hilbert6/Spectral/`,

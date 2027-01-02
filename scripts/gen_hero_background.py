@@ -521,6 +521,28 @@ def card_wedge_duality() -> list[str]:
     return body
 
 
+def card_no_local_observables() -> list[str]:
+    """A small diamond O (warm) carried by a diffeomorphism (dashed arc) into a completely
+    spacelike partner D′ (cool), both inside a common diamond B."""
+    body = [path(poly(diamond(120, 70, 62), closed=True), w=1.3, fill=0.05)]
+    ox, px, y, r = 90, 152, 72, 16
+    arc = []
+    n = 40
+    for i in range(n + 1):
+        s = i / n
+        x = ox + 6 + (px - ox - 14) * s
+        arc.append((x, y - r - 4 - 30 * math.sin(math.pi * s)))
+    body.append(g("a1", [path(poly(diamond(ox, y, r), closed=True), w=1.5, fill=0.24)]))
+    body.append(g("a2", [path(poly(diamond(px, y, r + 2), closed=True), w=1.5, fill=0.16),
+                         path(poly(diamond(px + 1, y + 1, r * 0.55), closed=True), w=1.1,
+                              op=0.8, fill=0.3)]))
+    tip = arc[-1]
+    before = arc[-4]
+    body.append(path(poly(arc[:-1]), w=1.4, op=0.8, dash="4 3"))
+    body.append(arrow(before[0], before[1], tip[0], tip[1], w=1.4, op=0.8, head=5))
+    return body
+
+
 CARD_DRAWINGS = {
     "gns": (card_gns, "A vector and its cyclic orbit"),
     "spectral-bounded": (card_bounded, "A bounded spectrum with spectral projections"),
@@ -529,6 +551,8 @@ CARD_DRAWINGS = {
     "spacetime": (card_spacetime, "A light cone"),
     "haag-kastler": (card_minkowski, "Nested causal diamonds"),
     "curved": (card_curved, "A curved spacetime with a light cone"),
+    "no-local-observables": (card_no_local_observables,
+                             "A small diamond carried by a diffeomorphism into a spacelike partner"),
     "tomita-takesaki": (card_tomita, "A scaling followed by a reflection"),
     "borchers": (card_borchers, "The strip and a dilation"),
     "reeh-schlieder": (card_reeh, "A small diamond whose reach fills the plane"),

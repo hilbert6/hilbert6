@@ -8,6 +8,24 @@ file is where its history lives.
 
 The first release, 1.0, is in preparation.
 
+- The blueprint has a Chapter 10 section "No Gauge-Invariant Local Observables", after
+  general covariance, following Section II.11 of K. J. Davis, *Observables in gravity*. In a
+  generally covariant net theory, an observable localised in a diamond, in the sense of being
+  measurable in every diamond containing it, and invariant under the covariance structure, is
+  represented by a scalar operator wherever the diamond's local von Neumann algebra is a factor,
+  given a completely spacelike partner diamond and that the closure of the diamond is compact and
+  can be carried into a smooth coordinate cell by a diffeomorphism connected to the identity. The
+  diffeomorphism moving the diamond into its partner is constructed in the proof: small
+  perturbations of the identity, contractions in a coordinate cell, and transitivity of the
+  diffeomorphisms connected to the identity on a connected spacetime. The section is formalised
+  and proved in `Hilbert6.AQFT.HaagKastlerCurved.NoLocalInvariantObservables`, with the
+  diffeomorphism construction in `Hilbert6.Spacetime.DiffeoHomogeneity`.
+- The manual's curved chapter describes the no-gauge-invariant-local-observables theorem, its
+  design choices and its restrictions, the appendix of results not proved lists the
+  local-causal-structure and isotopy-theory steps it leaves open, and the landing page's curved
+  tab has a card for it. The new section is Section 10.9 of the blueprint, so the sections from
+  Reeh–Schlieder to exact Bisognano–Wichmann in curved spacetime are Sections 10.10 to 10.16, and
+  the manual and the landing page cite them so.
 - The blueprint states general covariance in curved spacetime with composition laws: a general
   covariance structure chooses a net equivalence for every relabelling (a diffeomorphism connected
   to the identity that carries the metric and the future cones), with identity and composition
