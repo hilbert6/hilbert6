@@ -99,7 +99,9 @@ theorem isSpacelikeMovableWithin_of_isIsotopicallySmall {L : LorentzianSpacetime
     (hs : L.toAbstractIdentityComponent.IsCompletelySpacelike O D')
     (hint : (interior (X := L.Carrier) D').Nonempty) :
     L.IsSpacelikeMovableWithin O B := by
-  sorry
+  obtain ⟨ψ, hψ, hψO⟩ := hsmall.exists_mem_identityComponent_image_subset isOpen_interior hint
+  exact ⟨ψ, hψ, D', hD', hD'B, hs,
+    (Set.image_mono subset_closure).trans (hψO.trans interior_subset)⟩
 
 /-- **Nothing is spacelike to a set with empty spacelike complement**: let O be a set of points
 of L with O⊥ = ∅ (`spacelikeComplement`), that is, every point of L is causally related to some
@@ -110,7 +112,10 @@ theorem eq_empty_of_isCompletelySpacelike_of_spacelikeComplement_eq_empty
     {L : LorentzianSpacetime} {O T : Set L.toAbstractIdentityComponent.Carrier}
     (hO : L.spacelikeComplement O = ∅)
     (hs : L.toAbstractIdentityComponent.IsCompletelySpacelike O T) : T = ∅ := by
-  sorry
+  have h : T ⊆ L.spacelikeComplement O :=
+    L.subset_spacelikeComplement_iff.mpr (L.isCompletelySpacelike_comm.mp hs)
+  rw [hO] at h
+  exact Set.subset_empty_iff.mp h
 
 /-- **Sets with empty spacelike complement are unmovable**: a set O of points of L with O⊥ = ∅
 (`spacelikeComplement`), that is, every point of L is causally related to some point of O, is not
@@ -121,7 +126,15 @@ theorem not_isSpacelikeMovableWithin_of_spacelikeComplement_eq_empty {L : Lorent
     {O : Set L.toAbstractIdentityComponent.Carrier} (hO : L.spacelikeComplement O = ∅)
     (B : Set L.toAbstractIdentityComponent.Carrier) :
     ¬ L.IsSpacelikeMovableWithin O B := by
-  sorry
+  rintro ⟨ψ, -, D', hD', -, hs, hψO⟩
+  obtain ⟨p, -, -⟩ := hD'
+  have hD'e := eq_empty_of_isCompletelySpacelike_of_spacelikeComplement_eq_empty hO hs
+  have hp : p ∈ L.spacelikeComplement O := fun _ _ q hq => by
+    have := hψO (Set.mem_image_of_mem _ hq)
+    rw [hD'e] at this
+    exact absurd this (Set.notMem_empty _)
+  rw [hO] at hp
+  exact Set.notMem_empty p hp
 
 /-- **The empty set is a diamond at a chronology-respecting point**: if a point p of L satisfies
 p ∉ I⁺(p), that is, not p ≪ p, for the time orientation of L, then I⁺(p) ∩ I⁻(p) = ∅, so ∅ is a
@@ -133,7 +146,11 @@ theorem isBasisSet_empty_of_notMem_chronologicalFuture {L : LorentzianSpacetime}
     chronologicalFuture L.toSpacetime L.timeOrientation p ∩
         chronologicalPast L.toSpacetime L.timeOrientation p = ∅ ∧
       L.IsBasisSet ∅ := by
-  sorry
+  have h : chronologicalFuture L.toSpacetime L.timeOrientation p ∩
+      chronologicalPast L.toSpacetime L.timeOrientation p = ∅ :=
+    Set.eq_empty_of_forall_notMem fun x hx =>
+      hp (chronologicallyPrecedes_trans L.toSpacetime L.timeOrientation hx.1 hx.2)
+  exact ⟨h, p, p, h.symm⟩
 
 end LorentzianSpacetime
 
@@ -193,15 +210,15 @@ def IsMeasurableIn {S : Set M.Carrier} (a : N.LocalisedObservable S) (T : Set M.
 /-- **Agreement is reflexive**: every localised observable agrees with itself.
 
 Blueprint: lmm:localised-observable-agreement-refl-symm -/
-theorem Agrees.refl {S : Set M.Carrier} (a : N.LocalisedObservable S) : a.Agrees a := by
-  sorry
+theorem Agrees.refl {S : Set M.Carrier} (a : N.LocalisedObservable S) : a.Agrees a :=
+  (N.isLocalised_iff_commIsotony_eq S a.rep).1 a.isLocalised
 
 /-- **Agreement is symmetric**: if a and b agree, so do b and a.
 
 Blueprint: lmm:localised-observable-agreement-refl-symm -/
 theorem Agrees.symm {S T : Set M.Carrier} {a : N.LocalisedObservable S}
-    {b : N.LocalisedObservable T} (h : a.Agrees b) : b.Agrees a := by
-  sorry
+    {b : N.LocalisedObservable T} (h : a.Agrees b) : b.Agrees a :=
+  fun _ _ _ h₁ h₂ h₃ hS hT h₁₃ h₂₃ => (h h₂ h₁ h₃ hT hS h₂₃ h₁₃).symm
 
 /-- **Agreeing observables have equal representatives**: if an observable a localised in S and
 an observable b localised in T agree, then a_D = b_D in N(D) for every basis set D with
@@ -211,7 +228,8 @@ Blueprint: lmm:localised-observable-agreement-rep-eq -/
 theorem Agrees.rep_eq {S T : Set M.Carrier} {a : N.LocalisedObservable S}
     {b : N.LocalisedObservable T} (h : a.Agrees b) {D : Set M.Carrier} (hD : M.IsBasisSet D)
     (hSD : S ⊆ D) (hTD : T ⊆ D) : a.rep hD hSD = b.rep hD hTD := by
-  sorry
+  simpa only [commIsotony_self, StarAlgHom.coe_id, id_eq] using
+    h hD hD hD hSD hTD subset_rfl subset_rfl
 
 /-- The restriction a|_T of an observable a localised in S to a set T ⊇ S: the observable
 localised in T with (a|_T)_D = a_D for every basis set D ⊇ T, which contains S. Its
@@ -229,16 +247,16 @@ agrees with an observable a localised in S', then the restriction c|_T agrees wi
 Blueprint: lmm:localised-observable-restriction-agrees -/
 theorem Agrees.restrict {S T S' : Set M.Carrier} {c : N.LocalisedObservable S}
     {a : N.LocalisedObservable S'} (h : c.Agrees a) (hST : S ⊆ T) :
-    (c.restrict hST).Agrees a := by
-  sorry
+    (c.restrict hST).Agrees a :=
+  fun _ _ _ h₁ h₂ h₃ hS hT h₁₃ h₂₃ => h h₁ h₂ h₃ (hST.trans hS) hT h₁₃ h₂₃
 
 /-- **Restriction preserves agreement, part (2)**: for S ⊆ T, the restriction c|_T of an
 observable c localised in S agrees with c.
 
 Blueprint: lmm:localised-observable-restriction-agrees -/
 theorem restrict_agrees {S T : Set M.Carrier} (c : N.LocalisedObservable S) (hST : S ⊆ T) :
-    (c.restrict hST).Agrees c := by
-  sorry
+    (c.restrict hST).Agrees c :=
+  (Agrees.refl c).restrict hST
 
 /-- **Agreement with an observable localised in the empty set**: for a net N for which ∅ is a
 basis set and an observable a localised in S that is measurable in ∅, there is c ∈ ℂ with
@@ -249,7 +267,11 @@ theorem IsMeasurableIn.exists_rep_eq_smul_one (hempty : M.IsBasisSet ∅) {S : S
     {a : N.LocalisedObservable S} (h : a.IsMeasurableIn ∅) :
     ∃ c : ℂ, ∀ ⦃D : Set M.Carrier⦄ (hD : M.IsBasisSet D) (hSD : S ⊆ D),
       a.rep hD hSD = c • 1 := by
-  sorry
+  obtain ⟨b, hb⟩ := h
+  obtain ⟨c, hc⟩ : ∃ c : ℂ, b.rep hempty subset_rfl = c • 1 :=
+    ⟨_, N.emptyEquivComplex.injective (by rw [map_smul, map_one, smul_eq_mul, mul_one])⟩
+  refine ⟨c, fun D hD hSD => ?_⟩
+  rw [← hb.rep_eq hD (empty_subset D) hSD, b.rep_eq_commIsotony hempty hD, hc, map_smul, map_one]
 
 end LocalisedObservable
 
@@ -287,7 +309,10 @@ theorem IsGaugeInvariant.mem_localVonNeumann_inter_centralizer
     π ((𝔘 L).commIsotony hO hB hOB (a.rep hO subset_rfl)) ∈
       (𝔘 L).localVonNeumann π hO hB hOB ∩
         Set.centralizer ((𝔘 L).localVonNeumann π hO hB hOB) := by
-  sorry
+  obtain ⟨ψ, hψ, D', hD', hD'B, hs, hψO⟩ := hmov
+  obtain ⟨aψ, hcorr⟩ := ha ψ hψ
+  obtain ⟨y, hy⟩ := hcorr.exists_commIsotony_eq hO hD' hB hOB hD'B (by exact hψO)
+  exact (𝔘 L).mem_localVonNeumann_inter_centralizer_of_commIsotony_eq hB hO hD' hOB hD'B hs π hy
 
 /-- **In a factor: scalar or unmovable**: let L be a Lorentzian spacetime, O ⊆ B diamonds of L,
 π a *-representation of 𝔘_L(B) in which R(O) = π(𝔘_L(O))'' is a factor, and a an observable
@@ -305,7 +330,9 @@ theorem IsGaugeInvariant.exists_eq_smul_one_of_isSpacelikeMovableWithin
     {a : (𝔘 L).LocalisedObservable O} (ha : Θ.IsGaugeInvariant a)
     (hmov : L.IsSpacelikeMovableWithin O B) :
     ∃ c : ℂ, π ((𝔘 L).commIsotony hO hB hOB (a.rep hO subset_rfl)) = c • (1 : H →L[ℂ] H) := by
-  sorry
+  have h := IsGaugeInvariant.mem_localVonNeumann_inter_centralizer Θ hO hB hOB π ha hmov
+  rw [hfac] at h
+  exact h
 
 end Dichotomy
 
@@ -345,7 +372,17 @@ theorem isLocalised_transportRep {L₁ L : Spacetime.LorentzianSpacetime}
     {S₁ : Set L₁.toAbstractIdentityComponent.Carrier}
     (a₁ : (𝔘 L₁).LocalisedObservable S₁) :
     (𝔘 L).IsLocalised (⇑e '' S₁) (Θ.transportRep he a₁) := by
-  sorry
+  intro D₁ D₂ h₁ h₂ h₁₂ hS
+  obtain ⟨hE₁, hS₁, heE₁⟩ := he.isBasisSet_preimage h₁ hS
+  obtain ⟨hE₂, -, heE₂⟩ := he.isBasisSet_preimage h₂ (hS.trans h₁₂)
+  change (𝔘 L).commIsotony h₁ h₂ h₁₂ ((𝔘 L).commIsotony (he.isBasisSet_image hE₁) h₁ heE₁
+      ((Θ.equiv e he).theta hE₁ (a₁.rep hE₁ hS₁))) =
+    (𝔘 L).commIsotony (he.isBasisSet_image hE₂) h₂ heE₂
+      ((Θ.equiv e he).theta hE₂ (a₁.rep hE₂ (hS₁.trans (preimage_mono h₁₂))))
+  rw [← a₁.isLocalised hE₁ hE₂ (preimage_mono h₁₂) hS₁, (Θ.equiv e he).naturality]
+  exact (DFunLike.congr_fun ((𝔘 L).commIsotony_comp _ h₁ h₂ heE₁ h₁₂) _).trans
+    (DFunLike.congr_fun ((𝔘 L).commIsotony_comp _ _ h₂ (image_mono (preimage_mono h₁₂)) heE₂)
+      _).symm
 
 /-- The transport e_*a¹ of an observable a¹ localised in S₁ in the background L₁ along a
 relabelling e from L₁ to L: the observable localised in e(S₁) in the background L whose
@@ -377,7 +414,10 @@ theorem Corresponds.transport_agrees {L₁ L : Spacetime.LorentzianSpacetime}
     {S : Set L.toAbstractIdentityComponent.Carrier}
     {a₁ : (𝔘 L₁).LocalisedObservable S₁} {a : (𝔘 L).LocalisedObservable S}
     (h : Θ.Corresponds he a₁ a) : (Θ.transport he a₁).Agrees a := by
-  sorry
+  intro D₁ D₂ D₃ h₁ h₂ h₃ hS hT h₁₃ h₂₃
+  obtain ⟨hE, hS₁E, heE⟩ := he.isBasisSet_preimage h₁ hS
+  exact (DFunLike.congr_fun ((𝔘 L).commIsotony_comp _ h₁ h₃ heE h₁₃) _).trans
+    (h hE hS₁E h₂ hT h₃ (heE.trans h₁₃) h₂₃)
 
 variable (Θ)
 
@@ -415,8 +455,8 @@ invariant for Θ is gauge invariant within W for every set W of points of the un
 Blueprint: lmm:gauge-invariant-within-of-gauge-invariant -/
 theorem IsGaugeInvariant.isGaugeInvariantWithin {L : Spacetime.LorentzianSpacetime}
     {S : Set L.toAbstractIdentityComponent.Carrier} {a : (𝔘 L).LocalisedObservable S}
-    (ha : Θ.IsGaugeInvariant a) (W : Set L.Carrier) : Θ.IsGaugeInvariantWithin W a := by
-  sorry
+    (ha : Θ.IsGaugeInvariant a) (W : Set L.Carrier) : Θ.IsGaugeInvariantWithin W a :=
+  fun ψ hψ _ => ha ψ hψ
 
 /-- **Transport along a supported diffeomorphism**: if an observable a localised in S in the
 background L is gauge invariant within W for Θ, then for every ψ ∈ Diff₀(M) supported in W the
@@ -430,7 +470,8 @@ theorem IsGaugeInvariantWithin.isMeasurableIn_image {L : Spacetime.LorentzianSpa
     {ψ : DiffeoGroup L.toSpacetime} (hψ : ψ ∈ DiffeoGroup.identityComponent L.toSpacetime)
     (hψW : ψ.IsSupportedIn W) :
     a.IsMeasurableIn (⇑ψ.toDiffeo '' S) := by
-  sorry
+  obtain ⟨aψ, hcorr⟩ := ha ψ hψ hψW
+  exact ⟨Θ.transport (isRelabelling_pullback L hψ) aψ, hcorr.transport_agrees⟩
 
 /-! ### No location -/
 
@@ -459,7 +500,9 @@ theorem IsGaugeInvariantWithin.exists_notMem_image_agrees {L : Spacetime.Lorentz
           ∀ ⦃D : Set L.toAbstractIdentityComponent.Carrier⦄
             (hD : L.toAbstractIdentityComponent.IsBasisSet D) (hWD : W ⊆ D),
             a.rep hD (hSW.subset.trans hWD) = b.rep hD (hψS.trans hWD) := by
-  sorry
+  obtain ⟨ψ, hψ, hψW, hψS, hx⟩ := Spacetime.exists_isSupportedIn_notMem_image hW hWc hSW x
+  obtain ⟨b, hba⟩ := ha.isMeasurableIn_image hψ hψW
+  exact ⟨ψ, hψ, hψW, hψS, hx, b, hba.symm, fun D hD hWD => hba.symm.rep_eq hD _ _⟩
 
 /-- **No point lies in every measurement region**: let W be a set of points of the underlying
 manifold that is open and preconnected in the manifold topology, S ⊊ W, and a an observable
@@ -473,7 +516,8 @@ theorem IsGaugeInvariantWithin.exists_notMem_isMeasurableIn {L : Spacetime.Loren
     {S : Set L.toAbstractIdentityComponent.Carrier} (hSW : S ⊂ W)
     {a : (𝔘 L).LocalisedObservable S} (ha : Θ.IsGaugeInvariantWithin W a) (x : L.Carrier) :
     ∃ T : Set L.toAbstractIdentityComponent.Carrier, T ⊆ W ∧ x ∉ T ∧ a.IsMeasurableIn T := by
-  sorry
+  obtain ⟨ψ, -, -, hψS, hx, b, hab, -⟩ := ha.exists_notMem_image_agrees hW hWc hSW x
+  exact ⟨_, hψS, hx, b, hab.symm⟩
 
 /-- **A smallest measurement region is empty**: let W be a set of points of the underlying
 manifold that is open and preconnected in the manifold topology, S ⊊ W, and a an observable
@@ -489,7 +533,9 @@ theorem IsGaugeInvariantWithin.eq_empty_of_forall_subset {L : Spacetime.Lorentzi
     (hT₀ : ∀ T : Set L.toAbstractIdentityComponent.Carrier, T ⊆ W → a.IsMeasurableIn T →
       T₀ ⊆ T) :
     T₀ = ∅ := by
-  sorry
+  refine eq_empty_iff_forall_notMem.2 fun x hx => ?_
+  obtain ⟨T, hTW, hxT, hT⟩ := ha.exists_notMem_isMeasurableIn hW hWc hSW x
+  exact hxT (hT₀ T hTW hT hx)
 
 /-- **An invariant observable with a smallest region is a scalar**: let L be a Lorentzian
 spacetime containing a point p with p ∉ I⁺(p), W a set of points of the underlying manifold that
@@ -517,7 +563,8 @@ theorem IsGaugeInvariantWithin.exists_rep_eq_smul_one {L : Spacetime.LorentzianS
     ∃ c : ℂ, ∀ ⦃D : Set L.toAbstractIdentityComponent.Carrier⦄
       (hD : L.toAbstractIdentityComponent.IsBasisSet D) (hSD : S ⊆ D),
       a.rep hD hSD = c • 1 := by
-  sorry
+  obtain rfl := ha.eq_empty_of_forall_subset hW hWc hSW hT₀
+  exact hb.exists_rep_eq_smul_one (isBasisSet_empty_of_notMem_chronologicalFuture hp).2
 
 end GeneralCovarianceStructure
 

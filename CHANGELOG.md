@@ -17,8 +17,9 @@ The first release, 1.0, is in preparation.
   such region is empty, which makes the observable a scalar. The remarks show, with a conserved
   charge, that "scalar or localised only in the whole spacetime" is false, give the
   conformal-lifetime criterion for a diamond to contain a Cauchy slice, and record closed
-  radiation-filled FRW and de Sitter spacetime as open cases. The subsection is not yet
-  formalised.
+  radiation-filled FRW and de Sitter spacetime as open cases. The subsection is formalised and
+  proved in `Hilbert6.AQFT.HaagKastlerCurved.InvariantObservableLocation`, with homogeneity
+  within a connected open set in `Hilbert6.Spacetime.DiffeoHomogeneity`.
 
 - The blueprint has a Chapter 10 section "No Gauge-Invariant Local Observables", after
   general covariance, following Section II.11 of K. J. Davis, *Observables in gravity*. In a
