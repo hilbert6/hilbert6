@@ -8,6 +8,18 @@ file is where its history lives.
 
 The first release, 1.0, is in preparation.
 
+- Section 10.9 of the blueprint has a subsection "Where a Gauge-Invariant Observable Can Be
+  Localised". A gauge-invariant observable localised in a diamond is central in its local von
+  Neumann algebra, or the diamond cannot be moved by a diffeomorphism connected to the identity
+  into a completely spacelike partner; small diamonds can be moved, and diamonds to which every
+  point is causally related cannot. Without local commutativity, a gauge-invariant observable has
+  no location: every point is avoided by some region in which it can be measured, and a smallest
+  such region is empty, which makes the observable a scalar. The remarks show, with a conserved
+  charge, that "scalar or localised only in the whole spacetime" is false, give the
+  conformal-lifetime criterion for a diamond to contain a Cauchy slice, and record closed
+  radiation-filled FRW and de Sitter spacetime as open cases. The subsection is not yet
+  formalised.
+
 - The blueprint has a Chapter 10 section "No Gauge-Invariant Local Observables", after
   general covariance, following Section II.11 of K. J. Davis, *Observables in gravity*. In a
   generally covariant net theory, an observable localised in a diamond, in the sense of being
